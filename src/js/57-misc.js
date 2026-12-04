@@ -131,7 +131,7 @@
     root.appendChild(h('section', { class: 'card' },
       h('h2', null, 'Look & feel'),
       h('p', { class: 'eyebrow' }, 'Theme'), U.seg([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark'], ['sepia', 'Sepia'], ['contrast', 'High contrast']], p.skin, function (v) { set('skin', v); }, 'Theme'),
-      h('p', { class: 'eyebrow' }, 'Reading font'), U.seg([['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { set('font', v); }, 'Font'),
+      h('p', { class: 'eyebrow' }, 'Reading font'), U.seg([['inter', 'Inter'], ['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { set('font', v); }, 'Font'),
       h('p', { class: 'eyebrow' }, 'Text size: ' + p.size + ' px (small labels never go below 12 px)'),
       (function () {
         var r = h('input', { type: 'range', id: 'tweak-size', min: String(U.SIZE_MIN), max: String(U.SIZE_MAX), step: '1', value: String(p.size), 'aria-label': 'Text size in pixels', style: { width: '100%', accentColor: 'var(--accent)' } });

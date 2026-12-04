@@ -72,6 +72,7 @@
 
   /* ---------- preferences ---------- */
   var FONTS = {
+    inter: "'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif",
     lexend: "'Lexend', 'Segoe UI', system-ui, sans-serif",
     atkinson: "'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif",
     system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -80,7 +81,7 @@
   U.applyPrefs = function () {
     var p = J.S().prefs, root = document.documentElement;
     if (p.skin && p.skin !== 'auto') root.setAttribute('data-skin', p.skin); else root.removeAttribute('data-skin');
-    root.style.setProperty('--f-body', FONTS[p.font] || FONTS.lexend);
+    root.style.setProperty('--f-body', FONTS[p.font] || FONTS.inter);
     root.style.setProperty('--fs', p.size + 'px');
     root.style.setProperty('--lh', p.lh);
     root.style.setProperty('--ls', (p.ls || 0) + 'em');
@@ -157,13 +158,14 @@
     { id: 'today', t: 'Today', ic: 'home' },
     { id: 'learn', t: 'Learn', ic: 'book', match: ['learn', 'syllabus'] },
     { id: 'practice', t: 'Practice', ic: 'target', match: ['practice', 'quiz', 'mock'] },
+    { id: 'videos', t: 'Videos', ic: 'play', match: ['videos'] },
     { id: 'revise', t: 'Revise', ic: 'repeat', match: ['revise', 'cards'] },
     { id: 'more', t: 'More', ic: 'grid', match: ['more', 'plan', 'dynasties', 'dyn', 'timeline', 'maps', 'pyq', 'exam', 'reports', 'library', 'glossary', 'tweaks', 'badges', 'books', 'book', 'histo', 'diagrams', 'diag', 'account', 'calendar', 'search'] }
   ];
   var shell = {};
   U.buildShell = function () {
     var top = h('header', { class: 'top' }, h('div', { class: 'top-in' },
-      h('a', { class: 'brand', href: '#today', 'aria-label': 'JRF Sadhana home' }, U.icon('scroll', 24), h('span', null, 'JRF Sadhana')),
+      h('a', { class: 'brand', href: '#today', 'aria-label': 'JRF Sadhana home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, 'JS'), h('span', { class: 'bt' }, 'JRF Sadhana', h('small', null, 'UGC NET History · Code 06'))),
       shell.tabs = h('nav', { class: 'tabs', 'aria-label': 'Main' }, NAV.map(function (n) { return h('a', { class: 'tab', href: '#' + n.id, 'data-id': n.id }, U.icon(n.ic, 18), n.t); })),
       h('div', { class: 'chips' },
         shell.streak = h('button', { class: 'chip-btn hide-in-focus', title: 'Streak', onclick: function () { location.hash = '#reports'; } }),
@@ -175,8 +177,19 @@
       )));
     shell.main = h('main', { id: 'main', tabindex: '-1' });
     shell.bottom = h('nav', { class: 'bottom-nav', 'aria-label': 'Main' }, NAV.map(function (n) { return h('a', { href: '#' + n.id, 'data-id': n.id }, U.icon(n.ic, 22), n.t); }));
-    document.body.appendChild(top); document.body.appendChild(shell.main); document.body.appendChild(shell.bottom);
+    shell.foot = U.footer();
+    document.body.appendChild(top); document.body.appendChild(shell.main); document.body.appendChild(shell.foot); document.body.appendChild(shell.bottom);
     U.refreshChips();
+  };
+  /* Site footer: links + plain-language description (helps people and search engines alike) */
+  U.footer = function () {
+    var col = function (title, links) { return h('div', null, h('h2', null, title), links.map(function (l) { return h('a', { href: l[0], target: l[2] ? '_blank' : null, rel: l[2] ? 'noopener' : null }, l[1]); })); };
+    return h('footer', { class: 'site-foot hide-in-focus' }, h('div', { class: 'in' },
+      h('div', null, h('h2', null, 'JRF Sadhana'), h('p', null, 'A free study app for UGC NET JRF History (subject code 06): Paper 1 and Paper 2. Unit-wise notes, NTA-style practice questions with no repeats, full mock tests, spaced revision, curated YouTube lectures, a 120-day plan and progress reports.')),
+      col('Study', [['#learn', 'Learn: Units I–X + Paper 1'], ['#practice', 'Practice questions'], ['#mock', 'Full mock test (150 Q)'], ['#revise', 'Revision & flashcards'], ['#videos', 'YouTube lectures tracker']]),
+      col('Power tools', [['#histo', 'Historiography'], ['#dynasties', 'Dynasties & rulers'], ['#timeline', 'Timeline'], ['#maps', 'Maps'], ['#pyq', 'PYQ repeat finder']]),
+      col('Exam guide', [['#exam', 'Exam pattern & strategy'], ['#library', 'Standard books & IGNOU map'], ['#plan', '4-month plan'], ['https://ugcnet.nta.nic.in/', 'Official NTA UGC NET site', 1]]),
+      h('p', { class: 'legal' }, 'Independent study tool, not affiliated with NTA or UGC. Video lectures belong to their creators and open on YouTube. Your progress stays on your device.')));
   };
   U.refreshChips = function () {
     var S = J.S(), lv = J.level();
@@ -266,7 +279,7 @@
           h('button', { 'aria-label': 'Bigger text', onclick: function () { setSize(p.size + 1); } }, h('span', { style: { fontSize: '22px' } }, 'A+'))),
         h('div', { class: 'row' }, [[16, 'Normal'], [19, 'Large'], [22, 'Extra large'], [26, 'Huge']].map(function (x) { return h('button', { class: 'btn small' + (p.size === x[0] ? ' primary' : ''), onclick: function () { setSize(x[0]); } }, x[1]); })),
         h('p', { class: 'eyebrow' }, 'Font'),
-        U.seg([['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { p.font = v; J.save(); U.applyPrefs(); draw(); }, 'Font'),
+        U.seg([['inter', 'Inter'], ['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { p.font = v; J.save(); U.applyPrefs(); draw(); }, 'Font'),
         h('p', { class: 'eyebrow' }, 'Line spacing'),
         U.seg([[1.5, 'Snug'], [1.65, 'Normal'], [1.85, 'Airy'], [2.05, 'Extra']], p.lh, function (v) { p.lh = v; J.save(); U.applyPrefs(); draw(); }, 'Line spacing'),
         U.mdEl('div', 'Preview: **Bimbisara** (c. 544–492 BCE) annexed **Anga** and made marriage alliances with Kosala, the Licchavis and Madra.', { class: 'size-preview' }),

@@ -170,6 +170,7 @@
   /* ---------- More hub ---------- */
   J.V.more = function (root) {
     var items = [
+      ['videos', 'play', 'Video lectures tracker', 'Best YouTube playlists for every unit, with tiles to tick'],
       ['account', 'star', 'My account', 'Name, PIN, switch person, move progress'],
       ['calendar', 'clock', 'Google Calendar', 'Add today, the whole plan or daily reminders'],
       ['plan', 'calendar', '4-month plan', 'Day-by-day plan with phases'],

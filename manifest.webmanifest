@@ -1,0 +1,13 @@
+{
+  "name": "JRF Sadhana: UGC NET History preparation",
+  "short_name": "JRF Sadhana",
+  "description": "UGC NET JRF History (code 06): notes, NTA-style questions, mocks, PYQs and video lectures.",
+  "start_url": "./#today",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FAF6F2",
+  "theme_color": "#F26A0E",
+  "lang": "en-IN",
+  "categories": ["education"],
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

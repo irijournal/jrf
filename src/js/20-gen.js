@@ -402,7 +402,7 @@
   }
 
   /* ---------------- BANK ---------------- */
-  var BANK = null;
+  var BANK = null, RAW = null;
   function build() {
     var B = [];
     function add(id, u, k) { B.push([id, u, k]); }
@@ -437,17 +437,77 @@
     for (var l = 0; l < 480; l++) add('lg|' + l, 'P6', 'mcq');
     for (var d = 0; d < 800; d++) for (var qi = 0; qi < 5; qi++) add('di|' + d + '|' + qi, 'P7', 'di');
     G.sources.forEach(function (fn) { try { fn(add); } catch (e) { console.error('source failed', e); } });
-    BANK = B;
-    return B;
+    RAW = B; G.rawCount = B.length;
+    BANK = applyMask(B);
+    return BANK;
+  }
+
+  /* ---------------- NO REPEATS ----------------
+     Generators can produce the same question twice (same stem, only the distractors reshuffled)
+     or near-copies (a chronology/matching set that shares 3 of its 4 items with another).
+     G.dedupe keeps the first of each and drops the rest. tools/build.mjs runs it once and writes
+     src/data/qmask.js (a bitset over the raw bank) so the browser does not have to. */
+  function bankSum(B) { var s = ''; for (var i = 0; i < B.length; i++) s += B[i][0] + ','; return J.hash(s).toString(36) + '.' + B.length; }
+  G.bankSum = bankSum;
+  function nrm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[“”"'’‘`]/g, '').replace(/[\s ]+/g, ' ').replace(/[.:;?!]+$/, '').trim(); }
+  function itemsOf(q) {
+    if (q.k === 'mt' && q.table) return q.table.l.map(function (x, i) { return nrm(x.slice(3)); });
+    if (q.k === 'ch' || q.k === 'st') return q.q.split('\n').filter(function (l) { return /^[A-F]\. /.test(l); }).map(function (l) { return nrm(l.slice(3)); });
+    return null;
+  }
+  G.dedupe = function (B) {
+    var keep = new Uint8Array(B.length), info = new Array(B.length), answers = {};
+    for (var i = 0; i < B.length; i++) {
+      var q = make(B[i][0]);
+      if (!q) { info[i] = null; continue; }
+      var extra = (q.table ? '|' + q.table.h.join('/') + '|' + q.table.l.map(nrm).join(';') + '|' + q.table.r.map(function (x) { return nrm(x.slice(x.indexOf('.') + 1)); }).sort().join(';') : '') + (q.grid ? '|' + JSON.stringify(q.grid.rows) : '') + (q.passage ? '|' + q.passage.t : '');
+      var stem = nrm(q.q) + extra, ans = nrm(q.o[q.a]);
+      var fam = q.k + '|' + nrm(q.q.split('\n')[0]) + (q.table ? '|' + q.table.h.join('/') : '');
+      info[i] = { stem: stem, ans: ans, opts: q.o.map(nrm).sort().join(';'), items: itemsOf(q), optArr: q.o.map(nrm), fam: fam, gen: !/^(h|x|cp)$/.test(B[i][0].split('|')[0]) };
+      var a = answers[stem] || (answers[stem] = {}); a[ans] = 1;
+    }
+    var seen = {}, tri = {};
+    function subsetsFree(fam, arr, mark) {
+      if (!arr || arr.length < 4) return true;
+      var s = arr.slice().sort(), keys = [];
+      for (var x = 0; x < s.length; x++) keys.push(fam + '#' + s.filter(function (v, y) { return y !== x; }).join('§'));
+      if (!mark) { for (var k = 0; k < keys.length; k++) if (tri[keys[k]]) return false; return true; }
+      keys.forEach(function (k2) { tri[k2] = 1; }); return true;
+    }
+    for (var j = 0; j < B.length; j++) {
+      var f = info[j]; if (!f) continue;
+      var generic = Object.keys(answers[f.stem]).length >= 3;
+      var key = generic ? f.stem + '#' + f.opts : f.stem + '=>' + f.ans;
+      if (seen[key]) continue;
+      var set = f.items || (generic ? f.optArr : null);
+      if (f.gen && !subsetsFree(f.fam, set, false)) continue;
+      seen[key] = 1; subsetsFree(f.fam, set, true); keep[j] = 1;
+    }
+    return keep;
+  };
+  G.packMask = function (keep) { var bytes = new Uint8Array(Math.ceil(keep.length / 8)); for (var i = 0; i < keep.length; i++) if (keep[i]) bytes[i >> 3] |= 1 << (i & 7); var s = ''; for (var b = 0; b < bytes.length; b++) s += String.fromCharCode(bytes[b]); return btoa(s); };
+  function unpackMask(b64, n) { var s = atob(b64), keep = new Uint8Array(n); for (var i = 0; i < n; i++) keep[i] = (s.charCodeAt(i >> 3) >> (i & 7)) & 1; return keep; }
+  function applyMask(B) {
+    var keep, M = J.QMASK;
+    if (M && M.sum === bankSum(B)) keep = unpackMask(M.keep, B.length);
+    else { if (typeof console !== 'undefined') console.warn('Question mask is out of date: run node tools/build.mjs. Removing repeats now.'); keep = G.dedupe(B); }
+    var out = []; for (var i = 0; i < B.length; i++) if (keep[i]) out.push(B[i]);
+    return out;
   }
   /* Extension points: other files register question sources (add ids to the bank) and generators (by id prefix). */
   G.sources = [];
   G.ext = {};
   G.bank = function () { return BANK || build(); };
+  G.rawBank = function () { if (!RAW) build(); return RAW; };
 
   var cache = {};
   G.get = function (id) {
     if (cache[id]) return cache[id];
+    var q = make(id);
+    if (q) cache[id] = q;
+    return q;
+  };
+  function make(id) {
     var p = id.split('|'), q;
     try {
       switch (p[0]) {
@@ -480,9 +540,8 @@
     if (!q) return null;
     q.id = id;
     q.gen = p[0] !== 'h' && p[0] !== 'x' && p[0] !== 'cp';
-    cache[id] = q;
     return q;
-  };
+  }
 
   /* Filters: {units:[..], kinds:[..], src:'all'|'unseen'|'mistakes'|'hand'|'learned'} */
   G.pool = function (f) {
@@ -499,6 +558,13 @@
       if (f.src === 'mistakes' && !(S.q[b[0]] && S.q[b[0]][0] > S.q[b[0]][1])) continue;
       if (learnedUnits && !learnedUnits[b[1]]) continue;
       out.push(b[0]);
+    }
+    if (f.src === 'mistakes') { // mistakes on questions that were later removed as repeats still come back
+      var inBank = {}; out.forEach(function (id) { inBank[id] = 1; });
+      Object.keys(S.q).forEach(function (id) {
+        var r = S.q[id]; if (inBank[id] || !(r[0] > r[1]) || id.indexOf('bk|') === 0) return;
+        var q = G.get(id); if (!q || (us && us.indexOf(q.u) < 0)) return; out.push(id);
+      });
     }
     return out;
   };

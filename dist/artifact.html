@@ -1,52 +1,66 @@
-<title>JRF Sadhana</title>
+<title>JRF Sadhana: UGC NET History JRF Preparation</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#F26A0E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=JetBrains+Mono:wght@500;700&family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* JRF Sadhana — calm, low-noise study interface.
-   Layout concept: one reading column (≤ 46rem) with a single primary action per screen; tabs top on desktop, bottom on phones. */
+/* JRF Sadhana — design system
+   VOICE  calm, exam-serious, encouraging
+   COLOUR warm white ground, warm ink, saffron-orange #F26A0E leads (fills), #C2410C for orange text on white,
+          gold for revised/stars, rose for streak flame. Same palette as the Paper 1 Video Tracker.
+   TYPE   Archivo (headings, numbers, buttons) + Inter (reading text). Lexend/Atkinson/serif stay as reading options.
+   LAYOUT orange app bar with tabs (desktop) / bottom tab bar (phone); one reading column; dashboards go wide. */
 :root {
-  --bg: #eef1f6; --surface: #ffffff; --surface-2: #f5f7fb; --ink: #172033; --muted: #56617a; --line: #d8dee9;
-  --accent: #2f43a8; --accent-ink: #ffffff; --accent-soft: #e3e7fa;
-  --copper: #a85a26; --copper-soft: #f6e8dd;
-  --good: #1f7656; --good-soft: #dff2e9; --bad: #b0382d; --bad-soft: #f9e3e0; --warn: #8a6200; --warn-soft: #fbf0d2;
-  --shadow: 0 1px 2px rgba(23, 32, 51, .06), 0 4px 16px rgba(23, 32, 51, .06);
-  --f-body: 'Lexend', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --f-display: 'Bricolage Grotesque', 'Lexend', 'Segoe UI', system-ui, sans-serif;
-  --f-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --bg: #faf6f2; --surface: #ffffff; --surface-2: #fff4ea; --ink: #1e1612; --muted: #6b5c52; --line: #eedfd2;
+  --accent: #c2410c; --accent-ink: #ffffff; --accent-soft: #ffeadb;
+  --or: #f26a0e; --or-ink: #1b0d05; --gold: #e8a317; --flame: #e0315a;
+  --copper: #b45309; --copper-soft: #fdf0dc;
+  --good: #15803d; --good-soft: #e3f4e8; --bad: #be123c; --bad-soft: #fde4ea; --warn: #8a5a00; --warn-soft: #fdf1d3;
+  --shadow: 0 1px 2px rgba(30, 22, 18, .05), 0 6px 20px rgba(120, 60, 20, .07);
+  --f-body: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --f-display: 'Archivo', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --f-mono: 'Archivo', 'Inter', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --fs: 17px; --lh: 1.65; --ls: 0em;
   --r: 14px; --r-sm: 9px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #10141c; --surface: #171c27; --surface-2: #1d2331; --ink: #e8ecf4; --muted: #9ba5bb; --line: #2b3346;
-    --accent: #9aa9ff; --accent-ink: #0e1330; --accent-soft: #252d4f;
-    --copper: #e6a06c; --copper-soft: #3a2a20;
-    --good: #61c99d; --good-soft: #173528; --bad: #f08d81; --bad-soft: #3d211e; --warn: #e6c35c; --warn-soft: #3a3219;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+    --bg: #15110e; --surface: #1d1713; --surface-2: #2a1e16; --ink: #f6eee7; --muted: #bbaa9d; --line: #3b2d24;
+    --accent: #fb923c; --accent-ink: #1b0d05; --accent-soft: #3a2416;
+    --or: #f26a0e; --or-ink: #1b0d05; --gold: #f2b53a; --flame: #f2607f;
+    --copper: #f0a35c; --copper-soft: #3a2a1c;
+    --good: #5fd08f; --good-soft: #15301f; --bad: #f58ba2; --bad-soft: #3d1a22; --warn: #f2c75c; --warn-soft: #3a3019;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .3);
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #10141c; --surface: #171c27; --surface-2: #1d2331; --ink: #e8ecf4; --muted: #9ba5bb; --line: #2b3346;
-  --accent: #9aa9ff; --accent-ink: #0e1330; --accent-soft: #252d4f;
-  --copper: #e6a06c; --copper-soft: #3a2a20;
-  --good: #61c99d; --good-soft: #173528; --bad: #f08d81; --bad-soft: #3d211e; --warn: #e6c35c; --warn-soft: #3a3219;
-  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 6px 18px rgba(0, 0, 0, .25);
+  --bg: #15110e; --surface: #1d1713; --surface-2: #2a1e16; --ink: #f6eee7; --muted: #bbaa9d; --line: #3b2d24;
+  --accent: #fb923c; --accent-ink: #1b0d05; --accent-soft: #3a2416;
+  --or: #f26a0e; --or-ink: #1b0d05; --gold: #f2b53a; --flame: #f2607f;
+  --copper: #f0a35c; --copper-soft: #3a2a1c;
+  --good: #5fd08f; --good-soft: #15301f; --bad: #f58ba2; --bad-soft: #3d1a22; --warn: #f2c75c; --warn-soft: #3a3019;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .3);
   color-scheme: dark;
 }
 /* User-chosen skins (Tweaks) override the system theme */
 :root[data-skin="light"] {
-  --bg: #eef1f6; --surface: #ffffff; --surface-2: #f5f7fb; --ink: #172033; --muted: #56617a; --line: #d8dee9;
-  --accent: #2f43a8; --accent-ink: #ffffff; --accent-soft: #e3e7fa; --copper: #a85a26; --copper-soft: #f6e8dd;
-  --good: #1f7656; --good-soft: #dff2e9; --bad: #b0382d; --bad-soft: #f9e3e0; --warn: #8a6200; --warn-soft: #fbf0d2; color-scheme: light;
+  --bg: #faf6f2; --surface: #ffffff; --surface-2: #fff4ea; --ink: #1e1612; --muted: #6b5c52; --line: #eedfd2;
+  --accent: #c2410c; --accent-ink: #ffffff; --accent-soft: #ffeadb;
+  --or: #f26a0e; --or-ink: #1b0d05; --gold: #e8a317; --flame: #e0315a;
+  --copper: #b45309; --copper-soft: #fdf0dc;
+  --good: #15803d; --good-soft: #e3f4e8; --bad: #be123c; --bad-soft: #fde4ea; --warn: #8a5a00; --warn-soft: #fdf1d3;
+  --shadow: 0 1px 2px rgba(30, 22, 18, .05), 0 6px 20px rgba(120, 60, 20, .07); color-scheme: light;
 }
 :root[data-skin="dark"] {
-  --bg: #10141c; --surface: #171c27; --surface-2: #1d2331; --ink: #e8ecf4; --muted: #9ba5bb; --line: #2b3346;
-  --accent: #9aa9ff; --accent-ink: #0e1330; --accent-soft: #252d4f; --copper: #e6a06c; --copper-soft: #3a2a20;
-  --good: #61c99d; --good-soft: #173528; --bad: #f08d81; --bad-soft: #3d211e; --warn: #e6c35c; --warn-soft: #3a3219; color-scheme: dark;
+  --bg: #15110e; --surface: #1d1713; --surface-2: #2a1e16; --ink: #f6eee7; --muted: #bbaa9d; --line: #3b2d24;
+  --accent: #fb923c; --accent-ink: #1b0d05; --accent-soft: #3a2416;
+  --or: #f26a0e; --or-ink: #1b0d05; --gold: #f2b53a; --flame: #f2607f;
+  --copper: #f0a35c; --copper-soft: #3a2a1c;
+  --good: #5fd08f; --good-soft: #15301f; --bad: #f58ba2; --bad-soft: #3d1a22; --warn: #f2c75c; --warn-soft: #3a3019;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 8px 22px rgba(0, 0, 0, .3); color-scheme: dark;
 }
 :root[data-skin="sepia"] {
   --bg: #efe6d6; --surface: #faf4e8; --surface-2: #f3ead9; --ink: #2d2417; --muted: #6b5a43; --line: #ddcdb2;
@@ -442,6 +456,172 @@ a.hs-row:hover { border-color: var(--accent); }
 .greet { margin-bottom: -4px; }
 .card > * { min-width: 0; }
 .card p, .card li { overflow-wrap: anywhere; }
+
+/* =====================================================================
+   Brand layer: orange app bar, prep-app dashboard look (Archivo + Inter)
+   ===================================================================== */
+body { font-feature-settings: "cv11", "ss01"; }
+h1, h2, h3, .brand, .btn, .tab, .stat b, .next .what { font-family: var(--f-display); }
+h1 { font-weight: 800; letter-spacing: -0.02em; }
+h2 { font-weight: 700; letter-spacing: -0.015em; }
+h3 { font-weight: 700; }
+.mono, .stat b { font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.eyebrow { color: var(--accent); letter-spacing: .09em; font-weight: 700; }
+body::before { background: var(--or); }
+
+/* app bar */
+.top { background: var(--or); border-bottom: 0; box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 6px 18px rgba(194,65,12,.18); }
+.top-in { min-height: 62px; }
+.brand { color: var(--or-ink); font-weight: 800; font-size: 1.18rem; letter-spacing: -0.02em; }
+.brand-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--or-ink); color: var(--or); display: grid; place-items: center; font: 800 15px/1 var(--f-display); letter-spacing: -0.04em; flex: none; }
+.brand small { display: block; font: 600 11px/1.1 var(--f-body); letter-spacing: .02em; opacity: .78; }
+.brand .bt { display: grid; }
+.tab { color: rgba(27,13,5,.78); font-weight: 600; }
+.tab .ic { opacity: .9; }
+.tab:hover { background: rgba(255,255,255,.22); color: var(--or-ink); }
+.tab[aria-current="page"] { background: #ffffff; color: var(--or-ink); box-shadow: 0 1px 0 rgba(0,0,0,.08); }
+.chip-btn { background: rgba(255,255,255,.9); border-color: transparent; color: var(--or-ink); }
+.chip-btn:hover { border-color: var(--or-ink); background: #fff; }
+.chip-btn .ic { color: var(--flame); }
+:root[data-skin="contrast"] .top { background: #000; border-bottom: 2px solid var(--accent); }
+:root[data-skin="contrast"] .brand, :root[data-skin="contrast"] .tab { color: #fff; }
+
+/* buttons: orange fill with dark ink, like the tracker */
+.btn { font-weight: 600; border-radius: 12px; }
+.btn.primary { background: var(--or); color: var(--or-ink); border-color: var(--or); box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+.btn.primary:hover { filter: none; background: #ff7a1f; }
+.btn.dark { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* cards & dashboard */
+.card { border-radius: 16px; box-shadow: var(--shadow); border-color: var(--line); }
+.card.hero, .next { background: linear-gradient(135deg, var(--or) 0%, #ff8a3d 100%); color: var(--or-ink); border: 0; box-shadow: 0 10px 28px rgba(242,106,14,.28); }
+.card.hero .muted, .next .muted, .card.hero .eyebrow, .next .eyebrow { color: rgba(27,13,5,.78); }
+.card.hero .btn.ghost, .next .btn.ghost { color: var(--or-ink); background: rgba(255,255,255,.55); }
+.card.hero .btn.ghost:hover, .next .btn.ghost:hover { background: #fff; }
+.card.hero .btn.primary, .next .btn.primary { background: var(--or-ink); color: #fff; border-color: var(--or-ink); }
+.card.hero .bar, .next .bar { background: rgba(255,255,255,.45); border-color: transparent; }
+.card.hero .bar > i, .next .bar > i { background: var(--or-ink); }
+.card.hero .pill, .next .pill { background: rgba(255,255,255,.7); color: var(--or-ink); border-color: transparent; }
+.bar > i { background: var(--or); }
+.bar { border: 0; background: var(--surface-2); }
+.pill.accent { background: var(--accent-soft); color: var(--accent); }
+.dyn-card { box-shadow: var(--shadow); border-radius: 16px; transition: transform .15s ease, border-color .15s ease; }
+.dyn-card:hover { transform: translateY(-2px); border-color: var(--or); }
+.dyn-card .ic { color: var(--or); }
+.seg button[aria-pressed="true"] { color: var(--or-ink); background: var(--or); box-shadow: none; }
+.badge-tile.got { border-color: var(--or); background: var(--surface-2); }
+.page-head { display: grid; gap: 6px; }
+.page-head p { color: var(--muted); max-width: 62ch; }
+
+/* footer (also carries the SEO text crawlers read) */
+.site-foot { border-top: 1px solid var(--line); background: var(--surface); padding: 28px max(16px, env(safe-area-inset-left, 0px)) 120px; color: var(--muted); font-size: max(12px, .86rem); }
+.site-foot .in { max-width: 72rem; margin: 0 auto; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.site-foot h2 { font-size: 1rem; color: var(--ink); margin-bottom: 6px; }
+.site-foot a { color: var(--ink); text-decoration: none; display: block; padding: 3px 0; }
+.site-foot a:hover { color: var(--accent); }
+.site-foot .legal { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 12px; }
+@media (min-width: 761px) { .site-foot { padding-bottom: 28px; } }
+@media (max-width: 760px) {
+  .bottom-nav { grid-template-columns: repeat(6, 1fr); background: var(--surface); box-shadow: 0 -6px 18px rgba(0,0,0,.06); }
+  .bottom-nav a[aria-current="page"] { color: var(--or-ink); background: var(--or); }
+  .brand .bt { display: none; }
+}
+
+/* =========================== Video lectures =========================== */
+.vband { background: var(--or); color: var(--or-ink); border-radius: 20px; padding: 20px; display: grid; gap: 14px; box-shadow: 0 10px 28px rgba(242,106,14,.25); }
+.vband h1 { font-size: clamp(1.7rem, 5vw, 2.4rem); }
+.vband .kick { font-weight: 600; }
+.vscore { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; background: #fff; color: var(--or-ink); border-radius: 18px; padding: 14px 16px; }
+.vring { position: relative; width: 112px; height: 112px; }
+.vring svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+.vring .bgc { fill: none; stroke: #fde3cf; stroke-width: 12; }
+.vring .fgc { fill: none; stroke: var(--or); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset .5s; }
+.vring.met .fgc { stroke: #c2410c; }
+.vring .mid { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.vring .mid b { display: block; font: 800 34px/1 var(--f-display); }
+.vring .mid small { display: block; font: 600 12px var(--f-body); color: #6b5c52; margin-top: 2px; }
+.vstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; }
+.vstats b { display: block; font: 800 22px/1.1 var(--f-display); }
+.vstats span { display: block; font: 500 13px var(--f-body); color: #6b5c52; }
+.vstats .fl b { color: var(--flame); }
+.vstats .lvl { grid-column: 1 / -1; }
+.vstats .lvl .tr { height: 8px; border-radius: 5px; background: #fde3cf; margin-top: 6px; overflow: hidden; }
+.vstats .lvl .tr i { display: block; height: 100%; background: var(--or); border-radius: 5px; transition: width .4s; }
+@media (max-width: 420px) { .vscore { grid-template-columns: 1fr; justify-items: center; text-align: center; } .vstats { width: 100%; text-align: left; } }
+.vtabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.vtabs button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 16px; font: 700 .95rem var(--f-display); cursor: pointer; min-height: 44px; }
+.vtabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.vgrid { display: grid; gap: 16px; }
+@media (min-width: 980px) { .vgrid { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); align-items: start; } .vside { position: sticky; top: 80px; } }
+.vside, .vmain { display: grid; gap: 16px; min-width: 0; }
+details.vunit { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+details.vunit > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; min-height: 68px; }
+details.vunit > summary::-webkit-details-marker { display: none; }
+.vun { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; font: 800 16px var(--f-display); color: var(--accent); }
+details.vunit.done .vun { background: var(--or); color: #fff; }
+.vut b { display: block; font: 700 1.02rem/1.25 var(--f-display); }
+.vut small { display: block; color: var(--muted); font-size: max(12px, .8rem); margin-top: 2px; }
+.vut .trk { display: block; height: 7px; border-radius: 6px; background: var(--surface-2); margin-top: 7px; overflow: hidden; }
+.vut .trk i { display: block; height: 100%; background: var(--or); border-radius: 6px; transition: width .4s; }
+.vup { font: 700 .95rem var(--f-display); white-space: nowrap; }
+.vbody { padding: 0 16px 16px; display: grid; gap: 14px; }
+.vsrc { border-top: 1px solid var(--line); padding-top: 12px; display: grid; gap: 8px; }
+.vsrc .sh { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; align-items: flex-start; }
+.vsrc .sh b { font: 700 1rem/1.3 var(--f-display); display: block; }
+.vsrc .meta { font-size: max(12px, .8rem); color: var(--muted); }
+.vsrc .why { font-size: max(12px, .9rem); }
+.vtag { display: inline-block; font: 700 11.5px var(--f-body); background: var(--surface-2); color: var(--accent); border-radius: 6px; padding: 1px 7px; margin: 0 4px 0 0; vertical-align: 1px; }
+.vtiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.vtile { position: relative; height: 44px; border-radius: 10px; border: 2px dashed #e8c9ae; background: var(--surface-2); font: 700 15px var(--f-display); color: var(--muted); cursor: pointer; padding: 0; }
+.vtile.s1 { border: 0; background: var(--or); color: #fff; box-shadow: inset 0 3px 0 rgba(255,255,255,.25), inset 0 -4px 0 rgba(0,0,0,.18); }
+.vtile.s2 { border: 0; background: var(--ink); color: var(--bg); box-shadow: inset 0 -4px 0 rgba(0,0,0,.25); }
+.vtile.s2::after { content: ""; position: absolute; top: 3px; right: 4px; width: 11px; height: 11px; background: var(--gold); clip-path: polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%); }
+.vtile.pop { animation: vpop .35s ease-out; }
+@keyframes vpop { 0% { transform: scale(.8); } 60% { transform: scale(1.08); } 100% { transform: none; } }
+.vrows { list-style: none; margin: 0; padding: 0; }
+.vrows li { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 8px; align-items: center; border-top: 1px solid var(--line); min-height: 52px; padding: 4px 0; }
+.vrows li:first-child { border-top: 0; }
+.vtick { width: 44px; height: 44px; border: 0; background: none; display: grid; place-items: center; cursor: pointer; padding: 0; }
+.vtick i { width: 28px; height: 28px; border-radius: 8px; border: 2px dashed #e8c9ae; background: var(--surface-2); display: grid; place-items: center; }
+.vtick.s1 i { border: 0; background: var(--or); }
+.vtick.s2 i { border: 0; background: var(--ink); }
+.vtick.s1 i::after, .vtick.s2 i::after { content: ""; width: 11px; height: 6px; border: solid #fff; border-width: 0 0 3px 3px; transform: translateY(-1px) rotate(-45deg); }
+.vtick.s2 i::after { border-color: var(--gold); }
+.vrows .t { font-size: max(12px, .95rem); overflow-wrap: anywhere; }
+.vrows .t.dn { color: var(--muted); }
+.vlink { font-weight: 600; white-space: nowrap; padding: 10px 4px; min-height: 44px; display: inline-flex; align-items: center; color: var(--accent); }
+.vcount { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: max(12px, .88rem); color: var(--muted); }
+.vcount input { width: 5.5rem; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; background: var(--bg); }
+.vlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: max(12px, .8rem); color: var(--muted); }
+.vlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.vlegend i { display: inline-block; width: 16px; height: 16px; border-radius: 4px; }
+.vstamp { display: inline-block; border: 2px solid #c2410c; color: #c2410c; font: 800 13px var(--f-display); padding: 3px 9px; border-radius: 7px; transform: rotate(-3deg); }
+.vstamp.full { background: #c2410c; color: #fff; }
+.vtoday { list-style: none; margin: 0; padding: 0; }
+.vtoday li { display: flex; gap: 10px; align-items: center; border-top: 1px solid var(--line); padding: 8px 0; font-size: max(12px, .92rem); }
+.vtoday li i { flex: none; width: 22px; height: 22px; border-radius: 6px; background: var(--or); display: grid; place-items: center; color: #fff; font: 800 12px var(--f-display); font-style: normal; }
+.vtoday li i.rv { background: var(--ink); color: var(--gold); }
+.vnx { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 4px; }
+.vnx:first-of-type { border-top: 0; }
+.vnx .en { font: 700 .8rem var(--f-body); color: var(--accent); }
+.vbadges { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+.vbd { text-align: center; font-size: max(12px, .78rem); line-height: 1.3; color: var(--muted); }
+.vbd .seal { width: 52px; height: 52px; margin: 0 auto 6px; border-radius: 50%; border: 2px dashed var(--line); display: grid; place-items: center; font: 800 14px var(--f-display); color: var(--line); }
+.vbd.on { color: var(--ink); }
+.vbd.on .seal { border: 0; background: radial-gradient(circle at 35% 30%, #fdba74, var(--or) 60%, #c2410c); color: #fff; }
+.vhist { display: grid; grid-template-columns: repeat(14, minmax(0, 1fr)); gap: 4px; align-items: end; height: 130px; }
+.vhb { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 4px; }
+.vhb i { display: block; width: 100%; max-width: 26px; border-radius: 5px 5px 2px 2px; background: var(--or); min-height: 3px; }
+.vhb i.z { background: var(--line); }
+.vhb b { font: 700 12px var(--f-display); min-height: 14px; }
+.vhb small { font: 500 11px var(--f-body); color: var(--muted); }
+.vhb.td small { color: var(--accent); font-weight: 800; }
+.vsearch { display: flex; flex-wrap: wrap; gap: 6px; }
+.vsearch a { font-size: max(12px, .82rem); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; text-decoration: none; color: var(--ink); background: var(--surface); }
+.vsearch a:hover { border-color: var(--or); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .vtile.pop { animation: none; } .dyn-card { transition: none; } }
+body.reduce-motion .vtile.pop { animation: none; }
 
 </style>
 <script>
@@ -4309,6 +4489,221 @@ C.H. Philips (ed.) = Historians of India, Pakistan and Ceylon
 `);
 })(window.JRF);
 
+/* src/data/extraq.js */
+/* More hand-written questions in NTA formats (December 2026 update): every unit of Paper 2 and Paper 1.
+   Facts are standard textbook facts (Upinder Singh, Satish Chandra, Bandyopadhyay, Spectrum, NCERT, UGC Paper 1 syllabus). */
+(function (J) {
+  var Q = J.Q, X = J.extraQ;
+  function add(u, q) { q.u = u; q.src = 'Hand-written · exam-style set'; X.push(q); }
+
+  /* ---------- Unit I ---------- */
+  add('H1', Q.mcq('Which Harappan site has yielded a large brick basin widely identified as a dockyard?', ['Kalibangan', 'Lothal', 'Banawali', 'Surkotada'], 1, 'Lothal (Gujarat), excavated by S.R. Rao, has the brick basin usually read as a dockyard.'));
+  add('H1', Q.mcq('The Harappan site of Rakhigarhi lies in which present-day state?', ['Punjab', 'Rajasthan', 'Haryana', 'Gujarat'], 2, 'Rakhigarhi is in Hisar district, Haryana — one of the largest Harappan sites.'));
+  add('H1', Q.mt('Match the Harappan site with its excavator:', ['Harappa', 'Mohenjo-daro', 'Lothal', 'Dholavira'], ['Daya Ram Sahni', 'R.D. Banerji', 'S.R. Rao', 'R.S. Bisht'], 'Harappa — Daya Ram Sahni (1921); Mohenjo-daro — R.D. Banerji (1922); Lothal — S.R. Rao; Dholavira — R.S. Bisht.', ['Site', 'Excavator']));
+  add('H1', Q.ch('Arrange the following cultural phases in chronological order:', ['Neolithic Mehrgarh', 'Mature Harappan phase', 'Painted Grey Ware culture', 'Northern Black Polished Ware culture'], 'Mehrgarh (c. 7000 BCE) → Mature Harappan (c. 2600–1900 BCE) → PGW (c. 1200–600 BCE) → NBPW (c. 700–200 BCE).'));
+  add('H1', Q.s2('The Ajivika sect is associated with Makkhali Gosala.', 'The Ajivikas taught niyati, a strict doctrine of fate.', true, true, 'Both true: Makkhali Gosala led the Ajivikas, whose central idea was niyati (determinism).'));
+  add('H1', Q.mcq('Which Mahajanapada had its capital at Ujjayini?', ['Vatsa', 'Avanti', 'Kosala', 'Anga'], 1, 'Avanti — northern capital Ujjayini, southern Mahishmati.'));
+  add('H1', Q.mcq('The capital of the Vajji (Vrijji) confederacy was:', ['Rajagriha', 'Kaushambi', 'Vaishali', 'Champa'], 2, 'Vaishali, seat of the Licchavis and the Vajji gana-sangha.'));
+  add('H1', Q.mcq('The Purusha Sukta, which describes the origin of the four varnas, is in which Mandala of the Rigveda?', ['First', 'Third', 'Seventh', 'Tenth'], 3, 'Rigveda X.90 — the Purusha Sukta, a late hymn.'));
+  add('H1', Q.mt('Match the Neolithic site with the present-day state:', ['Burzahom', 'Chirand', 'Koldihwa', 'Daojali Hading'], ['Jammu & Kashmir', 'Bihar', 'Uttar Pradesh', 'Assam'], 'Burzahom — Kashmir (pit dwellings); Chirand — Bihar; Koldihwa — UP (early rice); Daojali Hading — Assam.', ['Site', 'State']));
+
+  /* ---------- Unit II ---------- */
+  add('H2', Q.mcq('The Greek ambassador at the court of Chandragupta Maurya was:', ['Deimachus', 'Megasthenes', 'Dionysius', 'Nearchus'], 1, 'Megasthenes, sent by Seleucus Nicator; wrote Indica (survives in quotations).'));
+  add('H2', Q.mcq('Asoka describes the Kalinga war and his remorse in:', ['Major Rock Edict II', 'Major Rock Edict XIII', 'Pillar Edict VII', 'Minor Rock Edict I'], 1, 'Major Rock Edict XIII.'));
+  add('H2', Q.mcq('Asoka’s edicts at Shahbazgarhi and Mansehra are written in which script?', ['Brahmi', 'Kharoshthi', 'Greek', 'Aramaic'], 1, 'Kharoshthi, written right to left, in the north-west.'));
+  add('H2', Q.mcq('The Nasik inscription of Gautami Balashri praises which ruler as “Ekabrahmana”?', ['Simuka', 'Satakarni I', 'Gautamiputra Satakarni', 'Yajnashri Satakarni'], 2, 'Gautamiputra Satakarni, her son.'));
+  add('H2', Q.mcq('The Hathigumpha inscription records the deeds of:', ['Rudradaman', 'Kharavela', 'Kanishka', 'Pushyamitra'], 1, 'Kharavela of Kalinga (Udayagiri, Odisha).'));
+  add('H2', Q.mt('Match the author with the work:', ['Kalidasa', 'Aryabhata', 'Varahamihira', 'Vishakhadatta'], ['Abhijnanashakuntalam', 'Aryabhatiya', 'Brihat Samhita', 'Mudrarakshasa'], 'Kalidasa — Shakuntalam; Aryabhata — Aryabhatiya; Varahamihira — Brihat Samhita; Vishakhadatta — Mudrarakshasa.', ['Author', 'Work']));
+  add('H2', Q.ch('Arrange these rulers in chronological order:', ['Chandragupta Maurya', 'Pushyamitra Shunga', 'Kanishka', 'Samudragupta'], 'Chandragupta Maurya (c. 321 BCE) → Pushyamitra (c. 185 BCE) → Kanishka (c. 2nd century CE) → Samudragupta (c. 335 CE).'));
+  add('H2', Q.s2('The Allahabad (Prayaga) Pillar inscription of Samudragupta was composed by Harishena.', 'The Allahabad Pillar prashasti is written in Prakrit.', true, false, 'Harishena composed it, but in Sanskrit (mixed prose and verse), not Prakrit.'));
+  add('H2', Q.mcq('The Chinese pilgrim who visited India during the reign of Chandragupta II was:', ['Xuanzang', 'Yijing', 'Faxian', 'Song Yun'], 2, 'Faxian (Fa-hien), c. 399–412 CE.'));
+  add('H2', Q.mcq('Arikamedu, a site with evidence of Indo-Roman trade, is near:', ['Kochi', 'Puducherry', 'Mangaluru', 'Visakhapatnam'], 1, 'Arikamedu near Puducherry: amphorae, Arretine ware, beads.'));
+  add('H2', Q.mcq('Banabhatta, the court poet of Harsha, wrote:', ['Kadambari and Harshacharita', 'Ratnavali and Nagananda', 'Mrichchhakatika', 'Dashakumaracharita'], 0, 'Banabhatta — Harshacharita and Kadambari. Ratnavali and Nagananda are attributed to Harsha himself.'));
+
+  /* ---------- Unit III ---------- */
+  add('H3', Q.mcq('The Rashtrakuta dynasty was founded by:', ['Krishna I', 'Dantidurga', 'Amoghavarsha', 'Govinda III'], 1, 'Dantidurga (mid-8th century) overthrew the Chalukyas of Badami.'));
+  add('H3', Q.mcq('The Kailasa temple at Ellora was built in the reign of:', ['Dantidurga', 'Krishna I', 'Pulakeshin II', 'Rajendra Chola'], 1, 'Krishna I (Rashtrakuta).'));
+  add('H3', Q.mcq('The Uttaramerur inscriptions on village sabha elections belong to the reign of:', ['Rajaraja I', 'Parantaka I', 'Kulottunga I', 'Rajendra I'], 1, 'Parantaka I (Chola), early 10th century.'));
+  add('H3', Q.mt('Match the dynasty with its founder:', ['Pala', 'Gurjara-Pratihara (imperial line)', 'Rashtrakuta', 'Chola (imperial)'], ['Gopala', 'Nagabhata I', 'Dantidurga', 'Vijayalaya'], 'Pala — Gopala; Pratihara — Nagabhata I; Rashtrakuta — Dantidurga; Imperial Cholas — Vijayalaya.', ['Dynasty', 'Founder']));
+  add('H3', Q.mcq('The “segmentary state” model for the Chola state was proposed by:', ['R.S. Sharma', 'Burton Stein', 'B.D. Chattopadhyaya', 'Hermann Kulke'], 1, 'Burton Stein, Peasant State and Society in Medieval South India (1980).'));
+  add('H3', Q.mcq('“Indian Feudalism: c. 300–1200” was written by:', ['D.N. Jha', 'R.S. Sharma', 'Harbans Mukhia', 'B.N.S. Yadava'], 1, 'R.S. Sharma (1965).'));
+  add('H3', Q.ch('Arrange the following teachers in chronological order:', ['Shankaracharya', 'Ramanuja', 'Madhvacharya', 'Chaitanya'], 'Shankara (8th c.) → Ramanuja (11th–12th c.) → Madhva (13th c.) → Chaitanya (15th–16th c.).'));
+  add('H3', Q.mcq('The twelve Tamil Vaishnava poet-saints are known as:', ['Nayanars', 'Alvars', 'Lingayats', 'Siddhas'], 1, 'Alvars (Vishnu); Nayanars were the Shaiva saints.'));
+  add('H3', Q.mcq('Alberuni came to India in the company of:', ['Muhammad Ghori', 'Mahmud of Ghazni', 'Muhammad bin Qasim', 'Iltutmish'], 1, 'Mahmud of Ghazni; he wrote Kitab-ul-Hind (Tahqiq-i-Hind).'));
+
+  /* ---------- Unit IV ---------- */
+  add('H4', Q.ch('Arrange the following battles in chronological order:', ['First Battle of Tarain', 'First Battle of Panipat', 'Battle of Khanwa', 'Battle of Talikota'], 'Tarain I (1191) → Panipat I (1526) → Khanwa (1527) → Talikota (1565).'));
+  add('H4', Q.mcq('The Lodi dynasty was founded by:', ['Sikandar Lodi', 'Bahlul Lodi', 'Ibrahim Lodi', 'Daulat Khan Lodi'], 1, 'Bahlul Lodi (1451).'));
+  add('H4', Q.mcq('The Bahmani kingdom was founded in 1347 by:', ['Mahmud Gawan', 'Alauddin Hasan Bahman Shah', 'Firuz Shah Bahmani', 'Muhammad Shah I'], 1, 'Alauddin Hasan Bahman Shah (Hasan Gangu).'));
+  add('H4', Q.mt('Match the Vijayanagara dynasty with its founder:', ['Sangama', 'Saluva', 'Tuluva', 'Aravidu'], ['Harihara I and Bukka I', 'Saluva Narasimha', 'Vira Narasimha', 'Tirumala'], 'Sangama — Harihara & Bukka (1336); Saluva — Saluva Narasimha; Tuluva — Vira Narasimha; Aravidu — Tirumala (after Talikota).', ['Dynasty', 'Founder']));
+  add('H4', Q.mcq('The Treaty of Purandar (1665) was signed between Shivaji and:', ['Shaista Khan', 'Raja Jai Singh', 'Afzal Khan', 'Mirza Raja Man Singh'], 1, 'Raja Jai Singh of Amber, Aurangzeb’s commander.'));
+  add('H4', Q.mcq('Babur’s memoir, the Baburnama, was originally written in:', ['Persian', 'Arabic', 'Chaghatai Turkish', 'Urdu'], 2, 'Chaghatai Turkish; translated into Persian under Akbar by Abdur Rahim Khan-i-Khanan.'));
+  add('H4', Q.s2('Sher Shah issued the silver coin called the rupiya.', 'Sher Shah built the Grand Trunk Road for the first time in Indian history.', true, false, 'He standardised the silver rupiya; the north-western highway was much older — Sher Shah rebuilt and improved it (Sadak-i-Azam).'));
+  add('H4', Q.mcq('The first Peshwa appointed by Shahu was:', ['Bajirao I', 'Balaji Vishwanath', 'Balaji Bajirao', 'Madhavrao I'], 1, 'Balaji Vishwanath (1713).'));
+  add('H4', Q.mcq('The Third Battle of Panipat (1761) was fought between the Marathas and:', ['Nadir Shah', 'Ahmad Shah Abdali', 'The Rohillas alone', 'The English East India Company'], 1, 'Ahmad Shah Abdali (Durrani), with Rohilla and Awadh support.'));
+
+  /* ---------- Unit V ---------- */
+  add('H5', Q.mcq('The iqta system was institutionalised in the Delhi Sultanate by:', ['Qutbuddin Aibak', 'Iltutmish', 'Balban', 'Firuz Tughlaq'], 1, 'Iltutmish made the iqta the basis of administration and military pay.'));
+  add('H5', Q.mcq('Price control and market regulation in Delhi were introduced by:', ['Balban', 'Alauddin Khalji', 'Muhammad bin Tughlaq', 'Sikandar Lodi'], 1, 'Alauddin Khalji (Shahna-i-Mandi, Diwan-i-Riyasat).'));
+  add('H5', Q.mcq('The Diwan-i-Kohi, a department to extend cultivation, was set up by:', ['Alauddin Khalji', 'Ghiyasuddin Tughlaq', 'Muhammad bin Tughlaq', 'Firuz Shah Tughlaq'], 2, 'Muhammad bin Tughlaq.'));
+  add('H5', Q.mt('Match the Mughal official with the responsibility:', ['Mir Bakhshi', 'Diwan-i-Kul', 'Sadr-us-Sudur', 'Mir Saman'], ['Military pay and mansabdars', 'Revenue and finance', 'Religious grants and charity', 'Imperial household and karkhanas'], 'Mir Bakhshi — military; Diwan — revenue; Sadr — religious grants; Mir Saman — household and karkhanas.', ['Official', 'Responsibility']));
+  add('H5', Q.mcq('The Dahsala (Ain-i-Dahsala) system of 1580 is associated with:', ['Sher Shah', 'Raja Todar Mal', 'Murshid Quli Khan', 'Malik Ambar'], 1, 'Raja Todar Mal under Akbar: average of ten years’ produce and prices.'));
+  add('H5', Q.s2('In the mansabdari system, zat fixed the personal rank and salary of the mansabdar.', 'Sawar indicated the number of cavalrymen the mansabdar had to maintain.', true, true, 'Both true (dual rank introduced under Akbar).'));
+  add('H5', Q.mcq('The Ashta Pradhan was the council of ministers of:', ['Shivaji', 'Krishnadevaraya', 'Akbar', 'Malik Ambar'], 0, 'Shivaji’s eight ministers, headed by the Peshwa.'));
+  add('H5', Q.mcq('In medieval Indian trade, a hundi was:', ['A tax on salt', 'A bill of exchange', 'A grain store', 'A customs post'], 1, 'Hundi — a credit instrument / bill of exchange used by sarrafs.'));
+  add('H5', Q.mcq('The Dutch set up their first factory in India in 1605 at:', ['Surat', 'Pulicat', 'Masulipatnam', 'Chinsura'], 2, 'Masulipatnam (1605); Pulicat followed in 1610.'));
+
+  /* ---------- Unit VI ---------- */
+  add('H6', Q.mcq('Fawaid-ul-Fuad, the record of Nizamuddin Auliya’s conversations, was compiled by:', ['Amir Khusrau', 'Amir Hasan Sijzi', 'Ziauddin Barani', 'Hamid Qalandar'], 1, 'Amir Hasan Sijzi (malfuzat genre).'));
+  add('H6', Q.mt('Match the Sufi order with the saint associated with it:', ['Chishti', 'Suhrawardi', 'Naqshbandi', 'Firdausi'], ['Nizamuddin Auliya', 'Bahauddin Zakariya', 'Shaikh Ahmad Sirhindi', 'Sharafuddin Yahya Maneri'], 'Chishti — Nizamuddin; Suhrawardi — Bahauddin Zakariya (Multan); Naqshbandi — Sirhindi; Firdausi — Maneri (Bihar).', ['Order', 'Saint']));
+  add('H6', Q.mcq('Padmavat was written by:', ['Kutuban', 'Malik Muhammad Jayasi', 'Manjhan', 'Abdur Rahim'], 1, 'Malik Muhammad Jayasi (1540), an Awadhi Sufi premakhyan.'));
+  add('H6', Q.mcq('The Alai Darwaza at the Qutb complex was built by:', ['Iltutmish', 'Alauddin Khalji', 'Firuz Tughlaq', 'Sikandar Lodi'], 1, 'Alauddin Khalji (1311): early true arch and dome.'));
+  add('H6', Q.ch('Arrange these monuments by date of completion:', ['Humayun’s Tomb', 'Itimad-ud-Daulah’s Tomb', 'Taj Mahal', 'Bibi ka Maqbara'], 'Humayun’s Tomb (c. 1570) → Itimad-ud-Daulah (1628) → Taj Mahal (c. 1653) → Bibi ka Maqbara (c. 1668).'));
+  add('H6', Q.mcq('Kitab-i-Nauras, a collection of songs in Dakhani, was composed by:', ['Muhammad Quli Qutb Shah', 'Ibrahim Adil Shah II', 'Mahmud Gawan', 'Yusuf Adil Shah'], 1, 'Ibrahim Adil Shah II of Bijapur.'));
+  add('H6', Q.mcq('Dara Shukoh’s Majma-ul-Bahrain (“Mingling of Two Oceans”) compares:', ['Persian and Sanskrit poetry', 'Sufism and Vedanta', 'Shia and Sunni law', 'Islam and Christianity'], 1, 'Sufism and Vedanta; he also translated Upanishads as Sirr-i-Akbar.'));
+  add('H6', Q.mcq('According to tradition, the guru of Kabir was:', ['Ramanuja', 'Ramananda', 'Vallabha', 'Namdev'], 1, 'Ramananda.'));
+
+  /* ---------- Unit VII ---------- */
+  add('H7', Q.ch('Arrange in chronological order:', ['Battle of Plassey', 'Battle of Buxar', 'Treaty of Allahabad', 'Regulating Act'], 'Plassey (1757) → Buxar (1764) → Allahabad (1765, Diwani) → Regulating Act (1773).'));
+  add('H7', Q.mcq('The first state to accept Wellesley’s Subsidiary Alliance was:', ['Mysore', 'Awadh', 'Hyderabad', 'Tanjore'], 2, 'Hyderabad (1798).'));
+  add('H7', Q.mt('Match the Governor-General with the measure:', ['Cornwallis', 'Wellesley', 'William Bentinck', 'Dalhousie'], ['Permanent Settlement', 'Subsidiary Alliance', 'Abolition of sati', 'Doctrine of Lapse'], 'Cornwallis — Permanent Settlement (1793); Wellesley — Subsidiary Alliance; Bentinck — sati abolished (1829); Dalhousie — Lapse.', ['Governor-General', 'Measure']));
+  add('H7', Q.mcq('Which Charter Act ended the East India Company’s monopoly of trade with India (keeping tea and the China trade)?', ['1793', '1813', '1833', '1853'], 1, 'Charter Act of 1813.'));
+  add('H7', Q.s2('Pitt’s India Act (1784) set up the Board of Control.', 'The Regulating Act (1773) made the Governor of Bengal the Governor-General of Bengal.', true, true, 'Both true: Warren Hastings became the first Governor-General of Bengal.'));
+
+  /* ---------- Unit VIII ---------- */
+  add('H8', Q.mcq('The Ryotwari settlement in the Madras Presidency is mainly associated with:', ['Mountstuart Elphinstone', 'Thomas Munro', 'Holt Mackenzie', 'John Shore'], 1, 'Thomas Munro (with Alexander Read).'));
+  add('H8', Q.mcq('“Poverty and Un-British Rule in India” was written by:', ['R.C. Dutt', 'Dadabhai Naoroji', 'M.G. Ranade', 'G.V. Joshi'], 1, 'Dadabhai Naoroji (1901): the drain of wealth.'));
+  add('H8', Q.mt('Match the reformer with the organisation:', ['Rammohun Roy', 'Debendranath Tagore', 'Jyotiba Phule', 'Atmaram Pandurang'], ['Atmiya Sabha', 'Tattvabodhini Sabha', 'Satyashodhak Samaj', 'Prarthana Samaj'], 'Atmiya Sabha (1815); Tattvabodhini Sabha (1839); Satyashodhak Samaj (1873); Prarthana Samaj (1867).', ['Reformer', 'Organisation']));
+  add('H8', Q.mcq('The play Nil Darpan, on the suffering of indigo cultivators, was written by:', ['Bankim Chandra Chatterjee', 'Dinabandhu Mitra', 'Michael Madhusudan Dutt', 'Harish Chandra Mukherjee'], 1, 'Dinabandhu Mitra (1860).'));
+  add('H8', Q.mcq('Wood’s Despatch on education was issued in:', ['1835', '1844', '1854', '1882'], 2, '1854 — called the Magna Carta of English education in India.'));
+  add('H8', Q.ar('The Deccan Riots of 1875 were directed mainly against Marwari and Gujarati moneylenders.', 'Under the ryotwari system peasants had to pay revenue in cash and fell into debt to moneylenders.', 0, 'Both true, and R explains A: cash revenue demands and the cotton price crash after the American Civil War pushed ryots into debt.'));
+
+  /* ---------- Unit IX ---------- */
+  add('H9', Q.ch('Arrange in chronological order:', ['Partition of Bengal', 'Lucknow Pact', 'Jallianwala Bagh massacre', 'Poona Pact'], '1905 → 1916 → 1919 → 1932.'));
+  add('H9', Q.mt('Match the Congress session with its president:', ['Bombay, 1885', 'Surat, 1907', 'Lahore, 1929', 'Karachi, 1931'], ['W.C. Bonnerjee', 'Rash Behari Ghosh', 'Jawaharlal Nehru', 'Vallabhbhai Patel'], '1885 Bonnerjee; 1907 Rash Behari Ghosh; 1929 Nehru (Purna Swaraj); 1931 Patel (Fundamental Rights resolution).', ['Session', 'President']));
+  add('H9', Q.mcq('The Objectives Resolution was moved in the Constituent Assembly on 13 December 1946 by:', ['B.R. Ambedkar', 'Rajendra Prasad', 'Jawaharlal Nehru', 'B.N. Rau'], 2, 'Jawaharlal Nehru; adopted on 22 January 1947.'));
+  add('H9', Q.mcq('The States Reorganisation Commission appointed in 1953 was chaired by:', ['K.M. Panikkar', 'Fazl Ali', 'H.N. Kunzru', 'S.K. Dhar'], 1, 'Justice Fazl Ali (members K.M. Panikkar and H.N. Kunzru).'));
+  add('H9', Q.s2('The Cabinet Mission (1946) rejected the demand for a full sovereign Pakistan.', 'The Cabinet Mission was led by Lord Pethick-Lawrence.', true, true, 'Both true; other members were Stafford Cripps and A.V. Alexander.'));
+  add('H9', Q.mcq('Gandhi’s first satyagraha in India was at:', ['Kheda', 'Ahmedabad', 'Champaran', 'Bardoli'], 2, 'Champaran (1917), against tinkathia indigo cultivation.'));
+
+  /* ---------- Unit X ---------- */
+  add('H10', Q.mcq('“What is History?” (1961) was written by:', ['R.G. Collingwood', 'E.H. Carr', 'G.R. Elton', 'Marc Bloch'], 1, 'E.H. Carr (Trevelyan lectures, Cambridge).'));
+  add('H10', Q.mt('Match the historian with the work:', ['Marc Bloch', 'Fernand Braudel', 'E.P. Thompson', 'Ranajit Guha'], ['The Historian’s Craft', 'The Mediterranean and the Mediterranean World in the Age of Philip II', 'The Making of the English Working Class', 'Elementary Aspects of Peasant Insurgency in Colonial India'], 'Bloch — Historian’s Craft; Braudel — The Mediterranean; Thompson — English Working Class; Guha — Elementary Aspects.', ['Historian', 'Work']));
+  add('H10', Q.mcq('The idea of the longue durée is associated with:', ['Lucien Febvre', 'Fernand Braudel', 'Emmanuel Le Roy Ladurie', 'Jacques Le Goff'], 1, 'Braudel’s three times: longue durée, conjunctures, events.'));
+  add('H10', Q.s2('The journal Annales was founded by Marc Bloch and Lucien Febvre in 1929.', 'Subaltern Studies was launched under the editorship of Ranajit Guha.', true, true, 'Both true (Subaltern Studies volume I, 1982).'));
+  add('H10', Q.mcq('“An Introduction to the Study of Indian History” (1956) was written by:', ['R.S. Sharma', 'D.D. Kosambi', 'Romila Thapar', 'K.A. Nilakanta Sastri'], 1, 'D.D. Kosambi — a landmark Marxist reading of Indian history.'));
+
+  /* ---------- Paper 1 ---------- */
+  add('P1', Q.mt('Match the level of teaching with the thinker associated with it:', ['Memory level', 'Understanding level', 'Reflective level', 'Programmed learning'], ['Herbart', 'Morrison', 'Hunt', 'Skinner'], 'Memory — Herbart; Understanding — Morrison; Reflective — Hunt; Programmed instruction — B.F. Skinner.', ['Level', 'Thinker']));
+  add('P2', Q.mcq('A hypothesis stating that there is no relationship between the variables is called:', ['Directional hypothesis', 'Null hypothesis', 'Alternative hypothesis', 'Working hypothesis'], 1, 'Null hypothesis (H0).'));
+  add('P4', Q.mcq('Communication from a subordinate to a superior is called:', ['Downward', 'Horizontal', 'Upward', 'Diagonal'], 2, 'Upward communication: reports, feedback, suggestions.'));
+  add('P6', Q.mcq('In Nyaya, upamana as a means of knowledge (pramana) means:', ['Perception', 'Inference', 'Comparison', 'Testimony'], 2, 'Pratyaksha — perception; anumana — inference; upamana — comparison; shabda — testimony.'));
+  add('P8', Q.mt('Match the initiative with what it offers:', ['SWAYAM', 'NPTEL', 'e-PG Pathshala', 'Shodhganga'], ['MOOCs platform of the Government of India', 'Online courses from IITs and IISc', 'Postgraduate e-content (INFLIBNET)', 'Repository of Indian theses'], 'SWAYAM — MOOCs; NPTEL — IITs/IISc; e-PG Pathshala — PG e-content; Shodhganga — theses.', ['Initiative', 'Offers']));
+  add('P8', Q.mcq('One kilobyte (binary) equals:', ['1000 bytes', '1024 bytes', '1024 bits', '512 bytes'], 1, '2^10 = 1024 bytes.'));
+  add('P9', Q.mt('Match the international agreement with its subject:', ['Montreal Protocol', 'Kyoto Protocol', 'Basel Convention', 'Ramsar Convention'], ['Ozone-depleting substances', 'Greenhouse gas emission targets', 'Movement of hazardous wastes', 'Wetlands'], 'Montreal (1987) — ozone; Kyoto (1997) — GHG targets; Basel (1989) — hazardous wastes; Ramsar (1971) — wetlands.', ['Agreement', 'Subject']));
+  add('P10', Q.mcq('NEP 2020 proposes a single umbrella regulator for higher education called:', ['NAAC', 'HECI', 'NCTE', 'RUSA'], 1, 'Higher Education Commission of India (HECI), with four verticals.'));
+})(window.JRF);
+
+/* src/data/videos.js */
+/* Video lectures on YouTube for UGC NET History (Paper 2) and Paper 1.
+   Every playlist and video id below was found on youtube.com through web search in December 2026;
+   none is made up. Lengths change when creators add videos, so counts are editable in the app.
+   Shape: section { id, n (label), t (title), units, why, src: [ source ] }
+          source  { id (stable, used for saving ticks), t, by, lang, kind, pl (playlist id) | vids [[videoId, title]],
+                    count (videos in the playlist, if known), why } */
+(function (J) {
+  J.videos = {
+    checked: 'December 2026',
+    p2: [
+      { id: 'full', n: 'All units', t: 'Complete UGC NET History courses', units: 'Units I–X',
+        why: 'Start here if you want one teacher for the whole Paper 2 syllabus. Pick one course and finish it; use the others for topics your course explains badly.',
+        src: [
+          { id: 'ashw', t: 'UGC NET History (complete syllabus)', by: 'Ashwani Tyagi Sir', lang: 'Hindi + English', kind: 'Full course', pl: 'PLHRU8VvyZpFZmm-tgCFXPW64CABxD8tUq', why: 'Unit-wise lectures, important topics, PYQs, MCQs and marathon revision sessions.' },
+          { id: 'ashp2', t: 'UGC NET History Paper 2', by: 'Ashwani Sir', lang: 'Hindi + English', kind: 'Full course', pl: 'PLHRU8VvyZpFYPTO2F0Pp9uumR3SuP3alc', why: 'A second series by the same teacher, made specifically for Paper 2.' },
+          { id: 'jrfadda', t: 'NTA UGC NET History: Paper 2 free classes', by: 'JRFAdda', lang: 'Hindi medium', kind: 'Full course', pl: 'PL5qY_ogknpfJqQxTRZvsnikBSk-5GCaBa', why: 'Free Paper 2 classes in Hindi medium.' },
+          { id: 'netset', t: 'UGC NET and SET: History Paper 2', by: 'YouTube playlist', lang: 'See playlist', kind: 'Full course', pl: 'PLk8aZZBNGpbmJVCa0-8yjE6S9_A0vG0dm', why: 'Paper 2 lectures for NET and state SET candidates.' },
+          { id: 'p2hist', t: 'UGC NET Paper 2: History', by: 'YouTube playlist', lang: 'See playlist', kind: 'Full course', pl: 'PL-Ba-1vVXF2Up55g0Gq8FM4DhYsG3R_JU', why: 'Another full Paper 2 series; useful as a second explanation.' },
+          { id: 'topper', t: 'UGC NET JRF Topper Strategy', by: 'YouTube playlist', lang: 'Hindi', kind: 'Strategy', pl: 'PLXum7GdnL8cYvFm8oWtxtYWde8Uizw7Ci', why: 'How JRF qualifiers planned the History syllabus, unit by unit. Watch one a week, not all at once.' }
+        ] },
+      { id: 'anc', n: 'I · II', t: 'Ancient India', units: 'Units I–II (and the start of III)',
+        why: 'Sources, prehistory, Harappa, Vedic age, Mahajanapadas, Mauryas, post-Mauryan kingdoms, Guptas and Harsha. Upinder Singh is the book NET questions follow most closely.',
+        src: [
+          { id: 'nikus', t: 'Upinder Singh’s Ancient Indian History, chapter by chapter', by: 'History by Nikhil', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLGRuWKiiVmeQjE73xIL99JaLoGhpR-1wf', count: 23, why: 'Follows the book from sources and human evolution through Harappa, the Mauryas, the Guptas and early medieval dynasties.' },
+          { id: 'nikanc', t: 'Ancient Indian History', by: 'History by Nikhil', lang: 'Hindi + English', kind: 'Lectures', pl: 'PLGRuWKiiVmeTJcl89CJcQw5vuJ5q5bVQn', count: 19, why: 'Shorter series for BA (Hons) and NET; covers the Aryan debate and gives a timeline.' },
+          { id: 'ashsrc', t: 'Ancient India: historical sources', by: 'Ashwani Sir', lang: 'Hindi + English', kind: 'NET topic', pl: 'PLHRU8VvyZpFaR_0L24AzvqhzEJPYm76k5', why: '“Negotiating the sources” is the first line of Unit I and a regular question area: inscriptions, coins, texts, foreign accounts.' },
+          { id: 'rsanc', t: 'Ancient History by R.S. Sharma', by: 'YouTube playlist', lang: 'Hindi', kind: 'Book-wise', pl: 'PLXLsXwBXH6BkIyj-F3QA7mJkGN7gt3h4z', why: 'The NCERT-level base. Good if Upinder Singh feels heavy at first.' },
+          { id: 'rsncert', t: 'Ancient India: R.S. Sharma NCERT', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLPrN3ezxAyBRU_FI5sxD5PabUvpbWZTi-', why: 'Harappan to Gupta age: polity, economy and culture.' },
+          { id: 'trueus', t: 'Upinder Singh book, in detail', by: 'True IAS and PCS', lang: 'Hindi', kind: 'Book-wise (long)', pl: 'PLCQiVAuNA02DLy0HX1UHAlqXhm8VkDdzb', count: 139, why: 'A very detailed reading of the book. Use it for chapters you find hard, not end to end.' }
+        ] },
+      { id: 'med', n: 'III–VI', t: 'Early medieval and medieval India', units: 'Units III, IV, V, VI',
+        why: 'Regional kingdoms, Delhi Sultanate, Mughals, Vijayanagara, Marathas, administration, economy, Bhakti–Sufi, art and architecture. Satish Chandra is the base text.',
+        src: [
+          { id: 'scfull', t: 'Medieval Indian History by Satish Chandra: complete series', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLmpJuqvkoy4rdvWRYp_dwhMgoTAVR1UL4', why: 'The whole book, chapter by chapter.' },
+          { id: 'scupsc', t: 'Medieval History by Satish Chandra', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLpuxPG4TUOR6VMeKK9kH5cwQ_-KecJgiK', why: 'A second teacher on the same book; strong on society and culture.' },
+          { id: 'scrinku', t: 'Complete Medieval History through Satish Chandra', by: 'Rinku Singh', lang: 'Hindi', kind: 'Book-wise', pl: 'PLFiKKZWevLSyCCcsURo9tM9gGH51kBbEq', why: 'Exam-oriented run through the book.' },
+          { id: 'scaudio', t: 'Medieval India audiobook (Satish Chandra)', by: 'YouTube playlist', lang: 'English', kind: 'Audiobook', pl: 'PLqmtcSqz-zieB3yp2XMz3If342m-zAcuc', why: 'For walks and chores: listen to a chapter you have already read once.' },
+          { id: 'nsart', t: 'Indian Art & Culture (Nitin Singhania)', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Art & culture', pl: 'PL-7hPjRUO02f4VpdGnwXDO2xFuNtAcxV9', why: 'Temple styles, Sultanate and Mughal architecture, painting schools and music: Units II, III and VI ask these as matching questions.' }
+        ] },
+      { id: 'mod', n: 'VII–IX', t: 'Modern India', units: 'Units VII, VIII, IX',
+        why: 'British expansion, colonial state and economy, social reform, 1857, the national movement and India after 1947. Read Bandyopadhyay for analysis, Spectrum for facts.',
+        src: [
+          { id: 'p2pnotes', t: 'From Plassey to Partition and After (Sekhar Bandyopadhyay), with notes', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLzasLOJnYc-KGCsu4pPn7e3k5qoMNu_0X', why: 'The standard analytical text for Units VII–IX.' },
+          { id: 'p2p', t: 'From Plassey to Partition', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLpuxPG4TUOR7HgBkBItDokxI_hDE229hH', why: 'A second series on the same period.' },
+          { id: 'spahir', t: 'Modern Indian History: Spectrum (Rajiv Ahir), all chapters', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'Book-wise', pl: 'PLyJMOdVHtiIjk_oSV3v7m0Z9PDdgNuFRE', why: 'Fact-dense: acts, sessions, presidents, organisations and dates.' },
+          { id: 'sprath', t: 'Spectrum complete book series', by: 'Abhishek Singh Rathore', lang: 'Hindi', kind: 'Book-wise', pl: 'PLpuxPG4TUOR5KVljxJIG5JIWsRKJ-y8Ey', why: 'Another full Spectrum series.' },
+          { id: 'spsum', t: 'Modern Indian History: full book summary (Spectrum + Bipan Chandra)', by: 'YouTube playlist', lang: 'Hindi', kind: 'Revision', pl: 'PLhsE1WI0cN3cHYwNlY28FyFH6T3OEH76j', why: 'Summaries for the revision phase.' },
+          { id: 'after47', t: 'India after 1947 (Bipan Chandra, India Since Independence)', by: 'Single videos', lang: 'English', kind: 'Unit IX', vids: [['DrJJCOBTAyU', 'India After Independence series, chapter 1'], ['8v5qAnWA1V8', 'India After Independence series, chapter 2: Colonial legacy']], why: 'Unit IX ends with India after 1947: Constitution, integration of states, linguistic reorganisation, planning, foreign policy.' }
+        ] },
+      { id: 'hist', n: 'X', t: 'Historiography and historical method', units: 'Unit X',
+        why: 'Philosophy of history, sources and criticism, schools (Positivist, Annales, Marxist, Subaltern, Cambridge, Nationalist) and Indian historians. Pair with the Historiography section of this app.',
+        src: [
+          { id: 'concepts', t: 'Concepts of History Theory', by: 'YouTube playlist', lang: 'English', kind: 'Theory', pl: 'PLNSNgGzaledj5IaYPsLLYUrdb7yOr1Pq_', why: 'Fundamental concepts of history, theory and historiography.' },
+          { id: 'hvids', t: 'Single lectures that explain one idea well', by: 'Various', lang: 'Hindi / English', kind: 'Lectures',
+            vids: [['XKRgibRw-Bw', 'The History of History: Ranke, Marx, Annales, microhistory, postcolonialism (about 20 min)'], ['zsG57pPQzFs', 'Positivism in History: Leopold von Ranke (Unit 10)'], ['4hRq1aGNG5Q', 'Annales and Marxist historiography'], ['92SNt_gTO8A', 'Concepts of causation in historiography']],
+            why: 'Short and focused. Watch, then do the Historiography drills in this app the same day.' }
+        ] },
+      { id: 'pyq', n: 'PYQ', t: 'Previous year questions and revision', units: 'All units',
+        why: 'Use these in the Revise and Mock phases. Pause before each answer and say yours out loud first.',
+        src: [
+          { id: 'pyqall', t: 'UGC NET History previous years’ questions', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'PYQ', pl: 'PLXum7GdnL8cZyRcEh_scp6-mtuLMaDjMC', why: 'Solved papers, question by question.' },
+          { id: 'pyqash', t: 'UGC NET History previous question papers with answers', by: 'Ashwani Sir', lang: 'Hindi + English', kind: 'PYQ', pl: 'PLHRU8VvyZpFbCHvZQJeJZQ8cCAHaXQKFL', why: 'Papers solved with explanations.' },
+          { id: 'pyqset', t: 'History for UGC NET, HPSC, UPHESC, UP PGT', by: 'YouTube playlist', lang: 'Hindi', kind: 'MCQ practice', pl: 'PLpH2_WMZiqZxnkE82KPkm5lRroRqq9FEu', why: 'MCQ practice across state exams that share the NET syllabus.' }
+        ] },
+      { id: 'ignou', n: 'MA', t: 'IGNOU MA History (MHI) lectures', units: 'Depth for all units',
+        why: 'This app maps every unit to IGNOU MHI courses. These lectures follow those blocks; use them when a NET lecture is too thin.',
+        src: [
+          { id: 'mhi01', t: 'MHI-01: Ancient and Medieval Societies', by: 'YouTube playlist', lang: 'Hindi + English', kind: 'IGNOU', pl: 'PLv3sMVtEpkAKvESRoV9af8ArBUO5tCUIH', why: 'World societies background that NET statements draw on.' },
+          { id: 'mhi101', t: 'MHI-101: Ancient and Medieval Societies (new syllabus)', by: 'YouTube playlist', lang: 'Hindi', kind: 'IGNOU', pl: 'PLv3sMVtEpkALff4M-LI9qQdpRjChEc067', why: 'The revised course code used from 2023.' },
+          { id: 'mhi04', t: 'MHI-04: Political Structures in India', by: 'YouTube playlist', lang: 'Hindi', kind: 'IGNOU', pl: 'PLv3sMVtEpkAIGzm0qyZBuDyMVoz7JmteK', why: 'State formation debates: feudal, segmentary, integrative (Unit III) and Mughal and colonial state.' },
+          { id: 'mhi02', t: 'IGNOU MA History (MHI-02 and more)', by: 'YouTube playlist', lang: 'Hindi', kind: 'IGNOU', pl: 'PLi84WFlRz3uNTaYJ8F57vDMWTkHYdBoHq', why: 'Modern world course lectures and other MHI papers.' }
+        ] }
+    ],
+    /* Paper 1: the same lectures as your Paper 1 Video Tracker (Kumar Bharat - UGC-NET) */
+    p1: [
+      { id: 'u1', n: '1', t: 'Teaching Aptitude', units: 'Paper 1 · Unit 1', src: [{ id: 'ta', t: 'Foundation Course: Teaching Aptitude', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Foundation', pl: 'PL9uonUoqng742gtIRH9Yc9x7S9Lbm1Ths', count: 21 }] },
+      { id: 'u2', n: '2', t: 'Research Aptitude', units: 'Paper 1 · Unit 2', src: [{ id: 'ra', t: 'Foundation Course: Research Aptitude', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Foundation', pl: 'PL9uonUoqng77zqu1357HubplPS53HJczb', count: 19 }] },
+      { id: 'u3', n: '3', t: 'Comprehension', units: 'Paper 1 · Unit 3', src: [{ id: 'rcn', t: 'Reading Comprehension lectures', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Lectures', vids: [['lRqZhhfJ5kw', '1. How to improve reading skills'], ['RsmkTh4ez3M', '2. Skimming and scanning'], ['OHCRjihB8dQ', '3. Step-by-step guide to reading comprehension questions']] }] },
+      { id: 'u4', n: '4', t: 'Communication', units: 'Paper 1 · Unit 4', src: [{ id: 'co', t: 'Foundation Course: Communication', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Foundation', pl: 'PL9uonUoqng75pR8xeRtqYXWuI2RhuvrKh', count: 16 }] },
+      { id: 'u5', n: '5', t: 'Mathematical Reasoning and Aptitude', units: 'Paper 1 · Unit 5', src: [{ id: 'man', t: 'Maths and Reasoning course', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Lectures', vids: [['uN3rBUuhB9w', '1. Simple equations'], ['EsP1sLK3Ecg', '2. Types of numbers'], ['OHNxLLq1x50', '3. Complete lecture on percentage'], ['QKN6iQmkUug', '4. Time, speed and distance'], ['Sl9F_HWa6AE', '5. Number series']] }] },
+      { id: 'u6', n: '6', t: 'Logical Reasoning', units: 'Paper 1 · Unit 6', src: [{ id: 'lr', t: 'Foundation Course: Logical Reasoning', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Foundation', pl: 'PL9uonUoqng766Gw0EIvIKe85BLxr0_TUr', count: 13 }] },
+      { id: 'u7', n: '7', t: 'Data Interpretation', units: 'Paper 1 · Unit 7', src: [{ id: 'din', t: 'Data Interpretation lectures', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Lectures', vids: [['b5-IRiU16rA', '6. Complete data interpretation lecture'], ['0IzjMb-vG3M', 'Only one formula for maths and DI'], ['xWRLJIhpbOs', 'DI and RC: most expected topics']] }] },
+      { id: 'u8', n: '8', t: 'Information and Communication Technology', units: 'Paper 1 · Unit 8', src: [{ id: 'ict', t: 'Foundation Course: ICT', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Foundation', pl: 'PL9uonUoqng750q0r2r7E-2wNFadPI2c4P', count: 23 }] },
+      { id: 'u9', n: '9', t: 'People, Development and Environment', units: 'Paper 1 · Unit 9', src: [
+        { id: 'pen', t: 'Latest syllabus and PYQ videos', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'PYQ', vids: [['ZFfHi0DBW-g', 'People and Environment: updated syllabus, Dec 2026'], ['XBK4OJ_VKGE', 'People and Environment: latest syllabus, June 2026'], ['umJmLlBzxiM', 'People and Environment: latest PYQs, Dec 2026'], ['82WkGG4oGK0', 'Latest PYQs: People and Environment, with explanation']] },
+        { id: 'peo', t: 'Older one-shot lectures (Unacademy channel)', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'One-shot', vids: [['xgwLyKb67t8', 'People and Environment: all course in one lecture'], ['ibGk11WprUU', 'All environmental protocols in People and Environment']] }] },
+      { id: 'u10', n: '10', t: 'Higher Education System', units: 'Paper 1 · Unit 10', src: [{ id: 'he', t: 'Foundation Course: Higher Education System', by: 'Kumar Bharat', lang: 'Hindi + English', kind: 'Foundation', pl: 'PL9uonUoqng75BBzeAaJrY42GJL1q4hF9S', count: 15 }] }
+    ],
+    /* Quick YouTube searches for topics NET asks often (always current results) */
+    search: {
+      anc: ['Harappan civilisation UGC NET History', 'Asokan edicts UGC NET', 'Mahajanapadas and second urbanisation', 'Gupta land grants and coins', 'Sangam age UGC NET History'],
+      med: ['Delhi Sultanate administration iqta', 'Mansabdari and jagirdari system', 'Vijayanagara empire nayankara', 'Bhakti and Sufi movement UGC NET', 'Chola local self government'],
+      mod: ['Permanent Settlement Ryotwari Mahalwari', 'Drain of wealth theory', 'Revolt of 1857 historiography', 'Gandhian movements UGC NET', 'Integration of princely states'],
+      hist: ['Annales school UGC NET', 'Subaltern studies historiography', 'E.H. Carr What is History', 'Cambridge school Indian nationalism', 'Leopold von Ranke positivism'],
+      pyq: ['UGC NET History December 2025 paper analysis', 'UGC NET History chronology questions', 'UGC NET History match the following']
+    }
+  };
+})(window.JRF);
+
 /* src/data/dynasties.js */
 /* Dynasties & rulers. Format per block:
 @id|Name|Region|Era|Unit|Capital|Span|Mnemonic|
@@ -7664,6 +8059,11 @@ Higher education in India
   HECI — one umbrella regulator`);
 })(window.JRF);
 
+/* src/data/qmask.js */
+/* Generated by tools/build.mjs: which generated questions survive the no-repeats check.
+   53720 kept of 87775. Do not edit by hand. */
+window.JRF = window.JRF || {}; window.JRF.QMASK = {"sum":"114cr1z.87775","keep":"////////////////////////////////////////////////////////////////////////////////9//////////3//////+BgYGBgYGBgYGBgYHV1dXVgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgf//////////////v//+/3/////f///f7////f//93////f+/////+/3/+/38/3pf/u+/f///////////////////////////////////////////////////////////////////4GBgYHV1dXVgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGB////t/9////9//////9/v379//+//f/9//v9ff4u/r+//f9Z///z9////////////////////////////////////////////////////x8YGBgYGBgYGBgYGBgYGBgYWF1dXV1dXV1cXV1d/f////+9t3v/8qtbe0e2A//35FZBFf7///////////////////////////+BgYGBgYGBgYGBgYHeXKcLigAEAKD//7///////++BgYGBgYGBgYGBgYGBgYGBva+5TQqjCMAEIqSC////////////////gYGBgYGBgYGBgYGBgYH3a23LnwURIAFE+P//+/////////+BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGB/3//79291ve3zBwbs7NqUKw78P//////v///////9////////x8YGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj4//////9v79////+/7/u3/vP/X7/d9/8833/35P+9d////////////////////////////////////////////4GBgYGBgYGBgYGBgYGBgdXVgYGB1dXVgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYH/7v///3/////3/3////f////////2/vv//1v///r6/t6/+V////v1////////////////////////////////////////////////////////HxgYGBgYGBgYGBgYGBh4Y39dBkQGYQBAgP////////////9fXVkcGBgYGFhdXRgYGPjPQ5kBAcQEEESA//////////8//x8YGBgYGBgYGFhdXVwdXVkdWF1dHRgY2P/v7/s2PVWWLhE/grnwsHHh/9////////////////////+BgYGBgYGBgYGBgYGBgYGBgXcPd+cPGdLNZymjBOP///////////////8fGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj4/////87v//93///////vf/7//////2////n/9//7+///f/e////9+3P/v/////////////////////////////////////////////////////////////8fGBgYGBhYXV1dHRgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY+P////////////9f72/3/u8317f747tvle//yv73////////////////////////////////////////HxgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY+P////f//v6e/mrf7//2v7w173///qdrv/em+///////////////////////////////////HxgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj4////v//tf7//+V8+/70/JZu0Lrg5/v///////////////////////////4GBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgf//r///x3+7//d0vN13Iv//9w0zn/Wue/////////////////////////////////8fGBgYGBgYGBgYGBi4j6wCyQsFIBD49////////38fGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGPj3/+9//j///e9f+7O387+bf/f+bfvWfvv//////////////////////////////x8YGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgQGBgYGBj4////3/9/++/76/77/7c7qaXfq7ZfvmXlV+62/////////////////////////////////////4GBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGB///+/f9fr47+X7kU0Etb+ns2p/n/////////////////////////gYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgf///7//////////////////////////////////7//3v//7////////9v////fvv/////f/7///////+sv/3/7//////////////////////////////////////////////////////////////////////////////////////////4GBgYGBgYGBgYGBgYGBgYGBgYGBgIGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGB///3f/+////7/////39/f///f/u/7////v+9/95+//T2vv/xe/z/////////////////////////////////////////////////gYGBgYGBgYGBgYGBgYCBgICBgYCAgYGBgYGAgYGBgYGBgYGBgYGBgYGBgYH//3/////f/+//+f//v/+9//7+//1/N/a2/7v+6Z+3/7H/////////////////////////////////////v/////+BgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgf//f/////9//+/f//f/f/7vf//////373Xvf//edv7/9vvz7/Hf/9P////+//////////////////////////////////////////////////////////8fGBgYGBgYGBhYXV1dHRgYGBgYGBgYGBgYWF1dHfh/n/f//j/X++8/633/ZuV/S7cBe2P/////////////////////////////gYGBgYGBgYGBgYGBgYGB/8NA1wGrgQECGCL///////////9//x8YGBgYGBgYGBhYWR0YGBgYWB0YGPjf9p11430TbD+a+EahFGL+////////////////////gYGBgYGBgYGBgYGBgfnqcZSgxUSAAOT///3///////8fGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY+P///9+9FX+/ebf/rtyev1CVXzv4+v///3//////////////////////HxgYGBgYGBgYGBgYGBgYGBgYGBj4//vs/WYwM8cyKTUwAmH8//////////////////8fGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj4/////vv7///f//a276v7//vb/8//7bvd9PIPm/f//////////////////////////////////////4GBgYGBgYGBgYGBgYGBgYGBgYH/e/4efXMbYCNONoAXUP////7/////////////HxgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGPj//////////9////////////////f3//v///+////vt//v/9/////////93/+73/u75//f/////////////////////////////////////////////////////////////////////x8YEBhYXF1dXV0dGBgYWF1dXRwYGBgYGBj4/9rt//Zd2+r38ucPNHVjL8JA/v///////////////////////8XB1cXR1ZGVlYGBxdXVhZXV1dXVgf+dtUzMgU4QFAYE1ddSjPD//7/f//////////////8fGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGPj//7f//zOv89/Ptfd3//feDHfsTld8mPr//////////////////////////////x8YGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGPj///2+773//98+dn18y2HYs/3N+v/////////////3///v////////gYGBgYGBgYGBgYGBgYGBgYGBgYGB/9/3++9uUV8xOZpAJM0J8P///////////////////x8YGBgYGAgDAACAP/9/9x8YGBgYGBgYGAgAAAB+/P//gYGBgYGBgQMCAAAA/v////8fGBgYGAgAAAD+ff//xdXVgYHV1ZXVgYGBgYGBgYGBgYGBgYGBgYGBgX/v//tb3d/Pf9zf+JzvX7Pic6pV6P///////////////////////////4GBgYGBgYGBgYGBgYGBgYGBgYGBgYGB/3d7u0n/0TH1TMcb91aLqkz//////////////////3///x8YGBgYGBgYGBgYGBgYGPiaPZFPogAmABoB4v//+///////////gYGBgYGBgYGBgYGBgYGBgYGBgYGBgb///79z58+N0ykN6DE+Nqz5//////////////7//////oGBgYGBgYGBgYGBgYGBge+fg/HjAkUoSQEA/v////////////8fGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj4f/+v/by7/r2fczLeO36VX4FAI+f//////////////////////////4HV1cWBgdXVldGBgYGBgYGB7/Sr5qD0h2pmkQMB7P////L//////+//9x8YGBgYGBgYGBj4LAQcoAAAgP////////8fGBgYGBgYGBgYGPg0FcMAIAgE5P////////f/1YHV1YGBgYEBgIGBgYGBgYFfb7ebNAYNwUasIKjg////////////////HxgYGBgYGBhYXRwZGBj4P2sZoxmSAICQgP////v///9///8fGBgYGBgYGBgYGBgYGBgYGBgY+Pvu/x901Etw0w8FIgTg//////////////////+BgYGBgYGBgYGBgYGBgYGBgX/vt8U8KdUDl0IFCeT///////////////8XGBgYGBgYGBgYGBgYGBj4ewujMq+JQoBkEeD/v////////////4GBgYGBgYGBgYGBgYGBgYGBgYGBgYH/96v357++tb/wgSpEQjV4+v//////////+/////////8kKQMIAICTk/8kST7NzQoAAJAkSRMWBgAA+JOkCiAAAJIkeX8QLgAABJIkbwESAAAgSfIOgQEAAJIk+bIHSgBAAP4/SZIk+e/9/3MAAICYJMmuiPkEAADwSQLg/z9JkiT//9CuSgACAZIcIAQAQJIkSfL//7cpFVwQIEmSe3CwGAAAIEmSJO+/7dcUAoIAkiRJkv///qvrAESASTIMEAAASZKHupwBAAAgSSYCAgAgSZL//pgXAAICSJJCoAAASJK8B0QAAIAkaQEIAIAkOQIIAIAkAZAkydeTQwKAAJAkAJIEQJIASJJDgAAASJILgAAASJJGgAAASBIASQIgSQD8/3+SJEmS/7/6WzdMEAD/SZLTMwgAAPBJMgYQAAB/kg2AAAD4JAGQ5AQgAAD+//9PkiRJkuT///vfJV3MQJIkSZLk/f/5/SfqwEqSJNtPAgOAAECSJYAAAEiSfCJAAACAJMkXIAQAAPi/h4AAAAD///+9l4tAAAKA////l/812yiSAPx/kiT5Kq59QIAAgCRJbrkpCoAAgCQpEggAgJMkGRQIAID//////////////////////v///77HfkCQJA0EAQCQJEsAAQCQJHlEggAAAEmSERAAAP/////////////////////////////////////////////////////////////v/////////////////////////////////////79/QoIfYYCIAUAAgCAAAABACCjBAIEAAAAAAQQAAAAAEBAAAAAAAAAAAgAAAAAEAAAAAAAAAAIAAAAAAAAAAAAAAAACBAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAEAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8///qq//+qu7r6vu6u+7666uuq6u+7u6rq/ruqq6ququqru7uqrqqqqqqqqqvrqqiqqqqqquqqqq6ouqqvqqquqqqr6qqq7qqqqr+++//f/+//d/7/88f/92uPU/99x+vSalftfdEqnezSzgoE6b+5fIpT8XA5GTXUEDDZEihR573PdFG0MBRN0FxD0G6KQBocRqitAazKDQHBI055Q0MESAoiHIIBVZEogkF0IwCrQS4ZBmAFDiBwGAACCJQUCFgssBgJJUUAIgIgCABQUDAhgABCQCAwBgEKAGAAQAJQKSCgIFUIIAASBQAAQEpBASIBBACoCAJEAACAIgEAQESACyCAUKAIAJAAEBAARAAAMAAAECkAAEgAEJBMgECACIWiaFgAIQAAEAUAgAxAAQgEQAPgAEg0AAAAABCCJEAAAACAAgI/P///+//////////////////+///7u+vv//+7////+///7v+/v///v/+77//v/r//+//r/7v/+v+v/u///7v+/v/+7+u/7/v//7+///f/f39llX9dzgplAKgRjXoSOATDaDHIBJJpAIxFBBMIAaAikAAgFokIEBAgAkAICJIAEAAoAThASAIAAAGBVEUAAABAmAwBAIAAIgCBA5AGCIAAAiEiAAhDAACAAAEAAMAAAEAoAAIAiIIAAAAIKAEIAAgAABEAAAAAAAAAAAACAQAABABCAAAAIgAAAAAAAAAIBAAAAAAACAICAIBQAAAAAgAAAABAAAAAAAAAAAAAAAEAACQAAAAAApAgAAQAgAAARAAAAAgCAAACIAAAEAAAAAAgAAAAUAAAAACAAAEAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAIAPz/v////7//vuv//rv///v/q///7/+/v//r6/v+/ru//v/uv776qvrvr6/uv/6/v/6+v76q/r66uuvrqq7ur7+6q/vvu6uqru7qqv7///////////////9///////+9//////////77///v/vX9f/7/X/9v3////v/+/7/3a9/////f37/9///f/+/vef//897/v/8G/n/7+//3f7/zv//7vv9/u///+P99//fGv+b9y/d32//N+v/+/7P7rf9//6Wrfe/vtf//7ux/+v+3m/d769/v9T/9d+7v+kd+/jff6vfv83xnvv/a87j/7Ufr3p/V+WeS/dt/78a1+b/v8q/ezf9/Z/bs4a/2Pvuhjx//zW3hjxPn/Oc26fpnz/gKl91X3t39qqp/tqJsP59s/ftf/b33yfft++tovaSOa9FFby00v9/+////////////////////////////////////////+v/////////////////////v//////////////////v///7//////7///7+7t9P+vn5/v+3+v+x/7y9///qPv9T//46u/Vd6/3989/X7fe+/ve9/2/O7Y97v3+9d47v/x3f3/99lbXlf5fdv/6/zf/P17/P/P//sb13Y/Oj4pPmo/8//dPn7f7i/3Hdm+7f56e/n/2NPXX/rt9uXfr/q7a/7Ov9vLn/uf42Xvtfdq1+f/VV433fN7/F12rXe77b7lPUWw76+on2z9nyLcudIfT8TL9fqb7G/0t5X0cT629dPHo9y/P7pv9r+037z9znVPf7zpc7cn7X7vu83/+3c7Z/23Xt86rq74Jyf/PT/+T2lMbtOfbe/rx6eteO93P/J/+8kyZs7////v//////////////////////////////////////////////////////////+////7//+//++////////v///////////7//rzxygAQAQAQAAAAAAAAEgIBAAgAAAACAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAALz7+/vqqqqqr/q6u+qqqqqqqq7qvrqqqqqqquqqoqj6qq6qiqqqqrrq6qqqqqqqKqqKqqqqrurqqqqKKqqrqqqqqqq6qqqoqoqqqv7//+//////////1+9v//n///////36u//Pff/+7Ff///2+//dX+e6l/89/O29+/+/fv3q31f/X9/1j17t8/i+uv3Xv8oH9v9qYPb6x/aR/9PYGvfto7qUXPfj95Uf94BnO50vHSB3Lriudb4dfAzPGz4iiE1w0u+a1xxcTjmkZlb4/Zmjzxs97ROXe4TRn90fqbM6KB+HKdq6MNzv6kP4xq2oOgJDIOiYj/zJ7Fz4Txx6GQxIKq4N3KF4wBcwDkNBaMIkNUWG0II2KA4IVk1GSrwiYqEw1j0fyMSOQtESgpkIGpLKYwysQ5GsmsBtknWCFJUABbQB181D8///////////////////////+/////7/////vv/////v///v////////v/+/v/+/7//////7//////v/+///v///v/v//////+/////f///3H+u/283V3/qf/v/GLC/aFpyP+m8xNJehj/VR9AOLDnErFAWDKxLo6B6oAfIvxkrsBHoD0doXVFGSVGBF4ANjxBxFlh0UIeQIDBDIIsKZyAGH+gIwIYsIBQQAQIDEAwBjAIDEAsBAAAEQwIAxQAEiiwYcCpAEkASCUIgBpAAAAIBgYIYgCABQAAAgCipAgCACACIhByEAAgIQIVcAABAAAiEABAAAIggagCARCAAAAAIAIAAQICwAFECBgIQACBEADADAgAAAgAIIAQAIAAAAAoAAQABCAIAINEAgAACCAAAoEAAxAAQhAAAIAiAAABAAAQJQA/P///////////+//7///////+7/7v//v+/+///+7//67v+vr//v/v/r////7+/+7//v7v//7/+u6//+///v7/u7v7/7//vv77+/6////////////f//////v+////3/////+///f3//d+++/f/v7v373//f/7//33Xv/fd/f9///r///3+79r3/X++/87vf76v2mf+X/3X/PbcP//3vn+9/bt/f+u/cXS++zm/c+yM/39/43u171f37S87u3Jh/b2re8OZ8dHcdtn+90j8/t9e78L3+7tV9Xx48Je3n47/9Ftq+wZQWl8ZYv7edXBEGkZ4n1HrdIfPrWJ3+v+rqv5b+nJaDe81zlvbEQW851WfaNG1w+8dbqYz60eNdY87N9Rfou8svP0r6t7ki6g+7emHz3lOO6XH+3FAoyYbx2uCagZPAJI/z//////////////////////////////////+///////////////////////v////v///////////v////v////////++//////////z/7vtvSGqXWriA4Q4cgKGiNANA+R8AwSEAFAAiAEMoBICAEQUABDAACgBBAAwAACAACACAAgEAAAYAAFBCgAAAQAAkAAgAAAAAogABAAEAAAAAAAACCEQCAAgAEAAAAIFBAAAAAAAEAAAAQAQAAIAAAIAQAEAAEBAAJAAAAgAAgEAAQAAAAAAAABAAAAAAAAgAAAAAACAAAAAAAAAABAAQAAYggAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAEAABAAACAAAAAAQAAABAAAAAIAAAAAAAAAQAAAAgAAAAQAQAAAAAACgAAAAAAEAAAAAAAAAEAAAAAAAAD8////////7/+//6vv6/ru7/77vq///7+6r76ur77v/u//67/++/qq7q/q7766qq6qqq7+6uvrqu6vvququq7quv7q+6q6+uq7rqr///////+//////9/////////////9X/////////////9////+//////f/////////////////f///////9////+///////////////////9+////////////////3/////7/////f///7/97////////////////////+///////////92//////+/9/v//////////3/3////////////////////////f//////e//////////v/f3vf5IkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkCZIgSZIkSZAkSZIkSZAgSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkCZIkQZAkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIk//ft912O8+dn5efl98Hl5eXj5eTH48VhRWXmweCh4eVhQWfAgeHlIcHhYuBlQGVhoeGhBQGlYSVlQaElQeABAWTBQWFk5WWhwWGB///////vX/3/b9uu7/++/d8+7tv3bfv3ydv2/9W8bdu+19u0bdN3fVFMy8P2LZt2LUS2bTukftCUT/ujbYk0ZJuQCNmyaRimZJO2//9+//v33Xd79+hfbXelfUvfw1d13ZWcnZdnTaXMQUVFdOxUPWUcAUnhURExuN9IUHAAFFVkEDUBAEAVVRQUxhFFEDBABAQBXZQF///39/1/X3/9fXXXfX1VV33VdtVdZddNdXVVVVUdVdRVVc0RRVVUUBVBRBR1VFBVdURRUVVUBUFVVRUVVVUBVVVRVUEVUVVFUVFB/////////////////7/////////////////////////////9///////////////////////9//////3////////////////7////77+qupKqqoqoqAIqqiqoqqgooIgIoIAqiCIoqoigCKgIAqAAAgCAIigKqACAiAAIAIICgAgAiKKiAoAAAKAAAKgoIAAICIAAAAoi//////////////////99////////b/99nv///9v7993V+X/fvr2f/bv3/3773/v9//3frd9f3/vvfn272//6f03f//O/7ffr/j//fwYBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////t//////////////+//+/n////////7X////d/v/s/2/7////777//z+7//+e8b//f7+/9vz//////+vr9+t/n+/3L///////P/+p/pqUJWoHIhgQCIgAAEAEAAAAAIgAgAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA////////////////////////////////////////AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////9JkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJEgBAgiQJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkiRJkv////////////////////////////////////////////////////////+qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq+v///////////////////////////////////////////////////////////////7//////////////////9///////////v//////////////////9/9////////////////////////////////3+/////////3////3/////////+/f/////////7/f///////////f///3///////f/f/////////8//////////////v///////////v//////////////////v/////////9////f///f////+////7///9////////3/////v//9////////7+9//////////7////3////f//3+///////X///+//+/////3///b////+////v///+/////////////f/////////////3/+////9///7/////3/////f////////////////+vqqqqqqqqqqqqq6qqqqqqqqqqqqqqqqqqqqqr6qqrqqqqqqqqqqqqqqqqqqrrqqqqqqqqqqqqqqqqqvr//9///f9/9/Xdd1Xd3V9X/////VVXVf31fVX////3/19dXf9//3//31VVV1VdVfX/////f1XV3/9X9d/19V//VVR/33fX39/fXf3/dVX////////39339///////////////////9/333d//1//XX////3/3///3d/99f3fVf1dX//1VV//dV/df3VdWUUkoppZRSSimllFJKKaWUUkoppZRSSimllFJKKaWUUkoppZRSSimllJIkSZIkSZIk+f/////////////////////////////////////////////////////////////9///////////7////v//////////3///////f/////+//////////////////////v/////////+////////////////////////////////v///////////7///////+////////////////////////////////////f//////////////////////////////////+///////////////////v3/v/////v///////////////8////////9/f/fu/////7/3/3//3/9//7//2/////7//////////////////////////////////////////////////9////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////+//////////////////fw=="};
+
 /* src/js/10-store.js */
 /* State, persistence, spaced repetition, XP, streaks, logs. All data stays in this browser (localStorage). */
 (function (J) {
@@ -7697,14 +8097,14 @@ Higher education in India
       created: t,
       profile: { name: '', start: t, days: 120, goalQ: 40, goalMin: 150 },
       prefs: {
-        skin: 'auto', font: 'lexend', size: 18, lh: 1.65, ls: 0, motion: 'auto',
+        skin: 'auto', font: 'inter', size: 18, lh: 1.65, ls: 0, motion: 'auto',
         focus: false, sound: false, voice: 'hinglish', cardMode: true,
         tFocus: 25, tBreak: 5, keys: true, newCards: 25, calTime: '07:00', calMins: 120, calRemind: 15
       },
       topics: {}, q: {}, cards: {}, log: {}, xp: 0,
       streak: { cur: 0, best: 0, last: '' }, freeze: 2,
       badges: {}, pyq: [], dump: [], mocks: [], quests: { day: '', list: [] },
-      notes: {}, plan: null, seen: { dyn: {} }, combo: 0, bestCombo: 0, chrono: 0, mapHits: 0
+      notes: {}, plan: null, seen: { dyn: {} }, vid: { it: {}, goal: 3, cnt: {} }, combo: 0, bestCombo: 0, chrono: 0, mapHits: 0
     };
   }
 
@@ -7715,6 +8115,8 @@ Higher education in India
     for (var p in f.prefs) if (!(p in o.prefs)) o.prefs[p] = f.prefs[p];
     for (var q in f.profile) if (!(q in o.profile)) o.profile[q] = f.profile[q];
     if (!o.seen || !o.seen.dyn) o.seen = { dyn: {} };
+    if (!o.prefs.brand2) { if (o.prefs.font === 'lexend') o.prefs.font = 'inter'; o.prefs.brand2 = 1; } // new house font; Lexend stays selectable
+    if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} };
     return o;
   }
   function load() {
@@ -7738,7 +8140,7 @@ Higher education in India
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
   function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
-  var COLORS = ['#2f43a8', '#a85a26', '#1f7656', '#8a3ea8', '#b0382d', '#0f6f8a', '#6b5b00'];
+  var COLORS = ['#c2410c', '#1e1612', '#15803d', '#8a3ea8', '#be123c', '#0f6f8a', '#8a5a00'];
   J.accounts = {
     ok: storageOK,
     list: function () { return reg ? reg.list.slice() : []; },
@@ -8500,7 +8902,7 @@ Higher education in India
   }
 
   /* ---------------- BANK ---------------- */
-  var BANK = null;
+  var BANK = null, RAW = null;
   function build() {
     var B = [];
     function add(id, u, k) { B.push([id, u, k]); }
@@ -8535,17 +8937,77 @@ Higher education in India
     for (var l = 0; l < 480; l++) add('lg|' + l, 'P6', 'mcq');
     for (var d = 0; d < 800; d++) for (var qi = 0; qi < 5; qi++) add('di|' + d + '|' + qi, 'P7', 'di');
     G.sources.forEach(function (fn) { try { fn(add); } catch (e) { console.error('source failed', e); } });
-    BANK = B;
-    return B;
+    RAW = B; G.rawCount = B.length;
+    BANK = applyMask(B);
+    return BANK;
+  }
+
+  /* ---------------- NO REPEATS ----------------
+     Generators can produce the same question twice (same stem, only the distractors reshuffled)
+     or near-copies (a chronology/matching set that shares 3 of its 4 items with another).
+     G.dedupe keeps the first of each and drops the rest. tools/build.mjs runs it once and writes
+     src/data/qmask.js (a bitset over the raw bank) so the browser does not have to. */
+  function bankSum(B) { var s = ''; for (var i = 0; i < B.length; i++) s += B[i][0] + ','; return J.hash(s).toString(36) + '.' + B.length; }
+  G.bankSum = bankSum;
+  function nrm(s) { return String(s == null ? '' : s).toLowerCase().replace(/[“”"'’‘`]/g, '').replace(/[\s ]+/g, ' ').replace(/[.:;?!]+$/, '').trim(); }
+  function itemsOf(q) {
+    if (q.k === 'mt' && q.table) return q.table.l.map(function (x, i) { return nrm(x.slice(3)); });
+    if (q.k === 'ch' || q.k === 'st') return q.q.split('\n').filter(function (l) { return /^[A-F]\. /.test(l); }).map(function (l) { return nrm(l.slice(3)); });
+    return null;
+  }
+  G.dedupe = function (B) {
+    var keep = new Uint8Array(B.length), info = new Array(B.length), answers = {};
+    for (var i = 0; i < B.length; i++) {
+      var q = make(B[i][0]);
+      if (!q) { info[i] = null; continue; }
+      var extra = (q.table ? '|' + q.table.h.join('/') + '|' + q.table.l.map(nrm).join(';') + '|' + q.table.r.map(function (x) { return nrm(x.slice(x.indexOf('.') + 1)); }).sort().join(';') : '') + (q.grid ? '|' + JSON.stringify(q.grid.rows) : '') + (q.passage ? '|' + q.passage.t : '');
+      var stem = nrm(q.q) + extra, ans = nrm(q.o[q.a]);
+      var fam = q.k + '|' + nrm(q.q.split('\n')[0]) + (q.table ? '|' + q.table.h.join('/') : '');
+      info[i] = { stem: stem, ans: ans, opts: q.o.map(nrm).sort().join(';'), items: itemsOf(q), optArr: q.o.map(nrm), fam: fam, gen: !/^(h|x|cp)$/.test(B[i][0].split('|')[0]) };
+      var a = answers[stem] || (answers[stem] = {}); a[ans] = 1;
+    }
+    var seen = {}, tri = {};
+    function subsetsFree(fam, arr, mark) {
+      if (!arr || arr.length < 4) return true;
+      var s = arr.slice().sort(), keys = [];
+      for (var x = 0; x < s.length; x++) keys.push(fam + '#' + s.filter(function (v, y) { return y !== x; }).join('§'));
+      if (!mark) { for (var k = 0; k < keys.length; k++) if (tri[keys[k]]) return false; return true; }
+      keys.forEach(function (k2) { tri[k2] = 1; }); return true;
+    }
+    for (var j = 0; j < B.length; j++) {
+      var f = info[j]; if (!f) continue;
+      var generic = Object.keys(answers[f.stem]).length >= 3;
+      var key = generic ? f.stem + '#' + f.opts : f.stem + '=>' + f.ans;
+      if (seen[key]) continue;
+      var set = f.items || (generic ? f.optArr : null);
+      if (f.gen && !subsetsFree(f.fam, set, false)) continue;
+      seen[key] = 1; subsetsFree(f.fam, set, true); keep[j] = 1;
+    }
+    return keep;
+  };
+  G.packMask = function (keep) { var bytes = new Uint8Array(Math.ceil(keep.length / 8)); for (var i = 0; i < keep.length; i++) if (keep[i]) bytes[i >> 3] |= 1 << (i & 7); var s = ''; for (var b = 0; b < bytes.length; b++) s += String.fromCharCode(bytes[b]); return btoa(s); };
+  function unpackMask(b64, n) { var s = atob(b64), keep = new Uint8Array(n); for (var i = 0; i < n; i++) keep[i] = (s.charCodeAt(i >> 3) >> (i & 7)) & 1; return keep; }
+  function applyMask(B) {
+    var keep, M = J.QMASK;
+    if (M && M.sum === bankSum(B)) keep = unpackMask(M.keep, B.length);
+    else { if (typeof console !== 'undefined') console.warn('Question mask is out of date: run node tools/build.mjs. Removing repeats now.'); keep = G.dedupe(B); }
+    var out = []; for (var i = 0; i < B.length; i++) if (keep[i]) out.push(B[i]);
+    return out;
   }
   /* Extension points: other files register question sources (add ids to the bank) and generators (by id prefix). */
   G.sources = [];
   G.ext = {};
   G.bank = function () { return BANK || build(); };
+  G.rawBank = function () { if (!RAW) build(); return RAW; };
 
   var cache = {};
   G.get = function (id) {
     if (cache[id]) return cache[id];
+    var q = make(id);
+    if (q) cache[id] = q;
+    return q;
+  };
+  function make(id) {
     var p = id.split('|'), q;
     try {
       switch (p[0]) {
@@ -8578,9 +9040,8 @@ Higher education in India
     if (!q) return null;
     q.id = id;
     q.gen = p[0] !== 'h' && p[0] !== 'x' && p[0] !== 'cp';
-    cache[id] = q;
     return q;
-  };
+  }
 
   /* Filters: {units:[..], kinds:[..], src:'all'|'unseen'|'mistakes'|'hand'|'learned'} */
   G.pool = function (f) {
@@ -8597,6 +9058,13 @@ Higher education in India
       if (f.src === 'mistakes' && !(S.q[b[0]] && S.q[b[0]][0] > S.q[b[0]][1])) continue;
       if (learnedUnits && !learnedUnits[b[1]]) continue;
       out.push(b[0]);
+    }
+    if (f.src === 'mistakes') { // mistakes on questions that were later removed as repeats still come back
+      var inBank = {}; out.forEach(function (id) { inBank[id] = 1; });
+      Object.keys(S.q).forEach(function (id) {
+        var r = S.q[id]; if (inBank[id] || !(r[0] > r[1]) || id.indexOf('bk|') === 0) return;
+        var q = G.get(id); if (!q || (us && us.indexOf(q.u) < 0)) return; out.push(id);
+      });
     }
     return out;
   };
@@ -9170,6 +9638,7 @@ Higher education in India
 
   /* ---------- preferences ---------- */
   var FONTS = {
+    inter: "'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif",
     lexend: "'Lexend', 'Segoe UI', system-ui, sans-serif",
     atkinson: "'Atkinson Hyperlegible', 'Segoe UI', system-ui, sans-serif",
     system: "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
@@ -9178,7 +9647,7 @@ Higher education in India
   U.applyPrefs = function () {
     var p = J.S().prefs, root = document.documentElement;
     if (p.skin && p.skin !== 'auto') root.setAttribute('data-skin', p.skin); else root.removeAttribute('data-skin');
-    root.style.setProperty('--f-body', FONTS[p.font] || FONTS.lexend);
+    root.style.setProperty('--f-body', FONTS[p.font] || FONTS.inter);
     root.style.setProperty('--fs', p.size + 'px');
     root.style.setProperty('--lh', p.lh);
     root.style.setProperty('--ls', (p.ls || 0) + 'em');
@@ -9255,13 +9724,14 @@ Higher education in India
     { id: 'today', t: 'Today', ic: 'home' },
     { id: 'learn', t: 'Learn', ic: 'book', match: ['learn', 'syllabus'] },
     { id: 'practice', t: 'Practice', ic: 'target', match: ['practice', 'quiz', 'mock'] },
+    { id: 'videos', t: 'Videos', ic: 'play', match: ['videos'] },
     { id: 'revise', t: 'Revise', ic: 'repeat', match: ['revise', 'cards'] },
     { id: 'more', t: 'More', ic: 'grid', match: ['more', 'plan', 'dynasties', 'dyn', 'timeline', 'maps', 'pyq', 'exam', 'reports', 'library', 'glossary', 'tweaks', 'badges', 'books', 'book', 'histo', 'diagrams', 'diag', 'account', 'calendar', 'search'] }
   ];
   var shell = {};
   U.buildShell = function () {
     var top = h('header', { class: 'top' }, h('div', { class: 'top-in' },
-      h('a', { class: 'brand', href: '#today', 'aria-label': 'JRF Sadhana home' }, U.icon('scroll', 24), h('span', null, 'JRF Sadhana')),
+      h('a', { class: 'brand', href: '#today', 'aria-label': 'JRF Sadhana home' }, h('span', { class: 'brand-mark', 'aria-hidden': 'true' }, 'JS'), h('span', { class: 'bt' }, 'JRF Sadhana', h('small', null, 'UGC NET History · Code 06'))),
       shell.tabs = h('nav', { class: 'tabs', 'aria-label': 'Main' }, NAV.map(function (n) { return h('a', { class: 'tab', href: '#' + n.id, 'data-id': n.id }, U.icon(n.ic, 18), n.t); })),
       h('div', { class: 'chips' },
         shell.streak = h('button', { class: 'chip-btn hide-in-focus', title: 'Streak', onclick: function () { location.hash = '#reports'; } }),
@@ -9273,8 +9743,19 @@ Higher education in India
       )));
     shell.main = h('main', { id: 'main', tabindex: '-1' });
     shell.bottom = h('nav', { class: 'bottom-nav', 'aria-label': 'Main' }, NAV.map(function (n) { return h('a', { href: '#' + n.id, 'data-id': n.id }, U.icon(n.ic, 22), n.t); }));
-    document.body.appendChild(top); document.body.appendChild(shell.main); document.body.appendChild(shell.bottom);
+    shell.foot = U.footer();
+    document.body.appendChild(top); document.body.appendChild(shell.main); document.body.appendChild(shell.foot); document.body.appendChild(shell.bottom);
     U.refreshChips();
+  };
+  /* Site footer: links + plain-language description (helps people and search engines alike) */
+  U.footer = function () {
+    var col = function (title, links) { return h('div', null, h('h2', null, title), links.map(function (l) { return h('a', { href: l[0], target: l[2] ? '_blank' : null, rel: l[2] ? 'noopener' : null }, l[1]); })); };
+    return h('footer', { class: 'site-foot hide-in-focus' }, h('div', { class: 'in' },
+      h('div', null, h('h2', null, 'JRF Sadhana'), h('p', null, 'A free study app for UGC NET JRF History (subject code 06): Paper 1 and Paper 2. Unit-wise notes, NTA-style practice questions with no repeats, full mock tests, spaced revision, curated YouTube lectures, a 120-day plan and progress reports.')),
+      col('Study', [['#learn', 'Learn: Units I–X + Paper 1'], ['#practice', 'Practice questions'], ['#mock', 'Full mock test (150 Q)'], ['#revise', 'Revision & flashcards'], ['#videos', 'YouTube lectures tracker']]),
+      col('Power tools', [['#histo', 'Historiography'], ['#dynasties', 'Dynasties & rulers'], ['#timeline', 'Timeline'], ['#maps', 'Maps'], ['#pyq', 'PYQ repeat finder']]),
+      col('Exam guide', [['#exam', 'Exam pattern & strategy'], ['#library', 'Standard books & IGNOU map'], ['#plan', '4-month plan'], ['https://ugcnet.nta.nic.in/', 'Official NTA UGC NET site', 1]]),
+      h('p', { class: 'legal' }, 'Independent study tool, not affiliated with NTA or UGC. Video lectures belong to their creators and open on YouTube. Your progress stays on your device.')));
   };
   U.refreshChips = function () {
     var S = J.S(), lv = J.level();
@@ -9364,7 +9845,7 @@ Higher education in India
           h('button', { 'aria-label': 'Bigger text', onclick: function () { setSize(p.size + 1); } }, h('span', { style: { fontSize: '22px' } }, 'A+'))),
         h('div', { class: 'row' }, [[16, 'Normal'], [19, 'Large'], [22, 'Extra large'], [26, 'Huge']].map(function (x) { return h('button', { class: 'btn small' + (p.size === x[0] ? ' primary' : ''), onclick: function () { setSize(x[0]); } }, x[1]); })),
         h('p', { class: 'eyebrow' }, 'Font'),
-        U.seg([['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { p.font = v; J.save(); U.applyPrefs(); draw(); }, 'Font'),
+        U.seg([['inter', 'Inter'], ['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { p.font = v; J.save(); U.applyPrefs(); draw(); }, 'Font'),
         h('p', { class: 'eyebrow' }, 'Line spacing'),
         U.seg([[1.5, 'Snug'], [1.65, 'Normal'], [1.85, 'Airy'], [2.05, 'Extra']], p.lh, function (v) { p.lh = v; J.save(); U.applyPrefs(); draw(); }, 'Line spacing'),
         U.mdEl('div', 'Preview: **Bimbisara** (c. 544–492 BCE) annexed **Anga** and made marriage alliances with Kosala, the Licchavis and Madra.', { class: 'size-preview' }),
@@ -9604,6 +10085,7 @@ Higher education in India
   /* ---------- More hub ---------- */
   J.V.more = function (root) {
     var items = [
+      ['videos', 'play', 'Video lectures tracker', 'Best YouTube playlists for every unit, with tiles to tick'],
       ['account', 'star', 'My account', 'Name, PIN, switch person, move progress'],
       ['calendar', 'clock', 'Google Calendar', 'Add today, the whole plan or daily reminders'],
       ['plan', 'calendar', '4-month plan', 'Day-by-day plan with phases'],
@@ -11006,7 +11488,7 @@ Higher education in India
     root.appendChild(h('section', { class: 'card' },
       h('h2', null, 'Look & feel'),
       h('p', { class: 'eyebrow' }, 'Theme'), U.seg([['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark'], ['sepia', 'Sepia'], ['contrast', 'High contrast']], p.skin, function (v) { set('skin', v); }, 'Theme'),
-      h('p', { class: 'eyebrow' }, 'Reading font'), U.seg([['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { set('font', v); }, 'Font'),
+      h('p', { class: 'eyebrow' }, 'Reading font'), U.seg([['inter', 'Inter'], ['lexend', 'Lexend'], ['atkinson', 'Atkinson Hyperlegible'], ['system', 'System'], ['serif', 'Serif']], p.font, function (v) { set('font', v); }, 'Font'),
       h('p', { class: 'eyebrow' }, 'Text size: ' + p.size + ' px (small labels never go below 12 px)'),
       (function () {
         var r = h('input', { type: 'range', id: 'tweak-size', min: String(U.SIZE_MIN), max: String(U.SIZE_MAX), step: '1', value: String(p.size), 'aria-label': 'Text size in pixels', style: { width: '100%', accentColor: 'var(--accent)' } });
@@ -12148,12 +12630,240 @@ Higher education in India
   });
 })(window.JRF);
 
+/* src/js/64-videos.js */
+/* Video lectures tracker: the Paper 1 Video Tracker layout, for History Paper 2 and Paper 1.
+   Every lecture is a tile: tap once when watched (10 XP), again when revised (+5 XP and a star), a third time clears it.
+   State lives in S.vid = { it: { itemId: { s: 1|2, w: watchedDay, r: revisedDay, x: xpGiven } }, goal, cnt: { sourceId: videos } } */
+(function (J) {
+  'use strict';
+  var U = J.UI, h = U.h, V = J.videos;
+  var YT = 'https://www.youtube.com/';
+  var PL = function (id) { return YT + 'playlist?list=' + id; };
+  var WV = function (v) { return YT + 'watch?v=' + v; };
+  var YS = function (q) { return YT + 'results?search_query=' + encodeURIComponent(q); };
+  var DOW = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  var tab = 'p2', openSet = {}, popId = null;
+
+  function st() { var S = J.S(); if (!S.vid) S.vid = { it: {}, goal: 3, cnt: {} }; if (!S.vid.cnt) S.vid.cnt = {}; return S.vid; }
+  function countOf(src) { var c = st().cnt[src.id]; return c ? c : (src.vids ? src.vids.length : (src.count || 0)); }
+  function itemsOf(src) {
+    if (src.vids) return src.vids.map(function (v, i) { return { id: src.id + '-' + (i + 1), n: i + 1, title: v[1], vid: v[0], src: src }; });
+    var n = Math.min(300, countOf(src)), out = [];
+    for (var i = 1; i <= n; i++) out.push({ id: src.id + '-' + i, n: i, title: null, src: src });
+    return out;
+  }
+  function stOf(id) { var o = st().it[id]; return (o && o.s) || 0; }
+  function allSecs() { return V.p2.concat(V.p1); }
+  function secItems(sec) { var out = []; sec.src.forEach(function (s) { out = out.concat(itemsOf(s)); }); return out; }
+
+  function calc() {
+    var td = J.date.today(), per = {}, watched = 0, revised = 0, xpT = 0, v = st();
+    Object.keys(v.it).forEach(function (k) {
+      var o = v.it[k]; if (!o || !o.s) return; watched++;
+      if (o.w) { per[o.w] = (per[o.w] || 0) + 1; if (o.w === td) xpT += 10; }
+      if (o.s === 2) { revised++; if (o.r) { per[o.r] = (per[o.r] || 0) + 1; if (o.r === td) xpT += 5; } }
+    });
+    var streak = 0, d = per[td] ? td : J.date.add(td, -1); while (per[d]) { streak++; d = J.date.add(d, -1); }
+    var best = 0, run = 0, prev = null; Object.keys(per).sort().forEach(function (x) { run = prev && J.date.diff(prev, x) === 1 ? run + 1 : 1; if (run > best) best = run; prev = x; });
+    var goalDays = Object.keys(per).filter(function (x) { return per[x] >= (v.goal || 3); }).length;
+    var secDone = allSecs().filter(function (s) { var it = secItems(s); return it.length && it.every(function (x) { return stOf(x.id) > 0; }); });
+    return { td: td, per: per, watched: watched, revised: revised, xpT: xpT, streak: streak, best: best, goalDays: goalDays, todayN: per[td] || 0, secDone: secDone };
+  }
+
+  function tick(id, src) {
+    var v = st(), td = J.date.today(), o = v.it[id] || { s: 0 }, before = calc();
+    if (!o.s) { o.s = 1; o.w = td; }
+    else if (o.s === 1) { o.s = 2; o.r = td; }
+    else { delete v.it[id]; o = null; }
+    if (o) v.it[id] = o;
+    popId = id;
+    var gain = 0;
+    if (o && o.s === 1 && !(o.x & 1)) { o.x = (o.x || 0) | 1; gain = 10; }
+    if (o && o.s === 2 && !(o.x & 2)) { o.x = (o.x || 0) | 2; gain = 5; }
+    if (gain) J.addXP(gain, 'video'); else J.save();
+    var after = calc(), g = v.goal || 3;
+    if (!o) U.toast('Cleared');
+    else if (after.secDone.length > before.secDone.length) { U.toast('Section complete. Shabaash!'); U.burst(); U.sound('level'); }
+    else if (before.todayN < g && after.todayN >= g) { U.toast('Daily lecture goal met.'); U.burst(); U.sound('good'); }
+    else U.toast(o.s === 2 ? 'Revised: +5 XP and a star' : 'Watched: +10 XP');
+    draw();
+  }
+
+  var root = null;
+  function draw() { if (!root) return; var y = window.scrollY; root.innerHTML = ''; render(root); window.scrollTo(0, y); }
+
+  function ring(C) {
+    var g = st().goal || 3, f = Math.min(1, C.todayN / g), L = 2 * Math.PI * 52;
+    var el = h('div', { class: 'vring' + (C.todayN >= g ? ' met' : ''), 'aria-hidden': 'true' });
+    el.innerHTML = '<svg viewBox="0 0 120 120"><circle class="bgc" cx="60" cy="60" r="52"/><circle class="fgc" cx="60" cy="60" r="52" stroke-dasharray="' + L.toFixed(1) + '" stroke-dashoffset="' + (L * (1 - f)).toFixed(1) + '"/></svg><div class="mid"><div><b>' + C.todayN + '</b><small>of ' + g + ' today</small></div></div>';
+    return el;
+  }
+
+  function band(C) {
+    var tot = 0, done = 0;
+    allSecs().forEach(function (s) { secItems(s).forEach(function (it) { tot++; if (stOf(it.id)) done++; }); });
+    return h('header', { class: 'vband' },
+      h('p', { class: 'kick' }, 'UGC NET JRF History · Paper 2 Units I–X + Paper 1 · free lectures on YouTube'),
+      h('h1', null, 'Video Lectures Tracker'),
+      h('div', { class: 'vscore' }, ring(C),
+        h('div', { class: 'vstats' },
+          h('div', null, h('b', null, String(C.xpT)), h('span', null, 'XP from lectures today')),
+          h('div', { class: 'fl' }, h('b', null, String(C.streak)), h('span', null, 'day lecture streak')),
+          h('div', { class: 'lvl' }, h('div', { class: 'row between' }, h('b', { style: { fontSize: '16px' } }, done + ' of ' + tot + ' lectures'), h('span', { style: { font: '500 13px var(--f-body)', color: '#6b5c52' } }, C.revised + ' revised')),
+            h('div', { class: 'tr' }, h('i', { style: { width: (tot ? done / tot * 100 : 0) + '%' } }))))));
+  }
+
+  function todayCard(C) {
+    var v = st(), g = v.goal || 3, rows = [];
+    Object.keys(v.it).forEach(function (k) { var o = v.it[k]; if (o.w === C.td) rows.push([k, false]); if (o.s === 2 && o.r === C.td) rows.push([k, true]); });
+    var name = function (k) { var it = findItem(k); return it ? label(it) : k; };
+    return h('section', { class: 'card', 'aria-labelledby': 'vt-h' },
+      h('div', { class: 'row between' }, h('h2', { id: 'vt-h' }, 'Today'), C.todayN >= g ? h('span', { class: 'vstamp full' }, 'Goal met') : C.todayN ? h('span', { class: 'vstamp' }, 'Floor done') : null),
+      h('div', { class: 'row between' }, h('span', { class: 'muted small' }, 'Daily goal (lectures)'),
+        h('div', { class: 'seg', role: 'group', 'aria-label': 'Daily goal' }, [1, 2, 3, 4, 5, 6].map(function (n) { return h('button', { 'aria-pressed': String(g === n), onclick: function () { v.goal = n; J.save(); draw(); } }, String(n)); }))),
+      rows.length ? h('ul', { class: 'vtoday' }, rows.map(function (r) { return h('li', null, h('i', { class: r[1] ? 'rv' : '' }, r[1] ? '★' : '+'), h('span', null, (r[1] ? 'Revised: ' : '') + name(r[0]))); }))
+        : h('p', { class: 'muted small' }, 'Nothing ticked yet today. One lecture is the floor; the goal is a good day.'),
+      h('p', { class: 'muted small' }, 'On mock or exam days set the goal to 1. Any day with one lecture keeps the streak.'));
+  }
+
+  function findItem(k) {
+    var cut = k.lastIndexOf('-'), sid = k.slice(0, cut), n = +k.slice(cut + 1), found = null;
+    allSecs().forEach(function (s) { s.src.forEach(function (src) { if (src.id === sid) found = { id: k, n: n, src: src, sec: s, title: src.vids && src.vids[n - 1] ? src.vids[n - 1][1] : null, vid: src.vids && src.vids[n - 1] ? src.vids[n - 1][0] : null }; }); });
+    return found;
+  }
+  function label(it) { return it.title ? it.title : it.src.t + ', video ' + it.n; }
+  function link(it) { return it.vid ? WV(it.vid) : PL(it.src.pl); }
+
+  function nextCard() {
+    var secs = tab === 'p2' ? V.p2 : V.p1, picks = [];
+    secs.forEach(function (s) {
+      s.src.forEach(function (src) {
+        var items = itemsOf(src); if (!items.length) return;
+        var d = items.filter(function (x) { return stOf(x.id) > 0; }).length;
+        if (d < items.length && (d > 0 || picks.length < 3)) picks.push({ src: src, sec: s, f: d / items.length, it: items.filter(function (x) { return !stOf(x.id); })[0] });
+      });
+    });
+    picks.sort(function (a, b) { return b.f - a.f; });
+    picks = picks.filter(function (p) { return p.f > 0; }).concat(picks.filter(function (p) { return p.f === 0; })).slice(0, 3);
+    return h('section', { class: 'card', 'aria-labelledby': 'vn-h' }, h('h2', { id: 'vn-h' }, 'Up next'),
+      h('p', { class: 'muted small' }, picks.some(function (p) { return p.f > 0; }) ? 'Courses you have started come first: finishing beats starting.' : 'Tap a tile to start. Set the number of videos for a playlist to get its tiles.'),
+      picks.length ? picks.map(function (p) {
+        return h('div', { class: 'vnx' }, h('span', { class: 'en' }, p.sec.t + ' · ' + Math.round(p.f * 100) + '% done'),
+          h('b', null, p.it.title || p.src.t), h('span', { class: 'muted small' }, p.it.title ? p.src.t : 'In the playlist, play video ' + p.it.n),
+          h('div', { class: 'row' }, h('a', { class: 'btn ghost small', href: link(p.it), target: '_blank', rel: 'noopener' }, U.icon('play', 16), 'Open on YouTube'),
+            h('button', { class: 'btn primary small', onclick: function () { tick(p.it.id, p.src); } }, 'Mark watched')));
+      }) : h('p', { class: 'muted' }, 'Everything here is done. Time for PYQs and mocks.'));
+  }
+
+  function progCard(C) {
+    var bar = function (lb, a, b) { return h('div', null, h('div', { class: 'row between small' }, h('span', null, lb), h('b', { class: 'mono' }, a + ' / ' + b)), U.bar(b ? a / b * 100 : 0)); };
+    var p2 = 0, p2t = 0, p1 = 0, p1t = 0;
+    V.p2.forEach(function (s) { secItems(s).forEach(function (it) { p2t++; if (stOf(it.id)) p2++; }); });
+    V.p1.forEach(function (s) { secItems(s).forEach(function (it) { p1t++; if (stOf(it.id)) p1++; }); });
+    return h('section', { class: 'card', 'aria-labelledby': 'vp-h' }, h('h2', { id: 'vp-h' }, 'Progress'),
+      bar('History (Paper 2) lectures with known length', p2, p2t), bar('Paper 1 lectures', p1, p1t), bar('Revised', C.revised, Math.max(C.watched, 1)),
+      h('p', { class: 'muted small' }, 'Sections finished: ' + C.secDone.length + ' · best streak: ' + C.best + ' day' + (C.best === 1 ? '' : 's')));
+  }
+
+  function srcBlock(src) {
+    var items = itemsOf(src), d = items.filter(function (x) { return stOf(x.id) > 0; }).length;
+    var head = h('div', { class: 'sh' },
+      h('div', null, h('b', null, src.t),
+        h('div', { class: 'meta' }, h('span', { class: 'vtag' }, src.kind), src.by + ' · ' + src.lang + (items.length ? ' · ' + d + ' of ' + items.length : ''))),
+      src.pl ? h('a', { class: 'btn small', href: PL(src.pl), target: '_blank', rel: 'noopener' }, U.icon('play', 16), 'Open playlist') : null);
+    var body;
+    if (src.vids) {
+      body = h('ul', { class: 'vrows' }, items.map(function (it) {
+        var s = stOf(it.id);
+        return h('li', null, h('button', { class: 'vtick s' + s, 'aria-label': it.title + (s === 2 ? ', revised' : s === 1 ? ', watched' : ', not watched'), onclick: function () { tick(it.id, src); } }, h('i')),
+          h('span', { class: 't' + (s ? ' dn' : '') }, it.title), h('a', { class: 'vlink', href: WV(it.vid), target: '_blank', rel: 'noopener' }, 'Watch'));
+      }));
+    } else if (items.length) {
+      body = h('div', { class: 'vtiles' }, items.map(function (it) {
+        var s = stOf(it.id);
+        return h('button', { class: 'vtile s' + s + (popId === it.id ? ' pop' : ''), 'aria-label': src.t + ', video ' + it.n + (s === 2 ? ', revised' : s === 1 ? ', watched' : ', not watched'), onclick: function () { tick(it.id, src); } }, String(it.n));
+      }));
+    }
+    var cnt = null;
+    if (!src.vids) {
+      var inp = h('input', { type: 'number', min: '1', max: '300', inputmode: 'numeric', value: items.length || '', 'aria-label': 'Number of videos in ' + src.t, placeholder: 'e.g. 24' });
+      cnt = h('form', { class: 'vcount', onsubmit: function (e) { e.preventDefault(); var n = Math.max(0, Math.min(300, parseInt(inp.value, 10) || 0)); st().cnt[src.id] = n; J.save(); U.toast(n ? n + ' tiles ready' : 'Count cleared'); draw(); } },
+        h('span', null, items.length ? 'Videos in this playlist:' : 'Open the playlist, then type how many videos it has to get one tile per lecture:'), inp, h('button', { class: 'btn small', type: 'submit' }, items.length ? 'Update' : 'Make tiles'));
+    }
+    return h('div', { class: 'vsrc' }, head, src.why ? h('p', { class: 'why' }, src.why) : null, body, cnt);
+  }
+
+  function secBlock(sec) {
+    var items = secItems(sec), d = items.filter(function (x) { return stOf(x.id) > 0; }).length, t = items.length, full = t && d === t;
+    var det = h('details', { class: 'vunit' + (full ? ' done' : ''), open: openSet[sec.id] ? true : null, ontoggle: function () { openSet[sec.id] = det.open; } },
+      h('summary', null, h('span', { class: 'vun' }, sec.n.length > 3 ? sec.n.slice(0, 3) : sec.n),
+        h('span', { class: 'vut' }, h('b', null, sec.t), h('small', null, sec.units + ' · ' + sec.src.length + ' source' + (sec.src.length > 1 ? 's' : '')), h('span', { class: 'trk' }, h('i', { style: { width: (t ? d / t * 100 : 0) + '%' } }))),
+        h('span', { class: 'vup' }, t ? d + ' / ' + t : '—')),
+      h('div', { class: 'vbody' }, sec.why ? h('p', { class: 'muted small' }, sec.why) : null,
+        sec.src.map(srcBlock),
+        V.search[sec.id] ? h('div', null, h('p', { class: 'eyebrow' }, 'Quick YouTube searches'), h('div', { class: 'vsearch' }, V.search[sec.id].map(function (q) { return h('a', { href: YS(q), target: '_blank', rel: 'noopener' }, q); }))) : null,
+        h('div', { class: 'vlegend' }, h('span', null, h('i', { style: { border: '2px dashed #e8c9ae', background: 'var(--surface-2)' } }), 'Not yet'), h('span', null, h('i', { style: { background: 'var(--or)' } }), 'Watched, 10 XP'), h('span', null, h('i', { style: { background: 'var(--ink)' } }), 'Revised, 5 XP more'), h('span', null, 'A third tap clears it'))));
+    return det;
+  }
+
+  function badgesCard(C) {
+    var B = [['1', 'First lecture', C.watched >= 1], ['3', '3-day streak', C.best >= 3], ['7', '7-day streak', C.best >= 7], ['14', '14-day streak', C.best >= 14], ['G', 'A goal day', C.goalDays >= 1], ['25', '25 lectures', C.watched >= 25], ['50', '50 lectures', C.watched >= 50], ['100', '100 lectures', C.watched >= 100], ['★', '25 revised', C.revised >= 25]]
+      .concat(allSecs().map(function (s) { return [s.n.length > 3 ? s.n.slice(0, 3) : s.n, s.t, C.secDone.indexOf(s) >= 0]; }));
+    var got = B.filter(function (b) { return b[2]; }).length;
+    return h('section', { class: 'card', 'aria-labelledby': 'vb-h' }, h('div', { class: 'row between' }, h('h2', { id: 'vb-h' }, 'Badges'), h('span', { class: 'muted small' }, got + ' of ' + B.length)),
+      h('div', { class: 'vbadges' }, B.map(function (b) { return h('div', { class: 'vbd' + (b[2] ? ' on' : '') }, h('div', { class: 'seal' }, b[0]), b[1]); })));
+  }
+
+  function histCard(C) {
+    var days = []; for (var i = 13; i >= 0; i--) days.push(J.date.add(C.td, -i));
+    var mx = Math.max(st().goal || 3, Math.max.apply(null, days.map(function (d) { return C.per[d] || 0; })));
+    return h('section', { class: 'card', 'aria-labelledby': 'vh-h' }, h('h2', { id: 'vh-h' }, 'Last 14 days'), h('p', { class: 'muted small' }, 'Lectures watched or revised each day.'),
+      h('div', { class: 'vhist' }, days.map(function (d) {
+        var n = C.per[d] || 0, dt = J.date.parse(d);
+        return h('div', { class: 'vhb' + (d === C.td ? ' td' : '') }, h('b', null, n ? String(n) : ''), h('i', { class: n ? '' : 'z', style: { height: (n ? Math.max(8, n / mx * 90) : 3) + 'px' } }), h('small', null, d === C.td ? 'Today' : DOW[dt.getDay()] + ' ' + dt.getDate()));
+      })));
+  }
+
+  function methodCard() {
+    return h('section', { class: 'card', 'aria-labelledby': 'vm-h' }, h('h2', { id: 'vm-h' }, 'How to study from a lecture'),
+      h('ol', { class: 'small', style: { margin: 0, paddingLeft: '20px', display: 'grid', gap: '6px' } },
+        h('li', null, h('b', null, 'Before: '), 'open the matching topic in Learn and read the pointers for 5 minutes, so the lecture lands on something.'),
+        h('li', null, h('b', null, 'During: '), 'watch at 1.25× to 1.5×. Pause at every list, year or name and write it in your own words.'),
+        h('li', null, h('b', null, 'After: '), 'do 15 practice questions of that unit the same day. Mistakes come back in Revise automatically.'),
+        h('li', null, h('b', null, 'Revise: '), 'second tap on the tile when you rewatch or read your notes after a week. Stars mean you revised.'),
+        h('li', null, h('b', null, 'One course per unit: '), 'finish one playlist; use the others only for topics your first teacher explained badly.')),
+      h('p', { class: 'muted small' }, 'Playlists were checked on YouTube in ' + V.checked + '. Creators add or remove videos: if a count looks wrong, change it under the playlist. Lectures belong to their creators.'));
+  }
+
+  J.V.videos = function (wrap) {
+    root = wrap; wrap.classList.add('wide');
+    U.cleanup = function () { root = null; };
+    render(wrap);
+  };
+  function render(wrap) {
+    var C = calc();
+    if (!Object.keys(openSet).length) { var first = (tab === 'p2' ? V.p2 : V.p1)[tab === 'p2' ? 1 : 0]; if (first) openSet[first.id] = true; }
+    wrap.appendChild(band(C));
+    wrap.appendChild(h('div', { class: 'vtabs', role: 'group', 'aria-label': 'Paper' },
+      h('button', { 'aria-pressed': String(tab === 'p2'), onclick: function () { tab = 'p2'; draw(); } }, 'History · Paper 2'),
+      h('button', { 'aria-pressed': String(tab === 'p1'), onclick: function () { tab = 'p1'; draw(); } }, 'Paper 1 (Kumar Bharat)')));
+    var secs = tab === 'p2' ? V.p2 : V.p1;
+    wrap.appendChild(h('div', { class: 'vgrid' },
+      h('div', { class: 'vside' }, todayCard(C), nextCard(), progCard(C), methodCard()),
+      h('div', { class: 'vmain' },
+        h('div', { class: 'row between' }, h('h2', null, tab === 'p2' ? 'History units and courses' : 'Paper 1 units'), h('span', { class: 'muted small' }, 'Tap a tile once when watched, again when revised')),
+        secs.map(secBlock), badgesCard(C), histCard(C))));
+    popId = null;
+  }
+})(window.JRF);
+
 /* src/js/99-boot.js */
 /* Boot */
 (function (J) {
   'use strict';
   var U = J.UI;
   var extraFonts = {
+    lexend: 'https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap',
     atkinson: 'https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap',
     serif: 'https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap'
   };

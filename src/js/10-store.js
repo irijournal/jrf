@@ -30,14 +30,14 @@
       created: t,
       profile: { name: '', start: t, days: 120, goalQ: 40, goalMin: 150 },
       prefs: {
-        skin: 'auto', font: 'lexend', size: 18, lh: 1.65, ls: 0, motion: 'auto',
+        skin: 'auto', font: 'inter', size: 18, lh: 1.65, ls: 0, motion: 'auto',
         focus: false, sound: false, voice: 'hinglish', cardMode: true,
         tFocus: 25, tBreak: 5, keys: true, newCards: 25, calTime: '07:00', calMins: 120, calRemind: 15
       },
       topics: {}, q: {}, cards: {}, log: {}, xp: 0,
       streak: { cur: 0, best: 0, last: '' }, freeze: 2,
       badges: {}, pyq: [], dump: [], mocks: [], quests: { day: '', list: [] },
-      notes: {}, plan: null, seen: { dyn: {} }, combo: 0, bestCombo: 0, chrono: 0, mapHits: 0
+      notes: {}, plan: null, seen: { dyn: {} }, vid: { it: {}, goal: 3, cnt: {} }, combo: 0, bestCombo: 0, chrono: 0, mapHits: 0
     };
   }
 
@@ -48,6 +48,8 @@
     for (var p in f.prefs) if (!(p in o.prefs)) o.prefs[p] = f.prefs[p];
     for (var q in f.profile) if (!(q in o.profile)) o.profile[q] = f.profile[q];
     if (!o.seen || !o.seen.dyn) o.seen = { dyn: {} };
+    if (!o.prefs.brand2) { if (o.prefs.font === 'lexend') o.prefs.font = 'inter'; o.prefs.brand2 = 1; } // new house font; Lexend stays selectable
+    if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} };
     return o;
   }
   function load() {
@@ -71,7 +73,7 @@
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
   function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
-  var COLORS = ['#2f43a8', '#a85a26', '#1f7656', '#8a3ea8', '#b0382d', '#0f6f8a', '#6b5b00'];
+  var COLORS = ['#c2410c', '#1e1612', '#15803d', '#8a3ea8', '#be123c', '#0f6f8a', '#8a5a00'];
   J.accounts = {
     ok: storageOK,
     list: function () { return reg ? reg.list.slice() : []; },
