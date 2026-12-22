@@ -1,0 +1,111 @@
+// Runs the platform in Chromium and checks the things a reader would lose sleep over: earlier progress is carried over,
+// a paper can be started, left and resumed, imports and backups work, every screen opens, and the site works offline.
+//   node tests/browser.mjs            all checks
+//   node tests/browser.mjs mock|pyq…  only the checks whose name matches
+import { createRequire } from 'node:module';
+import http from 'node:http';
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { dirname, extname, join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || '/opt/node22/lib/node_modules/x.js')('playwright');
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), only = process.argv[2] ? new RegExp(process.argv[2]) : null;
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json' };
+const server = http.createServer((q, r) => { let p = join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (existsSync(p) && statSync(p).isDirectory()) p = join(p, 'index.html'); if (!existsSync(p)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': MIME[extname(p)] || 'application/octet-stream', 'cache-control': 'no-store' }); r.end(readFileSync(p)); });
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const url = `http://127.0.0.1:${server.address().port}/`, browser = await chromium.launch();
+const earlier = JSON.parse(readFileSync(join(root, 'tests/fixtures/earlier-record.json'), 'utf8'));
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }, desk = { viewport: { width: 1280, height: 860 } };
+const eq = (a, b, what) => { if (JSON.stringify(a) !== JSON.stringify(b)) throw new Error(`${what}: expected ${JSON.stringify(b)}, found ${JSON.stringify(a)}`); };
+const ok = (v, what) => { if (!v) throw new Error(what); };
+
+/* opens a page; `store` fills the browser storage once, before the first script runs */
+async function open(o) {
+  o = Object.assign({ view: desk, path: '', hash: 'today', store: null, sw: 'block' }, o);
+  const ctx = await browser.newContext({ ...o.view, serviceWorkers: o.sw, acceptDownloads: true });
+  if (o.store) await ctx.addInitScript((s) => { if (!localStorage.getItem('test-filled')) { for (const k in s) localStorage.setItem(k, s[k]); localStorage.setItem('test-filled', '1'); } }, o.store);
+  const page = await ctx.newPage(); page.faults = [];
+  page.on('pageerror', (e) => page.faults.push(e.message)); await page.route((u) => /^http/.test(u.protocol) && !['127.0.0.1', 'localhost'].includes(u.hostname), (r) => r.abort());
+  await page.goto((o.file ? pathToFileURL(join(root, o.file)).href : url + o.path) + '#' + o.hash); await page.waitForSelector(o.wait || 'main h1, .login-card', { state: 'attached' }); return page;
+}
+const go = async (p, h) => { await p.evaluate(async (h) => { window.JRF.UI.go(h); await new Promise((r) => setTimeout(r, 30)); const n = h.split('-')[0], r = JRF.ROUTES[JRF.ALIAS[n] || n]; await JRF.need(r ? r.need : []); }, h); await p.waitForFunction(() => { const m = document.querySelector('main'); return m && !m.querySelector('.loading') && m.innerText.trim().length > 20; }); await p.waitForTimeout(80); };
+const clean = (p) => eq(p.faults, [], 'errors in the page');
+const signed = { 'jrf-accounts-v1': JSON.stringify({ active: 'main', remember: true, list: [{ id: 'main', name: 'Reader One', pin: '', created: '2026-12-01', color: '#2F62A8' }] }) };
+
+const checks = {
+  async 'earlier progress is carried over to the new name'() {
+    const p = await open({ store: earlier }), old = JSON.parse(earlier['jrf-sadhana-v1']);
+    const now = await p.evaluate(() => { const S = JRF.S(); return { q: S.q, topics: Object.keys(S.topics), cards: Object.keys(S.cards).length, notes: S.notes, mocks: S.mocks.length, skin: S.prefs.skin, name: S.profile.name, xp: S.xp, badges: Object.keys(S.badges), left: localStorage.getItem('jrf-sadhana-v1'), here: !!localStorage.getItem('ctrl-jrf-v1') }; });
+    eq(Object.keys(now.q).sort(), Object.keys(old.q).sort(), 'answered questions'); for (const id in old.q) eq(now.q[id].slice(0, 5), old.q[id].slice(0, 5), 'record of ' + id);
+    eq(now.topics.sort(), Object.keys(old.topics).sort(), 'studied topics'); eq(now.cards, Object.keys(old.cards).length, 'flashcards'); eq(now.notes, old.notes, 'notes'); eq(now.mocks, 1, 'mock papers'); eq(now.skin, 'sepia', 'theme'); eq(now.name, 'Reader One', 'name'); eq(now.xp, old.xp, 'points'); ok(Object.keys(old.badges).every((b) => now.badges.includes(b)), 'milestones'); eq(now.left, null, 'earlier key'); ok(now.here, 'new key is missing');
+    for (const h of ['today', 'analytics', 'mock', 'revise', 'badges', 'errors', 'learn-h1-src', 'account']) await go(p, h); clean(p);
+  },
+  async 'a backup made by the earlier version can be restored'() {
+    const p = await open({ store: signed }); const r = await p.evaluate((t) => { JRF.importData(t); return { n: Object.keys(JRF.S().q).length, m: JRF.S().mocks.length }; }, earlier['jrf-sadhana-v1']);
+    eq(r, { n: Object.keys(JSON.parse(earlier['jrf-sadhana-v1']).q).length, m: 1 }, 'restored record'); clean(p);
+  },
+  async 'a new backup restores the same record'() {
+    const p = await open({ store: earlier, hash: 'account' }), d = p.waitForEvent('download'); await p.click('text=Download a backup'); const file = await (await d).path(), text = readFileSync(file, 'utf8');
+    const q = await open({ store: signed }); const same = await q.evaluate((t) => { JRF.importData(t); const a = JSON.parse(t), b = JRF.S(); return ['q', 'topics', 'cards', 'notes', 'mocks', 'log'].filter((k) => JSON.stringify(a[k]) !== JSON.stringify(b[k])); }, text); eq(same, [], 'fields that differ after restoring'); clean(p); clean(q);
+  },
+  async 'a new reader can begin'() {
+    const p = await open({ wait: '.login-card' }); await p.fill('#begin input', 'Reader Two'); await p.click('#begin button[type=submit]'); await p.waitForSelector('main h1', { state: 'attached' }); eq(await p.evaluate(() => JRF.accounts.active().name), 'Reader Two', 'account'); clean(p);
+  },
+  async 'a mock paper can be started, left, resumed and submitted'() {
+    const p = await open({ store: earlier, hash: 'mock' }); await p.click('text=Paper 1 mock, General >> xpath=ancestor::section >> button'); await p.waitForSelector('.exam-grid');
+    for (let i = 0; i < 12; i++) { await p.keyboard.press(String(1 + (i % 4))); await p.keyboard.press('ArrowRight'); } await p.waitForTimeout(400);
+    await p.reload(); await p.waitForSelector('main h1', { state: 'attached' }); await go(p, 'mock'); await p.click('text=Continue the paper'); await p.waitForSelector('.exam-grid');
+    eq(await p.evaluate(() => Object.keys(JRF.session.ans).filter((k) => JRF.session.ans[k] != null).length), 12, 'answers kept'); await p.click('.exam-side >> text=Submit the paper'); await p.click('.modal >> text=Submit the paper >> nth=1'); await p.waitForTimeout(400);
+    const m = await p.evaluate(() => JRF.S().mocks.slice(-1)[0]); eq([m.total, m.tried], [50, 12], 'marks'); eq(m.score, await p.evaluate(() => { const S = JRF.S(); return S.att.slice(-12).filter((a) => a[2]).length; }), 'score'); clean(p);
+  },
+  async 'previous papers can be imported and practised'() {
+    const p = await open({ store: earlier, hash: 'pyq' });
+    await p.fill('#pyq-input', '# Sample Paper A\n1. The capital of the Rashtrakutas was:\n(1) Badami\n(2) Manyakheta\n(3) Kalyani\n(4) Vengi\nAnswer: 2\n2. Who wrote Rajatarangini?\n(1) Bana\n(2) Kalhana\n(3) Bilhana\n(4) Harisena\nAnswer: 2\n# Sample Paper B\n1. Rajatarangini was written by whom?\n(1) Kalhana\n(2) Bana\n(3) Jonaraja\n(4) Srivara\nAnswer: 1\n');
+    await p.click('button:has-text("Import the questions")'); await p.waitForSelector('h2:has-text("What recurs")'); eq(await p.evaluate(() => JRF.S().pyq.map((x) => [x.y, x.a])), [['Sample Paper A', 1], ['Sample Paper A', 1], ['Sample Paper B', 0]], 'imported questions'); await p.click('text=Practise 3 questions'); await p.waitForSelector('.opt'); await p.keyboard.press('1'); await p.keyboard.press('c'); await p.waitForSelector('.explain'); clean(p);
+  },
+  async 'studying a topic schedules its revision'() {
+    const p = await open({ store: earlier }); const r = await p.evaluate(async () => { await JRF.markLearned('h2-mau'); const S = JRF.S(), t = S.topics['h2-mau']; const first = t.next, D = JRF.date; const gaps = []; for (let i = 0; i < 5; i++) { const a = D.num(t.next); JRF.reviseTopic('h2-mau', 2); gaps.push(S.topics['h2-mau'].next); } return { gap: D.diff(D.today(), first), cards: Object.keys(S.cards).filter((c) => c.indexOf('c|h2-mau|') === 0).length, last: D.diff(D.today(), gaps[4]) }; });
+    eq(r.gap, 1, 'first review'); ok(r.cards > 5, 'cards were not added'); ok(r.last >= 30, 'later reviews are not further apart: ' + r.last); clean(p);
+  },
+  async 'a wrong answer enters the error notebook and an exact answer explains itself'() {
+    const p = await open({ store: earlier, hash: 'practice' }); const n = await p.evaluate(() => Object.keys(JRF.S().err).length);
+    await p.evaluate(() => { const id = JRF.G.bank().map((x) => x[0]).find((id) => { const q = JRF.G.get(id); return q && q.k === 'mcq' && id.indexOf('h|') === 0 && JRF.why(q).ex; }); JRF.startQuiz({ ids: [id], title: 'One question' }); }); await p.waitForSelector('.opt');
+    const right = await p.evaluate(() => JRF.G.get(JRF.session.ids[0]).a); await p.keyboard.press(String(((right + 1) % 4) + 1)); await p.keyboard.press('c'); await p.waitForSelector('.explain'); eq(await p.evaluate(() => Object.keys(JRF.S().err).length), n + 1, 'entries'); clean(p);
+  },
+  async 'booklets carry the name, the edition and page numbers when printed'() {
+    const p = await open({ store: earlier, hash: 'exports-topic-h4-ds1' }); await p.emulateMedia({ media: 'print' }); const t = await p.evaluate(() => document.body.innerText), pdf = await p.pdf({ format: 'A4' }); ok(/ctrl \+ JRF/.test(t) && /2027\.1/.test(t), 'the heading of the booklet is missing'); ok(pdf.length > 20000, 'the PDF is empty'); eq(await p.evaluate(() => getComputedStyle(document.querySelector('.rail')).display), 'none', 'navigation in print'); clean(p);
+  },
+  async 'where printing is not allowed, the booklet is saved as a page that prints itself'() {
+    const p = await open({ file: 'dist/index.html', store: earlier, hash: 'today' }); await p.evaluate(() => { window.saved = []; window.claude = { use: (n) => Promise.resolve(n === 'downloads' ? { save: (f) => { window.saved.push(f); return Promise.resolve(); } } : null) }; }); await go(p, 'exports-topic-h4-ds1'); await p.click('text=Print or save as PDF'); await p.waitForFunction(() => window.saved.length);
+    const f = await p.evaluate(() => window.saved[0]); ok(/\.html$/.test(f.filename) && /Tarain/.test(f.data) && /print\(\)/.test(f.data) && !/<button/.test(f.data), 'the saved page is incomplete'); clean(p);
+  },
+  async 'the phone layout has working navigation and no sideways scrolling'() {
+    const p = await open({ store: earlier, view: phone }); for (const l of ['Study', 'Practice', 'Library', 'Stats', 'Home']) { await p.tap(`.bottom-nav >> text=${l}`); await p.waitForTimeout(250); ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'sideways scrolling on ' + l); }
+    await p.tap('.menu-btn'); await p.waitForSelector('.rail-drawer'); await p.tap('.rail-drawer >> text=Settings'); await p.waitForSelector('text=Appearance'); clean(p);
+  },
+  async 'the single file works without a server'() {
+    const p = await open({ file: 'dist/index.html', store: signed }); for (const h of ['practice', 'lab', 'maps', 'library', 'mastery', 'exports', 'about']) await go(p, h); clean(p);
+  },
+  async 'the site works offline after sections have been saved'() {
+    const p = await open({ store: signed, sw: 'allow' }); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 8000 }); await p.evaluate(() => JRF.offline.save(JRF.offline.app())); await p.context().setOffline(true); await p.reload(); await p.waitForSelector('main h1', { state: 'attached' });
+    for (const h of ['practice', 'maps', 'library', 'learn-h1-src']) await go(p, h); ok(!/did not load/.test(await p.evaluate(() => document.querySelector('main').innerText)), 'a saved section did not open'); clean(p);
+  }
+};
+
+/* every screen, shared between a few pages */
+const routes = `today study syllabus unit-H4 unit-P2 learn-h4-ds1 learn-w1-fr learn-p1-res plan revise cards videos diagrams glossary diagnostic practice pyq mock errors collections lab research library source-thapar-early studio studio-matrix studio-concepts studio-sources studio-source-edict13 debate-feudalism histo histo-ranke maps timeline dynasties dyn-gupta graph books analytics mastery insights reports exports exports-notes-H1 exports-errors exports-bibliography badges tweaks account calendar help exam search about methodology editorial privacy terms corrections changelog contact resources digest desk welcome lab-chronology lab-elimination lab-evidence lab-comparison lab-teach lab-conceptmap lab-board lab-classroom lab-design lab-variables lab-passage lab-steps lab-venn lab-argument lab-data lab-process lab-binary more paper1 mistakes home nosuchroute`.split(' ');
+for (const [name, view] of [['desktop', desk], ['phone', phone]]) checks[`every screen opens on a ${name}`] = async () => {
+  const todo = routes.slice(), bad = [];
+  await Promise.all([0, 1, 2].map(async () => { const p = await open({ store: earlier, view }); for (let r; (r = todo.shift());) { p.faults = []; await go(p, r); const f = await p.evaluate(() => { const t = document.body.innerText, o = []; if (/could not be displayed|did not load/.test(t)) o.push('fault'); if (/[\u2013\u2014\u2192]/.test(t)) o.push('prohibited punctuation'); if (/undefined|NaN|\[object /.test(t)) o.push('raw value'); if (/sadhana/i.test(t)) o.push('earlier name'); if (document.documentElement.scrollWidth > innerWidth + 1) o.push('sideways scrolling'); if (document.querySelectorAll('main h1').length !== 1) o.push('heading'); [...document.querySelectorAll('main button, main a[href], main input, main select, main textarea')].forEach((e) => { const n = (e.getAttribute('aria-label') || e.textContent || e.title || e.placeholder || (e.labels && e.labels[0] && e.labels[0].textContent) || (e.closest('label') || {}).textContent || (e.querySelector && e.querySelector('title') || {}).textContent || '').trim(); if (!n && e.type !== 'hidden' && e.getClientRects().length) o.push('control without a name: ' + e.outerHTML.slice(0, 80)); }); return [...new Set(o)]; }); [...new Set(p.faults.concat(f))].forEach((x) => bad.push(r + ': ' + x)); } }));
+  eq(bad, [], 'screens with findings');
+};
+
+/* each screen as the first one opened, which shows whether its list of bundles is complete */
+checks['every screen opens on its own'] = async () => {
+  const todo = routes.slice(), bad = [], ctx = await browser.newContext({ ...desk, serviceWorkers: 'block' }); await ctx.addInitScript((s) => { if (!localStorage.getItem('test-filled')) { for (const k in s) localStorage.setItem(k, s[k]); localStorage.setItem('test-filled', '1'); } }, earlier); await ctx.route((u) => /^http/.test(u.protocol) && u.hostname !== '127.0.0.1', (r) => r.abort());
+  await Promise.all([0, 1, 2, 3].map(async () => { for (let r; (r = todo.shift());) { const p = await ctx.newPage(), f = []; p.on('pageerror', (e) => f.push(e.message)); await p.goto(url + '#' + r); await p.waitForSelector('main h1', { state: 'attached', timeout: 8000 }).catch(() => f.push('nothing was shown')); await p.waitForTimeout(150); const t = await p.evaluate(() => document.body.innerText); if (/could not be displayed|did not load/.test(t)) f.push((t.match(/technical message was: (.*)/) || ['', 'did not load'])[1]); f.forEach((x) => bad.push(r + ': ' + x)); await p.close(); } })); await ctx.close();
+  eq(bad, [], 'screens with findings');
+};
+
+const names = Object.keys(checks).filter((n) => !only || only.test(n)), t0 = Date.now(); let failed = 0, next = 0;
+await Promise.all(Array.from({ length: 4 }, async () => { while (next < names.length) { const n = names[next++], t = Date.now(); try { await checks[n](); console.log(`pass  ${n} (${((Date.now() - t) / 1000).toFixed(1)} s)`); } catch (e) { failed++; console.log(`FAIL  ${n}\n      ${String(e.message).split('\n').slice(0, 6).join('\n      ').slice(0, 1500)}`); } } }));
+console.log(`${names.length - failed} of ${names.length} checks passed in ${((Date.now() - t0) / 1000).toFixed(0)} s`); await browser.close(); server.close(); process.exit(failed ? 1 : 0);

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{name}} | {{descriptor}}, UGC NET History (06)</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="{{name}}">
+<meta name="application-name" content="{{name}}">
+<meta name="apple-mobile-web-app-title" content="{{name}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="{{light}}">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="{{dark}}">
+<link rel="canonical" href="{{site}}">
+{{icons}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{name}}">
+<meta property="og:title" content="{{name}}: {{invitation}}">
+<meta property="og:description" content="{{summary}}">
+<meta property="og:url" content="{{site}}">
+<meta property="og:image" content="{{site}}icons/card.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{name}}: {{invitation}}">
+<meta name="twitter:description" content="{{summary}}">
+<meta name="twitter:image" content="{{site}}icons/card.png">
+<script type="application/ld+json">{{jsonld}}</script>
+{{styles}}
+<style>
+#splash { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; background: var(--bg, {{light}}); color: var(--ink, #0B1E3A); z-index: 99; }
+#splash p { margin: 0; color: var(--muted, #455873); font: 500 15px/1.5 Inter, system-ui, sans-serif; }
+</style>
+</head>
+<body>
+<div id="splash" role="status" aria-label="Loading {{name}}"><span class="brand big" aria-hidden="true">{{wordmark}}</span><p>{{descriptor}}</p></div>
+<noscript><main style="max-width:46rem;margin:0 auto;padding:24px;font-family:Inter,system-ui,sans-serif;position:relative;z-index:100;background:#fff;color:#0B1E3A"><h1>{{name}}</h1><p>{{summary}}</p><p>{{affiliation}}</p><p>The platform runs in the browser and needs JavaScript. The <a href="{{videos}}">list of lecture playlists for every unit</a> can be read without it.</p></main></noscript>
+{{scripts}}
+</body>
+</html>

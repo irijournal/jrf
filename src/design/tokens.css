@@ -1,0 +1,98 @@
+/* Design tokens. Colours come from the four reference images: Moon Tint, Sunny Herb, Blue Harbor and Ice Blue;
+   Pistachio, Frost and Iced Denim; and the cream and leaf greens of the meadow photograph.
+   Ink colours are darkened relatives chosen so that every text pair passes tests/contrast.mjs. */
+:root {
+  /* theme: harbor */
+  --bg: #F3F6FF; --surface: #FFFFFF; --surface-2: #E6F1FA; --ink: #0B1E3A; --muted: #455873; --line: #CDDBEE; --edge: #6F8AAE;
+  --accent: #2A5CA6; --accent-ink: #FFFFFF; --accent-soft: #DCE9FB;
+  --brand: #3770BF; --brand-ink: #FFFFFF; --brand-deep: #24529A;
+  --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
+  --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
+  --good: #4B6210; --good-soft: #EDF6CF; --bad: #A4293E; --bad-soft: #FCE8EB; --warn: #735500; --warn-soft: #FFF2C9;
+  /* end */
+  --copper: var(--good); --copper-soft: var(--good-soft); --gold: var(--herb); --flame: var(--accent);
+  --f-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  --f-body: var(--f-ui);
+  --f-display: 'Inter Tight', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --f-swash: 'Sansita Swashed', 'Inter Tight', Georgia, serif;
+  --f-read: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --f-num: var(--f-ui);
+  --f-mono: var(--f-num);
+  --w-display: 900; --t-display: -.032em; --lh-display: .96;
+  --fs: 17px; --lh: 1.65; --ls: 0em; --measure: 68ch;
+  /* 4 px spacing scale */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px;
+  --r-ctl: 10px; --r-panel: 14px; --r-card: 28px; --r: var(--r-panel); --r-sm: 8px;
+  --rail: 15.5rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+  /* theme: night */
+  --bg: #081426; --surface: #0F1F3A; --surface-2: #162C4F; --ink: #E6F1FA; --muted: #AABED9; --line: #284366; --edge: #6C8BB6;
+  --accent: #8DC2FF; --accent-ink: #081426; --accent-soft: #17335C;
+  --brand: #3770BF; --brand-ink: #FFFFFF; --brand-deep: #24529A;
+  --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
+  --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
+  --good: #C9DC72; --good-soft: #202E12; --bad: #FFA3B0; --bad-soft: #3D1821; --warn: #F3D06B; --warn-soft: #37300F;
+  /* end */
+  color-scheme: dark;
+  }
+}
+:root[data-theme="dark"], :root[data-skin="dark"] {
+  /* night chosen by hand */
+  --bg: #081426; --surface: #0F1F3A; --surface-2: #162C4F; --ink: #E6F1FA; --muted: #AABED9; --line: #284366; --edge: #6C8BB6;
+  --accent: #8DC2FF; --accent-ink: #081426; --accent-soft: #17335C;
+  --brand: #3770BF; --brand-ink: #FFFFFF; --brand-deep: #24529A;
+  --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
+  --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
+  --good: #C9DC72; --good-soft: #202E12; --bad: #FFA3B0; --bad-soft: #3D1821; --warn: #F3D06B; --warn-soft: #37300F;
+  color-scheme: dark;
+}
+:root[data-skin="light"] {
+  /* light chosen by hand */
+  --bg: #F3F6FF; --surface: #FFFFFF; --surface-2: #E6F1FA; --ink: #0B1E3A; --muted: #455873; --line: #CDDBEE; --edge: #6F8AAE;
+  --accent: #2A5CA6; --accent-ink: #FFFFFF; --accent-soft: #DCE9FB;
+  --brand: #3770BF; --brand-ink: #FFFFFF; --brand-deep: #24529A;
+  --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
+  --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
+  --good: #4B6210; --good-soft: #EDF6CF; --bad: #A4293E; --bad-soft: #FCE8EB; --warn: #735500; --warn-soft: #FFF2C9;
+  color-scheme: light;
+}
+/* Meadow: cream lettering over leaf green */
+:root[data-skin="meadow"] {
+  /* theme: meadow */
+  --bg: #F5F6E6; --surface: #FFFFFB; --surface-2: #E8EDC8; --ink: #1B2910; --muted: #47552F; --line: #D2DAAE; --edge: #7B8A52;
+  --accent: #3C5B17; --accent-ink: #FFFFF4; --accent-soft: #DFE9BB;
+  --brand: #466A20; --brand-ink: #FBF8E4; --brand-deep: #2F4A12;
+  --sky: #B9C255; --sky-ink: #1B2910; --denim: #9DB06A; --denim-ink: #1B2910;
+  --herb: #CEF26D; --herb-ink: #1B2910; --pist: #B9C255; --pist-ink: #1B2910;
+  --good: #3C5B17; --good-soft: #E6F0C4; --bad: #9A2C36; --bad-soft: #FAE6E2; --warn: #6D5200; --warn-soft: #FCEFC2;
+  /* end */
+  color-scheme: light;
+}
+/* Archive: ox-blood, ink navy, antique ivory and muted gold, with a bookish serif for headings */
+:root[data-skin="sepia"] {
+  /* theme: archive */
+  --bg: #F5F0E6; --surface: #FFFDF9; --surface-2: #EDE4D3; --ink: #202E40; --muted: #4C5968; --line: #D9CDB7; --edge: #8C7B5E;
+  --accent: #742F35; --accent-ink: #FFFFFF; --accent-soft: #F0DFDA;
+  --brand: #742F35; --brand-ink: #FFF9EF; --brand-deep: #202E40;
+  --sky: #D8C39A; --sky-ink: #202E40; --denim: #B7A27C; --denim-ink: #202E40;
+  --herb: #E7D3A6; --herb-ink: #202E40; --pist: #C9B27F; --pist-ink: #202E40;
+  --good: #3E5A2C; --good-soft: #E6ECD8; --bad: #8C2A1E; --bad-soft: #F6E0DA; --warn: #6B4E0B; --warn-soft: #F5E7C4;
+  /* end */
+  --f-display: 'Libre Baskerville', 'Source Serif 4', Georgia, serif; --f-swash: 'Libre Baskerville', Georgia, serif; --f-num: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
+  --w-display: 700; --t-display: -.02em; --lh-display: 1.08;
+  color-scheme: light;
+}
+:root[data-skin="contrast"] {
+  /* theme: contrast */
+  --bg: #000000; --surface: #0B0B0B; --surface-2: #1A1A1A; --ink: #FFFFFF; --muted: #DADADA; --line: #8A8A8A; --edge: #BDBDBD;
+  --accent: #FFD83D; --accent-ink: #000000; --accent-soft: #332B00;
+  --brand: #FFD83D; --brand-ink: #000000; --brand-deep: #B89600;
+  --sky: #9CCBFF; --sky-ink: #000000; --denim: #7FB6F0; --denim-ink: #000000;
+  --herb: #D8FF6B; --herb-ink: #000000; --pist: #D5E06A; --pist-ink: #000000;
+  --good: #7DF5B4; --good-soft: #0D3322; --bad: #FF9A92; --bad-soft: #3A1210; --warn: #FFE066; --warn-soft: #332A00;
+  /* end */
+  color-scheme: dark;
+}

@@ -1,139 +1,102 @@
-// Builds, from index.html + src/:
-//   src/data/qmask.js  — which generated questions survive the no-repeats check (see G.dedupe in src/js/20-gen.js)
-//   dist/index.html    — one self-contained file (open offline, send on WhatsApp)
-//   dist/artifact.html — the same app without <html>/<head>/<body> wrappers, for claude.ai Artifacts
-//   videos/index.html  — a static, search-friendly page of the curated YouTube playlists
-import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import vm from 'node:vm';
+// Builds every published file from src/. Run `node tools/build.mjs` after any change.
+//   src/content/qmask.js   which generated questions survive the check for repeats
+//   index.html, build/     the published site: a small core, the stylesheet and bundles fetched on demand
+//   sw.js                  offline copy of the shell and of every section already opened
+//   dist/index.html        the whole platform in one file, for use without a connection
+//   dist/artifact.html     the same for claude.ai, without the document wrapper
+//   videos/index.html      the lecture list as a page that needs no JavaScript
+//   manifest.webmanifest, favicon.svg, robots.txt, sitemap.xml, README.md
+// The build stops if tools/lint.mjs finds prohibited punctuation, an earlier brand name or a broken question.
+import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { join } from 'node:path';
+import { root, bundles, css as cssFiles, INDEX, inOrder, missing, unused } from './manifest.mjs';
+import { brand, load } from './content.mjs';
 import { writeMask } from './qmask.mjs';
+import { lint, pending } from './lint.mjs';
+import { videosPage } from './videos.mjs';
+import { readme } from './readme.mjs';
 
-const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const html = readFileSync(join(root, 'index.html'), 'utf8');
-const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>/g)].map((m) => m[1]);
+const B = brand(), draft = process.argv.includes('--draft');
+const read = (p) => readFileSync(join(root, p), 'utf8'), write = (p, s) => writeFileSync(join(root, p), s);
+const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB', hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = new Date().toISOString().slice(0, 10);
 
-const m = writeMask(root, scripts);
-console.log(`questions: ${m.kept} kept of ${m.raw} generated (repeats removed: ${m.raw - m.kept})`);
+const m = writeMask();
+console.log(`questions: ${m.kept} kept of ${m.raw} generated, ${m.raw - m.kept} repeats removed`);
+if (missing().length) console.log('not written yet: ' + missing().join(', '));
+if (unused().length) console.log('not in any bundle: ' + unused().join(', '));
 
-const css = readFileSync(join(root, 'src/css/app.css'), 'utf8');
-const js = scripts.map((s) => `/* ${s} */\n` + readFileSync(join(root, s), 'utf8').replace(/<\/script/gi, '<\\/script')).join('\n');
-const fonts = html.match(/<link rel="preconnect"[^>]*>\s*<link rel="preconnect"[^>]*>\s*<link rel="stylesheet" href="https:\/\/fonts[^>]*>/)[0];
-const favicon = 'data:image/svg+xml,' + encodeURIComponent(readFileSync(join(root, 'favicon.svg'), 'utf8').trim());
-// SEO head of index.html, minus the dev-only stylesheet; icons inlined so the single file works anywhere
-const head = html.slice(html.indexOf('<head>') + 6, html.indexOf('</head>'))
-  .replace(/<link rel="stylesheet" href="src\/css\/app.css">\s*/, '')
-  .replace(/<link rel="(icon|apple-touch-icon)" href="favicon.svg"[^>]*>/g, (t, rel) => `<link rel="${rel}" href="${favicon}">`)
-  .replace(/<link rel="manifest"[^>]*>\s*/, '');
-const noscript = html.match(/<noscript>[\s\S]*?<\/noscript>/)[0].replace('href="videos/"', 'href="https://irijournal.github.io/jrf/videos/"');
+const J = load(), problems = lint(J), waiting = pending(J);
+if (waiting.length) console.log(`${waiting.length} question(s) still wait for a written explanation`);
+if (problems.length) {
+  console.log(`${problems.length} problem(s) found by the content check:`); problems.slice(0, draft ? 12 : 60).forEach((p) => console.log('  ' + p));
+  if (!draft) { console.error('Build stopped. Correct the content, or use --draft for a local preview.'); process.exit(1); }
+}
 
-const full = `<!doctype html>
-<html lang="en">
-<head>${head.trimEnd()}
-<style>
-${css}
-</style>
-</head>
-<body>
-${noscript}
-<script>
-${js}
-</script>
-</body>
-</html>
-`;
-const artifact = `<title>JRF Sadhana: UGC NET History JRF Preparation</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="theme-color" content="#F26A0E">
-${fonts}
-<style>
-${css}
-</style>
-<script>
-${js}
-</script>
-`;
-mkdirSync(join(root, 'dist'), { recursive: true });
-writeFileSync(join(root, 'dist/index.html'), full);
-writeFileSync(join(root, 'dist/artifact.html'), artifact);
+/* ---------- scripts ---------- */
+const index = 'window.JRF.TOPIC_INDEX = 1;\n' + J.topics.map((t) => 'JRF.T(' + JSON.stringify({ id: t.id, u: t.u, t: t.t, h: t.h, np: (t.p || []).length, nq: (t.q || []).length, sc: (J.NOTES[t.id] || {}).sc }) + ');').join('\n') + `\nJRF.HNAMES = ${JSON.stringify(Object.fromEntries(J.historians.filter((x) => J.LIB.some((r) => (r.relatedHistorians || []).includes(x.id))).map((x) => [x.id, x.n])))};\nJRF.COUNTS = ${JSON.stringify(counts())};\n`;
+function counts() {
+  const by = {}; J.G.keptBank().forEach((x) => { by[x.src] = (by[x.src] || 0) + 1; });
+  return { bank: m.kept, by, topics: J.coreTopics().length, historians: J.historians.length, dynasties: J.dyn.length, events: J.events.length, places: J.places.length, sources: (J.LIB || []).length, noted: Object.keys(J.X).length, essays: Object.keys(J.NOTES).length };
+}
+const src = (p) => p === INDEX ? index : read(p);
+/* Comments and indentation are dropped; nothing else is changed, so errors still point to readable code */
+const slim = (s) => s.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '').replace(/^[ \t]+/gm, '').replace(/^\/\/.*$/gm, '').replace(/[ \t]+\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
+const has = (p) => p === INDEX || existsSync(join(root, p));
+const bundleSrc = Object.fromEntries(Object.entries(bundles).map(([n, b]) => [n, b.files.filter(has).map((p) => slim(src(p))).join('\n')]));
+const cssAll = cssFiles.map(read).join('\n'), cssSlim = cssAll.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
+const build = hash(Object.values(bundleSrc).join('') + cssSlim);
+const needs = Object.fromEntries(Object.entries(bundles).filter(([n]) => n !== 'core').map(([n, b]) => [n, b.needs]));
+const boot = (base) => `window.JRF = window.JRF || {}; JRF.BUNDLE = ${JSON.stringify({ base, build, needs })}; JRF.loaded = {${base ? '' : Object.keys(needs).map((n) => `'${n}':1`).join(',')}};`;
 
-/* ---------- static Video Lectures page ---------- */
-const ctx = { JRF: {} }; ctx.window = ctx; vm.createContext(ctx);
-vm.runInContext(readFileSync(join(root, 'src/data/videos.js'), 'utf8'), ctx);
-const V = ctx.JRF.videos;
-const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const PL = (id) => 'https://www.youtube.com/playlist?list=' + id;
-const WV = (id) => 'https://www.youtube.com/watch?v=' + id;
-const YS = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
-const list = [];
-const srcHTML = (s) => {
-  const url = s.pl ? PL(s.pl) : WV(s.vids[0][0]);
-  list.push({ name: s.t, url });
-  const vids = s.vids ? `<ul class="vl">${s.vids.map((v) => `<li><a href="${WV(v[0])}" target="_blank" rel="noopener">${esc(v[1])}</a></li>`).join('')}</ul>` : '';
-  return `<article class="src"><div class="sh"><div><h3>${esc(s.t)}</h3><p class="meta"><span class="tag">${esc(s.kind)}</span>${esc(s.by)} · ${esc(s.lang)}${s.count ? ' · about ' + s.count + ' videos' : ''}</p></div>${s.pl ? `<a class="btn" href="${PL(s.pl)}" target="_blank" rel="noopener">Open playlist</a>` : ''}</div>${s.why ? `<p>${esc(s.why)}</p>` : ''}${vids}</article>`;
-};
-const secHTML = (sec) => `<section class="sec" id="${esc(sec.id)}"><div class="secH"><span class="un">${esc(sec.n.length > 3 ? sec.n.slice(0, 3) : sec.n)}</span><div><h2>${esc(sec.t)}</h2><p class="mut">${esc(sec.units)}</p></div></div>${sec.why ? `<p>${esc(sec.why)}</p>` : ''}${sec.src.map(srcHTML).join('')}${V.search[sec.id] ? `<p class="mut" style="margin-top:12px">Quick YouTube searches:</p><p class="chips">${V.search[sec.id].map((q) => `<a href="${YS(q)}" target="_blank" rel="noopener">${esc(q)}</a>`).join('')}</p>` : ''}</section>`;
-const p2 = V.p2.map(secHTML).join('');
-const p1 = V.p1.map(secHTML).join('');
-const ld = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Best YouTube playlists for UGC NET History (code 06) and Paper 1', itemListElement: list.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url })) };
-const vpage = `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Best YouTube Playlists for UGC NET History (Code 06) and Paper 1, Unit-wise | JRF Sadhana</title>
-<meta name="description" content="Unit-wise YouTube playlists for UGC NET JRF History: full Paper 2 courses, Upinder Singh, Satish Chandra and Sekhar Bandyopadhyay book series, historiography, PYQs, IGNOU MA History and Kumar Bharat's Paper 1 lectures, with a free tracker.">
-<meta name="robots" content="index, follow">
-<meta name="theme-color" content="#F26A0E">
-<link rel="canonical" href="https://irijournal.github.io/jrf/videos/">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Best YouTube playlists for UGC NET History, unit-wise">
-<meta property="og:description" content="Curated free lectures for every unit of UGC NET History Paper 2 and Paper 1, with a lecture tracker.">
-<meta property="og:url" content="https://irijournal.github.io/jrf/videos/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
-${fonts}
-<style>
-:root{--bg:#faf6f2;--card:#fff;--ink:#1e1612;--mut:#6b5c52;--line:#eedfd2;--soft:#fff4ea;--or:#f26a0e;--ord:#c2410c;--bink:#1b0d05}
-@media (prefers-color-scheme:dark){:root{--bg:#15110e;--card:#1d1713;--ink:#f6eee7;--mut:#bbaa9d;--line:#3b2d24;--soft:#2a1e16;--ord:#fb923c}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.15;margin:0}h1{font-size:clamp(30px,6vw,46px);font-weight:800}h2{font-size:22px}h3{font-size:17px}
-a{color:var(--ord)}.wrap{max-width:980px;margin:0 auto;padding:0 16px}
-.band{background:var(--or);color:var(--bink);padding:22px 0 26px}.band a{color:var(--bink)}.band p{margin:8px 0 0;max-width:62ch}
-.brand{display:inline-flex;align-items:center;gap:10px;font:800 18px Archivo,Inter,sans-serif;text-decoration:none;margin-bottom:14px}.brand i{width:32px;height:32px;border-radius:9px;background:var(--bink);color:var(--or);display:grid;place-items:center;font-style:normal;font-size:14px}
-.cta{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;background:var(--bink);color:#fff!important;font:700 15px Archivo,Inter,sans-serif;text-decoration:none;margin-top:14px}
-nav.toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}nav.toc a{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;text-decoration:none;color:var(--ink);font:600 14px Inter}
-.sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 6px 20px rgba(120,60,20,.06)}
-.secH{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;margin-bottom:6px}.un{width:46px;height:46px;border-radius:12px;background:var(--or);color:#fff;display:grid;place-items:center;font:800 16px Archivo,sans-serif}
-.mut{color:var(--mut);font-size:14px;margin:2px 0}.src{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.src p{margin:6px 0}
-.sh{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.meta{color:var(--mut);font-size:13.5px;margin:3px 0}
-.tag{display:inline-block;font:700 11.5px Inter;background:var(--soft);color:var(--ord);border-radius:6px;padding:1px 7px;margin-right:6px}
-.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:11px;background:var(--or);color:var(--bink);font:700 14px Archivo,Inter,sans-serif;text-decoration:none;white-space:nowrap}
-.vl{margin:6px 0;padding-left:20px}.vl li{margin:4px 0}.chips{display:flex;flex-wrap:wrap;gap:6px}.chips a{border:1px solid var(--line);border-radius:999px;padding:5px 11px;text-decoration:none;color:var(--ink);font-size:13.5px}
-h2.part{margin:30px 0 4px}footer{color:var(--mut);font-size:13.5px;padding:24px 0 40px;border-top:1px solid var(--line);margin-top:24px}
-a:focus-visible{outline:3px solid var(--ord);outline-offset:2px}
-</style>
-</head>
-<body>
-<header class="band"><div class="wrap">
-<a class="brand" href="../"><i>JS</i>JRF Sadhana</a>
-<h1>Best YouTube playlists for UGC NET History (code 06), unit-wise</h1>
-<p>Free lectures for every unit of Paper 2 History and Paper 1, chosen for the NET syllabus: one full course to follow, book-wise series for depth, historiography, PYQs and IGNOU MA History. Checked on YouTube in ${esc(V.checked)}.</p>
-<a class="cta" href="../#videos">Track every lecture in the app →</a>
-</div></header>
-<main class="wrap">
-<nav class="toc" aria-label="Sections">${V.p2.map((s) => `<a href="#${esc(s.id)}">${esc(s.t)}</a>`).join('')}<a href="#p1">Paper 1</a></nav>
-<h2 class="part">History · Paper 2</h2>
-${p2}
-<h2 class="part" id="p1">Paper 1 · Kumar Bharat (UGC-NET)</h2>
-${p1}
-<section class="sec"><h2>How to study from a lecture</h2><ol><li><b>Before:</b> read the topic’s pointers in the app for five minutes.</li><li><b>During:</b> watch at 1.25×–1.5× and pause at every list, year and name.</li><li><b>After:</b> do 15 practice questions of that unit the same day.</li><li><b>One course per unit:</b> finish one playlist; use the others only for weak topics.</li></ol></section>
-</main>
-<footer><div class="wrap">JRF Sadhana is an independent study tool, not affiliated with NTA, UGC or the channels listed. Lectures belong to their creators and open on YouTube. <a href="../">Open the app</a> · <a href="https://ugcnet.nta.nic.in/" rel="noopener">Official NTA UGC NET site</a></div></footer>
-</body>
-</html>
-`;
-mkdirSync(join(root, 'videos'), { recursive: true });
-writeFileSync(join(root, 'videos/index.html'), vpage);
-console.log(`dist/index.html ${(full.length / 1024).toFixed(0)} KB · dist/artifact.html ${(artifact.length / 1024).toFixed(0)} KB · videos/index.html ${(vpage.length / 1024).toFixed(0)} KB · ${scripts.length} scripts`);
+rmSync(join(root, 'build'), { recursive: true, force: true }); mkdirSync(join(root, 'build')); mkdirSync(join(root, 'dist'), { recursive: true }); mkdirSync(join(root, 'videos'), { recursive: true });
+for (const [n, s] of Object.entries(bundleSrc)) write(`build/${n}.js`, (n === 'core' ? boot('build/') + '\n' : '') + s);
+write('build/app.css', cssSlim.replace(/url\(fonts\//g, 'url(../src/fonts/'));
+
+/* ---------- pages ---------- */
+const topicsList = J.units.filter((u) => u.paper === 2 && /^H/.test(u.id));
+const description = `Preparation for UGC NET History (subject code 06) and Paper 1: notes on every unit, ${m.kept.toLocaleString('en-IN')} practice questions, historiographical debates, a source library, mock examinations and adaptive revision.`;
+const jsonld = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'WebApplication', name: B.name, alternateName: B.descriptor, url: B.links.site, applicationCategory: 'EducationalApplication', operatingSystem: 'Any (web browser)', inLanguage: 'en', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' }, description: B.summary, educationalUse: 'Examination preparation', audience: { '@type': 'EducationalAudience', educationalRole: 'student' } },
+  { '@type': 'Course', name: 'UGC NET History (06) and Paper 1', description: 'The ten units of Paper 2 History: ' + topicsList.map((u) => u.name).join('; ') + '. Paper 1 is covered in ten further units.', provider: { '@type': 'Organization', name: B.name, url: B.links.site }, isAccessibleForFree: true, hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online', courseWorkload: 'P120D' } },
+  { '@type': 'FAQPage', mainEntity: [
+    ['What is the pattern of the UGC NET History examination?', 'There are two papers in one computer-based sitting of three hours. Paper 1 has 50 questions for 100 marks and Paper 2, History, has 100 questions for 200 marks. Each question carries two marks and there is no negative marking.'],
+    ['How many units are there in UGC NET History Paper 2?', 'There are ten units: ' + topicsList.map((u) => u.name).join('; ') + '.'],
+    ['Are the practice questions actual previous-year questions?', 'No. The questions supplied with the platform are editorial or generated practice questions and are labelled as such. Previous-year questions appear only when a reader imports an official paper.'],
+    [`Is ${B.name} connected with the National Testing Agency?`, B.affiliation]
+  ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
+] };
+const favicon = B.emblem({ attrs: `role="img" aria-label="${esc(B.name)}"` });
+const favURI = 'data:image/svg+xml,' + encodeURIComponent(favicon);
+const wordmark = `<span class="w-lead">${esc(B.words[0])}</span><span class="w-mark">${B.emblem()}</span><span class="w-tail">${esc(B.words[2])}</span>`;
+const page = (o) => { const v = { name: esc(B.name), descriptor: esc(B.descriptor), invitation: esc(B.invitation), summary: esc(B.summary), affiliation: esc(B.affiliation), site: B.links.site, light: B.theme.light, dark: B.theme.dark, description: esc(description), jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'), wordmark, ...o }; return read('src/templates/index.html').replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in v)) throw new Error('Unknown template field ' + k); return v[k]; }); };
+write('index.html', page({
+  icons: '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">',
+  styles: `<link rel="preload" href="src/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="preload" href="src/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>\n<link rel="stylesheet" href="build/app.css?v=${build}">`,
+  videos: 'videos/', scripts: `<script src="build/core.js?v=${build}"></script>`
+}));
+
+/* single-file copies: fonts embedded, every bundle included */
+const font = (n) => 'url(data:font/woff2;base64,' + readFileSync(join(root, 'src/fonts', n)).toString('base64') + ')';
+const cssEmbedded = cssSlim.replace(/url\(fonts\/([\w-]+\.woff2)\)/g, (t, n) => font(n));
+const all = boot('') + '\n' + inOrder().map((p) => slim(src(p))).join('\n').replace(/<\/script/gi, '<\\/script');
+const single = page({ icons: `<link rel="icon" href="${favURI}">`, styles: `<style>${cssEmbedded}</style>`, videos: B.links.site + 'videos/', scripts: `<script>${all}</script>` });
+write('dist/index.html', single);
+const artifact = `<title>${esc(B.name)} | UGC NET History</title>\n<meta name="claude:search" content="${esc(`${B.name} is a study platform for UGC NET History (code 06) and Paper 1. The reader follows a dated study plan, reads topic notes, answers practice questions and mock papers, reviews flashcards, and explores historians, debates, sources, maps, timelines and dynasties. Blue, white and lime poster look with large lettering. Also known as an exam preparation app, question bank, revision planner or JRF study tracker.`)}">\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="theme-color" content="${B.theme.light}">\n<style>${cssEmbedded}</style>\n<script>${all}</script>\n`;
+write('dist/artifact.html', artifact);
+
+write('favicon.svg', favicon + '\n');
+write('manifest.webmanifest', JSON.stringify({ id: './', name: `${B.name}: ${B.descriptor}`, short_name: B.name, description: B.summary, start_url: './#today', scope: './', display: 'standalone', background_color: B.theme.light, theme_color: B.theme.bar, lang: 'en-IN', categories: ['education', 'books'],
+  icons: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' }, { src: 'icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }, { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any' }],
+  shortcuts: [['Continue studying', 'today'], ['Revision centre', 'revise'], ['Practice', 'practice'], ['Source library', 'library']].map(([name, h]) => ({ name, url: './#' + h })) }, null, 2) + '\n');
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${B.links.site}sitemap.xml\n`);
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['', 'videos/'].map((p) => `  <url><loc>${B.links.site}${p}</loc><lastmod>${today}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+const core = ['./', 'index.html', `build/core.js?v=${build}`, `build/app.css?v=${build}`, 'favicon.svg', 'manifest.webmanifest', ...readdirSync(join(root, 'src/fonts')).filter((x) => x.endsWith('.woff2')).map((x) => 'src/fonts/' + x)];
+write('sw.js', read('src/templates/sw.js').replace(/\{\{build\}\}/g, build).replace(/\{\{slug\}\}/g, B.slug).replace('{{core}}', JSON.stringify(core)));
+write('videos/index.html', videosPage(J, B, { favURI, wordmark, css: cssSlim.replace(/url\(fonts\//g, 'url(../src/fonts/') }));
+write('README.md', readme(J, B, m));
+console.log(`edition ${B.edition}, build ${build}`);
+console.log(`core ${kb(bundleSrc.core)}, css ${kb(cssSlim)}, ` + Object.entries(bundleSrc).filter(([n]) => n !== 'core' && !n.startsWith('notes-')).map(([n, s]) => `${n} ${kb(s)}`).join(', '));
+console.log(`dist/index.html ${kb(single)}, dist/artifact.html ${kb(artifact)}`);

@@ -1,0 +1,398 @@
+/* State, persistence, scheduling and the study log. All data stays in this browser unless the reader exports it. */
+(function (J) {
+  'use strict';
+  var STORE = J.BRAND.storage, BASEKEY = STORE.key, REG = STORE.registry;
+  var DAY = 86400000;
+
+  /* ---------- accounts (one progress store per person on this device) ---------- */
+  var storageOK = (function () { try { localStorage.setItem('jrf-t', '1'); localStorage.removeItem('jrf-t'); return true; } catch (e) { return false; } })();
+  function readReg() { try { var r = JSON.parse(localStorage.getItem(REG) || 'null'); if (r && r.list && r.list.length) return r; } catch (e) {} return null; }
+  function writeReg(r) { try { localStorage.setItem(REG, JSON.stringify(r)); } catch (e) {} }
+  function keyFor(id) { return id === 'main' ? BASEKEY : BASEKEY + ':' + id; }
+
+  /* Progress saved under an earlier platform name is copied to the current key, checked, and only then removed.
+     Where both exist, the copy with the later activity is kept. */
+  function migrate() {
+    if (!storageOK) return 0;
+    var moved = 0;
+    STORE.legacy.forEach(function (old) {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k === old || k.indexOf(old + ':') === 0) keys.push(k); }
+      keys.forEach(function (k) {
+        try {
+          var to = BASEKEY + k.slice(old.length), raw = localStorage.getItem(k), a = JSON.parse(raw), cur = localStorage.getItem(to), b = cur ? JSON.parse(cur) : null;
+          if (!a || a.v !== 1) return;
+          if (!b || (a.savedAt || 0) > (b.savedAt || 0)) {
+            try { localStorage.setItem(to, raw); }
+            catch (full) {                              // no room for two copies: move instead, and put it back if that fails
+              localStorage.removeItem(k);
+              try { localStorage.setItem(to, raw); } catch (e) { localStorage.setItem(k, raw); return; }
+            }
+            if (localStorage.getItem(to) !== raw) { if (!localStorage.getItem(k)) localStorage.setItem(k, raw); return; }
+          }
+          localStorage.removeItem(k);
+          moved++;
+        } catch (e) { /* an unreadable record is left exactly where it is */ }
+      });
+    });
+    return moved;
+  }
+  J.migrated = migrate();
+  var reg = readReg();
+  var KEY = keyFor(reg ? reg.active : 'main');
+
+  function todayStr(d) {
+    d = d || new Date();
+    var m = d.getMonth() + 1, dd = d.getDate();
+    return d.getFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (dd < 10 ? '0' : '') + dd;
+  }
+  function parseDay(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function dayNum(s) { return Math.round(parseDay(s || todayStr()).getTime() / DAY); }
+  function addDays(s, n) { var d = parseDay(s); d.setDate(d.getDate() + n); return todayStr(d); }
+  function diffDays(a, b) { return Math.round((parseDay(b) - parseDay(a)) / DAY); }
+  J.date = { today: todayStr, parse: parseDay, num: dayNum, add: addDays, diff: diffDays };
+
+  function fresh() {
+    var t = todayStr();
+    return {
+      v: 1,
+      created: t,
+      profile: { name: '', start: t, days: 120, goalQ: 40, goalMin: 150, purpose: '', target: '', examDate: '', hours: 0 },
+      prefs: {
+        skin: 'auto', font: 'inter', size: 17, lh: 1.65, ls: 0, motion: 'auto',
+        read: 'serif', width: 'medium', level: 'essential', confidence: true,
+        focus: false, sound: false, voice: 'english', cardMode: false,
+        tFocus: 25, tBreak: 5, keys: true, newCards: 25, calTime: '07:00', calMins: 120, calRemind: 15
+      },
+      topics: {}, q: {}, cards: {}, log: {}, xp: 0,
+      streak: { cur: 0, best: 0, last: '' }, freeze: 2,
+      badges: {}, pyq: [], dump: [], mocks: [], quests: { day: '', list: [] },
+      notes: {}, plan: null, planTicks: {}, recent: [], navOpen: {}, now: null, seen: { dyn: {} }, vid: { it: {}, goal: 3, cnt: {} }, combo: 0, bestCombo: 0, chrono: 0, mapHits: 0,
+      /* learning record */
+      att: [],            // attempts, newest last: [question id, day number, correct 0/1, option chosen, seconds, confidence 0-3, answer changes, mode, unit, dimension, topic, stage]
+      err: {},            // error notebook: id -> { t: cause, by: 'inferred' | 'reader', note, res: day closed, n: times missed, last, p: option chosen, u: unit, tp: topic }
+      marks: { fav: {}, rev: {}, amb: {}, later: {}, note: {}, col: {} },
+      hl: {}, bm: {}, read: {}, act: {},
+      diag: null, lib: {}, lab: {}, books2: {}, cmaps: [], boards: [], mnem: [], teach: {}, debates: {}, reports: [], desk: [], exam: null, retest: {}
+    };
+  }
+
+  var S;
+  function normalize(o) {
+    var f = fresh();
+    for (var k in f) if (!(k in o)) o[k] = f[k];
+    for (var p in f.prefs) if (!(p in o.prefs)) o.prefs[p] = f.prefs[p];
+    for (var q in f.profile) if (!(q in o.profile)) o.profile[q] = f.profile[q];
+    if (!o.seen || !o.seen.dyn) o.seen = { dyn: {} };
+    if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} };
+    for (var mk in f.marks) if (!o.marks[mk]) o.marks[mk] = {};
+    if (!o.hasBooks) { for (var c in o.cards) if (c.indexOf('f|') === 0) { o.hasBooks = 1; break; } for (var b in o.q) if (!o.hasBooks && b.indexOf('b|') === 0) { o.hasBooks = 1; break; } }
+    return o;
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (raw) { S = normalize(JSON.parse(raw)); return; }
+    } catch (e) { /* storage blocked: run in memory */ }
+    S = fresh();
+  }
+  var saveTimer = null;
+  function save(now) {
+    S.savedAt = Date.now();
+    try { if (sessionStorage.getItem('jrf-in')) sessionStorage.setItem('jrf-in-at', String(S.savedAt)); } catch (e) {}
+    if (now) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} J.emit('saved'); return; }
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} J.emit('saved'); }, 250);
+  }
+  load();
+  J.bootActiveAt = S.activeAt || 0;
+
+  function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
+  function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
+  function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
+  var COLORS = ['#2F62A8', '#4E6413', '#0B1E3A', '#742F35', '#1C6E72', '#6A4A9C', '#7A5B00'];
+  J.accounts = {
+    ok: storageOK,
+    list: function () { return reg ? reg.list.slice() : []; },
+    active: function () { return reg ? findAcc(reg.active) : null; },
+    /* '' = go straight in; 'create' = first account; 'pick' = choose / unlock */
+    needsLogin: function () {
+      if (!storageOK) return '';
+      if (!reg) return 'create';
+      var a = findAcc(reg.active);
+      if (!a) return 'pick';
+      if (sess('jrf-in') === a.id) {
+        var at = +(sess('jrf-in-at') || 0);
+        if (!a.pin || Date.now() - at < 30 * 60000) { sess('jrf-in-at', String(Date.now())); return ''; }
+        sess('jrf-in', null); return 'pick';
+      }
+      if (!a.pin && reg.remember !== false) { sess('jrf-in', a.id); sess('jrf-in-at', String(Date.now())); return ''; }
+      return 'pick';
+    },
+    create: function (name, pin) {
+      name = String(name || '').trim().slice(0, 40) || 'Me';
+      var first = !reg, id = first ? 'main' : 'a' + Date.now().toString(36);
+      if (first) reg = { active: 'main', remember: true, list: [] };
+      var acc = { id: id, name: name, pin: pin ? pinHash(id, pin) : '', created: todayStr(), color: COLORS[reg.list.length % COLORS.length] };
+      reg.list.push(acc);
+      if (first) { S.profile.name = name; save(true); reg.active = id; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now())); return { reload: false, acc: acc }; }
+      var f = fresh(); f.profile.name = name;
+      try { localStorage.setItem(keyFor(id), JSON.stringify(f)); } catch (e) {}
+      reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now()));
+      return { reload: true, acc: acc };
+    },
+    checkPin: function (id, pin) { var a = findAcc(id); return !!a && (!a.pin || a.pin === pinHash(id, pin)); },
+    login: function (id, pin) {
+      var a = findAcc(id); if (!a || !J.accounts.checkPin(id, pin)) return false;
+      var same = reg.active === id && KEY === keyFor(id);
+      if (!same) save(true);
+      reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now()));
+      return { reload: !same };
+    },
+    logout: function () { save(true); if (reg) { reg.remember = false; writeReg(reg); } sess('jrf-in', null); },
+    rename: function (id, name) { var a = findAcc(id); if (!a) return; a.name = String(name).trim().slice(0, 40) || a.name; writeReg(reg); if (id === reg.active) { S.profile.name = a.name; save(); } },
+    setPin: function (id, pin) { var a = findAcc(id); if (!a) return; a.pin = pin ? pinHash(id, pin) : ''; writeReg(reg); },
+    remove: function (id) {
+      if (!reg || id === reg.active) return false;
+      reg.list = reg.list.filter(function (a) { return a.id !== id; }); writeReg(reg);
+      try { localStorage.removeItem(keyFor(id)); } catch (e) {}
+      return true;
+    },
+    peek: function (id) { try { var o = JSON.parse(localStorage.getItem(keyFor(id)) || 'null'); return o ? { xp: o.xp || 0, streak: (o.streak || {}).cur || 0, learned: Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length } : null; } catch (e) { return null; } },
+    cloudPrefix: function () { return !reg || reg.active === 'main' ? 'jrf_' : 'jrf-' + reg.active + '_'; },
+    /* merge accounts known elsewhere (cloud copy) into this device's list */
+    merge: function (list) {
+      if (!reg || !list || !list.length) return 0;
+      var n = 0;
+      list.forEach(function (a) { if (a && a.id && !findAcc(a.id)) { reg.list.push({ id: a.id, name: a.name, pin: a.pin || '', created: a.created, color: a.color }); n++; } });
+      if (n) writeReg(reg); return n;
+    },
+    color: function (a) { return (a && a.color) || COLORS[0]; }
+  };
+  J.S = function () { return S; };
+  J.save = save;
+  J.resetAll = function () { S = fresh(); save(true); };
+  J.exportData = function () { return JSON.stringify(S); };
+  /* The last three automatic copies: one a week, and one before anything that replaces the record */
+  var COPIES = KEY + '~copies';
+  J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
+  J.keepCopy = function (why) {
+    var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: JSON.stringify(S) }); l = l.slice(0, 3);
+    while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { l.pop(); } }
+    return false;
+  };
+  J.restoreCopy = function (i) { var c = J.copies()[i]; if (!c) return false; var data = c.data; J.keepCopy('before returning to an earlier copy'); J.importData(data); return true; };
+  J.weeklyCopy = function () { if ((!S.copyAt || diffDays(S.copyAt, todayStr()) >= 7) && (learnedCount() || totalQ())) { J.keepCopy('weekly copy'); save(); } };
+  J.importData = function (txt) {
+    var o = JSON.parse(txt);
+    if (!o || o.v !== 1 || !o.profile) throw new Error('This file is not a ' + J.BRAND.name + ' backup.');
+    S = normalize(o); save(true);
+  };
+
+  /* ---------- daily log ---------- */
+  function L(day) {
+    day = day || todayStr();
+    var l = S.log[day];
+    if (!l) l = S.log[day] = { q: 0, c: 0, xp: 0, min: 0, learned: [], revised: 0, cards: 0, u: {}, types: {} };
+    return l;
+  }
+  J.dayLog = L;
+
+  /* ---------- streak ---------- */
+  function touchStreak() {
+    var t = todayStr(), st = S.streak;
+    if (st.last === t) return;
+    if (!st.last) st.cur = 1;
+    else {
+      var gap = diffDays(st.last, t);
+      if (gap === 1) st.cur += 1;
+      else if (gap === 2 && S.freeze > 0) { S.freeze -= 1; st.cur += 1; }
+      else st.cur = 1;
+    }
+    st.last = t;
+    if (st.cur > st.best) st.best = st.cur;
+    if (st.cur > 0 && st.cur % 7 === 0) S.freeze = Math.min(3, S.freeze + 1);
+  }
+
+  /* An internal activity score kept from earlier versions; it is recorded but never shown as a rank. */
+  J.addXP = function (n) {
+    S.xp += n; L().xp += n; S.activeAt = Date.now(); touchStreak();
+    checkBadges(); save();
+  };
+
+  /* ---------- scheduling ----------
+     Stability s is the number of days after which recall is estimated to have fallen to 90 per cent, so the estimated
+     recall after t days is 0.9 ^ (t / s). A correct answer lengthens s, more so when the reader was certain and when the
+     item was close to being forgotten; an error shortens it, and an error made with certainty shortens it most, since it
+     points to a misconception. Intervals never run past the examination date. */
+  var CONF = [0.8, 0.15, 0.6, 1];               // not stated, guessing, unsure, certain
+  function daysToExam() { var d = S.profile.examDate; return d ? diffDays(todayStr(), d) : 0; }
+  J.daysToExam = daysToExam;
+  J.recallNow = function (s, last) { return s > 0 && last ? Math.pow(0.9, Math.max(0, dayNum() - last) / s) : 0; };
+  function nextStability(s, last, ok, conf, lapses) {
+    var R = s && last ? J.recallNow(s, last) : 0;
+    if (!ok) return Math.max(0.5, (s || 1) * (conf === 3 ? 0.1 : 0.25));
+    if (!s) return conf === 3 ? 4 : conf === 2 ? 2 : conf === 1 ? 1 : 3;
+    return Math.min(365, s * (1 + 1.5 / (1 + 0.5 * lapses) * CONF[conf || 0] * (1 + 2 * (1 - R))));
+  }
+  function interval(s) {
+    var n = Math.max(1, Math.round(s)), left = daysToExam();
+    if (left > 1) n = Math.min(n, Math.max(1, Math.ceil(left / 2)));
+    return n;
+  }
+
+  /* ---------- questions ---------- */
+  // S.q[id] = [attempts, correct, last day number, box, due day number, stability, lapses, last confidence]
+  var BOX = [0, 1, 3, 7, 16, 35], ATT_MAX = 6000;
+  J.qRecord = function (id) {
+    var r = S.q[id]; if (!r) return null;
+    if (r.length < 7) { r[5] = r[3] ? BOX[r[3]] : 0.5; r[6] = r[0] - r[1]; r[7] = 0; }
+    return r;
+  };
+  /* x (optional): { pick, sec, conf, chg, mode, topic, dim, lvl } */
+  J.recordAnswer = function (id, ok, unit, kind, x) {
+    x = x || {};
+    var r = J.qRecord(id) || [0, 0, 0, 0, 0, 0, 0, 0], dn = dayNum(), conf = x.conf || 0, before = { n: r[0], ok: r[1] };
+    var dim = x.dim == null ? J.learner.dimOf(id, kind, unit) : x.dim, topic = x.topic || (id.slice(0, 2) === 'h|' ? id.split('|')[1] : '');
+    r[5] = Math.round(nextStability(r[0] ? r[5] : 0, r[2], ok, conf, r[6]) * 100) / 100;
+    r[0]++; if (ok) r[1]++; else r[6]++;
+    r[2] = dn;
+    r[3] = ok ? Math.min(5, r[3] + 1) : 0;
+    r[7] = conf;
+    // An unaided first success is not queued; anything guessed, uncertain or previously missed is.
+    r[4] = !ok ? dn + 1 : (r[6] || (conf && conf < 3) || r[0] > 1) ? dn + interval(r[5]) : 0;
+    S.q[id] = r;
+    S.att.push([id, dn, ok ? 1 : 0, x.pick == null ? -1 : x.pick, Math.round(x.sec || 0), conf, x.chg || 0, x.mode || 'p', unit || '', dim, topic, x.lvl || J.learner.stageOf(id, kind)]);
+    if (S.att.length > ATT_MAX) S.att.splice(0, S.att.length - ATT_MAX);
+    var l = L(); l.q++; if (ok) l.c++;
+    if (unit) { var u = l.u[unit] || (l.u[unit] = [0, 0]); u[0]++; if (ok) u[1]++; }
+    if (kind) { var k = l.types[kind] || (l.types[kind] = [0, 0]); k[0]++; if (ok) k[1]++; }
+    if (ok) { S.combo++; if (S.combo > S.bestCombo) S.bestCombo = S.combo; } else S.combo = 0;
+    if (ok && kind === 'ch') S.chrono++;
+    if (x.sec) J.activity(x.mode === 'm' ? 'mock' : 'practice', Math.min(x.sec, 300) / 60, unit);
+    J.addXP(ok ? 10 : 2, 'answer');
+    J.emit('answer', { id: id, ok: ok, unit: unit, kind: kind, conf: conf, sec: x.sec || 0, pick: x.pick, dim: dim, topic: topic, before: before });
+  };
+  /* Study minutes by kind of work: read, notes, practice, revise, mock, research, focus */
+  J.activity = function (kind, minutes, unit) {
+    if (!(minutes > 0)) return;
+    var l = L(), a = l.act || (l.act = {}), p = l.pap || (l.pap = [0, 0]);
+    a[kind] = Math.round(((a[kind] || 0) + Math.min(minutes, 30)) * 100) / 100;
+    if (unit) p[unit.charAt(0) === 'P' ? 0 : 1] = Math.round((p[unit.charAt(0) === 'P' ? 0 : 1] + Math.min(minutes, 30)) * 100) / 100;
+  };
+  J.mistakesDue = function () {
+    var dn = dayNum(), out = [];
+    for (var id in S.q) { var r = S.q[id]; if (r[4] && r[4] <= dn) out.push(id); }
+    return out;
+  };
+  J.mistakesAll = function () { var out = []; for (var id in S.q) if (S.q[id][0] > S.q[id][1]) out.push(id); return out; };
+
+  /* ---------- topics ---------- */
+  var TREV = [1, 3, 7, 14, 30, 60];
+  J.TREV = TREV;
+  function T(id) { return S.topics[id] || (S.topics[id] = { st: 0, stage: 0, next: '', learnedAt: '', revs: 0 }); }
+  J.topicState = function (id) { return S.topics[id] || { st: 0, stage: 0, next: '', revs: 0 }; };
+  J.markLearned = function (id) {
+    var t = T(id);
+    if (t.st >= 2) return;
+    t.st = 2; t.learnedAt = todayStr(); t.stage = 0; t.next = addDays(todayStr(), TREV[0]);
+    L().learned.push(id);
+    J.addXP(60, 'topic');
+    save();
+    return J.need(['topics', 'bank']).then(function () { J.unlockCards(id); save(); });
+  };
+  J.markStarted = function (id) { var t = T(id); if (t.st === 0) { t.st = 1; save(); } };
+  J.reviseTopic = function (id, rating) { // rating: 0 hard, 1 ok, 2 easy
+    var t = T(id);
+    if (rating === 0) t.stage = Math.max(0, t.stage - 1);
+    else t.stage = Math.min(TREV.length - 1, t.stage + (rating === 2 ? 2 : 1));
+    t.next = addDays(todayStr(), interval(TREV[t.stage]));
+    t.revs++;
+    (t.h = t.h || []).push([dayNum(), rating]); if (t.h.length > 20) t.h.shift();
+    if (t.revs >= 3 && t.stage >= 3) t.st = 3; // mastered
+    L().revised++;
+    J.addXP(30, 'revise');
+    save();
+  };
+  J.topicsDue = function () {
+    var t = todayStr(), out = [];
+    J.topics.forEach(function (tp) { var s = S.topics[tp.id]; if (s && s.st >= 2 && s.next && s.next <= t) out.push(tp.id); });
+    return out;
+  };
+
+  /* ---------- flashcards ---------- */
+  // S.cards[id] = [box, due day number, repetitions, lapses, stability, last day number]
+  var CBOX = [0, 1, 3, 7, 15, 30, 60];
+  J.unlockCards = function (topicId) {
+    var dn = dayNum();
+    J.cardsForTopic(topicId).forEach(function (c) { if (!S.cards[c.id]) S.cards[c.id] = [0, dn, 0, 0]; });
+  };
+  J.unlockUnitCards = function (unit) {
+    var dn = dayNum(), n = 0;
+    J.cardsForUnit(unit).forEach(function (c) { if (!S.cards[c.id]) { S.cards[c.id] = [0, dn, 0, 0]; n++; } });
+    save(); return n;
+  };
+  J.rateCard = function (id, r) { // r: 0 forgotten, 1 difficult, 2 remembered, 3 immediate
+    var c = S.cards[id] || [0, 0, 0, 0], dn = dayNum();
+    if (c.length < 5) { c[4] = c[2] ? CBOX[c[0]] || 0.5 : 0; c[5] = c[2] ? c[1] - (CBOX[c[0]] || 0) : 0; }
+    c[4] = Math.round(nextStability(c[2] ? c[4] : 0, c[5], r > 0, r === 3 ? 3 : r === 2 ? 0 : r === 1 ? 2 : 0, c[3]) * 100) / 100;
+    if (r === 0) { c[0] = 0; c[3]++; c[1] = dn; }
+    else { c[0] = Math.min(CBOX.length - 1, c[0] + (r === 3 ? 2 : r === 2 ? 1 : 0)); c[1] = dn + interval(c[4]); }
+    c[2]++; c[5] = dn;
+    S.cards[id] = c;
+    L().cards++;
+    J.activity('revise', 0.15);
+    J.addXP(r === 0 ? 1 : 3, 'card');
+  };
+  /* The interval each answer would give, shown on the rating buttons before one is chosen */
+  J.nextGap = function (id, r) {
+    if (!r) return 'again today';
+    var c = S.cards[id] || [0, 0, 0, 0], st = c.length > 4 ? c[4] : CBOX[c[0]] || 0, last = c.length > 5 ? c[5] : c[1] - (CBOX[c[0]] || 0);
+    var d = interval(nextStability(c[2] ? st : 0, last, true, r === 3 ? 3 : r === 2 ? 0 : 2, c[3]));
+    return d === 1 ? 'in 1 day' : 'in ' + d + ' days';
+  };
+  J.cardsDue = function () {
+    var dn = dayNum(), out = [];
+    for (var id in S.cards) if (S.cards[id][1] <= dn) out.push(id);
+    return out;
+  };
+
+  /* ---------- minutes ---------- */
+  J.addMinutes = function (m) { L().min += m; J.addXP(Math.round(m), 'focus'); };
+  /* Minutes for a day: the larger of the timer record and the activity record, so neither is counted twice. */
+  J.minutesOn = function (day) { var l = S.log[day]; if (!l) return 0; var a = 0; for (var k in l.act || {}) a += l.act[k]; return Math.round(Math.max(l.min || 0, a)); };
+
+  /* ---------- milestones ----------
+     Earlier versions called these badges; dates already earned are kept under the same keys. */
+  function full(m) { return !m.kind || m.kind === 'full'; }
+  var BADGES = [
+    { id: 'first', g: 'Study', t: 'First topic studied', d: 'One topic marked as studied', test: function () { return learnedCount() >= 1; } },
+    { id: 't10', g: 'Study', t: 'Ten topics studied', d: 'Ten topics marked as studied', test: function () { return learnedCount() >= 10; } },
+    { id: 't40', g: 'Study', t: 'Forty topics studied', d: 'Close to half of the full syllabus', test: function () { return learnedCount() >= 40; } },
+    { id: 'tall', g: 'Study', t: 'Syllabus completed', d: 'Every topic in both papers studied', test: function () { return J.coreTopics().every(function (t) { return (S.topics[t.id] || {}).st >= 2; }); } },
+    { id: 'q100', g: 'Practice', t: '100 questions answered', d: 'Across both papers', test: function () { return totalQ() >= 100; } },
+    { id: 'q1000', g: 'Practice', t: '1,000 questions answered', d: 'Across both papers', test: function () { return totalQ() >= 1000; } },
+    { id: 'q5000', g: 'Practice', t: '5,000 questions answered', d: 'Across both papers', test: function () { return totalQ() >= 5000; } },
+    { id: 'q10000', g: 'Practice', t: '10,000 questions answered', d: 'Across both papers', test: function () { return totalQ() >= 10000; } },
+    { id: 's7', g: 'Continuity', t: 'Seven days in succession', d: 'Some study recorded on seven consecutive days', test: function () { return S.streak.best >= 7; } },
+    { id: 's30', g: 'Continuity', t: 'Thirty days in succession', d: 'Some study recorded on thirty consecutive days', test: function () { return S.streak.best >= 30; } },
+    { id: 's100', g: 'Continuity', t: 'One hundred days in succession', d: 'Some study recorded on one hundred consecutive days', test: function () { return S.streak.best >= 100; } },
+    { id: 'c10', g: 'Accuracy', t: 'Ten consecutive correct answers', d: 'In any mode', test: function () { return S.bestCombo >= 10; } },
+    { id: 'c25', g: 'Accuracy', t: 'Twenty-five consecutive correct answers', d: 'In any mode', test: function () { return S.bestCombo >= 25; } },
+    { id: 'ch50', g: 'Accuracy', t: 'Fifty chronology questions correct', d: 'Ordering of events, rulers and works', test: function () { return S.chrono >= 50; } },
+    { id: 'map50', g: 'Accuracy', t: 'Fifty places located', d: 'In the atlas exercises', test: function () { return S.mapHits >= 50; } },
+    { id: 'mock1', g: 'Assessment', t: 'First full mock completed', d: 'A full examination paper submitted', test: function () { return S.mocks.some(full); } },
+    { id: 'mock70', g: 'Assessment', t: 'Seventy per cent in a mock', d: 'In any full mock examination', test: function () { return S.mocks.some(function (m) { return full(m) && m.total && m.score / m.total >= 0.7; }); } },
+    { id: 'dyn20', g: 'Study', t: 'Twenty dynasties consulted', d: 'In the dynasty and ruler register', test: function () { return Object.keys(S.seen.dyn).length >= 20; } }
+  ];
+  J.BADGES = BADGES;
+  function learnedCount() { var n = 0; for (var k in S.topics) if (S.topics[k].st >= 2) n++; return n; }
+  function totalQ() { var n = 0; for (var d in S.log) n += S.log[d].q; return n; }
+  J.learnedCount = learnedCount; J.totalQ = totalQ;
+  function checkBadges(quiet) {
+    BADGES.forEach(function (b) {
+      if (!S.badges[b.id] && b.test()) { S.badges[b.id] = todayStr(); if (quiet !== true) J.emit('badge', b); }
+    });
+  }
+  J.checkBadges = checkBadges;
+})(window.JRF);

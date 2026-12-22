@@ -1,56 +1,62 @@
-# JRF Sadhana
+# ctrl + JRF
 
-An ADHD-friendly study app for **UGC-NET JRF — History (code 06)**, Paper 1 + Paper 2, built around a 4-month plan.
-Everything runs in the browser; progress is saved on your device (and, in the hosted claude.ai version, to your private account storage).
+History Examination & Research Platform. Structured syllabus study, historiographical debates, source-based practice and adaptive revision for UGC NET History (code 06) and Paper 1.
 
-## Open it
+ctrl + JRF is an independent educational platform for UGC NET History preparation. It is not affiliated with or endorsed by the National Testing Agency or the University Grants Commission.
 
-- **Offline / phone:** open `dist/index.html` (one self-contained file; fonts load when online).
-- **Public link:** https://irijournal.github.io/jrf/ (GitHub Pages, served from the repo root; `.nojekyll` skips Jekyll). Progress there is saved per account in that browser — use Account → Move progress to carry it to another device.
-- **From this repo:** open `index.html` (loads the source files directly) or serve the folder with any static server.
+- **Website:** https://irijournal.github.io/jrf/ (GitHub Pages, served from the root of the default branch)
+- **One file for use without a connection:** `dist/index.html`
+- **Errors and suggestions:** https://github.com/irijournal/jrf/issues
 
-## What is inside
+## What it contains
 
-| Area | What you get |
+| Section | Contents |
 |---|---|
-| Today | One “do this next” action, today’s checklist from the plan, daily quests, streak, rank, fun fact |
-| 4-month plan | 120 days: Build (≈12 weeks, weekly review days) → Revise (unit sprints + unit tests) → Mock (full mocks on alternate days). Re-plan if you fall behind |
-| Learn | 89 topics (Paper 2 Units I–X + Paper 1 Units 1–10): pointers, diagram, mnemonics, fun facts, teach-back prompts, book & IGNOU references. Card mode (one point at a time), full page, recall (fill-the-blank) |
-| Practice | 53,720 distinct questions (no repeats: `G.dedupe` drops same-stem copies and chronology/matching sets that share 3 of 4 items; the build writes `src/data/qmask.js`): ~590 hand-written (incl. comprehension passages and the December 2026 exam-style set in `src/data/extraq.js`) + generated ones from checked fact tables and the historiography bank. NTA formats: MCQ, List I–II matching, chronology, multi-statement, Statement I/II, Assertion–Reason, maths, DI. Practice mode or timed test with question palette |
-| Video lectures | Tracker in the style of the Paper 1 Video Tracker: real YouTube playlists for every History unit (full NET courses, Upinder Singh / Satish Chandra / Bandyopadhyay series, historiography, PYQs, IGNOU MHI) and Kumar Bharat's Paper 1 lectures. Tap a tile once when watched, twice when revised; XP, daily goal ring, streak, badges, 14-day chart. Static, search-friendly copy at `videos/` |
-| Mock | 150 questions / 3 hours (Paper 1: 50 incl. one passage and one DI set; History: 100) |
-| Revise | Spaced repetition for topics (1, 3, 7, 16, 35, 60 days), flashcards (Leitner, 25 new/day), mistakes that come back |
-| Your books | Load your own textbook PDFs (More → Your books). Every sentence with a date or a name becomes a fact card and a question, tagged to unit and topic, with coverage per book and chapter. Book text stays on your device (IndexedDB) and is never uploaded or bundled. |
-| Historiography | 256 historians, 357 works (310 dated), 39 schools/trends, 66 concepts, famous lines and memory hooks. Schools map, searchable historian cards, works timeline with hide-the-author recall, ~11,000 drill questions (who wrote it, year, chronology, school, concept, quote, matching, statements) |
-| Diagrams | 42 curated diagrams (trees, flows, cycles, comparison tables, cause → event → result) + all 89 topic diagrams; “Test me” blurs the details for recall |
-| Accounts | Login with your name (and an optional 4–6 digit PIN). Each person gets separate progress on the device; switch from the avatar chip. On the claude.ai link progress also follows your claude.ai login. Elsewhere: Account → Move progress (file or code) |
-| Google Calendar | One tap to add today / any plan day to Google Calendar (prefilled, no sign-in); whole plan as an .ics file; repeating daily study, night revision and Sunday mock reminders |
-| Search | Press “/” anywhere: topics, historians, books, concepts, dynasties, rulers, events, fact tables, map places, diagrams |
-| Dynasties | 64 dynasties / 397 rulers in order of reign, hide-the-names recall, order game, dynasty quiz |
-| Timeline | ~330 dated events: list, story mode, chronology game |
-| Maps | ~250 places in 13 layers + approximate rivers, map quiz |
-| PYQs | Paste/upload papers → auto unit tagging, repeated questions & themes across years, unit weightage by year, PYQ practice, “PYQ match” badges on practice questions |
-| Reports | Daily, weekly, monthly, overall: accuracy by unit and type, activity calendar, plan adherence, weak areas, finish-date projection, shareable summary |
-| Tweaks | Theme (incl. sepia & high contrast), reading font (Lexend / Atkinson Hyperlegible / system / serif), size, spacing, reduce motion, focus mode, sounds, Hinglish/English, timer lengths, backup & restore |
+| Dashboard | The next task, the week so far, the study plan and what falls due for revision |
+| Study | 89 topics of Paper 2 and Paper 1 and 9 supplementary topics in world history, with a unit workspace, reading tools, diagrams, lectures, glossary and a plan up to the examination |
+| Practice | 53,773 questions, previous papers that the reader imports, mock examinations, an error notebook and a learning laboratory |
+| Research | 143 sources, 256 historians, 20 debates, 17 contested concepts, 12 primary sources, an atlas of 246 places, 328 dated events, 64 dynasties and a knowledge graph |
+| Analytics | Mastery by topic, causes of error, timing, calibration of confidence, reports and printable booklets |
 
-Also: focus timer (logs minutes), brain-dump drawer, glossary of the ~90 syllabus terms, mnemonic library, exam guide, books/IGNOU/Drive map.
+## What the reader should know
 
-## About the questions
+- **Questions.** 634 questions are editorial, written for the platform. 53,139 are generated from tables of dates, reigns, works and definitions, so one fact can appear in several forms; exact repeats and close variants are removed. 413 editorial questions still wait for a written explanation. No question is presented as an official previous-year question. Those appear only when a reader imports a paper.
+- **Review.** Content has passed automated checks of structure, duplication and punctuation. It has not been reviewed by an academic specialist, and the labels in the application say so.
+- **Notes.** Every topic has its main points, a diagram and memory aids. Developed essays with chronology and bibliography are being written unit by unit.
+- **Sources.** The bibliographic details of 107 of the 143 sources were compared with a public catalogue. Fields that could not be confirmed are left blank.
+- **Lectures.** The YouTube playlists were found through web searches and have not been opened one by one.
+- **World history** is not a unit of the official Paper 2 syllabus and is offered for comparison only.
+- **Data.** Progress is kept in the browser. A backup can be downloaded and restored on another device from Account. Nothing is sent to the maintainer.
 
-- Hand-written questions are tied to topics and include explanations.
-- Generated questions come from the fact tables in `src/data/` (dynasties, events, pairs, places) and Paper 1 generators. Each has a stable id, so mistakes and spaced repetition work for all of them.
-- `src/data/bookfacts.js` adds facts that a check of the textbooks found missing from the notes, written in our own words and marked “(from the books)”.
-- **No PYQs are bundled and no years are invented.** Add official papers in the PYQ section; every year shown there is the label you typed.
-
-## Look and SEO
-
-Orange #F26A0E app bar and buttons, Archivo (headings, numbers) + Inter (text), warm dark mode — the same palette as the Paper 1 Video Tracker. `index.html` carries the title, description, canonical URL, Open Graph, JSON-LD (WebApplication, Course, FAQ); `favicon.svg`, `manifest.webmanifest`, `robots.txt`, `sitemap.xml` and `videos/index.html` sit at the root for GitHub Pages.
-
-## Develop
+## Working on it
 
 ```
-node tools/build.mjs     # writes src/data/qmask.js, dist/index.html, dist/artifact.html and videos/index.html
+node tools/build.mjs           # checks the content, then writes every published file
+node tools/build.mjs --draft   # the same, but goes on when the check finds a problem
+node tools/lint.mjs            # only the content check
+node tests/browser.mjs         # opens every screen and tries the main tasks in Chromium
+node tests/contrast.mjs        # contrast of text and controls in all five themes
+node tools/icons.mjs           # redraws the PNG icons after a change of emblem or name
 ```
 
-Source layout: `src/data/*` (content), `src/js/*` (engine & views, loaded in numeric order), `src/css/app.css`.
-Map outline: Natural Earth 1:50m land (public domain) via `world-atlas`, clipped and simplified, without modern borders.
+The build needs Node 20 or later and no packages. The browser checks and the icons need Playwright with Chromium.
+
+| Folder | Contents |
+|---|---|
+| `src/brand.js` | The name, emblem, links and storage keys. To rename the platform, edit this file and run the build |
+| `src/content/` | Topics, questions, historians, sources, debates, concepts, dynasties, dates, places and lectures |
+| `src/core/` | Storage, study plan, learner model, routes, loading of sections, offline copies |
+| `src/bank/` | Question generators and explanations |
+| `src/ui/`, `src/design/`, `src/fonts/` | Interface components, styles and typefaces |
+| `src/features/` | One file for each area of the platform |
+| `tools/`, `tests/` | Build, content check and tests |
+| `build/`, `dist/`, `index.html`, `videos/`, `sw.js` | Written by the build; do not edit them |
+
+Question and card identifiers are made from positions in the content files, and readers' progress is stored under them.
+Add new entries only where the comments in a file allow it, and never reorder the fact tables.
+
+## Rights
+
+Typefaces are under the SIL Open Font License (`src/fonts/LICENCES.md`). The coastline comes from Natural Earth, which is in the public
+domain. Books and articles in the source library belong to their authors and publishers; only bibliographic details and
+summaries in our own words are given.

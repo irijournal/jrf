@@ -1,13 +1,60 @@
 {
-  "name": "JRF Sadhana: UGC NET History preparation",
-  "short_name": "JRF Sadhana",
-  "description": "UGC NET JRF History (code 06): notes, NTA-style questions, mocks, PYQs and video lectures.",
+  "id": "./",
+  "name": "ctrl + JRF: History Examination & Research Platform",
+  "short_name": "ctrl + JRF",
+  "description": "Structured syllabus study, historiographical debates, source-based practice and adaptive revision for UGC NET History (code 06) and Paper 1.",
   "start_url": "./#today",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#FAF6F2",
-  "theme_color": "#F26A0E",
+  "background_color": "#F3F6FF",
+  "theme_color": "#3770BF",
   "lang": "en-IN",
-  "categories": ["education"],
-  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "categories": [
+    "education",
+    "books"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Continue studying",
+      "url": "./#today"
+    },
+    {
+      "name": "Revision centre",
+      "url": "./#revise"
+    },
+    {
+      "name": "Practice",
+      "url": "./#practice"
+    },
+    {
+      "name": "Source library",
+      "url": "./#library"
+    }
+  ]
 }
