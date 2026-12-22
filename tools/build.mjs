@@ -68,9 +68,9 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
     [`Is ${B.name} connected with the National Testing Agency?`, B.affiliation]
   ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
 ] };
-const favicon = B.emblem({ attrs: `role="img" aria-label="${esc(B.name)}"` });
+const favicon = B.mark({ attrs: `role="img" aria-label="${esc(B.name)}"` });
 const favURI = 'data:image/svg+xml,' + encodeURIComponent(favicon);
-const wordmark = `<span class="w-lead">${esc(B.words[0])}</span><span class="w-mark">${B.emblem()}</span><span class="w-tail">${esc(B.words[2])}</span>`;
+const wordmark = `<span class="w-lead">${esc(B.words[0])}</span><span class="w-plus">${esc(B.words[1])}</span><span class="w-tail">${esc(B.words[2])}</span>`;
 const page = (o) => { const v = { name: esc(B.name), descriptor: esc(B.descriptor), invitation: esc(B.invitation), summary: esc(B.summary), affiliation: esc(B.affiliation), site: B.links.site, light: B.theme.light, dark: B.theme.dark, description: esc(description), jsonld: JSON.stringify(jsonld).replace(/</g, '\\u003c'), wordmark, ...o }; return read('src/templates/index.html').replace(/\{\{(\w+)\}\}/g, (t, k) => { if (!(k in v)) throw new Error('Unknown template field ' + k); return v[k]; }); };
 write('index.html', page({
   icons: '<link rel="icon" href="favicon.svg" type="image/svg+xml">\n<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">\n<link rel="apple-touch-icon" href="icons/icon-180.png">\n<link rel="manifest" href="manifest.webmanifest">',

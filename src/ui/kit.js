@@ -88,10 +88,10 @@
     span.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (P[name] || P.grid) + '</svg>';
     return span;
   };
-  /* Wordmark: swash lettering, emblem, heavy grotesque */
+  /* The name in letters: swash lettering, a plain plus sign, heavy grotesque */
   U.brand = function (o) {
     o = o || {}; var B = J.BRAND, el = h(o.href ? 'a' : 'span', { class: 'brand' + (o.big ? ' big' : ''), href: o.href, 'aria-label': B.name + (o.href ? ', dashboard' : ''), role: o.href ? null : 'img' });
-    el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-mark" aria-hidden="true">' + B.emblem(o.colors) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';
+    el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-plus" aria-hidden="true">' + esc(B.words[1]) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';
     return el;
   };
   /* The mark in the corner of the blue panels: a sun by day, a crescent at night */

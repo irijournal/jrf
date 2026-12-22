@@ -16,7 +16,7 @@
 
   U.loginScreen = function (mode, done) {
     var splash = document.getElementById('splash'); if (splash) splash.remove();
-    var wrap = h('div', { class: 'login' }); document.body.appendChild(wrap);
+    var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
     function finish(res) { if (res && res.reload) { location.reload(); return; } wrap.remove(); done(); }
 
     function createForm(first) {

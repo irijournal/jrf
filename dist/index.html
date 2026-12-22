@@ -12,7 +12,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F3F6FF">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#081426">
 <link rel="canonical" href="https://irijournal.github.io/jrf/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22ctrl%20%2B%20JRF%22%3E%3Crect%20x%3D%222%22%20y%3D%225%22%20width%3D%2260%22%20height%3D%2257%22%20rx%3D%2215%22%20fill%3D%22%2324529A%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2255%22%20rx%3D%2215%22%20fill%3D%22%233770BF%22%2F%3E%3Cg%20transform%3D%22translate(0%200)%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M22%209h20v5h-3.5v31H42v5H22v-5h3.5V14H22z%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%2223%22%20width%3D%2248%22%20height%3D%2213%22%20rx%3D%222.5%22%20fill%3D%22%23CEF26D%22%2F%3E%3Ccircle%20cx%3D%2217.5%22%20cy%3D%2229.5%22%20r%3D%222.3%22%20fill%3D%22%233770BF%22%2F%3E%3Ccircle%20cx%3D%2246.5%22%20cy%3D%2229.5%22%20r%3D%222.3%22%20fill%3D%22%233770BF%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22ctrl%20%2B%20JRF%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%233770BF%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20d%3D%22M28%2014h8v14h14v8H36v14h-8V36H14v-8h14z%22%2F%3E%3C%2Fsvg%3E">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ctrl + JRF">
 <meta property="og:title" content="ctrl + JRF: A more rigorous way to prepare for History.">
@@ -148,8 +148,7 @@ figure { margin: 0; }
 .brand { display: inline-flex; align-items: center; gap: .2em; text-decoration: none; color: var(--ink); font-size: 1.5rem; line-height: 1; white-space: nowrap; }
 .brand .w-lead { font-family: var(--f-swash); font-weight: 800; letter-spacing: -.01em; transform: translateY(-.03em); }
 .brand .w-tail { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 900; letter-spacing: -.045em; }
-.brand .w-mark { width: 1.18em; height: 1.18em; display: inline-block; }
-.brand .w-mark svg { width: 100%; height: 100%; display: block; }
+.brand .w-plus { font-family: 'Inter Tight', 'Inter', sans-serif; font-weight: 700; }
 .brand.big { font-size: clamp(2.4rem, 9vw, 4.4rem); }
 .shell { min-height: 100%; }
 .rail { display: none; }
@@ -428,6 +427,7 @@ details.fold > .in { padding: 14px 16px; display: grid; gap: 12px; }
 .poster-word .strip .lines { display: grid; gap: 1px; font: 600 clamp(11.5px, 2.9cqw, 15px)/1.22 var(--f-ui); letter-spacing: -.005em; min-width: 0; }
 .poster-word .strip .lines span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .poster-word .strip svg { width: clamp(20px, 6cqw, 30px); height: auto; aspect-ratio: 1; flex: none; display: block; }
+:root[data-skin="sepia"] .poster-word .l1 { font-size: calc(100cqw / var(--sa)); } :root[data-skin="sepia"] .poster-word .l2 { font-size: calc(55cqw / var(--sb)); }
 :root[data-skin="contrast"] .poster-word .strip { color: #000; }
 .poster-side { display: grid; gap: 20px; align-content: space-between; }
 .today-two { display: grid; gap: 24px; } .today-two > * { align-content: start; }
@@ -665,7 +665,7 @@ a.hs-row:hover { border-color: var(--accent); }
 @media (max-width: 600px) { .dg-tcards { display: grid; } .dg-twrap { display: none; } }
 .avatar { display: inline-grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 700; font-family: var(--f-ui); flex: none; line-height: 1; }
 .avatar.add { background: var(--surface-2); color: var(--accent); border: 2px dashed var(--accent); width: 52px; height: 52px; font-size: 26px; }
-.login { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; }
+.login { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; padding: 0; }
 .login-card { width: min(100%, 30rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-panel); padding: 24px 22px; display: grid; gap: 14px; }
 .login-card h1, .login-card h2 { margin: 0; font-size: 1.5rem; }
 .acc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(7.2rem, 1fr)); gap: 12px; }
@@ -681,6 +681,7 @@ a.hs-row:hover { border-color: var(--accent); }
 .land-hero h1 { font-size: clamp(2.9rem, 1rem + 8.4vw, 7rem); line-height: .92; max-width: 12ch; }
 .land-hero .sun { position: absolute; right: -60px; top: -60px; width: 240px; height: 240px; }
 .land-hero p { font-size: 1.12rem; max-width: 52ch; }
+@media (max-width: 700px) { .land-hero .sun { width: 128px; height: 128px; right: -44px; top: -44px; } .land-top { min-height: 60px; } .land-top p { display: none; } }
 .land-two { display: grid; gap: 28px; padding-block: 40px; }
 @media (min-width: 860px) { .land-two { grid-template-columns: minmax(0, 1fr) 25rem; align-items: start; } }
 .vband { background: var(--mc, var(--surface-2)); color: var(--mi, var(--ink)); padding: 22px; display: grid; gap: 16px; }
@@ -901,21 +902,17 @@ label.setrow { cursor: pointer; }
 </style>
 </head>
 <body>
-<div id="splash" role="status" aria-label="Loading ctrl + JRF"><span class="brand big" aria-hidden="true"><span class="w-lead">ctrl</span><span class="w-mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="2" y="5" width="60" height="57" rx="15" fill="#24529A"/><rect x="2" y="2" width="60" height="55" rx="15" fill="#3770BF"/><g transform="translate(0 0)"><path fill="#FFFFFF" d="M22 9h20v5h-3.5v31H42v5H22v-5h3.5V14H22z"/><rect x="8" y="23" width="48" height="13" rx="2.5" fill="#CEF26D"/><circle cx="17.5" cy="29.5" r="2.3" fill="#3770BF"/><circle cx="46.5" cy="29.5" r="2.3" fill="#3770BF"/></g></svg></span><span class="w-tail">JRF</span></span><p>History Examination &amp; Research Platform</p></div>
+<div id="splash" role="status" aria-label="Loading ctrl + JRF"><span class="brand big" aria-hidden="true"><span class="w-lead">ctrl</span><span class="w-plus">+</span><span class="w-tail">JRF</span></span><p>History Examination &amp; Research Platform</p></div>
 <noscript><main style="max-width:46rem;margin:0 auto;padding:24px;font-family:Inter,system-ui,sans-serif;position:relative;z-index:100;background:#fff;color:#0B1E3A"><h1>ctrl + JRF</h1><p>Structured syllabus study, historiographical debates, source-based practice and adaptive revision for UGC NET History (code 06) and Paper 1.</p><p>ctrl + JRF is an independent educational platform for UGC NET History preparation. It is not affiliated with or endorsed by the National Testing Agency or the University Grants Commission.</p><p>The platform runs in the browser and needs JavaScript. The <a href="https://irijournal.github.io/jrf/videos/">list of lecture playlists for every unit</a> can be read without it.</p></main></noscript>
-<script>window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"","build":"bd5bf97731","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {'topics':1,'bank':1,'practice':1,'study':1,'diagrams':1,'atlas':1,'research':1,'scholars':1,'search':1,'lab':1,'analytics':1,'lectures':1,'books':1,'pages':1,'desk':1,'notes-h1':1,'notes-h2':1,'notes-h3':1,'notes-h4':1,'notes-h5':1,'notes-h6':1,'notes-h7':1,'notes-h8':1,'notes-h9':1,'notes-h10':1,'notes-p1':1,'notes-w1':1};
+<script>window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"","build":"f8d22dd185","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {'topics':1,'bank':1,'practice':1,'study':1,'diagrams':1,'atlas':1,'research':1,'scholars':1,'search':1,'lab':1,'analytics':1,'lectures':1,'books':1,'pages':1,'desk':1,'notes-h1':1,'notes-h2':1,'notes-h3':1,'notes-h4':1,'notes-h5':1,'notes-h6':1,'notes-h7':1,'notes-h8':1,'notes-h9':1,'notes-h10':1,'notes-p1':1,'notes-w1':1};
 
 (function (root) {
 'use strict';
 var J = (root.JRF = root.JRF || {});
-function emblem(o) {
+function mark(o) {
 o = o || {};
-var key = o.key || '#3770BF', edge = o.edge || '#24529A', pillar = o.pillar || '#FFFFFF', leaf = o.leaf || '#CEF26D';
 return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"' + (o.size ? ' width="' + o.size + '" height="' + o.size + '"' : '') + (o.attrs ? ' ' + o.attrs : '') + '>' +
-(o.bleed ? '<rect width="64" height="64" fill="' + key + '"/>' : '<rect x="2" y="5" width="60" height="57" rx="15" fill="' + edge + '"/><rect x="2" y="2" width="60" height="55" rx="15" fill="' + key + '"/>') +
-'<g transform="translate(0 ' + (o.bleed ? 2.5 : 0) + ')"><path fill="' + pillar + '" d="M22 9h20v5h-3.5v31H42v5H22v-5h3.5V14H22z"/>' +
-'<rect x="8" y="23" width="48" height="13" rx="2.5" fill="' + leaf + '"/>' +
-'<circle cx="17.5" cy="29.5" r="2.3" fill="' + key + '"/><circle cx="46.5" cy="29.5" r="2.3" fill="' + key + '"/></g></svg>';
+'<rect width="64" height="64"' + (o.bleed ? '' : ' rx="14"') + ' fill="#3770BF"/><path fill="#FFFFFF" d="M28 14h8v14h14v8H36v14h-8V36H14v-8h14z"/></svg>';
 }
 J.BRAND = {
 name: 'ctrl + JRF',
@@ -941,7 +938,7 @@ key: 'ctrl-jrf-v1',
 legacy: ['jrf-sadhana-v1'],
 registry: 'jrf-accounts-v1'
 },
-emblem: emblem
+mark: mark
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -2253,7 +2250,7 @@ return span;
 };
 U.brand = function (o) {
 o = o || {}; var B = J.BRAND, el = h(o.href ? 'a' : 'span', { class: 'brand' + (o.big ? ' big' : ''), href: o.href, 'aria-label': B.name + (o.href ? ', dashboard' : ''), role: o.href ? null : 'img' });
-el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-mark" aria-hidden="true">' + B.emblem(o.colors) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';
+el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-plus" aria-hidden="true">' + esc(B.words[1]) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';
 return el;
 };
 U.sun = function (night) {
@@ -2739,7 +2736,7 @@ function validPin(v) { return !v || /^[0-9]{4,6}$/.test(v); }
 function summary(st) { return (st.learned ? U.n(st.learned, 'topic') + ' studied' : 'No topics studied yet'); }
 U.loginScreen = function (mode, done) {
 var splash = document.getElementById('splash'); if (splash) splash.remove();
-var wrap = h('div', { class: 'login' }); document.body.appendChild(wrap);
+var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
 function finish(res) { if (res && res.reload) { location.reload(); return; } wrap.remove(); done(); }
 function createForm(first) {
 var S = J.S(), had = first && (S.xp > 0 || Object.keys(S.log || {}).length > 1);
@@ -2887,12 +2884,12 @@ meta: [['Unit', J.unitLabel(u)], ['Time', U.mins(mins)], [p ? 'Read so far' : 'M
 if (dueN) return { kind: 'due', head: 'Revise what falls due today', text: 'Every topic in the syllabus has been studied. The remaining work is to keep it: these items are close to being forgotten.', meta: [['Topics', String(due.topics)], ['Cards', String(due.cards)], ['Questions', String(due.questions)], ['Time', U.mins(J.dueMinutes())]], go: function () { U.go('revise'); }, verb: 'Begin revision' };
 return { kind: 'set', head: 'Today\u2019s plan is complete', text: 'Nothing further is due. A short mixed set keeps earlier units in circulation, though rest is also part of the schedule.', meta: [['Questions', '10'], ['Time', '12 min']], go: function () { J.quickSet(10); }, verb: 'Answer ten questions' };
 }
-var WORDS = { m: { a: 'morn', b: 'ing.', ka: 2.4, kb: 1.72, desc: 1, hi: 'Good morning' }, a: { a: 'after', b: 'noon.', ka: 2.13, kb: 2.61, hi: 'Good afternoon' }, e: { a: 'even', b: 'ing.', ka: 2.19, kb: 1.72, desc: 1, hi: 'Good evening' } };
+var WORDS = { m: { a: 'morn', b: 'ing.', ka: 2.4, kb: 1.72, sa: 2.84, sb: 1.8, desc: 1, hi: 'Good morning' }, a: { a: 'after', b: 'noon.', ka: 2.13, kb: 2.61, sa: 2.29, sb: 2.84, hi: 'Good afternoon' }, e: { a: 'even', b: 'ing.', ka: 2.19, kb: 1.72, sa: 2.33, sb: 1.8, desc: 1, hi: 'Good evening' } };
 function poster(n) {
 var S = J.S(), hr = new Date().getHours(), w = hr >= 4 && hr < 12 ? WORDS.m : hr >= 12 && hr < 17 ? WORDS.a : WORDS.e, night = hr >= 20 || hr < 4, name = (S.profile.name || '').split(' ')[0], left = J.daysToExam(), dn = J.dayNumber();
 var when = left > 0 ? 'Exam in ' + U.n(left, 'day') : left === 0 && S.profile.examDate ? 'Examination day' : dn >= 1 && dn <= S.profile.days ? 'Day ' + dn + ' of ' + S.profile.days : 'No exam date set';
 var strip = h('div', { class: 'strip' }, h('span', { html: U.sun(night) }), h('div', { class: 'lines' }, h('span', null, name || w.hi), h('span', null, U.date(new Date(), { wd: 1, short: 1 })), h('span', null, when)));
-var word = h('div', { class: 'poster-word', 'aria-hidden': 'true', style: { '--ka': w.ka, '--kb': w.kb } }, h('div', { class: 'l1' }, h('b', null, w.a)), h('div', { class: 'l2' + (w.desc ? ' desc' : '') }, strip, h('b', null, w.b)));
+var word = h('div', { class: 'poster-word', 'aria-hidden': 'true', style: { '--ka': w.ka, '--kb': w.kb, '--sa': w.sa, '--sb': w.sb } }, h('div', { class: 'l1' }, h('b', null, w.a)), h('div', { class: 'l2' + (w.desc ? ' desc' : '') }, strip, h('b', null, w.b)));
 var hello = h('h1', { class: 'visually-hidden' }, w.hi + (name ? ', ' + name : '') + '. ' + U.date(new Date(), { wd: 1, y: 1 }) + '. ' + when);
 var panel = h('section', { class: 'poster-panel', 'aria-labelledby': 'cont-h' }, h('div', { class: 'sun', html: U.sun(night) }),
 h('div', { class: 'stack' }, h('p', { class: 'top-line' }, n.kind === 'topic' ? 'Continue studying' : n.kind === 'exam' ? 'Examination in progress' : 'Next'), h('h2', { id: 'cont-h' }, n.head), h('p', null, n.text)),

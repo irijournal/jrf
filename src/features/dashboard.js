@@ -50,12 +50,12 @@
   }
 
   /* The poster word for the time of day. The numbers are the widths of each half in ems, measured in Inter Tight Black. */
-  var WORDS = { m: { a: 'morn', b: 'ing.', ka: 2.4, kb: 1.72, desc: 1, hi: 'Good morning' }, a: { a: 'after', b: 'noon.', ka: 2.13, kb: 2.61, hi: 'Good afternoon' }, e: { a: 'even', b: 'ing.', ka: 2.19, kb: 1.72, desc: 1, hi: 'Good evening' } };
+  var WORDS = { m: { a: 'morn', b: 'ing.', ka: 2.4, kb: 1.72, sa: 2.84, sb: 1.8, desc: 1, hi: 'Good morning' }, a: { a: 'after', b: 'noon.', ka: 2.13, kb: 2.61, sa: 2.29, sb: 2.84, hi: 'Good afternoon' }, e: { a: 'even', b: 'ing.', ka: 2.19, kb: 1.72, sa: 2.33, sb: 1.8, desc: 1, hi: 'Good evening' } };
   function poster(n) {
     var S = J.S(), hr = new Date().getHours(), w = hr >= 4 && hr < 12 ? WORDS.m : hr >= 12 && hr < 17 ? WORDS.a : WORDS.e, night = hr >= 20 || hr < 4, name = (S.profile.name || '').split(' ')[0], left = J.daysToExam(), dn = J.dayNumber();
     var when = left > 0 ? 'Exam in ' + U.n(left, 'day') : left === 0 && S.profile.examDate ? 'Examination day' : dn >= 1 && dn <= S.profile.days ? 'Day ' + dn + ' of ' + S.profile.days : 'No exam date set';
     var strip = h('div', { class: 'strip' }, h('span', { html: U.sun(night) }), h('div', { class: 'lines' }, h('span', null, name || w.hi), h('span', null, U.date(new Date(), { wd: 1, short: 1 })), h('span', null, when)));
-    var word = h('div', { class: 'poster-word', 'aria-hidden': 'true', style: { '--ka': w.ka, '--kb': w.kb } }, h('div', { class: 'l1' }, h('b', null, w.a)), h('div', { class: 'l2' + (w.desc ? ' desc' : '') }, strip, h('b', null, w.b)));
+    var word = h('div', { class: 'poster-word', 'aria-hidden': 'true', style: { '--ka': w.ka, '--kb': w.kb, '--sa': w.sa, '--sb': w.sb } }, h('div', { class: 'l1' }, h('b', null, w.a)), h('div', { class: 'l2' + (w.desc ? ' desc' : '') }, strip, h('b', null, w.b)));
     var hello = h('h1', { class: 'visually-hidden' }, w.hi + (name ? ', ' + name : '') + '. ' + U.date(new Date(), { wd: 1, y: 1 }) + '. ' + when);
     var panel = h('section', { class: 'poster-panel', 'aria-labelledby': 'cont-h' }, h('div', { class: 'sun', html: U.sun(night) }),
       h('div', { class: 'stack' }, h('p', { class: 'top-line' }, n.kind === 'topic' ? 'Continue studying' : n.kind === 'exam' ? 'Examination in progress' : 'Next'), h('h2', { id: 'cont-h' }, n.head), h('p', null, n.text)),

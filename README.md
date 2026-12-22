@@ -36,14 +36,14 @@ node tools/build.mjs --draft   # the same, but goes on when the check finds a pr
 node tools/lint.mjs            # only the content check
 node tests/browser.mjs         # opens every screen and tries the main tasks in Chromium
 node tests/contrast.mjs        # contrast of text and controls in all five themes
-node tools/icons.mjs           # redraws the PNG icons after a change of emblem or name
+node tools/icons.mjs           # redraws the PNG icons after a change of mark or name
 ```
 
 The build needs Node 20 or later and no packages. The browser checks and the icons need Playwright with Chromium.
 
 | Folder | Contents |
 |---|---|
-| `src/brand.js` | The name, emblem, links and storage keys. To rename the platform, edit this file and run the build |
+| `src/brand.js` | The name, mark, links and storage keys. To rename the platform, edit this file and run the build |
 | `src/content/` | Topics, questions, historians, sources, debates, concepts, dynasties, dates, places and lectures |
 | `src/core/` | Storage, study plan, learner model, routes, loading of sections, offline copies |
 | `src/bank/` | Question generators and explanations |

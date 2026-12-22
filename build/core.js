@@ -1,16 +1,12 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"bd5bf97731","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"f8d22dd185","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
 var J = (root.JRF = root.JRF || {});
-function emblem(o) {
+function mark(o) {
 o = o || {};
-var key = o.key || '#3770BF', edge = o.edge || '#24529A', pillar = o.pillar || '#FFFFFF', leaf = o.leaf || '#CEF26D';
 return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"' + (o.size ? ' width="' + o.size + '" height="' + o.size + '"' : '') + (o.attrs ? ' ' + o.attrs : '') + '>' +
-(o.bleed ? '<rect width="64" height="64" fill="' + key + '"/>' : '<rect x="2" y="5" width="60" height="57" rx="15" fill="' + edge + '"/><rect x="2" y="2" width="60" height="55" rx="15" fill="' + key + '"/>') +
-'<g transform="translate(0 ' + (o.bleed ? 2.5 : 0) + ')"><path fill="' + pillar + '" d="M22 9h20v5h-3.5v31H42v5H22v-5h3.5V14H22z"/>' +
-'<rect x="8" y="23" width="48" height="13" rx="2.5" fill="' + leaf + '"/>' +
-'<circle cx="17.5" cy="29.5" r="2.3" fill="' + key + '"/><circle cx="46.5" cy="29.5" r="2.3" fill="' + key + '"/></g></svg>';
+'<rect width="64" height="64"' + (o.bleed ? '' : ' rx="14"') + ' fill="#3770BF"/><path fill="#FFFFFF" d="M28 14h8v14h14v8H36v14h-8V36H14v-8h14z"/></svg>';
 }
 J.BRAND = {
 name: 'ctrl + JRF',
@@ -36,7 +32,7 @@ key: 'ctrl-jrf-v1',
 legacy: ['jrf-sadhana-v1'],
 registry: 'jrf-accounts-v1'
 },
-emblem: emblem
+mark: mark
 };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -1348,7 +1344,7 @@ return span;
 };
 U.brand = function (o) {
 o = o || {}; var B = J.BRAND, el = h(o.href ? 'a' : 'span', { class: 'brand' + (o.big ? ' big' : ''), href: o.href, 'aria-label': B.name + (o.href ? ', dashboard' : ''), role: o.href ? null : 'img' });
-el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-mark" aria-hidden="true">' + B.emblem(o.colors) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';
+el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-plus" aria-hidden="true">' + esc(B.words[1]) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';
 return el;
 };
 U.sun = function (night) {
@@ -1834,7 +1830,7 @@ function validPin(v) { return !v || /^[0-9]{4,6}$/.test(v); }
 function summary(st) { return (st.learned ? U.n(st.learned, 'topic') + ' studied' : 'No topics studied yet'); }
 U.loginScreen = function (mode, done) {
 var splash = document.getElementById('splash'); if (splash) splash.remove();
-var wrap = h('div', { class: 'login' }); document.body.appendChild(wrap);
+var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
 function finish(res) { if (res && res.reload) { location.reload(); return; } wrap.remove(); done(); }
 function createForm(first) {
 var S = J.S(), had = first && (S.xp > 0 || Object.keys(S.log || {}).length > 1);
@@ -1982,12 +1978,12 @@ meta: [['Unit', J.unitLabel(u)], ['Time', U.mins(mins)], [p ? 'Read so far' : 'M
 if (dueN) return { kind: 'due', head: 'Revise what falls due today', text: 'Every topic in the syllabus has been studied. The remaining work is to keep it: these items are close to being forgotten.', meta: [['Topics', String(due.topics)], ['Cards', String(due.cards)], ['Questions', String(due.questions)], ['Time', U.mins(J.dueMinutes())]], go: function () { U.go('revise'); }, verb: 'Begin revision' };
 return { kind: 'set', head: 'Today\u2019s plan is complete', text: 'Nothing further is due. A short mixed set keeps earlier units in circulation, though rest is also part of the schedule.', meta: [['Questions', '10'], ['Time', '12 min']], go: function () { J.quickSet(10); }, verb: 'Answer ten questions' };
 }
-var WORDS = { m: { a: 'morn', b: 'ing.', ka: 2.4, kb: 1.72, desc: 1, hi: 'Good morning' }, a: { a: 'after', b: 'noon.', ka: 2.13, kb: 2.61, hi: 'Good afternoon' }, e: { a: 'even', b: 'ing.', ka: 2.19, kb: 1.72, desc: 1, hi: 'Good evening' } };
+var WORDS = { m: { a: 'morn', b: 'ing.', ka: 2.4, kb: 1.72, sa: 2.84, sb: 1.8, desc: 1, hi: 'Good morning' }, a: { a: 'after', b: 'noon.', ka: 2.13, kb: 2.61, sa: 2.29, sb: 2.84, hi: 'Good afternoon' }, e: { a: 'even', b: 'ing.', ka: 2.19, kb: 1.72, sa: 2.33, sb: 1.8, desc: 1, hi: 'Good evening' } };
 function poster(n) {
 var S = J.S(), hr = new Date().getHours(), w = hr >= 4 && hr < 12 ? WORDS.m : hr >= 12 && hr < 17 ? WORDS.a : WORDS.e, night = hr >= 20 || hr < 4, name = (S.profile.name || '').split(' ')[0], left = J.daysToExam(), dn = J.dayNumber();
 var when = left > 0 ? 'Exam in ' + U.n(left, 'day') : left === 0 && S.profile.examDate ? 'Examination day' : dn >= 1 && dn <= S.profile.days ? 'Day ' + dn + ' of ' + S.profile.days : 'No exam date set';
 var strip = h('div', { class: 'strip' }, h('span', { html: U.sun(night) }), h('div', { class: 'lines' }, h('span', null, name || w.hi), h('span', null, U.date(new Date(), { wd: 1, short: 1 })), h('span', null, when)));
-var word = h('div', { class: 'poster-word', 'aria-hidden': 'true', style: { '--ka': w.ka, '--kb': w.kb } }, h('div', { class: 'l1' }, h('b', null, w.a)), h('div', { class: 'l2' + (w.desc ? ' desc' : '') }, strip, h('b', null, w.b)));
+var word = h('div', { class: 'poster-word', 'aria-hidden': 'true', style: { '--ka': w.ka, '--kb': w.kb, '--sa': w.sa, '--sb': w.sb } }, h('div', { class: 'l1' }, h('b', null, w.a)), h('div', { class: 'l2' + (w.desc ? ' desc' : '') }, strip, h('b', null, w.b)));
 var hello = h('h1', { class: 'visually-hidden' }, w.hi + (name ? ', ' + name : '') + '. ' + U.date(new Date(), { wd: 1, y: 1 }) + '. ' + when);
 var panel = h('section', { class: 'poster-panel', 'aria-labelledby': 'cont-h' }, h('div', { class: 'sun', html: U.sun(night) }),
 h('div', { class: 'stack' }, h('p', { class: 'top-line' }, n.kind === 'topic' ? 'Continue studying' : n.kind === 'exam' ? 'Examination in progress' : 'Next'), h('h2', { id: 'cont-h' }, n.head), h('p', null, n.text)),
