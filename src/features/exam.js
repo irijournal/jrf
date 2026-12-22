@@ -4,6 +4,10 @@
   var U = J.UI, h = U.h, G = J.G, LN = J.learner, D = J.date, QZ = J.QZ;
   var H10 = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10'];
   var KINDS = { full: { t: 'Full mock examination', n: 150, min: 180 }, history: { t: 'Paper 2 mock, History', n: 100, min: 120 }, general: { t: 'Paper 1 mock, General', n: 50, min: 60 } };
+  J.mockTitle = function (m) { return m.t || (KINDS[m.kind || 'full'] || { t: 'Previous paper' }).t; };
+  /* marks obtained and available; earlier records hold only the number of correct answers */
+  J.mockMarks = function (m) { return [m.marks == null ? m.score * 2 : m.marks, m.max || m.total * 2]; };
+  function pctOf(m) { var x = J.mockMarks(m); return Math.max(0, U.pct(x[0], x[1])); }
 
   /* ---------- assembling a paper ----------
      Paper 1: five questions per unit with one passage and one data set. Paper 2: ten per unit, four of them editorial. */
@@ -20,19 +24,19 @@
     return kind === 'history' ? ids.slice(50) : ids;
   };
   function begin(kind) { var k = KINDS[kind]; J.startQuiz({ ids: J.buildMock(Date.now(), kind), title: k.t, mode: 'test', limit: k.min * 60, mock: kind }); }
-  J.resumeExam = function () { var e = J.S().exam; if (!e) return false; J.session = Object.assign({ mode: 'test', conf: [], struck: {}, recorded: {}, origin: '#mock' }, e, { used: e.limit - e.left }); return true; };
+  J.resumeExam = function () { var e = J.S().exam; if (!e) return false; J.session = Object.assign({ mode: 'test', conf: [], struck: {}, recorded: {}, origin: e.paper ? '#paper-' + e.paper : '#mock' }, e, { used: e.limit - e.left }); return true; };
 
   /* ---------- the examination screen ---------- */
   J.examView = function (root, s) {
     var S = J.S(), t0 = Date.now(), q0 = Date.now(), tick = null, lastSave = 0, secs = [], cur = null;
     s.ids.forEach(function (id, i) { var p = J.unit((G.get(id) || { u: 'H1' }).u).paper; if (!cur || cur.p !== p) secs.push(cur = { p: p, a: i, b: i, t: p === 1 ? 'Paper 1' : 'Paper 2' }); cur.b = i; });
     if (secs.length > 2) secs = [{ a: 0, b: s.ids.length - 1, t: 'All questions' }];
-    U.crumbs([['Mock examinations', 'mock'], [s.title]]);
-    root.appendChild(h('div', { class: 'exam-head' }, U.brand(), h('div', null, h('h1', { class: 'qtitle' }, s.title), h('p', { class: 'small muted' }, J.BRAND.descriptor + '. A practice paper; not an official examination.'))));
+    U.crumbs([s.paper ? ['Previous papers', 'papers'] : ['Mock examinations', 'mock'], [s.title]]);
+    root.appendChild(h('div', { class: 'exam-head' }, U.brand(), h('div', null, h('h1', { class: 'qtitle' }, s.title), h('p', { class: 'small muted' }, J.BRAND.descriptor + (s.paper ? '. A past question paper, reproduced for practice; this sitting is not an official examination.' : '. A practice paper; not an official examination.')))));
     var clock = h('b', { class: 'num examclock', role: 'timer' }), main = h('div', { class: 'stack' }), side = h('aside', { class: 'exam-side stack', 'aria-label': 'Question palette' });
     root.appendChild(h('div', { class: 'exam-grid' }, main, side));
     function left() { return Math.max(0, s.limit - (s.used || 0) - Math.round((Date.now() - t0) / 1000)); }
-    function keep() { if (s.done) return; S.exam = { ids: s.ids, title: s.title, ans: s.ans, marked: s.marked, sec: s.sec, chg: s.chg, seen: s.seen, i: s.i, limit: s.limit, left: left(), mock: s.mock, diag: s.diag, topic: s.topic, retest: s.retest, start: s.start }; lastSave = Date.now(); J.save(); }
+    function keep() { if (s.done) return; S.exam = { ids: s.ids, title: s.title, ans: s.ans, marked: s.marked, sec: s.sec, chg: s.chg, seen: s.seen, i: s.i, limit: s.limit, left: left(), mock: s.mock, paper: s.paper, ev: s.ev, mk: s.mk, neg: s.neg, diag: s.diag, topic: s.topic, retest: s.retest, start: s.start }; lastSave = Date.now(); J.save(); }
     function bank() { if (document.hidden && !q0) return; s.sec[s.i] = (s.sec[s.i] || 0) + (Date.now() - q0) / 1000; q0 = Date.now(); }
     function vis() { if (document.hidden) { bank(); keep(); q0 = 0; } else q0 = Date.now(); }
     function beat() { var l = left(); clock.textContent = U.clock(l); clock.classList.toggle('low', l < 300); if (l === 300) U.toast('Five minutes remain'); if (Date.now() - lastSave > 10000) keep(); if (l <= 0) submit('time'); }
@@ -51,7 +55,7 @@
     function ask() {
       bank(); keep(); var rows = secs.map(function (x) { var c = count(x.a, x.b); return [x.t, x.b - x.a + 1, c.ans, c.un + c.nv, c.mk]; }), open = rows.reduce(function (n, r) { return n + r[3]; }, 0), first = -1;
       for (var i = 0; i < s.ids.length && first < 0; i++) if (s.ans[i] == null) first = i;
-      var m = U.modal([h('h2', null, 'Submit the paper?'), U.table(['Section', 'Questions', 'Answered', 'Unanswered', 'Marked'], rows), h('p', null, open ? U.n(open, 'question') + ' ' + (open === 1 ? 'has' : 'have') + ' no answer and ' + U.mins(left() / 60) + ' remain. The examination has no negative marking, so an attempt never costs a mark.' : 'Every question has an answer, and ' + U.mins(left() / 60) + ' remain.'),
+      var m = U.modal([h('h2', null, 'Submit the paper?'), U.table(['Section', 'Questions', 'Answered', 'Unanswered', 'Marked'], rows), h('p', null, open ? U.n(open, 'question') + ' ' + (open === 1 ? 'has' : 'have') + ' no answer and ' + U.mins(left() / 60) + ' remain. ' + (s.neg ? 'Each wrong answer costs ' + U.n(s.neg, 'mark') + ', so leave a question only when no option can be ruled out.' : s.ev ? 'Only ' + s.ev + ' answers are counted in this paper.' : 'The examination has no negative marking, so an attempt never costs a mark.') : 'Every question has an answer, and ' + U.mins(left() / 60) + ' remain.'),
         h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: function () { m.close(); submit(); } }, 'Submit the paper'), h('button', { class: 'btn', 'data-first': '1', onclick: function () { m.close(); if (first >= 0) to(first); } }, first >= 0 ? 'Go to the first unanswered question' : 'Return to the paper'))], { cls: 'wide', label: 'Submit the paper' });
     }
     function submit(why) {
@@ -59,7 +63,8 @@
       s.ids.forEach(function (id, i) { var q = G.get(id); if (!q || q.a == null || s.ans[i] == null) return; J.recordAnswer(id, s.ans[i] === q.a, q.u, q.k, { pick: s.ans[i], sec: s.sec[i], chg: s.chg[i] || 0, mode: s.mock ? 'm' : s.diag ? 'd' : 't', topic: q.topic || G.topicOf(id), lvl: LN.stageOf(id, q.k, q) }); });
       S.exam = null;
       if (s.mock) {
-        var r = QZ.summary(s), rec = { day: D.today(), kind: s.mock, score: r.correct, total: r.total, tried: r.tried, p1: r.paper[1].slice(0, 2), p2: r.paper[2].slice(0, 2), units: {}, min: Math.round(s.used / 60), sec: r.times.length ? Math.round(r.sec / r.times.length) : 0, d: { ids: s.ids, ans: s.ans, sec: s.sec.map(function (x) { return Math.round(x || 0); }), chg: s.chg, marked: s.marked } };
+        var r = QZ.summary(s), rec = { day: D.today(), kind: s.mock, score: r.correct, total: r.total, tried: r.tried, marks: r.marks, max: r.max, p1: r.paper[1].slice(0, 2), p2: r.paper[2].slice(0, 2), units: {}, min: Math.round(s.used / 60), sec: r.times.length ? Math.round(r.sec / r.times.length) : 0, d: { ids: s.ids, ans: s.ans, sec: s.sec.map(function (x) { return Math.round(x || 0); }), chg: s.chg, marked: s.marked } };
+        if (s.paper) { rec.paper = s.paper; rec.t = s.title; rec.ev = s.ev || 0; rec.mk = s.mk; rec.neg = s.neg; }
         for (var u in r.units) rec.units[u] = r.units[u].slice(0, 2);
         S.mocks.push(rec); S.mocks.slice(0, -6).forEach(function (m) { delete m.d; }); s.k = S.mocks.length - 1; J.addXP(100); J.checkBadges();
       }
@@ -87,30 +92,31 @@
     var S = J.S();
     if (param !== '' && S.mocks[+param]) {
       var m = S.mocks[+param]; U.crumbs([['Mock examinations', 'mock'], [U.date(m.day)]]);
-      if (!m.d) { root.appendChild(U.pageHead((KINDS[m.kind || 'full']).t, U.date(m.day, { y: 1 }))); root.appendChild(U.table(['Measure', 'Result'], [['Marks', m.score * 2 + ' of ' + m.total * 2], ['Paper 1', m.p1 ? m.p1[1] + ' of ' + m.p1[0] : 'Not included'], ['Paper 2', m.p2 ? m.p2[1] + ' of ' + m.p2[0] : 'Not included'], ['Time', U.mins(m.min)]])); root.appendChild(h('p', { class: 'muted' }, 'The answers to this paper are no longer stored. The six most recent papers are kept in full.')); return; }
-      var s = { ids: m.d.ids, ans: m.d.ans, sec: m.d.sec, chg: m.d.chg || [], marked: m.d.marked || {}, conf: [], title: KINDS[m.kind].t, mock: m.kind, mode: 'test', k: +param, done: true, used: m.min * 60 };
+      if (!m.d) { root.appendChild(U.pageHead(J.mockTitle(m), U.date(m.day, { y: 1 }))); root.appendChild(U.table(['Measure', 'Result'], [['Marks', J.mockMarks(m).join(' of ')], ['Paper 1', m.p1 ? m.p1[1] + ' of ' + m.p1[0] : 'Not included'], ['Paper 2', m.p2 ? m.p2[1] + ' of ' + m.p2[0] : 'Not included'], ['Time', U.mins(m.min)]])); root.appendChild(h('p', { class: 'muted' }, 'The answers to this paper are no longer stored. The six most recent papers are kept in full.')); return; }
+      var s = { ids: m.d.ids, ans: m.d.ans, sec: m.d.sec, chg: m.d.chg || [], marked: m.d.marked || {}, conf: [], title: J.mockTitle(m), mock: m.kind || 'full', paper: m.paper, ev: m.ev, mk: m.mk, neg: m.neg, mode: 'test', k: +param, done: true, used: m.min * 60 };
       J.mockAnalysis(root, s, QZ.summary(s)); return;
     }
     root.appendChild(U.pageHead('Mock examinations', 'Papers in the format of the examination: 50 questions on teaching and research aptitude and 100 on History, in one sitting of three hours, two marks for each correct answer and no negative marking.'));
     if (S.exam && S.exam.ids) root.appendChild(h('section', { class: 'card hero' }, h('h2', null, 'A paper is in progress'), h('p', null, S.exam.title + ': ' + S.exam.ans.filter(function (x) { return x != null; }).length + ' of ' + S.exam.ids.length + ' answered, ' + U.mins(S.exam.left / 60) + ' left.'), h('div', { class: 'row' }, h('button', { class: 'btn herb big', onclick: function () { J.resumeExam(); U.go('quiz'); } }, 'Continue the paper'), h('button', { class: 'btn', onclick: function () { U.confirm('Discard this paper?', 'Its answers are deleted and nothing is recorded.', 'Discard', function () { S.exam = null; J.session = null; J.save(true); U.route(); }, true); } }, 'Discard it'))));
     root.appendChild(h('div', { class: 'grid3 wide3' }, ['full', 'history', 'general'].map(function (k) { var x = KINDS[k]; return h('section', { class: 'card' }, h('h2', null, x.t), h('p', { class: 'muted' }, x.n + ' questions, ' + U.mins(x.min) + ', ' + x.n * 2 + ' marks.'), h('p', { class: 'small' }, k === 'full' ? 'The complete sitting. Best taken without interruption, at the hour of your examination.' : k === 'history' ? 'Ten questions from each unit of the History syllabus, four of them editorial.' : 'Five questions from each Paper 1 unit, with one passage and one data set.'), h('button', { class: 'btn ' + (k === 'full' ? 'primary' : ''), onclick: function () { begin(k); } }, 'Begin')); })));
+    root.appendChild(h('p', null, 'To sit a paper that was actually set in an earlier year, open ', h('a', { href: '#papers' }, 'Previous papers'), '.'));
     root.appendChild(U.fold('How a paper is assembled', h('div', { class: 'stack' }, h('p', null, 'Questions are drawn at random from the repository within fixed quotas for each unit, so no two papers are alike and difficulty varies a little from one to the next. The paper is not an official one, and a score here is a record of practice and not a prediction of a result.'), h('p', null, 'During the paper you can move freely between questions, mark them for review and change answers. The clock stops if the page is closed and resumes when you return.'))));
     var L = S.mocks.map(function (m, k) { return [m, k]; });
     if (!L.length) { root.appendChild(U.empty('No mock has been taken yet', 'After a paper is submitted, its marks, timing and errors are analysed here and compared with the papers before it.')); return; }
-    if (L.length > 1) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Marks as a percentage, paper by paper'), U.chart.line({ label: 'Percentage of marks in each mock', name: 'of marks', max: 100, fmt: function (v) { return v + '%'; }, points: L.slice(-14).map(function (x) { return { l: U.date(x[0].day, { short: 1 }), d: U.date(x[0].day, { y: 1 }) + ', ' + KINDS[x[0].kind || 'full'].t, v: U.pct(x[0].score, x[0].total) }; }), x: 'Paper' })));
-    root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Papers taken'), U.table(['Date', 'Paper', 'Marks', 'Paper 1', 'Paper 2', 'Time', ''], L.slice().reverse().map(function (x) { var m = x[0]; return [U.date(m.day, { y: 1 }), KINDS[m.kind || 'full'].t, m.score * 2 + '/' + m.total * 2, m.p1 && m.p1[0] ? m.p1[1] + '/' + m.p1[0] : 'None', m.p2 && m.p2[0] ? m.p2[1] + '/' + m.p2[0] : 'None', U.mins(m.min), h('a', { href: '#mock-' + x[1] }, 'Analysis')]; }))));
+    if (L.length > 1) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Marks as a percentage, paper by paper'), U.chart.line({ label: 'Percentage of marks in each mock', name: 'of marks', max: 100, fmt: function (v) { return v + '%'; }, points: L.slice(-14).map(function (x) { return { l: U.date(x[0].day, { short: 1 }), d: U.date(x[0].day, { y: 1 }) + ', ' + J.mockTitle(x[0]), v: pctOf(x[0]) }; }), x: 'Paper' })));
+    root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Papers taken'), U.table(['Date', 'Paper', 'Marks', 'Paper 1', 'Paper 2', 'Time', ''], L.slice().reverse().map(function (x) { var m = x[0]; return [U.date(m.day, { y: 1 }), J.mockTitle(m), J.mockMarks(m).join('/'), m.p1 && m.p1[0] ? m.p1[1] + '/' + m.p1[0] : 'None', m.p2 && m.p2[0] ? m.p2[1] + '/' + m.p2[0] : 'None', U.mins(m.min), h('a', { href: '#mock-' + x[1] }, 'Analysis')]; }))));
   };
 
   J.mockAnalysis = function (root, s, r) {
-    var S = J.S(), me = S.mocks[s.k] || {}, prev = null, i; for (i = s.k - 1; i >= 0 && !prev; i--) if ((S.mocks[i].kind || 'full') === s.mock) prev = S.mocks[i];
-    U.crumbs([['Mock examinations', 'mock'], [me.day ? U.date(me.day) : 'Analysis']]);
+    var S = J.S(), me = S.mocks[s.k] || {}, prev = null, i; for (i = s.k - 1; i >= 0 && !prev; i--) if ((S.mocks[i].kind || 'full') === s.mock && (S.mocks[i].paper || '') === (s.paper || '')) prev = S.mocks[i];
+    U.crumbs(s.paper ? [['Previous papers', 'papers'], [s.title, 'paper-' + s.paper], [me.day ? U.date(me.day) : 'Analysis']] : [['Mock examinations', 'mock'], [me.day ? U.date(me.day) : 'Analysis']]);
     root.appendChild(h('div', { class: 'exam-head' }, U.brand(), h('div', null, h('h1', { class: 'qtitle' }, s.title + ': analysis'), h('p', { class: 'small muted' }, (me.day ? U.date(me.day, { y: 1, wd: 1 }) : '') + '. Content edition ' + J.BRAND.edition + '.'))));
-    root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, r.correct * 2 + ' of ' + r.total * 2 + ' marks'), h('p', null, r.correct + ' of ' + r.total + ' questions were correct (' + r.acc + ' per cent), and ' + (r.blank.length ? U.n(r.blank.length, 'question') + ' went unanswered.' : 'none went unanswered.') + (r.tried && r.tried < r.total ? ' Accuracy on the questions attempted was ' + r.accTried + ' per cent.' : '')), U.meta4([['Time used', U.mins(me.min || s.used / 60)], ['Per question', me.sec ? me.sec + ' seconds' : 'Not recorded'], ['Paper 1', r.paper[1][0] ? r.paper[1][1] + ' of ' + r.paper[1][0] : 'Not included'], ['Paper 2', r.paper[2][0] ? r.paper[2][1] + ' of ' + r.paper[2][0] : 'Not included']])));
+    root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, r.marks + ' of ' + r.max + ' marks'), h('p', null, r.correct + ' of ' + r.total + ' questions were correct (' + r.acc + ' per cent), and ' + (r.left ? U.n(r.left, 'question') + ' went unanswered.' : 'none went unanswered.') + (r.tried && r.tried < r.total ? ' Accuracy on the questions attempted was ' + r.accTried + ' per cent.' : '')), U.meta4([['Time used', U.mins(me.min || s.used / 60)], ['Per question', me.sec ? me.sec + ' seconds' : 'Not recorded'], ['Paper 1', r.paper[1][0] ? r.paper[1][1] + ' of ' + r.paper[1][0] : 'Not included'], ['Paper 2', r.paper[2][0] ? r.paper[2][1] + ' of ' + r.paper[2][0] : 'Not included']])));
     if (prev) root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Compared with the paper before'), h('p', null, compare(me, prev))));
     QZ.nextSteps(root, s, r);
     var us = Object.keys(r.units);
     root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Accuracy by unit'), U.chart.bars({ label: 'Accuracy by unit', max: 100, fmt: function (v) { return v + '%'; }, rows: J.units.filter(function (u) { return us.indexOf(u.id) >= 0; }).map(function (u) { var c = r.units[u.id]; return { l: J.unitLabel(u, 1), s: c[1] + ' of ' + c[0], v: U.pct(c[1], c[0]), go: 'unit-' + u.id }; }) })));
-    var slow = r.times.slice().sort(function (a, b) { return b[0] - a[0]; }).slice(0, 5), ok = r.times.filter(function (x) { return x[2]; }), no = r.times.filter(function (x) { return !x[2]; }), avg = function (l) { return l.length ? Math.round(l.reduce(function (n, x) { return n + x[0]; }, 0) / l.length) + ' seconds' : 'None'; }, allowed = 72;
+    var slow = r.times.slice().sort(function (a, b) { return b[0] - a[0]; }).slice(0, 5), ok = r.times.filter(function (x) { return x[2]; }), no = r.times.filter(function (x) { return !x[2]; }), avg = function (l) { return l.length ? Math.round(l.reduce(function (n, x) { return n + x[0]; }, 0) / l.length) + ' seconds' : 'None'; }, allowed = s.paper && s.ids.length ? Math.round((J.papers.meta(s.paper).min * 60) / (s.ev || J.papers.meta(s.paper).no.length)) : 72;
     if (r.times.length) root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Use of time'), h('p', null, pace(r, s, allowed)), U.table(['Measure', 'Result'], [['Average on questions answered correctly', avg(ok)], ['Average on questions answered incorrectly or left', avg(no)], ['Questions that took more than two minutes', r.times.filter(function (x) { return x[0] > 120; }).length], ['Answers changed before submission', r.chg[0] ? r.chg[0] + ', of which ' + r.chg[1] + ' ended correct' : 'None']]), slow.length ? U.fold('The five slowest questions', h('ul', { class: 'linklist' }, slow.map(function (x) { var q = G.get(s.ids[x[1]]); return h('li', null, h('span', null, (x[1] + 1) + '. ' + QZ.head(q, 100)), h('span', { class: 'num small' }, Math.round(x[0]) + ' s, ' + (x[2] ? 'correct' : 'not correct'))); }))) : null));
     QZ.breakdown(root, s, { units: {}, kinds: r.kinds, stages: r.stages });
     QZ.reviewList(root, s, r, r.wrong.length ? 'wrong' : 'all');

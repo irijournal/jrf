@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"f8d22dd185","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"b5dfc076c1","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -25,7 +25,7 @@ repo: 'https://github.com/irijournal/jrf',
 issues: 'https://github.com/irijournal/jrf/issues',
 nta: 'https://ugcnet.nta.nic.in/'
 },
-edition: '2027.1',
+edition: '2027.2',
 theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
 storage: {
 key: 'ctrl-jrf-v1',
@@ -396,7 +396,7 @@ JRF.T({"id":"w1-decol","u":"W1","t":"Decolonisation and the postcolonial world",
 JRF.T({"id":"w1-asia","u":"W1","t":"Modern China and Japan","h":2,"np":7,"nq":5});
 JRF.HNAMES = {"bloch":"Marc Bloch","collingwood":"R.G. Collingwood","carr":"E.H. Carr","hobsbawm":"Eric Hobsbawm","thompson":"E.P. Thompson","white":"Hayden White","said":"Edward Said","evans":"Richard J. Evans","chakrabarty":"Dipesh Chakrabarty","pomeranz":"Kenneth Pomeranz","burke":"Peter Burke","kalhana":"Kalhana","alberuni":"Alberuni","babur":"Babur","abul-fazl":"Abul Fazl","mill":"James Mill","elliot-dowson":"Elliot and Dowson","naoroji":"Dadabhai Naoroji","rcdutt":"R.C. Dutt","savarkar":"V.D. Savarkar","majumdar":"R.C. Majumdar","sastri":"K.A. Nilakanta Sastri","sn-sen":"S.N. Sen","nehru":"Jawaharlal Nehru","kosambi":"D.D. Kosambi","rssharma":"R.S. Sharma","thapar":"Romila Thapar","dnjha":"D.N. Jha","ihabib":"Irfan Habib","bipan":"Bipan Chandra","sumit-sarkar":"Sumit Sarkar","mukhia":"Harbans Mukhia","athar-ali":"M. Athar Ali","moosvi":"Shireen Moosvi","satish-chandra":"Satish Chandra","seal":"Anil Seal","jbrown":"Judith Brown","bayly":"C.A. Bayly","tapan":"Tapan Raychaudhuri","rguha":"Ranajit Guha","pchatterjee":"Partha Chatterjee","amin":"Shahid Amin","pandey":"Gyanendra Pandey","butalia":"Urvashi Butalia","forbes":"Geraldine Forbes","omvedt":"Gail Omvedt","ramachandra-guha":"Ramachandra Guha","tirthankar-roy":"Tirthankar Roy","dharma-kumar":"Dharma Kumar","kn-chaudhuri":"K.N. Chaudhuri","das-gupta":"Ashin Das Gupta","stein":"Burton Stein","kulke":"Hermann Kulke","bdc":"B.D. Chattopadhyaya","dirks":"Nicholas Dirks","trautmann":"Thomas Trautmann","basham":"A.L. Basham","upinder":"Upinder Singh","alam":"Muzaffar Alam","jalal":"Ayesha Jalal"};
 JRF.COUNTS = {"bank":53773,"by":{"editorial":634,"generated":53139},"topics":89,"historians":256,"dynasties":64,"events":328,"places":246,"sources":143,"noted":9,"essays":0};
-
+JRF.PAPER_COUNT = {"papers":3,"questions":300,"history":3,"general":0,"entrance":0};
 
 (function (J) {
 'use strict';
@@ -720,6 +720,7 @@ return out;
 };
 J.addMinutes = function (m) { L().min += m; J.addXP(Math.round(m), 'focus'); };
 J.minutesOn = function (day) { var l = S.log[day]; if (!l) return 0; var a = 0; for (var k in l.act || {}) a += l.act[k]; return Math.round(Math.max(l.min || 0, a)); };
+J.usesPapers = function () { var k; for (k in S.q) if (k.charCodeAt(0) === 118 && k.charAt(1) === '|') return true; function has(l) { return (l || []).some(function (x) { return String(x).slice(0, 2) === 'v|'; }); } return has((S.exam || {}).ids) || has((S.sess || {}).ids) || S.mocks.some(function (m) { return m.paper; }) || ['fav', 'rev', 'later', 'note', 'amb'].some(function (k) { return has(Object.keys((S.marks || {})[k] || {})); }); };
 function full(m) { return !m.kind || m.kind === 'full'; }
 var BADGES = [
 { id: 'first', g: 'Study', t: 'First topic studied', d: 'One topic marked as studied', test: function () { return learnedCount() >= 1; } },
@@ -785,7 +786,7 @@ guess: { t: 'Guesswork', fix: 'Confidence calibration on this unit', d: 'The ans
 };
 LN.dimOf = function (id, kind, unit) {
 var p = id.split('|')[0];
-if (p === 'y') return 3;
+if (p === 'y' || p === 'v') return 3;
 if (kind === 'ch' || /^(ec|ef|e2|ey|dn|dc|ry|lt)$/.test(p)) return 1;
 if (/^r[a-z0-9]*$/.test(p) || unit === 'H10' || /-src\|/.test(id) || p === 'sd') return 2;
 return 0;
@@ -1186,7 +1187,8 @@ return { list: out, day: day, budget: budget, used: used, holder: holder };
 J.SECTIONS = [
 { id: 'today', t: 'Dashboard', mob: 'Home', ic: 'home' },
 { id: 'study', t: 'Study', mob: 'Study', ic: 'book', d: 'Notes, lectures, revision and the full syllabus of both papers.' },
-{ id: 'practice', t: 'Practice', mob: 'Practice', ic: 'target', d: 'Question sets, previous papers, mock examinations and the learning lab.' },
+{ id: 'practice', t: 'Practice', mob: 'Practice', ic: 'target', d: 'Question sets, mock examinations, the error notebook and the learning lab.' },
+{ id: 'papers', t: 'Previous papers', mob: 'Papers', ic: 'scroll', d: 'Question papers of past years, sat like a mock or solved question by question.' },
 { id: 'research', t: 'Research', mob: 'Library', ic: 'library', d: 'Source library, historians, debates, atlas and the knowledge graph.' },
 { id: 'analytics', t: 'Analytics', mob: 'Stats', ic: 'chart', d: 'Mastery, errors, timing and reports drawn from your own record.' }
 ];
@@ -1206,11 +1208,17 @@ glossary: { s: 'study', t: 'Glossary and memory aids', d: 'The key terms of the 
 diagnostic: { s: 'study', t: 'Diagnostic assessment', d: 'A short test across all areas that sets your starting plan.', need: ['topics', 'bank', 'practice'], lv: 1 },
 practice: { s: 'practice', t: 'Practice', need: ['topics', 'bank', 'practice'], hub: 1 },
 quiz: { s: 'practice', t: 'Question set', need: ['topics', 'bank', 'practice'], up: 'practice' },
-pyq: { s: 'practice', t: 'Previous-year questions', d: 'Import official papers and study what recurs, by theme, format and unit.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 1 },
 mock: { s: 'practice', t: 'Mock examinations', d: 'A timed paper in the examination format, with a full analysis afterwards.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 1 },
 lab: { s: 'practice', t: 'Learning lab', d: 'Exercises in chronology, evidence, elimination, statistics, logic and research design.', need: ['topics', 'bank', 'practice', 'research', 'atlas', 'lab'], nav: 1, lv: 2 },
 errors: { s: 'practice', t: 'Error notebook', d: 'Every mistake with its likely cause, a remedy and its state.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 1 },
 collections: { s: 'practice', t: 'Saved questions', d: 'Bookmarks, marked questions, notes and your own collections.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 2 },
+papers: { s: 'papers', t: 'Previous papers', need: ['topics', 'bank', 'practice', 'papers'], hub: 1 },
+'papers-history': { s: 'papers', v: 'papers', p: 'history', t: 'UGC NET History', d: 'Paper 2, year by year, each to be sat in two hours.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+'papers-entrance': { s: 'papers', v: 'papers', p: 'entrance', t: 'CUET PG and MA entrance', d: 'Entrance examinations for the MA in History.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+'papers-general': { s: 'papers', v: 'papers', p: 'general', t: 'Paper 1 by year', d: 'The general paper of every session and shift, each to be solved in one hour.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+'papers-units': { s: 'papers', v: 'papers', p: 'units', t: 'Papers by unit and topic', d: 'Questions of all years on one unit, and the topics that recur most.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+paper: { s: 'papers', t: 'Question paper', need: ['topics', 'bank', 'practice', 'papers'], up: 'papers' },
+pyq: { s: 'papers', t: 'Import and analyse papers', d: 'Add papers that you hold and study what recurs in them, by theme, format and unit.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 2 },
 research: { s: 'research', t: 'Research', need: ['research'], hub: 1 },
 library: { s: 'research', t: 'Source library', d: 'Books, primary sources and official documents with bibliographic records.', need: ['research'], nav: 1, lv: 1 },
 source: { s: 'research', t: 'Source', need: ['research'], up: 'library' },
@@ -1250,7 +1258,7 @@ desk: { s: '', t: 'Editorial desk', d: 'Draft, check and export questions and re
 welcome: { s: '', t: 'Introduction', need: ['pages'] }
 };
 J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
-J.PREFIXES = ['learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports'];
+J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports'];
 J.inSection = function (s, onlyNav) {
 return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
 };
@@ -1636,6 +1644,7 @@ var hash = decodeURIComponent((location.hash || '#today').slice(1)), name = hash
 if (!J.ROUTES[name] && !J.ALIAS[name]) J.PREFIXES.forEach(function (k) { if (hash.indexOf(k + '-') === 0) { name = k; param = hash.slice(k.length + 1); } });
 if (J.ALIAS[name]) { if (name === 'paper1') param = '1'; if (name === 'paper2') param = '2'; name = J.ALIAS[name]; }
 if (!J.ROUTES[name]) { name = 'today'; param = ''; }
+if (J.ROUTES[name].p) param = J.ROUTES[name].p;
 return { name: name, param: param, r: J.ROUTES[name] };
 }
 function railBody(onGo) {
@@ -1694,7 +1703,7 @@ U.footer = function () {
 var B = J.BRAND, col = function (title, links) { return h('div', null, h('h2', null, title), links.map(function (l) { return /^https/.test(l) ? null : h('a', { href: '#' + l }, J.ROUTES[l].t); })); };
 return h('footer', { class: 'site-foot hide-in-focus' }, h('div', { class: 'in' },
 h('div', { class: 'lead' }, U.brand(), h('p', null, B.descriptor + '. ' + B.summary)),
-col('Study', ['syllabus', 'revise', 'videos', 'plan']), col('Practice', ['practice', 'pyq', 'mock', 'errors']), col('Research', ['library', 'studio', 'histo', 'maps']),
+col('Study', ['syllabus', 'revise', 'videos', 'plan']), col('Practice', ['practice', 'papers', 'mock', 'errors']), col('Research', ['library', 'studio', 'histo', 'maps']),
 col('The platform', ['about', 'editorial', 'methodology', 'corrections', 'changelog']), col('Your data', ['privacy', 'terms', 'account', 'contact']),
 h('p', { class: 'legal' }, B.affiliation + ' Content edition ' + B.edition + '. ', h('a', { href: B.links.nta, target: '_blank', rel: 'noopener' }, 'Official UGC NET website'), '.')));
 };
@@ -1734,7 +1743,7 @@ var wrap = h('div', { class: 'wrap' });
 function draw() {
 if (my !== seq) return;
 shell.main.innerHTML = ''; shell.main.appendChild(wrap); drawCrumbs();
-try { J.V[cur.name](wrap, cur.param); }
+try { J.V[cur.r.v || cur.name](wrap, cur.param); }
 catch (e) { console.error(e); wrap.innerHTML = ''; wrap.appendChild(fault(e)); }
 if (!wrap.querySelector('h1')) wrap.insertBefore(h('h1', { class: 'visually-hidden' }, cur.r.t), wrap.firstChild);
 window.scrollTo(0, keepY);
@@ -1743,9 +1752,10 @@ U.refreshChips();
 if (!same) { S.recent = [location.hash.slice(1) || 'today'].concat((S.recent || []).filter(function (x) { return x !== location.hash.slice(1); })).slice(0, 8); }
 }
 var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
-if (J.ready(need) && !(books && !J.booksLoaded)) { draw(); return; }
+var past = /^(revise|quiz|errors|collections|mock|reports|exports|search|learn|insights|papers|practice)$/.test(cur.name) && J.usesPapers() ? 1 : 0; if (past && need.indexOf('papers') < 0) need = need.concat('papers');
+if (J.ready(need) && !(books && !J.booksLoaded) && !(past && J.papers.missing(J.paperIds()).length)) { draw(); return; }
 var wait = setTimeout(function () { if (my === seq) { shell.main.innerHTML = ''; var w = h('div', { class: 'wrap' }, U.loading()); shell.main.appendChild(w); drawCrumbs(); } }, 120);
-J.need(need).then(function () { return books ? J.booksReady : null; }).then(function () { clearTimeout(wait); draw(); }, function (e) {
+J.need(need).then(function () { return books ? J.booksReady : null; }).then(function () { return past ? J.papers.need(J.paperIds()).catch(function (e) { if (/^(quiz|mock)$/.test(cur.name)) throw e; }) : null; }).then(function () { clearTimeout(wait); draw(); }, function (e) {
 clearTimeout(wait); if (my !== seq) return;
 shell.main.innerHTML = ''; shell.main.appendChild(h('div', { class: 'wrap' }, U.empty('This section did not load', e.message + ' Your progress is safe on this device.', h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: U.route }, 'Try again'), h('a', { class: 'btn', href: '#today' }, 'Return to the dashboard'))))); drawCrumbs();
 });
@@ -1857,7 +1867,7 @@ h('p', null, 'UGC NET and JRF, History'), h('h1', null, B.invitation), h('p', nu
 h('div', { class: 'row' }, h('button', { class: 'btn herb big', onclick: function () { form.scrollIntoView({ block: 'center' }); form.querySelector('input').focus(); } }, 'Begin'), h('button', { class: 'btn big', style: { background: 'transparent', color: 'inherit', borderColor: 'currentColor' }, onclick: function () { syl.scrollIntoView(); syl.focus(); } }, 'Explore the syllabus')))),
 h('div', { class: 'land-in land-two' },
 h('div', { class: 'stack loose' }, h('h2', null, 'What it contains'), h('ul', { class: 'linklist' }, row(C.topics, 'topics across the ten units of Paper 2 and the ten units of Paper 1'), row((C.by || {}).editorial, 'editorial questions, most of them with a written explanation'), row((C.by || {}).generated, 'generated practice questions built from checked fact tables, always labelled as such'), row(C.historians, 'historians with their works, methods and schools'), row(C.sources, 'books, primary sources and official documents in the source library')),
-h('p', { class: 'muted' }, 'No previous-year question is supplied or claimed. Official papers can be imported and are then analysed separately. The questions and notes have not been reviewed by an outside academic, and every record shows the state of its review.'), h('p', { class: 'muted small' }, B.affiliation)),
+h('p', { class: 'muted' }, 'Question papers of past years are kept apart from the practice repository, and each states whether its answers follow the official key. The other questions and the notes have not been reviewed by an outside academic, and every record shows the state of its review.'), h('p', { class: 'muted small' }, B.affiliation)),
 form), syl));
 }
 function pick() {

@@ -34,7 +34,7 @@
   /* Which of the four dimensions a question belongs to: 0 recall, 1 chronology, 2 historiography, 3 previous papers */
   LN.dimOf = function (id, kind, unit) {
     var p = id.split('|')[0];
-    if (p === 'y') return 3;
+    if (p === 'y' || p === 'v') return 3;
     if (kind === 'ch' || /^(ec|ef|e2|ey|dn|dc|ry|lt)$/.test(p)) return 1;
     if (/^r[a-z0-9]*$/.test(p) || unit === 'H10' || /-src\|/.test(id) || p === 'sd') return 2;
     return 0;

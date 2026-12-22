@@ -79,11 +79,14 @@
       if (!ds.length) { b.appendChild(U.empty('No separate debate is recorded for this unit', 'Differences of interpretation are discussed inside the topic notes and in the historiography studio.', h('a', { class: 'btn', href: '#studio' }, 'Open the studio'))); return; }
       b.appendChild(h('ul', { class: 'dir' }, ds.map(function (d) { return h('li', null, h('a', { href: '#debate-' + d.id }, h('b', null, d.t), h('span', null, d.q))); })));
     });
-    else if (tab === 'papers') U.later(box, ['topics', 'bank', 'practice'], function (b) {
-      var ids = S.pyq.map(function (q, k) { return [q, k]; }).filter(function (x) { return x[0].u === id && !x[0].gone; });
-      if (!ids.length) { b.appendChild(U.empty('No previous-year questions have been added for this unit', 'Import an official paper to see which themes of this unit recur and in what form.', h('a', { class: 'btn primary', href: '#pyq' }, 'Import a paper'))); return; }
-      b.appendChild(h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: quiz({ ids: ids.map(function (x) { return 'y|' + x[1]; }), title: 'Previous-year questions, ' + J.unitLabel(u) }) }, 'Practise these ' + U.n(ids.length, 'question'))));
-      b.appendChild(h('ol', { class: 'plist' }, ids.map(function (x) { return h('li', null, x[0].q, h('div', { class: 'small muted' }, [x[0].year, x[0].session].filter(Boolean).join(', '))); })));
+    else if (tab === 'papers') U.later(box, ['topics', 'bank', 'practice', 'papers'], function (b) {
+      var own = S.pyq.map(function (q, k) { return [q, k]; }).filter(function (x) { return x[0].u === id && !x[0].gone; }), set = J.papers.bank().filter(function (x) { return x[1] === id; }), by = {};
+      set.forEach(function (x) { (by[x[3].id] = by[x[3].id] || []).push(x[0]); });
+      if (!own.length && !set.length) { b.appendChild(U.empty('No question of this unit has been found in the papers yet', 'The collection grows as further papers are added. You can also import a paper that you hold.', h('a', { class: 'btn primary', href: '#papers' }, 'Previous papers'))); return; }
+      if (set.length) U.add(b, [h('p', null, U.n(set.length, 'question') + ' of this unit in ' + U.n(Object.keys(by).length, 'question paper') + ' of past sessions.'),
+        h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: function () { J.papers.practise(set.map(function (x) { return x[0]; }), 'Previous papers: ' + J.unitLabel(u, 1)); } }, 'Practise ' + Math.min(20, set.length) + ' of them'), h('a', { class: 'btn', href: '#papers-units' }, 'Topics that recur')),
+        U.table(['Paper', 'Questions', ''], J.papers.list.filter(function (m) { return by[m.id]; }).sort(function (x, y) { return (y.d || y.s) < (x.d || x.s) ? -1 : 1; }).slice(0, 40).map(function (m) { return [h('a', { href: '#paper-' + m.id }, J.papers.title(m)), by[m.id].length, h('button', { class: 'btn small', onclick: function () { J.papers.practise(by[m.id], J.papers.title(m) + ': ' + J.unitLabel(u, 1), 50); } }, 'Practise')]; }))]);
+      if (own.length) U.add(b, [h('h3', null, 'Questions you have imported'), h('div', { class: 'row' }, h('button', { class: 'btn', onclick: quiz({ ids: own.map(function (x) { return 'y|' + x[1]; }), title: 'Imported questions, ' + J.unitLabel(u) }) }, 'Practise these ' + U.n(own.length, 'question'))), h('ol', { class: 'plist' }, own.map(function (x) { return h('li', null, x[0].q, h('div', { class: 'small muted' }, x[0].y || '')); }))]);
     });
     else if (tab === 'test') {
       box.appendChild(h('p', { class: 'prose' }, 'A unit test is timed at the pace of the examination, 72 seconds a question. Its questions are drawn from every topic of the unit, and the result is added to your record of the unit.'));

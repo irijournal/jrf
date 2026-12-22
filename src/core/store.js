@@ -364,6 +364,8 @@
 
   /* ---------- milestones ----------
      Earlier versions called these badges; dates already earned are kept under the same keys. */
+  /* Whether any question of a previous paper has been answered or saved, so that its text will be needed */
+  J.usesPapers = function () { var k; for (k in S.q) if (k.charCodeAt(0) === 118 && k.charAt(1) === '|') return true; function has(l) { return (l || []).some(function (x) { return String(x).slice(0, 2) === 'v|'; }); } return has((S.exam || {}).ids) || has((S.sess || {}).ids) || S.mocks.some(function (m) { return m.paper; }) || ['fav', 'rev', 'later', 'note', 'amb'].some(function (k) { return has(Object.keys((S.marks || {})[k] || {})); }); };
   function full(m) { return !m.kind || m.kind === 'full'; }
   var BADGES = [
     { id: 'first', g: 'Study', t: 'First topic studied', d: 'One topic marked as studied', test: function () { return learnedCount() >= 1; } },

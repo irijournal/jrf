@@ -53,7 +53,7 @@
       detail.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     }
     if (J.topic(param)) show(param);
-    root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'By unit and dimension'), h('p', { class: 'muted small' }, 'A figure appears once three questions of that kind have been attempted in the unit. Previous-paper performance needs imported papers.'),
+    root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'By unit and dimension'), h('p', { class: 'muted small' }, 'A figure appears once three questions of that kind have been attempted in the unit. Previous-paper performance counts only questions of real past papers.'),
       U.table(['Unit', 'Topics studied', 'Attempts'].concat(LN.DIMS.map(function (d) { return d.t; })), J.units.map(function (u) { var m = LN.unit(u.id); return [J.unitLabel(u, 1), m.done + ' of ' + m.of, m.n].concat(LN.DIMS.map(function (_, i) { var y = m.dims && m.dims[i]; return y && y.v != null ? y.v + '%' : 'Too few'; })); }))));
   };
   function advice(id, x) {

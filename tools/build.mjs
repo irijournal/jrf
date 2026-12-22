@@ -10,12 +10,13 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { root, bundles, css as cssFiles, INDEX, inOrder, missing, unused } from './manifest.mjs';
+import { root, bundles, css as cssFiles, INDEX, CATALOGUE, inOrder, missing, unused } from './manifest.mjs';
 import { brand, load } from './content.mjs';
 import { writeMask } from './qmask.mjs';
 import { lint, pending } from './lint.mjs';
 import { videosPage } from './videos.mjs';
 import { readme } from './readme.mjs';
+import { readPapers } from './papers.mjs';
 
 const B = brand(), draft = process.argv.includes('--draft');
 const read = (p) => readFileSync(join(root, p), 'utf8'), write = (p, s) => writeFileSync(join(root, p), s);
@@ -28,7 +29,8 @@ console.log(`questions: ${m.kept} kept of ${m.raw} generated, ${m.raw - m.kept} 
 if (missing().length) console.log('not written yet: ' + missing().join(', '));
 if (unused().length) console.log('not in any bundle: ' + unused().join(', '));
 
-const J = load(), problems = lint(J), waiting = pending(J);
+const PAPERS = readPapers();
+const J = load(), problems = [...lint(J), ...PAPERS.problems(J)], waiting = pending(J);
 if (waiting.length) console.log(`${waiting.length} question(s) still wait for a written explanation`);
 if (problems.length) {
   console.log(`${problems.length} problem(s) found by the content check:`); problems.slice(0, draft ? 12 : 60).forEach((p) => console.log('  ' + p));
@@ -41,10 +43,10 @@ function counts() {
   const by = {}; J.G.keptBank().forEach((x) => { by[x.src] = (by[x.src] || 0) + 1; });
   return { bank: m.kept, by, topics: J.coreTopics().length, historians: J.historians.length, dynasties: J.dyn.length, events: J.events.length, places: J.places.length, sources: (J.LIB || []).length, noted: Object.keys(J.X).length, essays: Object.keys(J.NOTES).length };
 }
-const src = (p) => p === INDEX ? index : read(p);
+const src = (p) => p === INDEX ? index + `\nJRF.PAPER_COUNT = ${JSON.stringify(PAPERS.counts)};` : p === CATALOGUE ? PAPERS.catalogue() : read(p);
 /* Comments and indentation are dropped; nothing else is changed, so errors still point to readable code */
 const slim = (s) => s.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '').replace(/^[ \t]+/gm, '').replace(/^\/\/.*$/gm, '').replace(/[ \t]+\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
-const has = (p) => p === INDEX || existsSync(join(root, p));
+const has = (p) => p === INDEX || p === CATALOGUE || existsSync(join(root, p));
 const bundleSrc = Object.fromEntries(Object.entries(bundles).map(([n, b]) => [n, b.files.filter(has).map((p) => slim(src(p))).join('\n')]));
 const cssAll = cssFiles.map(read).join('\n'), cssSlim = cssAll.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
 const build = hash(Object.values(bundleSrc).join('') + cssSlim);
@@ -53,6 +55,7 @@ const boot = (base) => `window.JRF = window.JRF || {}; JRF.BUNDLE = ${JSON.strin
 
 rmSync(join(root, 'build'), { recursive: true, force: true }); mkdirSync(join(root, 'build')); mkdirSync(join(root, 'dist'), { recursive: true }); mkdirSync(join(root, 'videos'), { recursive: true });
 for (const [n, s] of Object.entries(bundleSrc)) write(`build/${n}.js`, (n === 'core' ? boot('build/') + '\n' : '') + s);
+mkdirSync(join(root, 'build/papers')); PAPERS.list.forEach((p) => write(`build/papers/${p.id}.json`, p.text));
 write('build/app.css', cssSlim.replace(/url\(fonts\//g, 'url(../src/fonts/'));
 
 /* ---------- pages ---------- */
@@ -64,7 +67,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'FAQPage', mainEntity: [
     ['What is the pattern of the UGC NET History examination?', 'There are two papers in one computer-based sitting of three hours. Paper 1 has 50 questions for 100 marks and Paper 2, History, has 100 questions for 200 marks. Each question carries two marks and there is no negative marking.'],
     ['How many units are there in UGC NET History Paper 2?', 'There are ten units: ' + topicsList.map((u) => u.name).join('; ') + '.'],
-    ['Are the practice questions actual previous-year questions?', 'No. The questions supplied with the platform are editorial or generated practice questions and are labelled as such. Previous-year questions appear only when a reader imports an official paper.'],
+    ['Are the practice questions actual previous-year questions?', `The section Previous papers holds ${PAPERS.counts.papers} question papers of past sessions with ${PAPERS.counts.questions} questions, and each states its date and the origin of its key. The rest of the repository consists of editorial and generated practice questions, which are labelled as such.`],
     [`Is ${B.name} connected with the National Testing Agency?`, B.affiliation]
   ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }
 ] };
@@ -82,9 +85,9 @@ write('index.html', page({
 const font = (n) => 'url(data:font/woff2;base64,' + readFileSync(join(root, 'src/fonts', n)).toString('base64') + ')';
 const cssEmbedded = cssSlim.replace(/url\(fonts\/([\w-]+\.woff2)\)/g, (t, n) => font(n));
 const all = boot('') + '\n' + inOrder().map((p) => slim(src(p))).join('\n').replace(/<\/script/gi, '<\\/script');
-const single = page({ icons: `<link rel="icon" href="${favURI}">`, styles: `<style>${cssEmbedded}</style>`, videos: B.links.site + 'videos/', scripts: `<script>${all}</script>` });
+const single = page({ icons: `<link rel="icon" href="${favURI}">`, styles: `<style>${cssEmbedded}</style>`, videos: B.links.site + 'videos/', scripts: PAPERS.blocks() + `<script>${all}</script>` });
 write('dist/index.html', single);
-const artifact = `<title>${esc(B.name)} | UGC NET History</title>\n<meta name="claude:search" content="${esc(`${B.name} is a study platform for UGC NET History (code 06) and Paper 1. The reader follows a dated study plan, reads topic notes, answers practice questions and mock papers, reviews flashcards, and explores historians, debates, sources, maps, timelines and dynasties. Blue, white and lime poster look with large lettering. Also known as an exam preparation app, question bank, revision planner or JRF study tracker.`)}">\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="theme-color" content="${B.theme.light}">\n<style>${cssEmbedded}</style>\n<script>${all}</script>\n`;
+const artifact = `<title>${esc(B.name)} | UGC NET History</title>\n<meta name="claude:search" content="${esc(`${B.name} is a study platform for UGC NET History (code 06) and Paper 1. The reader follows a dated study plan, reads topic notes, answers practice questions and mock papers, reviews flashcards, and explores historians, debates, sources, maps, timelines and dynasties. Blue, white and lime poster look with large lettering. Also known as an exam preparation app, question bank, revision planner or JRF study tracker.`)}">\n<meta name="claude:viewport-fit-sides" content="cover">\n<meta name="theme-color" content="${B.theme.light}">\n<style>${cssEmbedded}</style>\n${PAPERS.blocks()}<script>${all}</script>\n`;
 write('dist/artifact.html', artifact);
 
 write('favicon.svg', favicon + '\n');
@@ -99,4 +102,5 @@ write('videos/index.html', videosPage(J, B, { favURI, wordmark, css: cssSlim.rep
 write('README.md', readme(J, B, m));
 console.log(`edition ${B.edition}, build ${build}`);
 console.log(`core ${kb(bundleSrc.core)}, css ${kb(cssSlim)}, ` + Object.entries(bundleSrc).filter(([n]) => n !== 'core' && !n.startsWith('notes-')).map(([n, s]) => `${n} ${kb(s)}`).join(', '));
+console.log(`${PAPERS.counts.papers} question papers with ${PAPERS.counts.questions} questions, ${kb(PAPERS.list.map((p) => p.text).join(''))}`);
 console.log(`dist/index.html ${kb(single)}, dist/artifact.html ${kb(artifact)}`);

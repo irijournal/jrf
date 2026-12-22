@@ -9,6 +9,7 @@
     if (!J.ROUTES[name] && !J.ALIAS[name]) J.PREFIXES.forEach(function (k) { if (hash.indexOf(k + '-') === 0) { name = k; param = hash.slice(k.length + 1); } });
     if (J.ALIAS[name]) { if (name === 'paper1') param = '1'; if (name === 'paper2') param = '2'; name = J.ALIAS[name]; }
     if (!J.ROUTES[name]) { name = 'today'; param = ''; }
+    if (J.ROUTES[name].p) param = J.ROUTES[name].p;
     return { name: name, param: param, r: J.ROUTES[name] };
   }
 
@@ -70,7 +71,7 @@
     var B = J.BRAND, col = function (title, links) { return h('div', null, h('h2', null, title), links.map(function (l) { return /^https/.test(l) ? null : h('a', { href: '#' + l }, J.ROUTES[l].t); })); };
     return h('footer', { class: 'site-foot hide-in-focus' }, h('div', { class: 'in' },
       h('div', { class: 'lead' }, U.brand(), h('p', null, B.descriptor + '. ' + B.summary)),
-      col('Study', ['syllabus', 'revise', 'videos', 'plan']), col('Practice', ['practice', 'pyq', 'mock', 'errors']), col('Research', ['library', 'studio', 'histo', 'maps']),
+      col('Study', ['syllabus', 'revise', 'videos', 'plan']), col('Practice', ['practice', 'papers', 'mock', 'errors']), col('Research', ['library', 'studio', 'histo', 'maps']),
       col('The platform', ['about', 'editorial', 'methodology', 'corrections', 'changelog']), col('Your data', ['privacy', 'terms', 'account', 'contact']),
       h('p', { class: 'legal' }, B.affiliation + ' Content edition ' + B.edition + '. ', h('a', { href: B.links.nta, target: '_blank', rel: 'noopener' }, 'Official UGC NET website'), '.')));
   };
@@ -115,7 +116,7 @@
     function draw() {
       if (my !== seq) return;
       shell.main.innerHTML = ''; shell.main.appendChild(wrap); drawCrumbs();
-      try { J.V[cur.name](wrap, cur.param); }
+      try { J.V[cur.r.v || cur.name](wrap, cur.param); }
       catch (e) { console.error(e); wrap.innerHTML = ''; wrap.appendChild(fault(e)); }
       if (!wrap.querySelector('h1')) wrap.insertBefore(h('h1', { class: 'visually-hidden' }, cur.r.t), wrap.firstChild);
       window.scrollTo(0, keepY);
@@ -125,9 +126,11 @@
     }
     /* cards and questions drawn from a reader's own books need the book store before they can be shown */
     var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
-    if (J.ready(need) && !(books && !J.booksLoaded)) { draw(); return; }
+    /* questions of previous papers that the reader has answered are fetched before a screen that may show them */
+    var past = /^(revise|quiz|errors|collections|mock|reports|exports|search|learn|insights|papers|practice)$/.test(cur.name) && J.usesPapers() ? 1 : 0; if (past && need.indexOf('papers') < 0) need = need.concat('papers');
+    if (J.ready(need) && !(books && !J.booksLoaded) && !(past && J.papers.missing(J.paperIds()).length)) { draw(); return; }
     var wait = setTimeout(function () { if (my === seq) { shell.main.innerHTML = ''; var w = h('div', { class: 'wrap' }, U.loading()); shell.main.appendChild(w); drawCrumbs(); } }, 120);
-    J.need(need).then(function () { return books ? J.booksReady : null; }).then(function () { clearTimeout(wait); draw(); }, function (e) {
+    J.need(need).then(function () { return books ? J.booksReady : null; }).then(function () { return past ? J.papers.need(J.paperIds()).catch(function (e) { if (/^(quiz|mock)$/.test(cur.name)) throw e; }) : null; }).then(function () { clearTimeout(wait); draw(); }, function (e) {
       clearTimeout(wait); if (my !== seq) return;
       shell.main.innerHTML = ''; shell.main.appendChild(h('div', { class: 'wrap' }, U.empty('This section did not load', e.message + ' Your progress is safe on this device.', h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: U.route }, 'Try again'), h('a', { class: 'btn', href: '#today' }, 'Return to the dashboard'))))); drawCrumbs();
     });

@@ -44,7 +44,7 @@
           h('div', { class: 'row' }, h('button', { class: 'btn herb big', onclick: function () { form.scrollIntoView({ block: 'center' }); form.querySelector('input').focus(); } }, 'Begin'), h('button', { class: 'btn big', style: { background: 'transparent', color: 'inherit', borderColor: 'currentColor' }, onclick: function () { syl.scrollIntoView(); syl.focus(); } }, 'Explore the syllabus')))),
         h('div', { class: 'land-in land-two' },
           h('div', { class: 'stack loose' }, h('h2', null, 'What it contains'), h('ul', { class: 'linklist' }, row(C.topics, 'topics across the ten units of Paper 2 and the ten units of Paper 1'), row((C.by || {}).editorial, 'editorial questions, most of them with a written explanation'), row((C.by || {}).generated, 'generated practice questions built from checked fact tables, always labelled as such'), row(C.historians, 'historians with their works, methods and schools'), row(C.sources, 'books, primary sources and official documents in the source library')),
-            h('p', { class: 'muted' }, 'No previous-year question is supplied or claimed. Official papers can be imported and are then analysed separately. The questions and notes have not been reviewed by an outside academic, and every record shows the state of its review.'), h('p', { class: 'muted small' }, B.affiliation)),
+            h('p', { class: 'muted' }, 'Question papers of past years are kept apart from the practice repository, and each states whether its answers follow the official key. The other questions and the notes have not been reviewed by an outside academic, and every record shows the state of its review.'), h('p', { class: 'muted small' }, B.affiliation)),
           form), syl));
     }
     function pick() {

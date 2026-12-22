@@ -62,6 +62,18 @@ const checks = {
     await p.fill('#pyq-input', '# Sample Paper A\n1. The capital of the Rashtrakutas was:\n(1) Badami\n(2) Manyakheta\n(3) Kalyani\n(4) Vengi\nAnswer: 2\n2. Who wrote Rajatarangini?\n(1) Bana\n(2) Kalhana\n(3) Bilhana\n(4) Harisena\nAnswer: 2\n# Sample Paper B\n1. Rajatarangini was written by whom?\n(1) Kalhana\n(2) Bana\n(3) Jonaraja\n(4) Srivara\nAnswer: 1\n');
     await p.click('button:has-text("Import the questions")'); await p.waitForSelector('h2:has-text("What recurs")'); eq(await p.evaluate(() => JRF.S().pyq.map((x) => [x.y, x.a])), [['Sample Paper A', 1], ['Sample Paper A', 1], ['Sample Paper B', 0]], 'imported questions'); await p.click('text=Practise 3 questions'); await p.waitForSelector('.opt'); await p.keyboard.press('1'); await p.keyboard.press('c'); await p.waitForSelector('.explain'); clean(p);
   },
+  async 'a past paper can be sat, left, resumed and submitted'() {
+    const p = await open({ store: earlier, hash: 'papers' }), id = await p.evaluate(() => JRF.PAPERS.find((m) => m.ex === 'net' && m.p === 2).id); await go(p, 'paper-' + id); await p.click('text=Sit the examination'); await p.waitForSelector('.exam-grid');
+    const n = await p.evaluate(() => JRF.session.ids.length); ok(n >= 90, 'the paper has only ' + n + ' questions');
+    for (let i = 0; i < 8; i++) { await p.locator('.opt').nth(await p.evaluate((i) => { const a = JRF.G.get(JRF.session.ids[i]).a; return i % 4 === 3 ? (a + 1) % 4 : a; }, i)).click(); await p.click('text=Save and next'); }
+    await go(p, 'today'); await p.reload(); await p.waitForSelector('main h1', { state: 'attached' }); await go(p, 'papers'); await p.click('text=Continue the paper'); await p.waitForSelector('.exam-grid'); eq(await p.evaluate(() => JRF.session.ans.filter((a) => a != null).length), 8, 'answers kept');
+    await p.click('.exam-side >> text=Submit the paper'); await p.click('.modal >> text=Submit the paper >> nth=1'); await p.waitForTimeout(400);
+    const m = await p.evaluate(() => JRF.S().mocks.slice(-1)[0]); eq([m.paper, m.score, m.marks, m.max], [id, 6, 12, 2 * n], 'marks'); eq(await p.evaluate(() => Object.keys(JRF.S().err).filter((k) => k.indexOf('v|') === 0).length), 2, 'errors kept');
+    await p.reload(); await p.waitForSelector('main h1', { state: 'attached' }); await go(p, 'errors'); await go(p, 'reports'); await go(p, 'paper-' + id); ok(/12 of/.test(await p.evaluate(() => document.querySelector('main table').innerText)), 'the attempt is not listed'); clean(p);
+  },
+  async 'the single page holds every past paper'() {
+    const p = await open({ store: earlier, file: 'dist/index.html', hash: 'papers' }), bad = await p.evaluate(async () => { const out = []; for (const m of JRF.PAPERS) { await JRF.papers.load(m.id); for (const id of JRF.papers.ids(m.id)) { const q = JRF.G.get(id); if (!q || q.o.length !== 4 || (q.a != null && !JRF.why(q))) out.push(id); } } return out; }); eq(bad, [], 'questions that cannot be shown'); clean(p);
+  },
   async 'studying a topic schedules its revision'() {
     const p = await open({ store: earlier }); const r = await p.evaluate(async () => { await JRF.markLearned('h2-mau'); const S = JRF.S(), t = S.topics['h2-mau']; const first = t.next, D = JRF.date; const gaps = []; for (let i = 0; i < 5; i++) { const a = D.num(t.next); JRF.reviseTopic('h2-mau', 2); gaps.push(S.topics['h2-mau'].next); } return { gap: D.diff(D.today(), first), cards: Object.keys(S.cards).filter((c) => c.indexOf('c|h2-mau|') === 0).length, last: D.diff(D.today(), gaps[4]) }; });
     eq(r.gap, 1, 'first review'); ok(r.cards > 5, 'cards were not added'); ok(r.last >= 30, 'later reviews are not further apart: ' + r.last); clean(p);
@@ -72,7 +84,7 @@ const checks = {
     const right = await p.evaluate(() => JRF.G.get(JRF.session.ids[0]).a); await p.keyboard.press(String(((right + 1) % 4) + 1)); await p.keyboard.press('c'); await p.waitForSelector('.explain'); eq(await p.evaluate(() => Object.keys(JRF.S().err).length), n + 1, 'entries'); clean(p);
   },
   async 'booklets carry the name, the edition and page numbers when printed'() {
-    const p = await open({ store: earlier, hash: 'exports-topic-h4-ds1' }); await p.emulateMedia({ media: 'print' }); const t = await p.evaluate(() => document.body.innerText), pdf = await p.pdf({ format: 'A4' }); ok(/ctrl \+ JRF/.test(t) && /2027\.1/.test(t), 'the heading of the booklet is missing'); ok(pdf.length > 20000, 'the PDF is empty'); eq(await p.evaluate(() => getComputedStyle(document.querySelector('.rail')).display), 'none', 'navigation in print'); clean(p);
+    const p = await open({ store: earlier, hash: 'exports-topic-h4-ds1' }); await p.emulateMedia({ media: 'print' }); const t = await p.evaluate(() => document.body.innerText), pdf = await p.pdf({ format: 'A4' }); ok(/ctrl \+ JRF/.test(t) && /2027\.2/.test(t), 'the heading of the booklet is missing'); ok(pdf.length > 20000, 'the PDF is empty'); eq(await p.evaluate(() => getComputedStyle(document.querySelector('.rail')).display), 'none', 'navigation in print'); clean(p);
   },
   async 'where printing is not allowed, the booklet is saved as a page that prints itself'() {
     const p = await open({ file: 'dist/index.html', store: earlier, hash: 'today' }); await p.evaluate(() => { window.saved = []; window.claude = { use: (n) => Promise.resolve(n === 'downloads' ? { save: (f) => { window.saved.push(f); return Promise.resolve(); } } : null) }; }); await go(p, 'exports-topic-h4-ds1'); await p.click('text=Print or save as PDF'); await p.waitForFunction(() => window.saved.length);

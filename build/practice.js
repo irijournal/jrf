@@ -117,18 +117,18 @@ return { paper: u.paper, unit: J.unitLabel(q.u, 1), topic: q.topic && J.topic(q.
 };
 QZ.review = function (id) {
 if (J.S().reports.some(function (r) { return r.ref === id && !r.closed; })) return 'Correction pending: you have reported this question';
-var p = G.provenance(id);
+var p = G.provenance(id), v = id.slice(0, 2) === 'v|' ? G.get(id) : null; if (v) return J.papers.keyText(v);
 return p === 'official' ? 'Imported by you; compare it with the official answer key' : p === 'own' ? 'Drawn from a book on this device; not reviewed' : 'Automated checks passed; awaiting academic review';
 };
 QZ.head = function (q, n) { var l = q.q.split('\n'), t = /:\s*$/.test(l[0]) && l[1] ? l[1] : l[0]; n = n || 120; return t.length > n ? t.slice(0, n).replace(/\s+\S*$/, '') + '\u2026' : t; };
 QZ.est = function (ids) { return ids.reduce(function (s, id) { var b = kindOf(id); return s + (EST[b] || 60); }, 0) / 60; };
 var kindIx = null;
-function kindOf(id) { if (!kindIx) { kindIx = {}; G.bank().forEach(function (b) { kindIx[b[0]] = b[2]; }); } return kindIx[id] || (G.get(id) || {}).k || 'mcq'; }
+function kindOf(id) { if (!kindIx) { kindIx = {}; G.bank().concat(J.papers ? J.papers.bank() : []).forEach(function (b) { kindIx[b[0]] = b[2]; }); } return kindIx[id] || (G.get(id) || {}).k || 'mcq'; }
 QZ.kindOf = kindOf;
 function setOf(a) { if (!a || !a.length) return null; var o = {}; a.forEach(function (x) { o[x] = 1; }); return o; }
 QZ.pool = function (f) {
 if (f.src === 'mistakes' && !(f.lvl || []).length && !f.topic && !f.prov) return G.pool(f);
-var S = J.S(), dn = D.num(), B = f.prov === 'official' ? J.pyqBank() : G.bank(), us = setOf(f.units), ks = setOf(f.kinds), lv = setOf(f.lvl), M = S.marks, lu = null, wk = null, src = f.src || 'all', out = [];
+var S = J.S(), dn = D.num(), B = f.prov === 'official' ? J.pyqBank().concat(J.papers ? J.papers.bank() : []) : G.bank(), us = setOf(f.units), ks = setOf(f.kinds), lv = setOf(f.lvl), M = S.marks, lu = null, wk = null, src = f.src || 'all', out = [];
 if (src === 'hand') { src = 'all'; f = Object.assign({}, f, { prov: 'editorial' }); }
 if (src === 'learned') lu = setOf(J.learnedUnits()) || {};
 if (src === 'weak') { wk = { t: {}, u: {} }; LN.weak(8).forEach(function (w) { if (w.topic) wk.t[w.topic] = 1; else wk.u[w.unit] = 1; }); }
@@ -161,8 +161,9 @@ return ids;
 J.startQuiz = function (o) {
 var ids = (o.ids || []).filter(Boolean);
 if (!ids.length) { U.toast(o.none || 'No question matches these choices yet. Widen the units or formats and try again.'); return; }
+if (J.papers && J.papers.missing(ids).length) { J.papers.need(ids).then(function () { J.startQuiz(o); }, function (e) { U.toast(e.message, 6000); }); return; }
 var test = o.mode === 'test';
-J.session = { ids: ids, title: o.title || 'Practice', mode: test ? 'test' : 'practice', i: 0, ans: [], conf: [], sec: [], chg: [], struck: {}, marked: {}, seen: {}, recorded: {}, start: Date.now(), limit: o.limit || (test ? Math.round(ids.length * 72) : 0), used: 0, topic: o.topic, mock: o.mock || '', diag: o.diag || null, adaptive: o.adaptive || null, retest: o.retest || '', origin: (location.hash || '#practice').replace(/^#quiz$/, '#practice') };
+J.session = { ids: ids, title: o.title || 'Practice', mode: test ? 'test' : 'practice', i: 0, ans: [], conf: [], sec: [], chg: [], struck: {}, marked: {}, seen: {}, recorded: {}, start: Date.now(), limit: o.limit || (test ? Math.round(ids.length * 72) : 0), used: 0, topic: o.topic, mock: o.mock || '', paper: o.paper || '', ev: o.ev || 0, mk: o.mk || 2, neg: o.neg || 0, diag: o.diag || null, adaptive: o.adaptive || null, retest: o.retest || '', origin: (location.hash || '#practice').replace(/^#quiz$/, '#practice') };
 if (test && J.S().exam && J.S().exam.ids && !o.replace) {
 U.confirm('Replace the paper in progress?', 'A timed paper is already open with ' + U.mins(J.S().exam.left / 60) + ' left. Starting this one discards it.', 'Start the new paper', function () { J.S().exam = null; J.save(); U.go('quiz'); }, true);
 return;
@@ -187,11 +188,11 @@ return null;
 }
 QZ.body = function (q) {
 var out = [];
-if (q.passage) out.push(h('details', { class: 'fold', open: true }, h('summary', null, 'Passage: ' + q.passage.t), h('div', { class: 'in' }, h('div', { class: 'passage', tabindex: '0' }, q.passage.text))));
+if (q.passage) out.push(h('details', { class: 'fold', open: true }, h('summary', null, 'Passage: ' + q.passage.t), h('div', { class: 'in' }, q.passage.text ? h('div', { class: 'passage', tabindex: '0' }, q.passage.text) : null, q.passage.grid ? U.table(q.passage.grid.head, q.passage.grid.rows) : null)));
 out.push(h('div', { class: 'qtext', 'data-pid': 'q' }, q.q));
 if (q.table) out.push(h('div', { class: 'match' },
-h('div', { class: 'mcol' }, h('div', { class: 'h' }, 'List I: ' + q.table.h[0]), q.table.l.map(function (x) { return h('div', null, x); })),
-h('div', { class: 'mcol' }, h('div', { class: 'h' }, 'List II: ' + q.table.h[1]), q.table.r.map(function (x) { return h('div', null, x); }))),
+h('div', { class: 'mcol' }, h('div', { class: 'h' }, 'List I' + (q.table.h[0] ? ': ' + q.table.h[0] : '')), q.table.l.map(function (x) { return h('div', null, x); })),
+h('div', { class: 'mcol' }, h('div', { class: 'h' }, 'List II' + (q.table.h[1] ? ': ' + q.table.h[1] : '')), q.table.r.map(function (x) { return h('div', null, x); }))),
 h('p', { class: 'small muted' }, 'Choose the correct answer from the options given below:'));
 if (q.grid) out.push(U.table(q.grid.head, q.grid.rows));
 return out;
@@ -220,7 +221,7 @@ return box;
 QZ.explain = function (q, o, why) {
 why = why || J.why(q); o = o || {};
 var ok = o.picked === q.a, S = J.S(), m = QZ.meta(q), verdict, note = '';
-if (q.a == null) { verdict = 'No answer key is saved for this question'; note = 'Compare your choice with the official key. You can record the key under Previous-year questions, after which the question can be scored.'; }
+if (q.a == null) { verdict = 'No answer key is saved for this question'; note = q.paper ? 'The question cannot be scored until its key has been found.' : 'Compare your choice with the official key. You can record the key under Import and analyse papers, after which the question can be scored.'; }
 else if (o.picked == null) verdict = 'Not answered. The answer is (' + (q.a + 1) + ')';
 else verdict = ok ? 'Correct' : 'The answer is (' + (q.a + 1) + '), not (' + (o.picked + 1) + ')';
 if (o.picked != null && q.a != null && o.conf) {
@@ -232,6 +233,7 @@ else if (o.conf === 2) note = 'Right, though you were unsure. It will be asked o
 var box = h('div', { class: 'explain ' + (q.a == null ? '' : ok ? 'ok' : 'no') });
 box.appendChild(h('p', { class: 'verdict', role: 'status' }, verdict));
 if (note) box.appendChild(h('p', { class: 'small muted' }, note));
+if (q.paper) box.appendChild(h('p', { class: 'small' }, q.src + '. ' + J.papers.keyText(q) + (q.note ? ' ' + q.note : '')));
 if (why.ex) { var ex = U.mdEl('p', why.ex, { 'data-pid': 'e' }); box.appendChild(h('div', { class: 'prose' }, U.withCites(ex, why.src))); }
 else if (q.a != null) box.appendChild(h('p', { class: 'muted' }, 'A written explanation for this question has not been added yet. The topic note linked below covers the subject.'));
 if (why.st) box.appendChild(h('div', { class: 'stack' }, h('b', null, 'Each statement'), h('dl', { class: 'whynot' }, why.st.map(function (t, i) { return h('div', null, h('dt', null, q.k === 's2' ? J.ROMAN[i] : J.LETTERS[i]), U.mdEl('dd', t)); }))));
@@ -362,9 +364,10 @@ card.addEventListener('click', function (e) { var k = e.target.closest('mark[dat
 draw();
 };
 QZ.summary = function (s) {
-var r = { units: {}, paper: { 1: [0, 0], 2: [0, 0] }, kinds: {}, stages: {}, correct: 0, total: 0, tried: 0, sec: 0, conf: [0, 1, 2, 3].map(function () { return [0, 0]; }), wrong: [], blank: [], times: [], chg: [0, 0], causes: {}, keyless: 0 };
+var r = { units: {}, paper: { 1: [0, 0], 2: [0, 0] }, kinds: {}, stages: {}, correct: 0, total: 0, tried: 0, sec: 0, conf: [0, 1, 2, 3].map(function () { return [0, 0]; }), wrong: [], blank: [], times: [], chg: [0, 0], causes: {}, keyless: 0, over: 0 }, cnt = 0;
 s.ids.forEach(function (id, i) {
 var q = G.get(id); if (!q) return; if (q.a == null) { r.keyless++; return; }
+if (s.ev && s.ans[i] != null && ++cnt > s.ev) { r.over++; return; }
 var a = s.ans[i], ok = a === q.a, lv = LN.stageOf(id, q.k, q); r.total++;
 if (ok) r.correct++; if (a != null) r.tried++; else r.blank.push(i);
 if (a != null && !ok) { r.wrong.push(i); var e = J.S().err[id]; if (e && e.t) r.causes[e.t] = (r.causes[e.t] || 0) + 1; }
@@ -373,6 +376,8 @@ var pp = r.paper[J.unit(q.u).paper]; pp[0]++; if (ok) pp[1]++;
 if (s.sec[i]) { r.sec += s.sec[i]; r.times.push([s.sec[i], i, ok]); }
 if (a != null) { var c = r.conf[s.conf[i] || 0]; c[0]++; if (ok) c[1]++; if (s.chg[i]) { r.chg[0]++; if (ok) r.chg[1]++; } }
 });
+if (s.ev) r.total = Math.min(r.total, s.ev);
+r.left = Math.max(0, s.ev ? r.total - r.tried : r.blank.length); r.max = r.total * (s.mk || 2); r.marks = r.correct * (s.mk || 2) - (r.tried - r.correct) * (s.neg || 0);
 r.acc = U.pct(r.correct, r.total); r.accTried = U.pct(r.correct, r.tried); return r;
 };
 QZ.results = function (root, s) {
@@ -387,7 +392,7 @@ var certain = r.conf[3], say = '';
 if (certain[0] >= 4) { var cp = U.pct(certain[1], certain[0]); say = cp >= 85 ? ' Where you were certain you were right ' + cp + ' per cent of the time, so your judgement of what you know is sound.' : ' Where you were certain you were right only ' + cp + ' per cent of the time. Those errors are the ones to study first, because they will not feel like gaps.'; }
 root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, lead), say ? h('p', null, say.trim()) : null, U.meta4([['Time', mins >= 1 ? U.mins(mins) : Math.round(r.sec) + ' seconds'], ['Per question', r.times.length ? Math.round(r.sec / r.times.length) + ' seconds' : 'Not recorded'], ['Skipped', String(r.blank.length)], ['To return', String(r.wrong.length)]])));
 if (s.retest) root.appendChild(U.notice(r.acc >= 60 ? 'good' : 'warn', (r.acc >= 60 ? 'Most of this topic has been retained since it was studied.' : 'Much of this topic has faded since it was studied, so it is worth reading again before further practice.') + (s.before ? ' The previous retest, on ' + U.date(s.before[2]) + ', gave ' + s.before[0] + ' of ' + s.before[1] + '.' : '') + ' Five questions give an indication and not a measurement.'));
-if (r.keyless) root.appendChild(U.notice('warn', U.n(r.keyless, 'imported question') + ' had no answer key and ' + (r.keyless === 1 ? 'was' : 'were') + ' left out of the score.'));
+if (r.keyless) root.appendChild(U.notice('warn', U.n(r.keyless, 'question') + ' had no answer key and ' + (r.keyless === 1 ? 'was' : 'were') + ' left out of the score.'));
 QZ.nextSteps(root, s, r);
 QZ.breakdown(root, s, r);
 QZ.reviewList(root, s, r, 'wrong');
@@ -465,18 +470,18 @@ U.add(box, [h('h2', null, 'Build a set'), h('p', { class: 'muted small' }, 'Leav
 chips('Paper 2 units', h2, 'units'), chips('Paper 1 units', p1, 'units'), tb,
 chips('Format', [['mcq', 'Single answer'], ['mt', 'Matching lists'], ['ch', 'Chronology'], ['st', 'Multiple statements'], ['s2', 'Statement I and II'], ['ar', 'Assertion and Reason'], ['math', 'Calculation'], ['di', 'Data interpretation'], ['cp', 'Comprehension'], ['bk', 'From my books']], 'kinds'),
 chips('Thinking required', [1, 2, 3, 4, 5].map(function (l) { return [l, LN.COG[l], LN.STAGES[l]]; }), 'lvl'),
-h('div', { class: 'grid3' }, sel('Which questions', SRC, 'src'), sel('Origin', [['', 'Editorial and generated'], ['editorial', 'Editorial only'], ['generated', 'Generated only'], ['official', 'Previous papers I imported']], 'prov'), sel('Length', LEN, 'len'), sel('Order', [['mixed', 'Mixed'], ['interleaved', 'Interleaved by topic'], ['rising', 'Rising difficulty']], 'order'), sel('Mode', [['practice', 'Guided, with explanations'], ['test', 'Timed, as in the examination']], 'mode')), out, h('div', { class: 'row' }, startB, h('button', { class: 'btn ghost', onclick: function () { S.pf = null; J.save(); U.route(); } }, 'Clear the choices'))]);
+h('div', { class: 'grid3' }, sel('Which questions', SRC, 'src'), sel('Origin', [['', 'Editorial and generated'], ['editorial', 'Editorial only'], ['generated', 'Generated only'], ['official', 'Previous papers']], 'prov'), sel('Length', LEN, 'len'), sel('Order', [['mixed', 'Mixed'], ['interleaved', 'Interleaved by topic'], ['rising', 'Rising difficulty']], 'order'), sel('Mode', [['practice', 'Guided, with explanations'], ['test', 'Timed, as in the examination']], 'mode')), out, h('div', { class: 'row' }, startB, h('button', { class: 'btn ghost', onclick: function () { S.pf = null; J.save(); U.route(); } }, 'Clear the choices'))]);
 topicSel(); refresh(); return box;
 }
 QZ.census = function () {
 var c = { total: 0, editorial: 0, generated: 0, written: 0, units: {}, kinds: {} };
 G.bank().forEach(function (b) { var p = G.provenance(b[0]); if (p !== 'editorial' && p !== 'generated') return; c.total++; c[p]++; if (p === 'editorial' && J.X[b[0]] && J.X[b[0]].ex) c.written++; var u = c.units[b[1]] || (c.units[b[1]] = [0, 0]); u[p === 'editorial' ? 0 : 1]++; c.kinds[b[2]] = (c.kinds[b[2]] || 0) + 1; });
-c.official = J.S().pyq.filter(function (x) { return !x.gone; }).length; return c;
+c.official = J.S().pyq.filter(function (x) { return !x.gone; }).length; c.papers = (J.PAPER_COUNT || {}).questions || 0; return c;
 };
 QZ.contents = function (c) {
 return h('section', { class: 'stack' }, h('h2', null, 'What the repository contains'),
-h('p', null, 'The figures below are counted from the repository each time this page opens. Generated practice is built from tables of dated events, reigns, works and definitions, so one fact may be tested in several formats; it should be read as drill and not as evidence of what the examination asks. No official paper is supplied with the platform, because the papers belong to the National Testing Agency, and a question is described as a previous-year question only when you have imported it yourself.'),
-U.table(['Origin', 'Questions', 'Review state'], [['Previous-year questions you have imported', c.official, 'Compare with the official key'], ['Editorial questions, written for the platform', c.editorial, 'Automated checks passed; awaiting academic review'], ['Generated practice', c.generated, 'Automated checks passed; awaiting academic review'], ['Reviewed by an outside academic', 0, 'None so far']]),
+h('p', null, 'The figures below are counted from the repository each time this page opens. Generated practice is built from tables of dated events, reigns, works and definitions, so one fact may be tested in several formats; it should be read as drill and not as evidence of what the examination asks. The question papers of past years are kept in a section of their own and are not counted as practice material.'),
+U.table(['Origin', 'Questions', 'Review state'], [['Questions from previous papers', c.papers, 'Each paper states the origin of its key'], c.official ? ['Previous-year questions you have imported', c.official, 'Compare with the official key'] : null, ['Editorial questions, written for the platform', c.editorial, 'Automated checks passed; awaiting academic review'], ['Generated practice', c.generated, 'Automated checks passed; awaiting academic review'], ['Reviewed by an outside academic', 0, 'None so far']].filter(Boolean)),
 U.fold('Counts by unit', U.table(['Unit', 'Editorial', 'Generated'], J.units.map(function (u) { var x = c.units[u.id] || [0, 0]; return [J.unitLabel(u, 1), x[0], x[1]]; }))));
 };
 J.V.collections = function (root) {
@@ -508,6 +513,9 @@ draw();
 var U = J.UI, h = U.h, G = J.G, LN = J.learner, D = J.date, QZ = J.QZ;
 var H10 = ['H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'H7', 'H8', 'H9', 'H10'];
 var KINDS = { full: { t: 'Full mock examination', n: 150, min: 180 }, history: { t: 'Paper 2 mock, History', n: 100, min: 120 }, general: { t: 'Paper 1 mock, General', n: 50, min: 60 } };
+J.mockTitle = function (m) { return m.t || (KINDS[m.kind || 'full'] || { t: 'Previous paper' }).t; };
+J.mockMarks = function (m) { return [m.marks == null ? m.score * 2 : m.marks, m.max || m.total * 2]; };
+function pctOf(m) { var x = J.mockMarks(m); return Math.max(0, U.pct(x[0], x[1])); }
 J.buildMock = function (seed, kind) {
 var r = J.rng(J.hash('mock|' + seed)), ids = [];
 ['P1', 'P2', 'P4', 'P5', 'P6', 'P8', 'P9', 'P10'].forEach(function (u) { ids = ids.concat(G.sample(G.pool({ units: [u] }), 5, seed + u)); });
@@ -521,17 +529,17 @@ ids = ids.concat(G.sample(hand, 4, seed + u + 'h'), G.sample(gen, 6, seed + u + 
 return kind === 'history' ? ids.slice(50) : ids;
 };
 function begin(kind) { var k = KINDS[kind]; J.startQuiz({ ids: J.buildMock(Date.now(), kind), title: k.t, mode: 'test', limit: k.min * 60, mock: kind }); }
-J.resumeExam = function () { var e = J.S().exam; if (!e) return false; J.session = Object.assign({ mode: 'test', conf: [], struck: {}, recorded: {}, origin: '#mock' }, e, { used: e.limit - e.left }); return true; };
+J.resumeExam = function () { var e = J.S().exam; if (!e) return false; J.session = Object.assign({ mode: 'test', conf: [], struck: {}, recorded: {}, origin: e.paper ? '#paper-' + e.paper : '#mock' }, e, { used: e.limit - e.left }); return true; };
 J.examView = function (root, s) {
 var S = J.S(), t0 = Date.now(), q0 = Date.now(), tick = null, lastSave = 0, secs = [], cur = null;
 s.ids.forEach(function (id, i) { var p = J.unit((G.get(id) || { u: 'H1' }).u).paper; if (!cur || cur.p !== p) secs.push(cur = { p: p, a: i, b: i, t: p === 1 ? 'Paper 1' : 'Paper 2' }); cur.b = i; });
 if (secs.length > 2) secs = [{ a: 0, b: s.ids.length - 1, t: 'All questions' }];
-U.crumbs([['Mock examinations', 'mock'], [s.title]]);
-root.appendChild(h('div', { class: 'exam-head' }, U.brand(), h('div', null, h('h1', { class: 'qtitle' }, s.title), h('p', { class: 'small muted' }, J.BRAND.descriptor + '. A practice paper; not an official examination.'))));
+U.crumbs([s.paper ? ['Previous papers', 'papers'] : ['Mock examinations', 'mock'], [s.title]]);
+root.appendChild(h('div', { class: 'exam-head' }, U.brand(), h('div', null, h('h1', { class: 'qtitle' }, s.title), h('p', { class: 'small muted' }, J.BRAND.descriptor + (s.paper ? '. A past question paper, reproduced for practice; this sitting is not an official examination.' : '. A practice paper; not an official examination.')))));
 var clock = h('b', { class: 'num examclock', role: 'timer' }), main = h('div', { class: 'stack' }), side = h('aside', { class: 'exam-side stack', 'aria-label': 'Question palette' });
 root.appendChild(h('div', { class: 'exam-grid' }, main, side));
 function left() { return Math.max(0, s.limit - (s.used || 0) - Math.round((Date.now() - t0) / 1000)); }
-function keep() { if (s.done) return; S.exam = { ids: s.ids, title: s.title, ans: s.ans, marked: s.marked, sec: s.sec, chg: s.chg, seen: s.seen, i: s.i, limit: s.limit, left: left(), mock: s.mock, diag: s.diag, topic: s.topic, retest: s.retest, start: s.start }; lastSave = Date.now(); J.save(); }
+function keep() { if (s.done) return; S.exam = { ids: s.ids, title: s.title, ans: s.ans, marked: s.marked, sec: s.sec, chg: s.chg, seen: s.seen, i: s.i, limit: s.limit, left: left(), mock: s.mock, paper: s.paper, ev: s.ev, mk: s.mk, neg: s.neg, diag: s.diag, topic: s.topic, retest: s.retest, start: s.start }; lastSave = Date.now(); J.save(); }
 function bank() { if (document.hidden && !q0) return; s.sec[s.i] = (s.sec[s.i] || 0) + (Date.now() - q0) / 1000; q0 = Date.now(); }
 function vis() { if (document.hidden) { bank(); keep(); q0 = 0; } else q0 = Date.now(); }
 function beat() { var l = left(); clock.textContent = U.clock(l); clock.classList.toggle('low', l < 300); if (l === 300) U.toast('Five minutes remain'); if (Date.now() - lastSave > 10000) keep(); if (l <= 0) submit('time'); }
@@ -550,7 +558,7 @@ function count(a, b) { var c = { ans: 0, un: 0, mk: 0, nv: 0 }; for (var i = a; 
 function ask() {
 bank(); keep(); var rows = secs.map(function (x) { var c = count(x.a, x.b); return [x.t, x.b - x.a + 1, c.ans, c.un + c.nv, c.mk]; }), open = rows.reduce(function (n, r) { return n + r[3]; }, 0), first = -1;
 for (var i = 0; i < s.ids.length && first < 0; i++) if (s.ans[i] == null) first = i;
-var m = U.modal([h('h2', null, 'Submit the paper?'), U.table(['Section', 'Questions', 'Answered', 'Unanswered', 'Marked'], rows), h('p', null, open ? U.n(open, 'question') + ' ' + (open === 1 ? 'has' : 'have') + ' no answer and ' + U.mins(left() / 60) + ' remain. The examination has no negative marking, so an attempt never costs a mark.' : 'Every question has an answer, and ' + U.mins(left() / 60) + ' remain.'),
+var m = U.modal([h('h2', null, 'Submit the paper?'), U.table(['Section', 'Questions', 'Answered', 'Unanswered', 'Marked'], rows), h('p', null, open ? U.n(open, 'question') + ' ' + (open === 1 ? 'has' : 'have') + ' no answer and ' + U.mins(left() / 60) + ' remain. ' + (s.neg ? 'Each wrong answer costs ' + U.n(s.neg, 'mark') + ', so leave a question only when no option can be ruled out.' : s.ev ? 'Only ' + s.ev + ' answers are counted in this paper.' : 'The examination has no negative marking, so an attempt never costs a mark.') : 'Every question has an answer, and ' + U.mins(left() / 60) + ' remain.'),
 h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: function () { m.close(); submit(); } }, 'Submit the paper'), h('button', { class: 'btn', 'data-first': '1', onclick: function () { m.close(); if (first >= 0) to(first); } }, first >= 0 ? 'Go to the first unanswered question' : 'Return to the paper'))], { cls: 'wide', label: 'Submit the paper' });
 }
 function submit(why) {
@@ -558,7 +566,8 @@ if (s.done) return; bank(); s.used = s.limit - left(); s.done = true; s.end = Da
 s.ids.forEach(function (id, i) { var q = G.get(id); if (!q || q.a == null || s.ans[i] == null) return; J.recordAnswer(id, s.ans[i] === q.a, q.u, q.k, { pick: s.ans[i], sec: s.sec[i], chg: s.chg[i] || 0, mode: s.mock ? 'm' : s.diag ? 'd' : 't', topic: q.topic || G.topicOf(id), lvl: LN.stageOf(id, q.k, q) }); });
 S.exam = null;
 if (s.mock) {
-var r = QZ.summary(s), rec = { day: D.today(), kind: s.mock, score: r.correct, total: r.total, tried: r.tried, p1: r.paper[1].slice(0, 2), p2: r.paper[2].slice(0, 2), units: {}, min: Math.round(s.used / 60), sec: r.times.length ? Math.round(r.sec / r.times.length) : 0, d: { ids: s.ids, ans: s.ans, sec: s.sec.map(function (x) { return Math.round(x || 0); }), chg: s.chg, marked: s.marked } };
+var r = QZ.summary(s), rec = { day: D.today(), kind: s.mock, score: r.correct, total: r.total, tried: r.tried, marks: r.marks, max: r.max, p1: r.paper[1].slice(0, 2), p2: r.paper[2].slice(0, 2), units: {}, min: Math.round(s.used / 60), sec: r.times.length ? Math.round(r.sec / r.times.length) : 0, d: { ids: s.ids, ans: s.ans, sec: s.sec.map(function (x) { return Math.round(x || 0); }), chg: s.chg, marked: s.marked } };
+if (s.paper) { rec.paper = s.paper; rec.t = s.title; rec.ev = s.ev || 0; rec.mk = s.mk; rec.neg = s.neg; }
 for (var u in r.units) rec.units[u] = r.units[u].slice(0, 2);
 S.mocks.push(rec); S.mocks.slice(0, -6).forEach(function (m) { delete m.d; }); s.k = S.mocks.length - 1; J.addXP(100); J.checkBadges();
 }
@@ -584,29 +593,30 @@ J.V.mock = function (root, param) {
 var S = J.S();
 if (param !== '' && S.mocks[+param]) {
 var m = S.mocks[+param]; U.crumbs([['Mock examinations', 'mock'], [U.date(m.day)]]);
-if (!m.d) { root.appendChild(U.pageHead((KINDS[m.kind || 'full']).t, U.date(m.day, { y: 1 }))); root.appendChild(U.table(['Measure', 'Result'], [['Marks', m.score * 2 + ' of ' + m.total * 2], ['Paper 1', m.p1 ? m.p1[1] + ' of ' + m.p1[0] : 'Not included'], ['Paper 2', m.p2 ? m.p2[1] + ' of ' + m.p2[0] : 'Not included'], ['Time', U.mins(m.min)]])); root.appendChild(h('p', { class: 'muted' }, 'The answers to this paper are no longer stored. The six most recent papers are kept in full.')); return; }
-var s = { ids: m.d.ids, ans: m.d.ans, sec: m.d.sec, chg: m.d.chg || [], marked: m.d.marked || {}, conf: [], title: KINDS[m.kind].t, mock: m.kind, mode: 'test', k: +param, done: true, used: m.min * 60 };
+if (!m.d) { root.appendChild(U.pageHead(J.mockTitle(m), U.date(m.day, { y: 1 }))); root.appendChild(U.table(['Measure', 'Result'], [['Marks', J.mockMarks(m).join(' of ')], ['Paper 1', m.p1 ? m.p1[1] + ' of ' + m.p1[0] : 'Not included'], ['Paper 2', m.p2 ? m.p2[1] + ' of ' + m.p2[0] : 'Not included'], ['Time', U.mins(m.min)]])); root.appendChild(h('p', { class: 'muted' }, 'The answers to this paper are no longer stored. The six most recent papers are kept in full.')); return; }
+var s = { ids: m.d.ids, ans: m.d.ans, sec: m.d.sec, chg: m.d.chg || [], marked: m.d.marked || {}, conf: [], title: J.mockTitle(m), mock: m.kind || 'full', paper: m.paper, ev: m.ev, mk: m.mk, neg: m.neg, mode: 'test', k: +param, done: true, used: m.min * 60 };
 J.mockAnalysis(root, s, QZ.summary(s)); return;
 }
 root.appendChild(U.pageHead('Mock examinations', 'Papers in the format of the examination: 50 questions on teaching and research aptitude and 100 on History, in one sitting of three hours, two marks for each correct answer and no negative marking.'));
 if (S.exam && S.exam.ids) root.appendChild(h('section', { class: 'card hero' }, h('h2', null, 'A paper is in progress'), h('p', null, S.exam.title + ': ' + S.exam.ans.filter(function (x) { return x != null; }).length + ' of ' + S.exam.ids.length + ' answered, ' + U.mins(S.exam.left / 60) + ' left.'), h('div', { class: 'row' }, h('button', { class: 'btn herb big', onclick: function () { J.resumeExam(); U.go('quiz'); } }, 'Continue the paper'), h('button', { class: 'btn', onclick: function () { U.confirm('Discard this paper?', 'Its answers are deleted and nothing is recorded.', 'Discard', function () { S.exam = null; J.session = null; J.save(true); U.route(); }, true); } }, 'Discard it'))));
 root.appendChild(h('div', { class: 'grid3 wide3' }, ['full', 'history', 'general'].map(function (k) { var x = KINDS[k]; return h('section', { class: 'card' }, h('h2', null, x.t), h('p', { class: 'muted' }, x.n + ' questions, ' + U.mins(x.min) + ', ' + x.n * 2 + ' marks.'), h('p', { class: 'small' }, k === 'full' ? 'The complete sitting. Best taken without interruption, at the hour of your examination.' : k === 'history' ? 'Ten questions from each unit of the History syllabus, four of them editorial.' : 'Five questions from each Paper 1 unit, with one passage and one data set.'), h('button', { class: 'btn ' + (k === 'full' ? 'primary' : ''), onclick: function () { begin(k); } }, 'Begin')); })));
+root.appendChild(h('p', null, 'To sit a paper that was actually set in an earlier year, open ', h('a', { href: '#papers' }, 'Previous papers'), '.'));
 root.appendChild(U.fold('How a paper is assembled', h('div', { class: 'stack' }, h('p', null, 'Questions are drawn at random from the repository within fixed quotas for each unit, so no two papers are alike and difficulty varies a little from one to the next. The paper is not an official one, and a score here is a record of practice and not a prediction of a result.'), h('p', null, 'During the paper you can move freely between questions, mark them for review and change answers. The clock stops if the page is closed and resumes when you return.'))));
 var L = S.mocks.map(function (m, k) { return [m, k]; });
 if (!L.length) { root.appendChild(U.empty('No mock has been taken yet', 'After a paper is submitted, its marks, timing and errors are analysed here and compared with the papers before it.')); return; }
-if (L.length > 1) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Marks as a percentage, paper by paper'), U.chart.line({ label: 'Percentage of marks in each mock', name: 'of marks', max: 100, fmt: function (v) { return v + '%'; }, points: L.slice(-14).map(function (x) { return { l: U.date(x[0].day, { short: 1 }), d: U.date(x[0].day, { y: 1 }) + ', ' + KINDS[x[0].kind || 'full'].t, v: U.pct(x[0].score, x[0].total) }; }), x: 'Paper' })));
-root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Papers taken'), U.table(['Date', 'Paper', 'Marks', 'Paper 1', 'Paper 2', 'Time', ''], L.slice().reverse().map(function (x) { var m = x[0]; return [U.date(m.day, { y: 1 }), KINDS[m.kind || 'full'].t, m.score * 2 + '/' + m.total * 2, m.p1 && m.p1[0] ? m.p1[1] + '/' + m.p1[0] : 'None', m.p2 && m.p2[0] ? m.p2[1] + '/' + m.p2[0] : 'None', U.mins(m.min), h('a', { href: '#mock-' + x[1] }, 'Analysis')]; }))));
+if (L.length > 1) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Marks as a percentage, paper by paper'), U.chart.line({ label: 'Percentage of marks in each mock', name: 'of marks', max: 100, fmt: function (v) { return v + '%'; }, points: L.slice(-14).map(function (x) { return { l: U.date(x[0].day, { short: 1 }), d: U.date(x[0].day, { y: 1 }) + ', ' + J.mockTitle(x[0]), v: pctOf(x[0]) }; }), x: 'Paper' })));
+root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Papers taken'), U.table(['Date', 'Paper', 'Marks', 'Paper 1', 'Paper 2', 'Time', ''], L.slice().reverse().map(function (x) { var m = x[0]; return [U.date(m.day, { y: 1 }), J.mockTitle(m), J.mockMarks(m).join('/'), m.p1 && m.p1[0] ? m.p1[1] + '/' + m.p1[0] : 'None', m.p2 && m.p2[0] ? m.p2[1] + '/' + m.p2[0] : 'None', U.mins(m.min), h('a', { href: '#mock-' + x[1] }, 'Analysis')]; }))));
 };
 J.mockAnalysis = function (root, s, r) {
-var S = J.S(), me = S.mocks[s.k] || {}, prev = null, i; for (i = s.k - 1; i >= 0 && !prev; i--) if ((S.mocks[i].kind || 'full') === s.mock) prev = S.mocks[i];
-U.crumbs([['Mock examinations', 'mock'], [me.day ? U.date(me.day) : 'Analysis']]);
+var S = J.S(), me = S.mocks[s.k] || {}, prev = null, i; for (i = s.k - 1; i >= 0 && !prev; i--) if ((S.mocks[i].kind || 'full') === s.mock && (S.mocks[i].paper || '') === (s.paper || '')) prev = S.mocks[i];
+U.crumbs(s.paper ? [['Previous papers', 'papers'], [s.title, 'paper-' + s.paper], [me.day ? U.date(me.day) : 'Analysis']] : [['Mock examinations', 'mock'], [me.day ? U.date(me.day) : 'Analysis']]);
 root.appendChild(h('div', { class: 'exam-head' }, U.brand(), h('div', null, h('h1', { class: 'qtitle' }, s.title + ': analysis'), h('p', { class: 'small muted' }, (me.day ? U.date(me.day, { y: 1, wd: 1 }) : '') + '. Content edition ' + J.BRAND.edition + '.'))));
-root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, r.correct * 2 + ' of ' + r.total * 2 + ' marks'), h('p', null, r.correct + ' of ' + r.total + ' questions were correct (' + r.acc + ' per cent), and ' + (r.blank.length ? U.n(r.blank.length, 'question') + ' went unanswered.' : 'none went unanswered.') + (r.tried && r.tried < r.total ? ' Accuracy on the questions attempted was ' + r.accTried + ' per cent.' : '')), U.meta4([['Time used', U.mins(me.min || s.used / 60)], ['Per question', me.sec ? me.sec + ' seconds' : 'Not recorded'], ['Paper 1', r.paper[1][0] ? r.paper[1][1] + ' of ' + r.paper[1][0] : 'Not included'], ['Paper 2', r.paper[2][0] ? r.paper[2][1] + ' of ' + r.paper[2][0] : 'Not included']])));
+root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, r.marks + ' of ' + r.max + ' marks'), h('p', null, r.correct + ' of ' + r.total + ' questions were correct (' + r.acc + ' per cent), and ' + (r.left ? U.n(r.left, 'question') + ' went unanswered.' : 'none went unanswered.') + (r.tried && r.tried < r.total ? ' Accuracy on the questions attempted was ' + r.accTried + ' per cent.' : '')), U.meta4([['Time used', U.mins(me.min || s.used / 60)], ['Per question', me.sec ? me.sec + ' seconds' : 'Not recorded'], ['Paper 1', r.paper[1][0] ? r.paper[1][1] + ' of ' + r.paper[1][0] : 'Not included'], ['Paper 2', r.paper[2][0] ? r.paper[2][1] + ' of ' + r.paper[2][0] : 'Not included']])));
 if (prev) root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Compared with the paper before'), h('p', null, compare(me, prev))));
 QZ.nextSteps(root, s, r);
 var us = Object.keys(r.units);
 root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Accuracy by unit'), U.chart.bars({ label: 'Accuracy by unit', max: 100, fmt: function (v) { return v + '%'; }, rows: J.units.filter(function (u) { return us.indexOf(u.id) >= 0; }).map(function (u) { var c = r.units[u.id]; return { l: J.unitLabel(u, 1), s: c[1] + ' of ' + c[0], v: U.pct(c[1], c[0]), go: 'unit-' + u.id }; }) })));
-var slow = r.times.slice().sort(function (a, b) { return b[0] - a[0]; }).slice(0, 5), ok = r.times.filter(function (x) { return x[2]; }), no = r.times.filter(function (x) { return !x[2]; }), avg = function (l) { return l.length ? Math.round(l.reduce(function (n, x) { return n + x[0]; }, 0) / l.length) + ' seconds' : 'None'; }, allowed = 72;
+var slow = r.times.slice().sort(function (a, b) { return b[0] - a[0]; }).slice(0, 5), ok = r.times.filter(function (x) { return x[2]; }), no = r.times.filter(function (x) { return !x[2]; }), avg = function (l) { return l.length ? Math.round(l.reduce(function (n, x) { return n + x[0]; }, 0) / l.length) + ' seconds' : 'None'; }, allowed = s.paper && s.ids.length ? Math.round((J.papers.meta(s.paper).min * 60) / (s.ev || J.papers.meta(s.paper).no.length)) : 72;
 if (r.times.length) root.appendChild(h('section', { class: 'stack' }, h('h2', null, 'Use of time'), h('p', null, pace(r, s, allowed)), U.table(['Measure', 'Result'], [['Average on questions answered correctly', avg(ok)], ['Average on questions answered incorrectly or left', avg(no)], ['Questions that took more than two minutes', r.times.filter(function (x) { return x[0] > 120; }).length], ['Answers changed before submission', r.chg[0] ? r.chg[0] + ', of which ' + r.chg[1] + ' ended correct' : 'None']]), slow.length ? U.fold('The five slowest questions', h('ul', { class: 'linklist' }, slow.map(function (x) { var q = G.get(s.ids[x[1]]); return h('li', null, h('span', null, (x[1] + 1) + '. ' + QZ.head(q, 100)), h('span', { class: 'num small' }, Math.round(x[0]) + ' s, ' + (x[2] ? 'correct' : 'not correct'))); }))) : null));
 QZ.breakdown(root, s, { units: {}, kinds: r.kinds, stages: r.stages });
 QZ.reviewList(root, s, r, r.wrong.length ? 'wrong' : 'all');
@@ -768,8 +778,8 @@ return { id: id, k: format(p), q: p.q, o: p.o, a: p.a, ex: p.a == null ? 'No ans
 };
 J.V.pyq = function (root, param) {
 var S = J.S(), A = analyse(), N = A.L.length;
-root.appendChild(U.pageHead('Previous-year questions', 'Import the official papers you hold and study what recurs in them: units, themes, historians and formats, year by year.'));
-if (!N) root.appendChild(U.empty('No previous-year question has been added yet', 'Import an official examination paper to begin analysing recurring themes. Papers and answer keys are published by the National Testing Agency; none is supplied with this platform, and no year is ever attributed to a question that you have not imported.', h('a', { class: 'btn', href: J.BRAND.links.nta, target: '_blank', rel: 'noopener' }, 'Open the official website')));
+root.appendChild(U.pageHead('Import and analyse papers', 'Add papers that are not in the collection and study what recurs in them: units, themes, historians and formats, year by year.'));
+if (!N) root.appendChild(U.empty('You have not imported a paper yet', 'The papers supplied with the platform are listed under Previous papers. If you hold another one, its text can be added here and is then analysed by theme, format and unit.', h('a', { class: 'btn primary', href: '#papers' }, 'Previous papers'), h('a', { class: 'btn', href: J.BRAND.links.nta, target: '_blank', rel: 'noopener' }, 'Open the official website')));
 else {
 var pl = A.L.filter(function (x) { return playable(x.p); }), keyless = pl.filter(function (x) { return x.p.a == null; }).length;
 root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, U.n(N, 'question') + ' from ' + U.n(A.ylist.length, 'paper')), h('p', null, A.repeats.length ? U.n(A.repeats.length, 'question') + ' ' + (A.repeats.length === 1 ? 'has' : 'have') + ' appeared in closely similar wording in more than one paper.' : A.ylist.length > 1 ? 'No question has been repeated in closely similar wording, so recurring themes are the better guide.' : 'Add a second paper to see what recurs between them.'), keyless ? h('p', { class: 'small' }, U.n(keyless, 'question') + ' ' + (keyless === 1 ? 'has' : 'have') + ' no answer key and ' + (keyless === 1 ? 'is' : 'are') + ' left out of every score.') : null,

@@ -1,5 +1,5 @@
-/* Previous-year questions. No official paper is supplied: the reader imports papers, and every count on this screen is taken
-   from what has been imported. Year labels come from the import and are never guessed. */
+/* Papers imported by the reader. Every count on this screen is taken from what has been imported; the papers supplied with
+   the platform are in papers.js. Year labels come from the import and are never guessed. */
 (function (J) {
   'use strict';
   var U = J.UI, h = U.h, G = J.G, QZ = J.QZ;
@@ -121,8 +121,8 @@
   /* ---------- the screen ---------- */
   J.V.pyq = function (root, param) {
     var S = J.S(), A = analyse(), N = A.L.length;
-    root.appendChild(U.pageHead('Previous-year questions', 'Import the official papers you hold and study what recurs in them: units, themes, historians and formats, year by year.'));
-    if (!N) root.appendChild(U.empty('No previous-year question has been added yet', 'Import an official examination paper to begin analysing recurring themes. Papers and answer keys are published by the National Testing Agency; none is supplied with this platform, and no year is ever attributed to a question that you have not imported.', h('a', { class: 'btn', href: J.BRAND.links.nta, target: '_blank', rel: 'noopener' }, 'Open the official website')));
+    root.appendChild(U.pageHead('Import and analyse papers', 'Add papers that are not in the collection and study what recurs in them: units, themes, historians and formats, year by year.'));
+    if (!N) root.appendChild(U.empty('You have not imported a paper yet', 'The papers supplied with the platform are listed under Previous papers. If you hold another one, its text can be added here and is then analysed by theme, format and unit.', h('a', { class: 'btn primary', href: '#papers' }, 'Previous papers'), h('a', { class: 'btn', href: J.BRAND.links.nta, target: '_blank', rel: 'noopener' }, 'Open the official website')));
     else {
       var pl = A.L.filter(function (x) { return playable(x.p); }), keyless = pl.filter(function (x) { return x.p.a == null; }).length;
       root.appendChild(h('section', { class: 'card hero' }, h('p', { class: 'what' }, U.n(N, 'question') + ' from ' + U.n(A.ylist.length, 'paper')), h('p', null, A.repeats.length ? U.n(A.repeats.length, 'question') + ' ' + (A.repeats.length === 1 ? 'has' : 'have') + ' appeared in closely similar wording in more than one paper.' : A.ylist.length > 1 ? 'No question has been repeated in closely similar wording, so recurring themes are the better guide.' : 'Add a second paper to see what recurs between them.'), keyless ? h('p', { class: 'small' }, U.n(keyless, 'question') + ' ' + (keyless === 1 ? 'has' : 'have') + ' no answer key and ' + (keyless === 1 ? 'is' : 'are') + ' left out of every score.') : null,

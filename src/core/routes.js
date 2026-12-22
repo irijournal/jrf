@@ -5,7 +5,8 @@
   J.SECTIONS = [
     { id: 'today', t: 'Dashboard', mob: 'Home', ic: 'home' },
     { id: 'study', t: 'Study', mob: 'Study', ic: 'book', d: 'Notes, lectures, revision and the full syllabus of both papers.' },
-    { id: 'practice', t: 'Practice', mob: 'Practice', ic: 'target', d: 'Question sets, previous papers, mock examinations and the learning lab.' },
+    { id: 'practice', t: 'Practice', mob: 'Practice', ic: 'target', d: 'Question sets, mock examinations, the error notebook and the learning lab.' },
+    { id: 'papers', t: 'Previous papers', mob: 'Papers', ic: 'scroll', d: 'Question papers of past years, sat like a mock or solved question by question.' },
     { id: 'research', t: 'Research', mob: 'Library', ic: 'library', d: 'Source library, historians, debates, atlas and the knowledge graph.' },
     { id: 'analytics', t: 'Analytics', mob: 'Stats', ic: 'chart', d: 'Mastery, errors, timing and reports drawn from your own record.' }
   ];
@@ -28,11 +29,18 @@
 
     practice: { s: 'practice', t: 'Practice', need: ['topics', 'bank', 'practice'], hub: 1 },
     quiz: { s: 'practice', t: 'Question set', need: ['topics', 'bank', 'practice'], up: 'practice' },
-    pyq: { s: 'practice', t: 'Previous-year questions', d: 'Import official papers and study what recurs, by theme, format and unit.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 1 },
     mock: { s: 'practice', t: 'Mock examinations', d: 'A timed paper in the examination format, with a full analysis afterwards.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 1 },
     lab: { s: 'practice', t: 'Learning lab', d: 'Exercises in chronology, evidence, elimination, statistics, logic and research design.', need: ['topics', 'bank', 'practice', 'research', 'atlas', 'lab'], nav: 1, lv: 2 },
     errors: { s: 'practice', t: 'Error notebook', d: 'Every mistake with its likely cause, a remedy and its state.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 1 },
     collections: { s: 'practice', t: 'Saved questions', d: 'Bookmarks, marked questions, notes and your own collections.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 2 },
+
+    papers: { s: 'papers', t: 'Previous papers', need: ['topics', 'bank', 'practice', 'papers'], hub: 1 },
+    'papers-history': { s: 'papers', v: 'papers', p: 'history', t: 'UGC NET History', d: 'Paper 2, year by year, each to be sat in two hours.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+    'papers-entrance': { s: 'papers', v: 'papers', p: 'entrance', t: 'CUET PG and MA entrance', d: 'Entrance examinations for the MA in History.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+    'papers-general': { s: 'papers', v: 'papers', p: 'general', t: 'Paper 1 by year', d: 'The general paper of every session and shift, each to be solved in one hour.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+    'papers-units': { s: 'papers', v: 'papers', p: 'units', t: 'Papers by unit and topic', d: 'Questions of all years on one unit, and the topics that recur most.', need: ['topics', 'bank', 'practice', 'papers'], nav: 1, lv: 1 },
+    paper: { s: 'papers', t: 'Question paper', need: ['topics', 'bank', 'practice', 'papers'], up: 'papers' },
+    pyq: { s: 'papers', t: 'Import and analyse papers', d: 'Add papers that you hold and study what recurs in them, by theme, format and unit.', need: ['topics', 'bank', 'practice'], nav: 1, lv: 2 },
 
     research: { s: 'research', t: 'Research', need: ['research'], hub: 1 },
     library: { s: 'research', t: 'Source library', d: 'Books, primary sources and official documents with bibliographic records.', need: ['research'], nav: 1, lv: 1 },
@@ -76,7 +84,7 @@
   };
   /* Older addresses that calendars, bookmarks and shared links may still hold */
   J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
-  J.PREFIXES = ['learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports'];
+  J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports'];
   J.inSection = function (s, onlyNav) {
     return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
   };
