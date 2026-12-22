@@ -1162,7 +1162,8 @@
 "k":"mcq",
 "u":"H2",
 "tp":"h2-art",
-"ex":"The description of the mother of the Buddha as an Athenian matron is a well-known remark on Gandhara sculpture, where the faces follow Hellenistic models. The question applies it to Ajanta, so the answer rests on the wording and not on the paintings."
+"ex":"The description of the mother of the Buddha as an Athenian matron is a well-known remark on Gandhara sculpture, where the faces follow Hellenistic models. The question applies it to Ajanta, so the answer rests on the wording and not on the paintings.",
+"kx":"u"
 }
 ],
 [
@@ -1351,7 +1352,7 @@
 ],
 [
 68,
-"In which year a Gold standard reserve was formed out of the profits of the coinage of rupees. partly to prevent fluctuations in exchange, partly to meet the expenses incurred, and partly to provide necessary funds in London to purchase silver for coining?",
+"In which year a Gold standard reserve was formed out of the profits of the coinage of rupees, partly to prevent fluctuations in exchange, partly to meet the expenses incurred, and partly to provide necessary funds in London to purchase silver for coining?",
 [
 "1893",
 "1900",

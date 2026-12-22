@@ -64,11 +64,11 @@ const checks = {
   },
   async 'a past paper can be sat, left, resumed and submitted'() {
     const p = await open({ store: earlier, hash: 'papers' }), id = await p.evaluate(() => JRF.PAPERS.find((m) => m.ex === 'net' && m.p === 2).id); await go(p, 'paper-' + id); await p.click('text=Sit the examination'); await p.waitForSelector('.exam-grid');
-    const n = await p.evaluate(() => JRF.session.ids.length); ok(n >= 90, 'the paper has only ' + n + ' questions');
+    const [n, keyed] = await p.evaluate(() => [JRF.session.ids.length, JRF.session.ids.filter((q) => JRF.G.get(q).a != null).length]); ok(n >= 90 && keyed >= 90, 'the paper has only ' + n + ' questions, ' + keyed + ' with an answer');    // a question without a key is not marked
     for (let i = 0; i < 8; i++) { await p.locator('.opt').nth(await p.evaluate((i) => { const a = JRF.G.get(JRF.session.ids[i]).a; return i % 4 === 3 ? (a + 1) % 4 : a; }, i)).click(); await p.click('text=Save and next'); }
     await go(p, 'today'); await p.reload(); await p.waitForSelector('main h1', { state: 'attached' }); await go(p, 'papers'); await p.click('text=Continue the paper'); await p.waitForSelector('.exam-grid'); eq(await p.evaluate(() => JRF.session.ans.filter((a) => a != null).length), 8, 'answers kept');
     await p.click('.exam-side >> text=Submit the paper'); await p.click('.modal >> text=Submit the paper >> nth=1'); await p.waitForTimeout(400);
-    const m = await p.evaluate(() => JRF.S().mocks.slice(-1)[0]); eq([m.paper, m.score, m.marks, m.max], [id, 6, 12, 2 * n], 'marks'); eq(await p.evaluate(() => Object.keys(JRF.S().err).filter((k) => k.indexOf('v|') === 0).length), 2, 'errors kept');
+    const m = await p.evaluate(() => JRF.S().mocks.slice(-1)[0]); eq([m.paper, m.score, m.marks, m.max], [id, 6, 12, 2 * keyed], 'marks'); eq(await p.evaluate(() => Object.keys(JRF.S().err).filter((k) => k.indexOf('v|') === 0).length), 2, 'errors kept');
     await p.reload(); await p.waitForSelector('main h1', { state: 'attached' }); await go(p, 'errors'); await go(p, 'reports'); await go(p, 'paper-' + id); ok(/12 of/.test(await p.evaluate(() => document.querySelector('main table').innerText)), 'the attempt is not listed'); clean(p);
   },
   async 'the single page holds every past paper'() {

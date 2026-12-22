@@ -1,0 +1,1920 @@
+{
+"ex":"net",
+"p":2,
+"subj":"History",
+"min":120,
+"mk":2,
+"neg":0,
+"id":"nh-230228-2",
+"y":2023,
+"s":"December 2022",
+"d":"2023-02-28",
+"sh":2,
+"src":"Question paper of the computer-based examination as shown to candidates by the National Testing Agency; copy in the Internet Archive.",
+"key":"e",
+"miss":[],
+"pas":[
+"Read the given passage and answer the questions that follow.\nRamanuja, a brahman who taught in the great temple of Srirangam is said to have lived from 1017 to 1137, but the first date is in all probability several decades too early. Like Sankara, he taught in many parts of India, and claimed to base his doctrines on earlier sources, writing lengthy commentaries on the Brahma Sutras, the Bhagvad Gita and the Upanisads. Ramanuja's system was founded on that of the Pancaratras, but his emphasis was rather different. He admitted the usefulness of ritual observances, but only in a qualified measure, and he also admitted Sankara's doctrine of salvation by knowledge, but declared that those so saved would find a state of bliss inferior to the highest.",
+"Read the given passage and answer the questions that follow.\nWhen Netaji first raised the question of I.N.A. participating in the proposed Japanese campaign against Imphal (in Manipur, India), Field-Marshal Count Terauchi, the Commander of all the Japanese forces in South-East Asia, expressed unwillingness to accept the proposal. Its soldiers, he said, had been demoralized by defeat in Malaya; they could not stand up to the rigours of a Japanese campaign, and would have an irresistible compulsion to cross over to their old friends and easier circumstances. He proposed that the Japanese Army should do all that was necessary to liberate India, that Bose himself should assist by enlisting the goodwill and co-operation of the Indian population, that the main part of the I.N.A. should be left in Singapore."
+],
+"q":[
+[
+1,
+"Alara, the great teacher of the Buddha belonged to which tribe?",
+[
+"Bhagga of Sumsumaragiri",
+"Kalamas of Kesaputta",
+"Mallas of Pava",
+"Mallas of Kusinara"
+],
+1,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-het",
+"ex":"Alara Kalama, the first teacher whom Gautama joined after leaving home, belonged to the Kalamas, whose town was Kesaputta. Their name also stands in the title of the Kalama Sutta."
+}
+],
+[
+2,
+"Which philosopher of India propounded the philosophy of Vishishtadvaita?",
+[
+"Madhvacharya",
+"Shankaracharya",
+"Mandana Mishra",
+"Ramanujacharya"
+],
+3,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Ramanuja taught qualified non-dualism, in which souls and matter are real and form the body of God. Madhva taught dualism and Shankara unqualified non-dualism."
+}
+],
+[
+3,
+"The critical edition of the Mahabharata project was led as General Editor by:",
+[
+"R. N. Dandekar",
+"S. Radhakrishnan",
+"V. S. Sukthankar",
+"R. C. Majumdar"
+],
+2,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"V. S. Sukthankar became general editor of the critical edition at the Bhandarkar Institute in 1925 and laid down its principles in the Prolegomena to the Adiparvan. S. K. Belvalkar and P. L. Vaidya followed him."
+}
+],
+[
+4,
+"Gandaraditya was a",
+[
+"Vaisnava saint of South India",
+"Buddhist teacher",
+"Temple architect of the Chola dynasty",
+"Chola king"
+],
+3,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-south",
+"ex":"Gandaraditya succeeded his father Parantaka I about the middle of the tenth century and is remembered as a Shaiva hymnist. His queen Sembiyan Mahadevi built and endowed many temples."
+}
+],
+[
+5,
+"Which one of these is NOT a Jain text?",
+[
+"Nisitha Sutra",
+"Tattvarthadhigama Sutra",
+"Abhidhana - Chintamani",
+"Yamaka"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"The Yamaka is the sixth book of the Pali Abhidhamma Pitaka. The Nishitha Sutra deals with monastic discipline, Umasvati wrote the Tattvarthadhigama Sutra and Hemachandra the dictionary Abhidhanachintamani, all in the Jaina tradition."
+}
+],
+[
+6,
+"Who was the founder of Kardamaka dynasty?",
+[
+"Chashtana",
+"Rudradaman",
+"Mahakshatrapa",
+"Damajadasri"
+],
+0,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-pm",
+"ex":"Chashtana, son of Ysamotika, founded the line of western Kshatrapas called Kardamaka and ruled from Ujjain. Rudradaman was his grandson."
+}
+],
+[
+7,
+"Jinaprabhasuri in his Vividtirthakalpa include a section on the holy city of",
+[
+"Kanchipuram",
+"Varanasi",
+"Mathura",
+"Ayodhya"
+],
+1,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-rel",
+"ex":"The Vividhatirthakalpa of the fourteenth century describes Varanasi and its four parts. It also has sections on Mathura and Ayodhya, so the question is open to more than one reading.",
+"kx":"u"
+}
+],
+[
+8,
+"King Para is associated with kingdom of",
+[
+"Kosala",
+"Kasi",
+"Malla",
+"Kamboja"
+],
+0,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lved",
+"ex":"The Brahmana texts connect Para, son of Atnara, with Kosala and count him among the kings who performed the horse sacrifice."
+}
+],
+[
+9,
+"Copy of which Asokan Rock Edict is found engraved on a bowl?",
+[
+"13th Major Rock Edict",
+"7th Major Rock Edict",
+"8th Major Rock Edict",
+"11th Major Rock Edict"
+],
+1,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-ash",
+"ex":"A version of Major Rock Edict VII is known from a stone vessel of the north-western region. The edict expresses the wish that all sects should live everywhere."
+}
+],
+[
+10,
+"Name the Buddhist text that shows caste was NOT rigidly tied to a craft:",
+[
+"Suttavibhanga",
+"Chullavagga",
+"Kathavattu",
+"Dasa-Brahmana-Jataka"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-mjp",
+"ex":"The Dasa-Brahmana Jataka lists ten kinds of Brahmins who live as physicians, carters, traders, guards and in other callings. It shows that occupation did not follow birth strictly."
+}
+],
+[
+11,
+"Who wrote the book Chatuhsatika?",
+[
+"Aryadeva",
+"Nagarjuna",
+"Asvaghosha",
+"Asanga"
+],
+0,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-sat",
+"ex":"Aryadeva, the pupil of Nagarjuna, wrote the Chatuhshataka, four hundred verses on the Madhyamaka. Asanga belongs to the Yogachara school."
+}
+],
+[
+12,
+"The Hathnora specimen belongs to",
+[
+"Homo Habilis",
+"Homo Sapiens",
+"Neanderthals",
+"Homo Erectus"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-pre",
+"ex":"Arun Sonakia, who found the skull cap in the Narmada valley in 1982, assigned it to an evolved form of Homo erectus. Later studies prefer an archaic Homo sapiens, so the label is still debated.",
+"kx":"u"
+}
+],
+[
+13,
+"The Archeological site of Uttarbaini which yielded early paleolithic artefacts is located in",
+[
+"Jammu",
+"Uttarakhand",
+"Himachal Pradesh",
+"Assam"
+],
+0,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-pre",
+"ex":"Uttarbaini lies in the Jammu region, where stone tools have been found in deposits of the Siwalik zone that can be dated by layers of volcanic ash."
+}
+],
+[
+14,
+"Studies on Didwana lake were conducted by",
+[
+"R. D. Banerji",
+"Gurdeep Singh",
+"Vasant Shinde",
+"N. G. Majumdar"
+],
+1,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-pre",
+"ex":"Gurdip Singh and his colleagues studied pollen and sediments from the salt lakes of Rajasthan, among them Sambhar, Didwana and Lunkaransar, in order to trace changes of climate."
+}
+],
+[
+15,
+"Which leader was instrumental in getting the smuggled footage of Indian National Army for a film on Netaji Subhas Chandra Bose?",
+[
+"Satyamurti",
+"C. Rajagopalachari",
+"Sardar Vallabh Bhai Patel",
+"Mahatma Gandhi"
+],
+2,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Vallabhbhai Patel helped to bring together the film material on Bose and the Indian National Army, which was used for a documentary released soon after the war."
+}
+],
+[
+16,
+"Which of the following Portugese Roman Catholic missionary did notable work in the field of opening some elementary schools and some orphanages?",
+[
+"Joshua Marshman",
+"Robert-de-Nobil",
+"William Carey",
+"William Ward"
+],
+1,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-eur",
+"ex":"Roberto de Nobili worked for the Portuguese mission at Madurai in the early seventeenth century. Carey, Marshman and Ward were the Baptist missionaries of Serampore."
+}
+],
+[
+17,
+"Who helped Monier Williams in preparation of his Sanskrit English Dictionary before leaving for England to become a barrister?",
+[
+"Bipin Chandra Pal",
+"Bal Gangadhar Tilak",
+"Shyamji Krishna Varma",
+"Gopal Krishna Gokhale"
+],
+2,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Shyamji Krishna Varma, a gifted Sanskrit scholar, assisted Monier Williams at Oxford. He later founded India House and The Indian Sociologist in London."
+}
+],
+[
+18,
+"The Anandamatha of Bankim Chandra Chattopadhyay deals with:",
+[
+"Kol Santhal Revolt",
+"Pabna Revolt",
+"Sanyasi Revolt",
+"Pagalpanthi Revolt"
+],
+2,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-move",
+"ex":"The novel of 1882 is set in the famine of 1770 and the risings of the Sannyasis in northern Bengal. It contains the song Vande Mataram."
+}
+],
+[
+19,
+"G. D. Birla as a legislator in 1926-27 fought the election on the ticket of which party?",
+[
+"Nationalist Party",
+"The Indian National Congress",
+"Swaraj Party",
+"Liberal Party"
+],
+0,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"G. D. Birla stood for the party led by Malaviya and Lajpat Rai, which opposed the Swarajists in the elections of 1926. He resigned from the Assembly in 1930 over imperial preference."
+}
+],
+[
+20,
+"Who started the 'Satya Prakash' in Gujarati in 1852 to advocate widow remarriage?",
+[
+"R. G. Bhandarkar",
+"Karsondas Mulji",
+"Bal Shastri Jambekar",
+"M. G. Ranade"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Karsondas Mulji edited the Satya Prakash and attacked the conduct of the Vallabhacharya maharajas, which led to the Maharaja libel case of 1862."
+}
+],
+[
+21,
+"The Cheros and Khairwars of Palamau rose under whose leadership in the Revolt of 1857?",
+[
+"Surendra Sai",
+"Raja Arjun Singh",
+"Judhar Singh",
+"Pitambar Sahi"
+],
+3,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-1857",
+"ex":"Nilambar and Pitambar Sahi led the rising in Palamau, where Cheros and Kharwars joined them. Surendra Sai fought at Sambalpur and Arjun Singh in Singhbhum."
+}
+],
+[
+22,
+"Who wrote the book 'Hindutva'?",
+[
+"Madan Lal Dhingra",
+"Aurobindo Ghosh",
+"Shyamji Krishnavarma",
+"V. D. Savarkar"
+],
+3,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"V. D. Savarkar published Essentials of Hindutva in 1923, in which he defined the Hindu by common land, descent and culture."
+}
+],
+[
+23,
+"Which of the following was not the part of the Chauth income?",
+[
+"Babti",
+"Sahotra",
+"Nadgaunda",
+"Nagabhaga"
+],
+3,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-dadm",
+"ex":"The chauth was divided into babti for the king, sahotra for the Pant Sachiv, nadgaunda at the king's disposal and mokasa for the chiefs. Nagabhaga was no part of this scheme."
+}
+],
+[
+24,
+"The new regiment of Indian National Army (I.N.A.) raised at Taiping in Malaya in September 1943 was called by the soldiers of that Brigade as the ____",
+[
+"Rani Jhansi Brigade",
+"Gandhi Brigade",
+"Subhas Brigade",
+"Azad Brigade"
+],
+2,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"The first guerrilla regiment was raised from picked men under Shah Nawaz Khan, and its soldiers called it the Subhas Brigade, although Bose himself did not approve of the name."
+}
+],
+[
+25,
+"Who is known as the Father of Land Settlement in Northern India?",
+[
+"Lord Cornwallis",
+"Thomas Munro",
+"Holt Mackenzie",
+"Merttins Bird"
+],
+3,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-land",
+"ex":"R. M. Bird directed the settlement of the North-Western Provinces under Regulation IX of 1833. Holt Mackenzie had proposed the village settlement in his minute of 1819."
+}
+],
+[
+26,
+"The first jute spinning mill in India was established at Rishra in 1855 by whom?",
+[
+"Robert Bruce",
+"George Henderson",
+"Andrew Yule",
+"George Ackland"
+],
+3,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"George Acland, a former coffee planter from Ceylon, set up the mill at Rishra in 1855 with Indian finance. Jute weaving by power followed at Baranagar in 1859."
+}
+],
+[
+27,
+"Which of the following was not the part of Gandhi's constructive programme?",
+[
+"The Talimi Sangh",
+"The Gram Udyog Sangh",
+"The Cow Protection Association",
+"Inter-Religion Marriage Association"
+],
+3,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-gan",
+"ex":"Gandhi's programme included basic education, village industries, khadi, the care of cattle and the removal of untouchability. No association for marriages between religions belonged to it."
+}
+],
+[
+28,
+"Who wrote 'Dharma Tritiya Ratna' (Exposure of the Puranas)?",
+[
+"Jyotiba Phule",
+"Narayan Guru",
+"T. M. Nair",
+"Ramaswamy Naicker"
+],
+0,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Phule wrote the Tritiya Ratna in 1855 as a play that shows how a priest deceives a peasant family, and it already presents education as the remedy."
+}
+],
+[
+29,
+"Which of the following German scholars wrote extensively on Indian intellectual history without learning any Indian language?",
+[
+"F. W. J. Schelling",
+"A. Schopenhauer",
+"G. W. F. Hegel",
+"F. Schlegel"
+],
+2,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Hegel wrote on Indian thought from translations and reports and placed it at an early stage of world history. Friedrich Schlegel, by contrast, studied Sanskrit in Paris."
+}
+],
+[
+30,
+"Who among the following has inspired the emergence of 'Psycho-history'?",
+[
+"Elizabeth Harlock",
+"E. H. Garett",
+"Karl Pauper",
+"Sigmund Freud"
+],
+3,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-phil",
+"ex":"Psychohistory applies psychoanalysis to historical persons and groups. It draws on Freud, and Erik Erikson's study of Luther is its best-known early example."
+}
+],
+[
+31,
+"Which one is not correct about Leopold Von Ranke?",
+[
+"He played a leading role in establishing history as a respected discipline in the universities",
+"Established the notion that all sound history must be based on primary sources",
+"Established the notion that all sound history must be based on rigorous methodology",
+"He was the father of the Romanticism"
+],
+3,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-phil",
+"ex":"Ranke demanded critical study of primary sources and trained historians in his seminar. Romantic thought influenced him, but he was not its founder."
+}
+],
+[
+32,
+"Who was the first to speak of peasant revolts against the Mughal Empire?",
+[
+"W. C. Smith",
+"W. H. Moreland",
+"Irfan Habib",
+"J. F. Richards"
+],
+0,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"W. C. Smith published an article on lower-class risings in the Mughal Empire in 1946, before Irfan Habib's Agrarian System of 1963. The claim of priority could not be compared with the literature.",
+"kx":"u"
+}
+],
+[
+33,
+"Who continued the writing of Rajatarangini after Kalhan?",
+[
+"Zain-ul-Abidin",
+"Jonaraja",
+"Shyamvarna",
+"Rajavali"
+],
+1,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-src",
+"ex":"Jonaraja wrote the second Rajatarangini at the court of Zain-ul Abidin and brought the account down to 1459. Shrivara and Prajyabhatta continued it."
+}
+],
+[
+34,
+"Which Sufi saint's hospice was on the banks of river Yamuna in Ghiyaspur?",
+[
+"Shaikh Ziyauddin Rumi",
+"Shaikh Ruknuddin",
+"Shaikh Nizamuddin Aulia",
+"Shaikh Fariduddin"
+],
+2,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"Nizamuddin Auliya lived at Ghiyaspur on the Yamuna near Delhi until his death in 1325, and the place now bears his name."
+}
+],
+[
+35,
+"Who among the following historians stated that Vijaynagara represented more the control of non-Tamils over Tamil country, and a migration of Telugu warriors and peasants into Tamil Nadu?",
+[
+"Noboru Karashima",
+"Burton Stein",
+"Krishnaswami Ayangar",
+"T.V. Mahalingam"
+],
+1,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Burton Stein stressed the Telugu warriors who settled in the Tamil country under Vijayanagara. The wording could not be compared with his book, and Karashima treats the same nayakas.",
+"kx":"u"
+}
+],
+[
+36,
+"Which Sultan believed in close diplomatic, cultural and economic contacts with outside world?",
+[
+"Islam Shah",
+"Ruknuddin Firoz",
+"Muhammad bin Tughlaq",
+"Firuz Tughluq"
+],
+2,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-ds2",
+"ex":"Muhammad bin Tughlaq exchanged envoys with China, Iran, Egypt and other states and welcomed foreigners such as Ibn Battuta to his service."
+}
+],
+[
+37,
+"The term Khurak-i-Dawwab stands for-",
+[
+"Food for soldiers",
+"Food for Royal family",
+"Food for distribution among poor families",
+"Fodder for Beasts"
+],
+3,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"The words mean food for animals. The term covers the cost of feeding the animals, which was deducted from the pay of the mansabdars."
+}
+],
+[
+38,
+"Who among the following Sikh Gurus placed before his followers the ideal of a 'house holder saint'?",
+[
+"Guru Angad",
+"Guru Amardas",
+"Guru Hargovind",
+"Guru Harkishan"
+],
+1,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-sikh",
+"ex":"Guru Amar Das taught that a religious life was possible in the household and separated his followers from the ascetic Udasis. The title of soldier-saint is linked with Guru Hargobind."
+}
+],
+[
+39,
+"Who asserted that \"there is no middle state in India\".",
+[
+"Abdul Hamid Lahori",
+"Francois Bernier",
+"Khafi Khan",
+"Sujan Rai Bhandari"
+],
+1,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-src",
+"ex":"Bernier found only the very rich and the very poor in the Mughal cities. Later historians have opposed this view with evidence of officials, merchants and professional groups of middle rank."
+}
+],
+[
+40,
+"Who said, \"Film can open our minds to another, more vivid and human, less literary understanding of the past.\"",
+[
+"Daniel Leab",
+"Millicent Marcus",
+"James Monaco",
+"Pierre Sorlin"
+],
+0,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-phil",
+"ex":"The sentence belongs to the debate on film as a historical source and form of representation. The attribution could not be compared with the original text.",
+"kx":"u"
+}
+],
+[
+41,
+"Which of the following are correct?\nA. Karachi session of the Muslim League adopted the slogan 'Divide and Quit'.\nB. Mutiny of the Indian Naval Ratings began in February 1946 in Bombay.\nC. Lord Mountbatten invited Nehru to form an Interim Government in August 1946.\nD. V. D. Savarkar was elected as the President of the Hindu Mahasabha in 1938.\nE. 'Steel frame' speech was delivered by Lloyd George.",
+[
+"A, B, C and D only",
+"A, B, D and E only",
+"A, B and D only",
+"A, B and E only"
+],
+1,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-ind",
+"ex":"The League answered Quit India with \"Divide and Quit\" at Karachi in 1943, the naval ratings rose in February 1946, and Lloyd George made the steel-frame speech in 1922. Savarkar first became president of the Mahasabha at the end of 1937 and was re-elected in 1938. The invitation to Nehru came from Wavell, which excludes C.",
+"kx":"u"
+}
+],
+[
+42,
+"Which of the following statements are correct?\nA. Kanishka was a follower of Mahayana Buddhism.\nB. Buddhist council (Mahasangha) was held in Kashmir.\nC. Taxila was built by Kanishka.\nD. The stupa in Peshawar was constructed by the Greek architect Agisala.\nE. Nagarjuna and Ashvaghosh were contemporaries of Kanishka.",
+[
+"B, C, D and E only",
+"A, B and C only",
+"A, B, D and E only",
+"A, B, C and D only"
+],
+2,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-pm",
+"ex":"Tradition connects Kanishka with the council in Kashmir, with Ashvaghosha and Nagarjuna, and with the stupa at Peshawar, where the relic casket names Agisala. Taxila was much older than Kanishka, although a new town was laid out there under the Kushanas."
+}
+],
+[
+43,
+"Match List I with List II.",
+[
+"A-II, B-III, C-I, D-IV",
+"A-II, B-III, C-IV, D-I",
+"A-IV, B-I, C-II, D-III",
+"A-I, B-II, C-III, D-IV"
+],
+1,
+{
+"t":[
+"",
+"",
+[
+"General Service Enlistment Act",
+"Religious Disabilities Act",
+"Post Office Act",
+"The Indian Arms Act"
+],
+[
+"1878",
+"1856",
+"1850",
+"1854"
+]
+],
+"k":"mt",
+"u":"H7",
+"tp":"h7-adm",
+"ex":"The Religious Disabilities Act of 1850 protected the inheritance of converts, the Post Office Act dates from 1854, the General Service Enlistment Act from 1856 and the Arms Act from 1878."
+}
+],
+[
+44,
+"With regard to the condition of music during the reign of Aurangazeb which of the following statements are correct?\nA. Faqirullah wrote musical treatise entitled Rag Darpan.\nB. Zebunnissa, the daughter of Aurangzeb, was a renowned patron of music.\nC. Naqshbandi abondoned music during Aurangazeb's reign.\nD. Muhammed Azam gave deadly blow to music.\nE. Tavernier didn't mention about music during Aurangzeb's reign.",
+[
+"A and B only",
+"A, B and C only",
+"B, D and E only",
+"A, B and E only"
+],
+0,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-soc",
+"ex":"Faqirullah completed the Rag Darpan in 1666, and princesses and princes continued to support musicians after the emperor had given up music at court. Muhammad Azam was himself a patron, so D cannot stand.",
+"kx":"u"
+}
+],
+[
+45,
+"Which of the following statements in respect of the Iqta system are correct?\nA. From the Ghaurian Empire, the Iqta system was directly inherited by the Delhi Sultanate.\nB. Minhaj Siraj's Tabaqat-i-Nasiri does not provide us with much evidence as to how the Iqta system worked during the 13th century.\nC. A Shahna or superindendent was appointed in each Iqta.\nD. Balban took certain steps to strengthen royal control over the Iqta.\nE. Iqta system was a replica of the Persian administration.",
+[
+"A and D only",
+"C, D and E only",
+"B and E only",
+"B, C and D only"
+],
+0,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-sadm",
+"ex":"The iqta came to Delhi from the Ghurid state, which had taken it from the Seljuqs, and Balban placed officers beside the holders to check their accounts. Minhaj does give much information on the holders of the thirteenth century, so B is wrong."
+}
+],
+[
+46,
+"From among the following statements regarding the tomb of Akbar, which ones are correct?\nA. The tomb is a multi-storied structure.\nB. Jahangir completed its construction in 1614.\nC. The first three stories are pillared.\nD. The top floor is built of white marble.\nE. The plinth of the tomb has similarity with the tomb of Jahangir.",
+[
+"A, B and E only",
+"A, B and C only",
+"A, B and D only",
+"A, B, C and D only"
+],
+3,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-arch",
+"ex":"The tomb at Sikandra rises in several storeys of red sandstone with pillared galleries and ends in an open court of white marble. Jahangir changed the plan and completed it about 1613. The similarity named in E is not accepted here.",
+"kx":"u"
+}
+],
+[
+47,
+"With reference to the Mughal style of painting, which of the following statements are correct?\nA. The imperial paintings were not influenced by the preferences of Mughal Emperors.\nB. Babur had established a workshop for painting.\nC. The earliest examples of documentation are found during the period of Humayun.\nD. The imperial Mughal painters were from India, Persia and Central Asia.\nE. Humayun was responsible for the elaboration of Mughal painting.",
+[
+"A, B, C and D only",
+"C, D and E only",
+"C and D only",
+"A, B and E only"
+],
+2,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-paint",
+"ex":"Humayun brought Mir Sayyid Ali and Abdus Samad from Persia, and the atelier was enlarged under Akbar. The taste of each emperor shaped the paintings, and no workshop of Babur is known."
+}
+],
+[
+48,
+"Which one of the following statements are correct about money and prices during Delhi Sultanate?\nA. The establisment of Delhi Sultanate marked rapid changes in money circulation.\nB. Before the establishment of Delhi Sultanate the common coinage of Punjab and Delhi regions were called Dehliwal.\nC. Iltutmish introduced copper made Tanka of about 170 grains.\nD. The earlier coins of Punjab and Delhi regions are mentioned in Qutb mosque inscription of C.1198.\nE. The Gahadvalas of Kanauj issued a small amount of gold coins bearing the image of Saraswati.",
+[
+"A, B and D only",
+"B, C and E only",
+"A, D and E only",
+"A, C and D only"
+],
+0,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-trade",
+"ex":"The Dehliwal was the billon coin of the region, and the inscription of the Quwwat-ul Islam mosque states the cost of the temples in this coin. The tanka of Iltutmish was of silver, and the Gahadavala gold coins show the seated Lakshmi."
+}
+],
+[
+49,
+"Akbar inherited a large range of artillery that included the following:\nA. Tufang\nB. Top\nC. Deg\nD. Buyutat\nE. Zarbzan",
+[
+"A, B, C and D only",
+"A, B, C and E only",
+"B, C, D and E only",
+"C, D and E only"
+],
+1,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"Tufang is a musket, top a cannon, deg a mortar and zarbzan a light gun. Buyutat means the household establishments and has nothing to do with artillery."
+}
+],
+[
+50,
+"Bayazid Raushan exhorted the Sufi path and urged the pursuance of eight steps. Which of these are included in the list given below:\nA. Shariat\nB. Tariqat\nC. Haqiqat\nD. Marifat\nE. Wuslat",
+[
+"B, C, D and E only",
+"A, B and D only",
+"B, C and D only",
+"A, B, C, D and E"
+],
+3,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-soc",
+"ex":"The Raushaniya path leads from shariat through tariqat, haqiqat, marifat, qurbat and wuslat to wahdat and sukunat. All five terms of the list belong to it."
+}
+],
+[
+51,
+"With reference to the early life of Sher Shah, which of the following statements are correct?\nA. His grandfather was a petty horse trader who came from Afghanistan.\nB. His father, Hasan, emerged as a leader of Afghan free booters.\nC. Hasan was placed in charge of the pargana of Narnaul.\nD. Farid joined the services of Taj Khan, the commander of Bengal.\nE. He submitted a petition to Taj Khan to dismiss his father, Hasan from the service.",
+[
+"B, C and E only",
+"A, B and C only",
+"C, D and E only",
+"A, C and E only"
+],
+1,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-mug1",
+"ex":"Ibrahim Sur came to India as a horse dealer, and Hasan rose in the service of the Afghan nobles. Farid went to Jamal Khan at Jaunpur and later to Agra, and not to a Taj Khan of Bengal."
+}
+],
+[
+52,
+"Which of the following statements are correct:\nA. Skanda Gupta assumed the titles of Kramaditya and Vikramaditya.\nB. Somadeva's Katha-Sarit-Sagara mentions the defeat of Mlechchhas.\nC. In the sixth century, Gupta suzerainty was challenged by the Hunas.\nD. Puru Gupta was succeeded by his son Kumara Gupta II.\nE. The Aphsad Inscription discloses the names of a number of Gupta Kings.",
+[
+"A, B, C and D only",
+"B, C and D only",
+"A, B, C and E only",
+"A, C, D and E only"
+],
+2,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-gup",
+"ex":"Skandagupta bears both titles on his coins, and the memory of a victory over the Mlechchhas survives in the Kathasaritsagara. The family tie between Purugupta and Kumaragupta II is not established, which makes D the doubtful statement."
+}
+],
+[
+53,
+"Which of the following statements are correct:\nA. Jaina teacher Mahavira was a senior contemporary of the Buddha.\nB. The concept of Ahimsa (Absence of violence) was propounded by Mahavira.\nC. Vinaya Pitaka is a text teaching the philosophy of Buddhism.\nD. Mahavira was born in Bihar, near Pataliputra (Patna).\nE. Anekantavada is a major philosophical principle of Jainism.",
+[
+"A, B, C and D only",
+"A, C, D and E only",
+"B, C, D and E only",
+"A, B, D and E only"
+],
+3,
+{
+"k":"st",
+"u":"H1",
+"tp":"h1-het",
+"ex":"Mahavira was the elder contemporary, was born near Vaishali in Bihar and gave non-violence and the many-sided view of truth their Jaina form. The Vinaya Pitaka contains monastic rules and not philosophy."
+}
+],
+[
+54,
+"Which one of the following statements are correct:\nA. Khotan was a very important center of Jainism.\nB. Yaudheyas are mentioned in Panini's Ashtadhyayi.\nC. Coins attributed to the Malava tribe have been discovered in large numbers at Nagar.\nD. The Malava coins bear legends.\nE. The Nagas were serpent-worshipping tribes of Ancient India.",
+[
+"A, B, C and E only",
+"A, B, C and D only",
+"A, C, D and E only",
+"B, C, D and E only"
+],
+3,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-sat",
+"ex":"Khotan was a centre of Mahayana Buddhism on the Silk Road. The Yaudheyas appear among the warrior communities in Panini, and the small Malava coins with legends come from Nagar in Rajasthan."
+}
+],
+[
+55,
+"Which of the following saints belonged to the Varakari pantha?\nA. Jhaneshwar\nB. Namdeva\nC. Nimbark\nD. Madhava\nE. Tukaram",
+[
+"B, D and E only",
+"A, B and E only",
+"C, D and E only",
+"A, B and C only"
+],
+1,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Jnaneshwar, Namdev and Tukaram belong to the Varkari tradition, whose pilgrims walk to the shrine of Vitthala at Pandharpur. Nimbarka founded a Krishna sect in the north, and Madhava is linked with dualist theology."
+}
+],
+[
+56,
+"Which of the following statements are correct?\nA. The General Editor of the English translation of Critical Edition of the Ramayana is R. P. Goldman.\nB. This project was completed under the supervision of Bhandarkar Oriental Research Institute (B. O.R.I), Pune.\nC. The Ramayana was composed by Valmiki.\nD. Kamban wrote his Ramayana, Iramavataram in Tamil in 12th century.\nE. The Thai Ramayana is called Ramkien.",
+[
+"A, B, C and D only",
+"B, C, D and E only",
+"A, C, D and E only",
+"A, B, D and E only"
+],
+2,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"The critical edition of the Ramayana was prepared at the Oriental Institute of Baroda, and Robert Goldman directs the English translation. The Bhandarkar Institute edited the Mahabharata."
+}
+],
+[
+57,
+"Which of the following are correct:\nA. The Sakas are mentioned in the Prasastis of Gautamiputra Satakarni and Samudra Gupta.\nB. Sakasthana is probably mentioned in the Mahamayuri, in the Mathura Lion Capital Inscription and in the Chandravalli stone inscription of the Kadamba Mayurasarman\nC. The Jaina work Kalakacharya-Kathanaka states that Saka Kings were called Sahi.\nD. The Harivamsa Puranas informs us that Sakas shaved one half of their heads.\nE. Princes bearing Saka names are mentioned in several inscriptions discovered from Vajji.",
+[
+"A, B, C and D only",
+"A, B, D and E only",
+"A, C, D and E only",
+"A, B, C, D and E"
+],
+0,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-pm",
+"ex":"The statements follow the evidence collected by H. C. Raychaudhuri on the Shakas. Inscriptions with Shaka names come from Taxila, Mathura and western India and not from the Vajji country."
+}
+],
+[
+58,
+"Which of these are correct:\nA. The first newspaper in India, the 'Bengal Gazette' was also known by the name 'Calcutta General Advertiser'.\nB. Bengal Gazette's criticism of the Government officials and attack on the Governor General led to seizure of its press.\nC. The Censorship of the Press Act was introduced in 1809 A. D.\nD. The Licensing Regulations of 1823 was introduced by John Adams, as Acting Governor-General.\nE. The Press Act (1835) repealed the obnoxious Ordinance of 1823.",
+[
+"A and B only",
+"A, B and C only",
+"A, B, C and E only",
+"A, B, D and E only"
+],
+3,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"Hicky's paper of 1780 was seized in 1782. Wellesley introduced the censorship of the press in 1799, so C has a false date, Adam issued the regulations of 1823 and Metcalfe repealed them in 1835."
+}
+],
+[
+59,
+"Which of the following are correct:\nA. In the Svetasvatara Upanishad, Siva figures as the God superior to the Vedic pantheon.\nB. Siva is classed among minor gods, both in Apastamba Grihya Sutra and Kautilya's Arthasastra.\nC. A four-armed figure of the god Vishnu-Vasudeva, with chakra in the upper left hand, is found on the coins of the Panchala King Vishnumitra.\nD. In the Anguttara Nikaya reference is made of Ajivikas who shifted their center of activities to the Pundra country.\nE. Vinayaka, a synonym of Ganesa, occurs in the Atharvasiras Upanishad.",
+[
+"A, B and E only",
+"B, C and E only",
+"A, C, D and E only",
+"A, B, C and E only"
+],
+3,
+{
+"k":"st",
+"u":"H1",
+"tp":"h1-het",
+"ex":"The Shvetashvatara Upanishad makes Rudra-Shiva the highest god, and the Panchala coins of Vishnumitra show the deity with the wheel. The move of the Ajivikas to Pundra is reported in a Jaina text and not in the Anguttara Nikaya."
+}
+],
+[
+60,
+"Which of these are correct:\nA. Forest Act of 1865 merely empowered the state to assert control over forest resources that it immediately required while still acknowledging a need to respect the existing rights of forest users.\nB. The Forest Act of 1878 established the basic categories of 'Reserved' and 'Protected' forests.\nC. Under the Forest Act of 1878, reserve forests were made an exclusive state monopoly.\nD. The Forest Act of 1878, allowed people slash and burn shifting agriculture in Reserved forests.\nE. The Forest Act of 1878, allowed grazing in Reserve forest.",
+[
+"A and B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, B, C and E only"
+],
+1,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-land",
+"ex":"The Act of 1878 divided forests into reserved, protected and village forests and gave the state full control over the first class. Shifting cultivation and free grazing were not allowed there."
+}
+],
+[
+61,
+"Which of these are correct regarding Quit India Movement, 1942.\nA. In Contai, the swaraj panchayat was started in November, 1942.\nB. Tamralipta Jatiya Sarkar had a women's corps known as Bhagini Sena.\nC. The parallel government established at Tamluk started the mouthpiece, 'Biplabi'.\nD. In Talcher, during the 'Quit India movement' \"\"Chasi-mulia raj\" was established.\nE. The \"Chasi-mulia raj\" in Tamluk was a parallel government of feudal landlords.",
+[
+"A and B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, C, D and E only"
+],
+2,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-left",
+"ex":"The Jatiya Sarkar of Tamluk had its volunteers, women's corps and the paper Biplabi, and peasants proclaimed the Chasi-Mulia Raj in Talcher in Orissa. Statement E moves this to Tamluk and turns its meaning round."
+}
+],
+[
+62,
+"Which of the following are correct:\nA. The cave temple Sittannavasal in Pudukottai contains some fine paintings of the time of the Pallava king Mahendravarman.\nB. A copper image of Buddha was erected at Bodh-Gaya in Bihar at the close of 6 century.\nC. The Buddha figures in general can be classified under three main types, viz. sthanaka (standing), asana (seated) and sayana (recumbent).\nD. In some sculptures from Gandhara, Mathura and Sarnath, the hair on Buddha's head is shown as curled, turning from right to left.\nE. In the Gandhara style, Buddha is usually shown with his right hand raised in abhaya mudra.",
+[
+"A, C, D and E only",
+"C, D and E only",
+"A, C and E only",
+"A, D and E only"
+],
+0,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-art",
+"ex":"Sittanavasal is traditionally linked with Mahendravarman, although the paintings are now placed later. The three postures and the reassuring gesture are standard features, while the well-known large copper image comes from Sultanganj and not from Bodh Gaya.",
+"kx":"u"
+}
+],
+[
+63,
+"Which of these are correct:\nA. Peshwa Baji Rao II died at Bithur.\nB. In 1803, Treaty of Surji Arjangaon was concluded between the Holkars and the British.\nC. Treaty of Saugauli was signed between the English and the Raja of Nepal.\nD. Ahalya Bai Holkar died in 1793.\nE. Mahadji Sindhia concluded a treaty of friendship with Sikh chiefs in May 1785.",
+[
+"A, B and C only",
+"A, B, C and D only",
+"A and C only",
+"A, C and E only"
+],
+3,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Baji Rao II died at Bithur in 1851, the war with Nepal ended with the treaty of Sagauli and Mahadji came to terms with the Sikh chiefs in 1785. Surji Arjangaon was signed with Sindhia, and Ahilyabai died in 1795."
+}
+],
+[
+64,
+"Which of these are correct:\nA. Jinnah acted as Dadabhai's Secretary at the Calcutta Congress of 1906.\nB. Elections were held in British India in November 1923 for the central legislative assembly.\nC. Jinnah focused on reviving the Muslim League at its Lahore session in 1923.\nD. After 1923, Jinnah wanted to continue co-operation with Congress on the same terms of the Lucknow Pact.\nE. The Hindu Mahasabha members like Madan Mohan Malviya, B. S. Moonje and Lajpat Rai rejected any reconciliation with the Muslim League.",
+[
+"A and B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, B, C and E only"
+],
+3,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-gan",
+"ex":"Jinnah assisted Naoroji in 1906, and Malaviya, Moonje and Lajpat Rai opposed concessions to the League. He wished to work with the Congress on new terms and not on those of 1916. The League was in fact revived at Lahore in 1924.",
+"kx":"u"
+}
+],
+[
+65,
+"Which of these are correct:\nA. Mahatma Gandhi edited \"Indian Opinion\" during his South African days.\nB. Judith Brown wrote 'Gandhi's Rise to Power: Indian Politics, 1915-22.\nC. Judith Brown gave the sub-contractor theory regarding mobilising of support by Gandhi in regional areas.\nD. Anusuya Sarabhai was the President of the Ahmedabad Mill Owners' Association.\nE. Mahatma Gandhi started 'All India Anti-Untouchability League'.",
+[
+"A and B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, B, C and E only"
+],
+3,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-gan",
+"ex":"Gandhi was responsible for Indian Opinion, and Judith Brown described his movement as a chain of regional leaders whom she called subcontractors. Ambalal Sarabhai led the mill owners, while his sister Anasuya supported the workers."
+}
+],
+[
+66,
+"Match List I with List II.",
+[
+"A-IV, B-II, C-I, D-III",
+"A-III, B-IV, C-II, D-I",
+"A-II, B-I, C-IV, D-III",
+"A-IV, B-I, C-III, D-II"
+],
+1,
+{
+"t":[
+"",
+"l",
+[
+"Vachaspati",
+"Padmapada",
+"Sriharsa",
+"Samkara"
+],
+[
+"Upadesasahastri",
+"Khandanakhandakhadya",
+"Bhamatt",
+"Paficapadika"
+]
+],
+"k":"mt",
+"u":"H3",
+"tp":"h3-rel",
+"ex":"Vachaspati Mishra wrote the Bhamati, Padmapada the Panchapadika, Shriharsha the Khandanakhandakhadya and Shankara the Upadeshasahasri."
+}
+],
+[
+67,
+"Match List I with List II.",
+[
+"A-III, B-IV, C-I, D-II",
+"A-II, B-I, C-IV, D-III",
+"A-I, B-III, C-II, D-IV",
+"A-III, B-IV, C-II, D-I"
+],
+3,
+{
+"t":[
+"List |",
+"",
+[
+"Pattinappalai",
+"Nedunalvadai",
+"Kavirajamarga",
+"Vodda-aradhana"
+],
+[
+"Sivakotyacharya",
+"Nripatunga",
+"Rudran Kannanar",
+"Nakkirar"
+]
+],
+"k":"mt",
+"u":"H3",
+"tp":"h3-soc",
+"ex":"Rudran Kannanar composed the Pattinappalai on Kaveripattinam and Nakkirar the Nedunalvadai. The Kavirajamarga is connected with Nripatunga Amoghavarsha and the Vaddaradhane with Shivakoti."
+}
+],
+[
+68,
+"Match List I with List II.",
+[
+"A-III, B-I, C-II, D-IV",
+"A-III, B-IV, C-I, D-II",
+"A-IV, B-III, C-I, D-II",
+"A-III, B-II, C-I, D-IV"
+],
+3,
+{
+"t":[
+"List |",
+"",
+[
+"Sarasvati",
+"Sinivali",
+"Asvins",
+"Visvartpa"
+],
+[
+"Surgeon, Charioteer, Sailor",
+"Potter, Fabricator",
+"Artist, Poet",
+"Entertainer"
+]
+],
+"k":"mt",
+"u":"H1",
+"tp":"h1-ved",
+"ex":"The Vedic hymns link Sarasvati with inspired speech, Sinivali with the forming of the embryo, the Ashvins with healing and rescue at sea and Vishvarupa with manifold shapes."
+}
+],
+[
+69,
+"Match List I with List II.",
+[
+"A-III, B-II, C-IV, D-I",
+"A-I, B-IV, C-II, D-III",
+"A-IV, B-I, C-III, D-II",
+"A-II, B-I, C-IV, D-III"
+],
+0,
+{
+"t":[
+"",
+"l",
+[
+"Death of Ali Adil Shah",
+"Death of Murtaza Nizam Shah",
+"Four missions were sent to Deccan by Akbar",
+"Marriage of Chand Biwi"
+],
+[
+"1564",
+"1588",
+"1580",
+"1591"
+]
+],
+"k":"mt",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"Ali Adil Shah was murdered in 1580 and Murtaza Nizam Shah in 1588, Akbar sent his envoys to the Deccan in 1591, and Chand Bibi was married to Ali Adil Shah about 1564."
+}
+],
+[
+70,
+"Match List I with List II.",
+[
+"A-I, B-III, C-IV, D-II",
+"A-III, B-I, C-IV, D-II",
+"A-II, B-IV, C-I, D-III",
+"A-IV, B-I, C-III, D-II"
+],
+1,
+{
+"t":[
+"",
+"",
+[
+"Barawardi",
+"Sayurgal",
+"Altamga",
+"Bait-ul-mal"
+],
+[
+"Taxfree land",
+"Public treasury",
+"A recruit on ad-hoc pay",
+"Permanent revenue assignment to an assignee's family in his native place."
+]
+],
+"k":"mt",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"A barawardi trooper received pay on estimate until his horse was branded, a suyurghal was a tax-free grant, the altamgha was Jahangir's permanent grant and the bait-ul mal a public treasury."
+}
+],
+[
+71,
+"Match List I with List II.",
+[
+"A-II, B-III, C-I, D-IV",
+"A-II, B-III, C-IV, D-I",
+"A-III, B-II, C-IV, D-I",
+"A-I, B-III, C-IV, D-II"
+],
+0,
+{
+"t":[
+"",
+"",
+[
+"Kalhana",
+"Shaikh Sikandar",
+"Abul Fazal",
+"Khafi Khan"
+],
+[
+"Ain-i-Akbari",
+"Rajatarangini",
+"Mirat-i-Sikandari",
+"Muntakhab-ul-Lubab"
+]
+],
+"k":"mt",
+"u":"H4",
+"tp":"h4-src",
+"ex":"Kalhana wrote on Kashmir, Sikandar on the Sultans of Gujarat, Abul Fazl on the institutions of Akbar and Khafi Khan on the Mughals down to the reign of Muhammad Shah."
+}
+],
+[
+72,
+"Match List I with List II.",
+[
+"A-I, B-II, C-IV, D-III",
+"A-I, B-II, C-III, D-IV",
+"A-I, B-III, C-II, D-IV",
+"A-III, B-II, C-I, D-IV"
+],
+0,
+{
+"t":[
+"",
+"l",
+[
+"The Hunter Education Commission",
+"The Sadler University Commission",
+"The Hartog Committee",
+"Sargeant Plan of Education"
+],
+[
+"1882-83",
+"1917-19",
+"1944",
+"1929"
+]
+],
+"k":"mt",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The Hunter Commission of 1882 dealt with schools, the Sadler Commission of 1917 with the University of Calcutta, the Hartog Committee reported in 1929 on wastage and the Sargent Plan of 1944 on the period after the war."
+}
+],
+[
+73,
+"Match List I with List II.",
+[
+"A-IV, B-III, C-II, D-I",
+"A-III, B-II, C-IV, D-I",
+"A-I, B-II, C-IV, D-III",
+"A-I, B-II, C-III, D-IV"
+],
+3,
+{
+"t":[
+"List |",
+"",
+[
+"Swadesamitran",
+"Indian Mirror",
+"Advocate",
+"Mahratta"
+],
+[
+"G. Subramaniya lyer",
+"N. N. Sen",
+"G. P. Verma",
+"G. G. Agarkar"
+]
+],
+"k":"mt",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"G. Subramania Iyer founded the Swadesamitran in Tamil, N. N. Sen edited the Indian Mirror, G. P. Varma the Advocate of Lucknow, and Agarkar and Kelkar are connected with the early years of the Mahratta."
+}
+],
+[
+74,
+"Match List I with List II.",
+[
+"A-I, B-II, C-IV, D-III",
+"A-IV, B-I, C-II, D-III",
+"A-II, B-I, C-III, D-IV",
+"A-I, B-II, C-III, D-IV"
+],
+3,
+{
+"t":[
+"",
+"",
+[
+"Dada Saheb Phalke",
+"Vijay Bhatt",
+"Master Winayak",
+"V. Shantaram"
+],
+[
+"Mohini Bhasmasur",
+"Ram Rajya",
+"Brandi Ki Botal",
+"Duniya Na Mane"
+]
+],
+"k":"mt",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"Phalke made Mohini Bhasmasur in 1913, Vijay Bhatt Ram Rajya in 1943, Master Vinayak Brandy Ki Botal in 1939 and Shantaram Duniya Na Mane in 1937."
+}
+],
+[
+75,
+"Match List I with List II.",
+[
+"A-I, B-II, C-III, D-IV",
+"A-IV, B-III, C-II, D-I",
+"A-IV, B-II, C-III, D-I",
+"A-IV, B-I, C-II, D-III"
+],
+1,
+{
+"t":[
+"",
+"",
+[
+"Punjab Hindu Sabha",
+"Swadesh Bandhav Samiti",
+"Mitra Mela",
+"Anushilan Samiti"
+],
+[
+"P. Mitra",
+"V. D. Savarkar",
+"Ashwini Kumar Dutt",
+"U. N. Mukerji and Lal Chand"
+]
+],
+"k":"mt",
+"u":"H9",
+"tp":"h9-swad",
+"ex":"Lal Chand and U. N. Mukherji are linked with the Punjab Hindu Sabha of 1909, A. K. Dutt with Barisal, Savarkar with the Mitra Mela of Nasik and Pramathanath Mitra with the Anushilan Samiti of Calcutta."
+}
+],
+[
+76,
+"Arrange the following Sunga dynasty rulers chronologically:\nA. Pushyamitra\nB. Vasumitra\nC. Pulindaka\nD. Agnimitra\nE. Devabhumi",
+[
+"A, D, B, E, C",
+"A, D, C, B, E",
+"A, D, B, C, E",
+"D, B, C, A, E"
+],
+2,
+{
+"k":"ch",
+"u":"H2",
+"tp":"h2-mau",
+"ex":"The Puranic list gives Pushyamitra, Agnimitra, Vasujyeshtha, Vasumitra, Andhraka, Pulindaka, Ghosha, Vajramitra, Bhagavata and Devabhuti, who was killed by his minister Vasudeva Kanva."
+}
+],
+[
+77,
+"Arrange the following books in their chronological order of publication.\nA. Hemchandra Raychaudhuri - Political History of Ancient India.\nB. R. C. Majumdar - Ancient India.\nC. A. S. Altekar - The Position of Women in Hindu Civilization\nD. K. P. Jayaswal - Hindu Polity\nE. P. T. S. Aiyangar - History of Tamils to 600 A. D.",
+[
+"A, B, C, E, D",
+"A, C, E, D, B",
+"A, D, E, C, B",
+"B, C, D, E, A"
+],
+2,
+{
+"k":"ch",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Raychaudhuri published in 1923, Jayaswal in 1924, Srinivasa Iyengar in 1929, Altekar in 1938 and Majumdar in 1952."
+}
+],
+[
+78,
+"Arrange the following Ceylonese Kings of Vijay dynasty in a chronological order:\nA. Elara\nB. Abhaya\nC. Vijaya\nD. Uttiya\nE. Pandu Vasudeva",
+[
+"C, E, B, D, A",
+"C, E, D, B, A",
+"C, A, D, E, B",
+"E, B, A, C, D"
+],
+0,
+{
+"k":"ch",
+"u":"H3",
+"tp":"h3-south",
+"ex":"The Sri Lankan chronicles place Vijaya first, followed by Panduvasudeva and Abhaya. Uttiya succeeded Devanampiya Tissa, the contemporary of Ashoka, and the Tamil king Elara was defeated later by Dutthagamani."
+}
+],
+[
+79,
+"Arrange the following acitivities of East India Company in a chronological order-\nA. Mahalwari Regulation issued\nB. GIP Railway Company formed in London\nC. First coal-mine opened at Raniganj\nD. Abolition of slavery in India\nE. Second Opium War begins",
+[
+"C, A, D, B, E",
+"B, E, A, D, C",
+"A, C, B, E, D",
+"D, E, C, B, A"
+],
+0,
+{
+"k":"ch",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"The Raniganj mine opened about 1820, the Mahalwari regulation was issued in 1822, slavery was abolished in 1843, the railway company was formed in 1849 and the Second Opium War began in 1856."
+}
+],
+[
+80,
+"In the context of 13-14th century arrange the following in chronological order:\nA. First Mongol invasion during reign of Alauddin Khilji.\nB. Marco Polo visits Malabar coast.\nC. Ibn Battuta in India.\nD. Alauddin Khilji's price control measures.\nE. Muhammad Tughlaq's token currency experiment.",
+[
+"A, B, D, C, E",
+"B, A, D, E, C",
+"C, D, A, E, B",
+"D, B, A, C, E"
+],
+1,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-ds2",
+"ex":"Marco Polo saw the Malabar coast about 1293 and the first Mongol raid under Alauddin came in 1297. The price control followed after 1303, the token currency about 1330 and Ibn Battuta's arrival in 1333."
+}
+],
+[
+81,
+"Arrange the rulers as per their chronological order:\nA. Muizzuddin Kaiqubad\nB. Shamsuddin Iltutmish\nC. Alauddin Khilji\nD. Ghiyasuddin Balban\nE. Jalaluddin Khilji",
+[
+"A, B, D, C, E",
+"B, D, A, E, C",
+"C, E, B, A, D",
+"D, A, B, E, C"
+],
+1,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-ds1",
+"ex":"Iltutmish ruled from 1211, Balban from 1266, Kaiqubad from 1287, Jalaluddin Khalji from 1290 and Alauddin from 1296."
+}
+],
+[
+82,
+"Arrange the following events in a chronological order:\nA. The Supreme Court was constituted with Hyde as one of the puisne judges.\nB. The power given to Governor General to override his council was extended to all future Governor Generals and Governors.\nC. Rules and regulations made by the Governal General in the Council were not to be registered with the Supreme Court.\nD. The Board of Control was established.\nE. Governor General was given the powers of both the Governor General and the Commander in Chief.",
+[
+"A, B, C, D, E",
+"A, C, D, B, E",
+"A, C, E, D, B",
+"A, C, D, E, B"
+],
+3,
+{
+"k":"ch",
+"u":"H7",
+"tp":"h7-const",
+"ex":"The court was set up in 1774, the Act of Settlement of 1781 limited its powers, the Board of Control came with Pitt's Act of 1784, Cornwallis received the wider powers in 1786, and the Charter Act of 1793 extended them to later holders."
+}
+],
+[
+83,
+"Arrange the following in a chronological order:\nA. Death of Nana Fadnavis\nB. Vellore Mutiny\nC. Wellesley annexes Carnatic\nD. Malcolm's Mission to Persia and Elphinstone's Mission to Kabul\nE. Treaty of Bassein",
+[
+"A, B, C, D, E",
+"A, C, E, B, D",
+"A, C, E, D, B",
+"A, B, D, C, E"
+],
+1,
+{
+"k":"ch",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"Nana Fadnavis died in March 1800, the Carnatic was annexed in 1801, the treaty of Bassein was signed on 31 December 1802, the mutiny at Vellore broke out in 1806 and the missions were sent in 1808."
+}
+],
+[
+84,
+"Arrange the following events relating to Mahatma Gandhi in a chronological order.\nA. Gandhi met Marshal and Madame Chiang Kai-Shek at Calcutta.\nB. Gandhi met Cripps and described his proposals as \"a post-dated cheque\".\nC. Mahatma Gandhi restarted Harijan weekly, after a lapse of 18 months.\nD. Gandhi addressed the All India Cow Protection Conference at Nagpur.\nE. Mahatma Gandhi while addressing convocation of Benaras Hindu University, paid tribute to work of Pandit Malviya.",
+[
+"C, E, A, B, D",
+"C, E, D, A, B",
+"E, A, D, C, B",
+"E, A, C, D, B"
+],
+1,
+{
+"k":"ch",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Harijan reappeared in January 1942 and Gandhi spoke at Banaras in the same month. The conference on the protection of cows followed at the beginning of February, the meeting with Chiang Kai-shek on 18 February and the talk with Cripps on 27 March."
+}
+],
+[
+85,
+"Arrange the following in a chronological order:\nA. Revolt of 1857 at Sultanpur\nB. Revolt of 1857 at Saugar\nC. Jhansi falls to the British\nD. The rebels defeat General Windham outside Kanpur\nE. Tantia Tope escapes",
+[
+"A, B, E, D, C",
+"B, A, C, D, E",
+"A, B, D, E, C",
+"B, A, D, E, C"
+],
+2,
+{
+"k":"ch",
+"u":"H7",
+"tp":"h7-1857",
+"ex":"Sultanpur rose in June 1857 and Saugar in July. Windham was beaten outside Kanpur at the end of November, Tantia Tope escaped after Campbell's victory in December, and Jhansi fell in April 1858."
+}
+],
+[
+86,
+"Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): Chola King Rajendra expanded his kingdom through his powerful maritime expeditions into Sumatra and Malaya, but later lost interest in further campaigns.\nReason (R): Later Cholas got involved in wars with the Chalukyas and had to withdraw their troops back to the mainland.",
+[
+"Both (A) and (R) are correct and (R) is the correct explanation of (A)",
+"Both (A) and (R) are correct but (R) is NOT the correct explanation of (A)",
+"(A) is correct but (R) is not correct",
+"(A) is not correct but (R) is correct"
+],
+0,
+{
+"k":"ar",
+"u":"H3",
+"tp":"h3-south",
+"ex":"The expedition to Shrivijaya in 1025 had no lasting conquest as its result, and the later kings fought the Chalukyas for Vengi and the Tungabhadra line. Whether the wars alone explain the change is open to discussion.",
+"kx":"u"
+}
+],
+[
+87,
+"Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): Akbar gave the Mughal empire its immensely systematic and centralised structure.\nReason (R): He was able to establish claim to universal land ownership in India.",
+[
+"Both (A) and (R) are true and (R) is the correct explanation of (A)",
+"Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+"(A) is true but (R) is false",
+"(A) is false but (R) is true"
+],
+2,
+{
+"k":"ar",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"Akbar's system of ranks, revenue settlement and provinces gave the empire its structure. The state claimed a share of the produce, but it did not establish ownership of all land, as documents of sale by zamindars and peasants show."
+}
+],
+[
+88,
+"Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): Muhammad bin Tughluq showed extraordinary consideration for foreigners and admitted them to the highest ranks in his administration.\nReason (R): Under Muhammad bin Tughluq, the character and composition of the ruling class was not changed.",
+[
+"Both (A) and (R) are true and (R) is the correct explanation of (A)",
+"Both (A) and (R) are true but (R) is NOT the correct explanation of (A)",
+"(A) is true but (R) is false",
+"(A) is false but (R) is true"
+],
+2,
+{
+"k":"ar",
+"u":"H4",
+"tp":"h4-ds2",
+"ex":"The Sultan gave high posts to foreigners, whom he called honoured guests, and also to Indian converts and men of low birth. This changed the composition of the nobility and provoked its hostility."
+}
+],
+[
+89,
+"Given below are two statements:\nStatement I: In August 1942, Mahatma Gandhi was arrested under the Defence of India Rules, following the Quit India resolution and lodged in the Yervada jail.\nStatement II: In January 1932, Mahatma Gandhi was arrested under the Bombay Regulation of 1827 and interned in the Aga Khan Palace, Poona.",
+[
+"Both Statement I and Statement II are true",
+"Both Statement I and Statement II are false",
+"Statement I is true but Statement II is false",
+"Statement I is false but Statement II is true"
+],
+1,
+{
+"k":"s2",
+"u":"H9",
+"tp":"h9-left",
+"ex":"The places are interchanged. Gandhi was held in the Aga Khan Palace from August 1942 and in the Yeravada jail in 1932."
+}
+],
+[
+90,
+"Given below are two statements:\nStatement I: The Pandya ruler, Mudukudumi Peruvaludi, is called Param Bhagavata.\nStatement II: The Chera King, Perum Seral Adan, who joined the Pandya ruler against Karikala, was wounded and starved himself to death in the battlefield by way of expiation.",
+[
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+3,
+{
+"k":"s2",
+"u":"H2",
+"tp":"h2-sang",
+"ex":"Later copper plates call Mudukudumi Peruvaludi a great sacrificer and use a Shaiva title for him. The story of the Chera king who starved to death because of the wound in his back at Venni is told in the Sangam poems."
+}
+],
+[
+91,
+"What system of philosophy (doctrine) did Ramanuja propound?",
+[
+"Dvaitadvaita Vedant",
+"Vishistadvaita Vedant",
+"Dvaita Vedant",
+"Advaita Vedanta"
+],
+1,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"The system is called Vishishtadvaita, or qualified non-dualism. Nimbarka taught Dvaitadvaita, Madhva Dvaita and Shankara Advaita."
+}
+],
+[
+92,
+"What was the name of Ramanuja's commentary on Brahmasutras?",
+[
+"Vedantasamgraha",
+"Shribhashya (Sribhasya)",
+"Brahmasutrabhasya",
+"Vedantadipa"
+],
+1,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Ramanuja's commentary on the Brahma Sutras is the Shribhashya. The Vedarthasamgraha and the Vedantadipa are shorter works of his."
+}
+],
+[
+93,
+"In which city did Ramanuja teach his philosophy?",
+[
+"Kanchipuram",
+"Tanjavur",
+"Srirangam",
+"Madurai"
+],
+2,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"The first sentence of the passage says that he taught in the great temple of Shrirangam."
+}
+],
+[
+94,
+"What did Ramanuja propose as the most efficient path to salvation (moksa)?",
+[
+"Jnana (knowledge)",
+"Prapatti",
+"Upasana",
+"Pilgrimage to Vishnu Temples"
+],
+1,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Ramanuja placed devotion above knowledge, and the Shrivaishnava tradition made prapatti, complete surrender to God, the way open to everyone. The passage calls the bliss reached through knowledge inferior."
+}
+],
+[
+95,
+"Who among the following was a teacher of Ramanujacharya?",
+[
+"Samkaracharya",
+"Nathamuni",
+"Nammalvar",
+"Madhvacharya"
+],
+1,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Nathamuni stands at the head of the line of Shrivaishnava teachers to which Ramanuja belongs. In a strict sense his teachers were Yadavaprakasha and the disciples of Yamuna, the grandson of Nathamuni.",
+"kx":"u"
+}
+],
+[
+96,
+"Netaji Subhash Chandra Bose proposed I.N.A. participation in the Japanese campaign against Imphal to the Japanese Field-Marshal- ____",
+[
+"Count Yakamoshi",
+"Mount Yakohama",
+"Count Terauchi",
+"Commander Tellamochi"
+],
+2,
+{
+"p":1,
+"k":"cp",
+"u":"H9",
+"tp":"h9-left",
+"ex":"The passage names Field Marshal Count Terauchi, commander of all Japanese forces in South-East Asia."
+}
+],
+[
+97,
+"Field Marshal of Japan showed his unwillingness towards I.N.A. participation in the proposed Japanese campaign against Imphal. Which one of these is NOT correct?",
+[
+"I. N. A. soldiers were demoralized by defeat in Malaya",
+"They cannot complete the rigours of Japanese campaign",
+"They would have an irresistable compulsion to cross over to their old friends",
+"They will be easily identified as being part of the British troops"
+],
+3,
+{
+"p":1,
+"k":"cp",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Terauchi spoke of demoralised soldiers, of the hardships of the campaign and of the temptation to cross over. Recognition as part of the British troops is not among his reasons."
+}
+],
+[
+98,
+"Who made this statement that, \"Any liberation of India secured through Japanese sacrifices is worse than slavery.\"?",
+[
+"Captain Mohan Singh",
+"Rashbehari Bose",
+"Subhash Chandra Bose",
+"Rajmohan Bose"
+],
+2,
+{
+"p":1,
+"k":"cp",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Bose gave this answer to Terauchi, because he wanted the Indian National Army to form the spearhead of the advance."
+}
+],
+[
+99,
+"What was the feeling of Netaji about participation of Indians in the war?",
+[
+"Netaji insisted that Indians must make the maximum contribution of blood and sacrifice themselves",
+"Indians must follow the non-violent methods of Mahatma Gandhi",
+"Indians should just play the role of subsidiary",
+"Main parts of I.N.A. should be left in Singapore"
+],
+0,
+{
+"p":1,
+"k":"cp",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Bose insisted that Indians should make the greatest contribution of blood and sacrifice themselves. The proposal to leave the main part of the army at Singapore came from Terauchi."
+}
+],
+[
+100,
+"Who was the Chief of the Japanese General Staff in Burma who met with Subhash Chandra Bose in January 1944?",
+[
+"Count Terauchi",
+"General Katakura",
+"General Kaladan",
+"Count Tambacheri"
+],
+1,
+{
+"p":1,
+"k":"cp",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Lieutenant General Katakura, chief of the general staff of the Burma area, discussed the coming campaign with Bose at Rangoon in January 1944."
+}
+]
+]
+}

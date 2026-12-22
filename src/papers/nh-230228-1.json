@@ -1,0 +1,1895 @@
+{
+"ex":"net",
+"p":2,
+"subj":"History",
+"min":120,
+"mk":2,
+"neg":0,
+"id":"nh-230228-1",
+"y":2023,
+"s":"December 2022",
+"d":"2023-02-28",
+"sh":1,
+"src":"Question paper of the computer-based examination as shown to candidates by the National Testing Agency; copy in the Internet Archive.",
+"key":"e",
+"miss":[],
+"pas":[
+"Read the following passage and answer the following questions\nEndowments to the Saiyids and their khanqahs, meant to provide relief for their families and followers, gave them control over land. They were fortunate enough to have fertile zones for farming; they derived income from the voluntary labour of their disciples on these lands, and also from gifts of produce from the peasants and artisans of their area. With the unpaid labour of their disciples, they accumulated large fortunes. Over a period of time, the system of religious and secular grants, and the subjection of peasants and craftsmen to the grantees defined the social system within the valley. Their grants enabled the Saiyids in due course to designate their heirs as administrators in perpetuity. Gradually, the Saiyids adopted local traditions, at least with outward conformity, to build the public character of their khanqahs and estates. Their endowments were free from the exactions of the sultans and their officials. Though the relationship on these estates can not be characterized as feudal in the European sense, there were lots of constraints on the utilization of labour power. The state assumed feudal character in the sense that it primarily served the cause of surplus extraction by religious and secular elements, and did not check the process of sub-infeudation.",
+"\"From Gujarat to Jammu and from Attock to Rohilkhand, there is no power but Sindhia and Sikhs, everything else is but a name. If they should dispute, the contest will be serious and important: should they unite, their strength will be irresistable\"."
+],
+"q":[
+[
+1,
+"Dhammapada, Theragatha, Therigatha and Jataka texts belong to which Buddhist Canon?",
+[
+"Digha Nikaya",
+"Samyutta Nikaya",
+"Majjhima Nikaya",
+"Khuddaka Nikaya"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"The Dhammapada, the verses of the elder monks and nuns and the Jatakas are books of the Khuddaka Nikaya, the collection of shorter texts. The other three nikayas consist mainly of discourses arranged by length or subject."
+}
+],
+[
+2,
+"Which of the following texts is related to Jaina Tradition?",
+[
+"Ramkien",
+"Dasharatha Jataka",
+"Paumachariyam",
+"Iramavataram"
+],
+2,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"Vimalasuri's Paumachariyam retells the story of Rama in Jaina Maharashtri Prakrit. The Ramakien is the Thai version, the Dasharatha Jataka is Buddhist and the Iramavataram is Kamban's Tamil poem."
+}
+],
+[
+3,
+"What was the family emblem of the Gupta monarchs?",
+[
+"Peacock",
+"Garuda",
+"Lion",
+"Sun"
+],
+1,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-gup",
+"ex":"The Garuda, the vehicle of Vishnu, stands on the seals and on the standard shown on Gupta coins, and the Allahabad inscription speaks of charters bearing the Garuda seal."
+}
+],
+[
+4,
+"Who is the author of Prabodha-Candrodaya?",
+[
+"Krisna-Misra",
+"Vacaspati Misra",
+"Damodra",
+"Dhanika"
+],
+0,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-soc",
+"ex":"Krishna Mishra wrote the Prabodhachandrodaya, an allegorical play in which virtues and vices appear as persons, at the Chandella court of Kirtivarman in the eleventh century."
+}
+],
+[
+5,
+"The Aitareya and Stapatha Brahmanas mention the name of which monarch, who performed the 'Asvamedha' sacrifice along with the 'Aindra Mahabhisek'",
+[
+"Para",
+"Bimbisara",
+"Bindusara",
+"Asoka"
+],
+0,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lved",
+"ex":"The Brahmanas name Para, the son of Atnara, a king connected with Kosala, among the early performers of the horse sacrifice. The three other kings lived in the age of the Buddha or under the Mauryas."
+}
+],
+[
+6,
+"Rajpura and Dvaraka were important town of which region?",
+[
+"Kamboja",
+"Avanti",
+"Kuru",
+"Gandhara"
+],
+0,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-mjp",
+"ex":"Rajapura and Dvaraka are linked with Kamboja in the north-west. This Dvaraka must not be confused with the city of Krishna in Gujarat."
+}
+],
+[
+7,
+"Ottakkuttan did not write about which of the following king?",
+[
+"Rajaraja I",
+"Rajaraja II",
+"Vikrama Chola",
+"Kulottunga II"
+],
+0,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-soc",
+"ex":"Ottakkuttar was the court poet of Vikrama Chola, Kulottunga II and Rajaraja II and wrote an ula on each of them. Rajaraja I ruled more than a century earlier."
+}
+],
+[
+8,
+"Name the inscription which refers to the construction of a puja-sila-prakara",
+[
+"Nanaghat Inscription",
+"Hathigumpha Inscription",
+"Halmidi Inscription",
+"Ghosundi Inscription"
+],
+3,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-pm",
+"ex":"The Ghosundi inscription from Rajasthan records a stone enclosure for the worship of Samkarshana and Vasudeva. It is among the oldest records of the Bhagavata cult and of the use of Sanskrit in inscriptions."
+}
+],
+[
+9,
+"The Chariya-Pitaka is a collection of?",
+[
+"40 Jatakas in verse",
+"35 Jatakas in verse",
+"35 Jatakas in prose",
+"38 Jatakas in verse"
+],
+1,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"The Chariyapitaka tells thirty-five earlier lives of the Buddha in verse, arranged to illustrate the perfections. It belongs to the Khuddaka Nikaya."
+}
+],
+[
+10,
+"Lankavatara is related to",
+[
+"Vaipulyasutras",
+"Lankadahan",
+"Kathaka-Samhita",
+"Varttikas"
+],
+0,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-pm",
+"ex":"The Lankavatara is one of the extended, or Vaipulya, sutras of the Mahayana and was important for the Yogachara school with its teaching on consciousness."
+}
+],
+[
+11,
+"The neolithic sites of Kiari and Giak are located in",
+[
+"Nagaland",
+"Tripura",
+"Almora",
+"Ladakh"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-neo",
+"ex":"Kiari and Giak lie in Ladakh and have given early dates for a Neolithic occupation at high altitude."
+}
+],
+[
+12,
+"The Ghaggar-Hakra system of river is studied by",
+[
+"C. F. Oldham",
+"Kathleen Kenyon",
+"Robert J. Braidwood",
+"John Lubbock"
+],
+0,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-hrp",
+"ex":"C. F. Oldham discussed the lost river of the desert and its identification with the Sarasvati in the later nineteenth century. Kenyon and Braidwood worked in West Asia, and Lubbock coined the terms Palaeolithic and Neolithic."
+}
+],
+[
+13,
+"According to A.K. Ghosh which of the following is not a chrono-cultural element of the palaeolithic culture complex in India?",
+[
+"Pebble-core",
+"Flake",
+"Flake-blade",
+"Borer-burin"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-pre",
+"ex":"The scheme distinguishes pebble-core, flake and flake-blade elements, to which blade-and-burin tools are added at the upper end. The combination \"borer-burin\" does not belong to it."
+}
+],
+[
+14,
+"Who among the following Rajput nobles held the mansab of 7000/7000 under Aurangzeb?",
+[
+"Anup Singh",
+"Rana Raj Singh",
+"Mirza Raja Jai Singh",
+"Bishan Singh"
+],
+2,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"Mirza Raja Jai Singh of Amber reached the rank of 7,000 zat and 7,000 sawar, a distinction he owed to the war of succession and the campaign against Shivaji."
+}
+],
+[
+15,
+"Which one of the following texts, describes two methods of lifting water out of wells in India?",
+[
+"Sirat-i-Firozshahi",
+"Baburnama",
+"Tarikh-i-Firuz Shahi",
+"Rauzut-us-Safa"
+],
+1,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-trade",
+"ex":"Babur describes the wheel with pots used in the area of Lahore, Dipalpur and Sirhind, and the leather bucket drawn by oxen around Agra, Chandwar and Bayana."
+}
+],
+[
+16,
+"Who observed that while Akbar was on an expedition to Kabul to subdue the rebellion of Mirza Hakim, he appointed his mother, Hamida Banu Begam, in charge of the suba of Delhi.",
+[
+"Abul Fazal",
+"Father Anthony Monserate",
+"Nizamuddin Ahmad",
+"Du Jarric"
+],
+1,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-mug2",
+"ex":"Father Monserrate accompanied Akbar on the Kabul campaign of 1581 and recorded the arrangements made for the government during his absence."
+}
+],
+[
+17,
+"In January 1751, Muzaffar Jang was accompanied by a French force under the leadership of which one of the following commanders.",
+[
+"Captain Bussy",
+"Captain Cope",
+"Captain Selley",
+"Captain Burry"
+],
+0,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"Bussy led the French force that escorted Muzaffar Jang towards Hyderabad. When Muzaffar Jang was killed on the march, Bussy raised Salabat Jang to the throne."
+}
+],
+[
+18,
+"In early modern period, who was known as 'Ummal'?",
+[
+"Tax-payer",
+"Tax-collector",
+"Zamindar",
+"Head of the village"
+],
+1,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"The word is the plural of amil, the officer charged with the assessment and collection of revenue."
+}
+],
+[
+19,
+"Saranjam, assignment of revenue from villages to support military service, was a popular practice under which Empire?",
+[
+"Mughal Empire",
+"Vijaynagar Empire",
+"Maratha Empire",
+"Bahmani Kingdom"
+],
+2,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-dadm",
+"ex":"Saranjam was the Maratha counterpart of the jagir. The holder drew revenue from villages and maintained troops in return, and many of these assignments became hereditary."
+}
+],
+[
+20,
+"Who wrote 'Time is precious and is irreplaceable'?",
+[
+"Abul Fazal",
+"Zia-ud-Din-Barani",
+"Khafi Khan",
+"Amir Khusrau"
+],
+0,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-src",
+"ex":"Abul Fazl writes in the Ain about the ordering of the emperor's day and the value of time. The exact passage could not be compared, and Barani also has a chapter on the use of the king's time.",
+"kx":"u"
+}
+],
+[
+21,
+"Who stated that the days of Nur Jahan were revived for her (Lal Kunwar) and coins were issued in her name?",
+[
+"Hadi Kamwar Khan",
+"Khafi Khan",
+"Shahnawaz Khan",
+"Rustam Ali Shahhadi"
+],
+3,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-mug3",
+"ex":"The remark on Lal Kunwar, the favourite of Jahandar Shah, is quoted in modern accounts from a later chronicle. The attribution to Rustam Ali could not be compared with his text, and no coin in her name has been found.",
+"kx":"u"
+}
+],
+[
+22,
+"Which one of the following sites in Rajasthan provides evidence of the onset of aridity around 2000 B.C.",
+[
+"Kota",
+"Arjunpura",
+"Mount Abu",
+"Lunkaransar"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-hrp2",
+"ex":"Studies of pollen and lake deposits at Lunkaransar in Bikaner district were used to argue for a drier climate towards the end of the third millennium BCE. Later work has changed the dates and weakened the link with the decline of the Harappan cities."
+}
+],
+[
+23,
+"The Court of Directors withheld their sanction to the annexation of which princely state on the basis of 'Doctrine of Lapse'.",
+[
+"Nagpur",
+"Jhansi",
+"Karauli",
+"Sambhal"
+],
+2,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-adm",
+"ex":"The Directors refused the annexation of Karauli because it was a protected ally and not a dependent principality. Satara, Jhansi, Sambalpur and Nagpur were annexed."
+}
+],
+[
+24,
+"Which Indian Factories Act provided for a weekly holiday for all workers?",
+[
+"The First Indian Factory Act, 1881",
+"The Second Indian Factory Act, 1891",
+"The Third Indian Factory Act, 1901",
+"The Fourth Indian Factory Act, 1911"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"The Act of 1891 introduced a weekly holiday for all workers, raised the lower age limit to nine and limited the working day of women to eleven hours. The Act of 1881 had dealt only with children."
+}
+],
+[
+25,
+"What was the immediate cause for the First Burmese War (1824-26)?",
+[
+"The declaration of cachar as a British protectorate",
+"The establishment of political authority by Burma in Manipur",
+"The British naval mission in Rangoon",
+"The British expedition in Misami hills"
+],
+0,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"The Burmese advance from Assam and Manipur towards Cachar met the British declaration of a protectorate there early in 1824, and the clash was followed by war. Friction over the island of Shahpuri near Chittagong added to it."
+}
+],
+[
+26,
+"Who wrote the essay 'Gandhiji's Leadership and the Congress Socialist Party'?",
+[
+"Acharya Narendra Dev",
+"Purushottam Das Tandon",
+"S.A. Dange",
+"Jayaprakash Narayan"
+],
+3,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Jayaprakash Narayan wrote the essay in 1940, when the Congress Socialists were discussing how far they could follow Gandhi's leadership."
+}
+],
+[
+27,
+"The celebrated diamond, the Koh-i-Noor, was surrendered to the British crown after which war?",
+[
+"The First Anglo-Sikh War (1845-46)",
+"The Second Anglo-Sikh War (1848-49)",
+"The First Afghan War (1839-42)",
+"The Second Afghan War (1878-80)"
+],
+1,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"The terms imposed on Dalip Singh in March 1849, after the Second Anglo-Sikh War, provided for the surrender of the diamond to the Queen of England."
+}
+],
+[
+28,
+"As a prominent leader of the 1928 strike who was given the epithet (Mother of Scavengers)",
+[
+"Santosh Kumari Gupta",
+"Prabhabati Das Gupta",
+"Muthialu",
+"Basanti Devi"
+],
+1,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Prabhabati Das Gupta led the scavengers of Calcutta and Howrah in 1928 and later the jute workers. She was known as Dhangar Ma, the mother of the scavengers."
+}
+],
+[
+29,
+"'Estado Da India' is popularly known as:",
+[
+"Portuguese East India Company",
+"Dutch East India Company",
+"English East India Company",
+"French East India Company"
+],
+0,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-eur",
+"ex":"Estado da India was the name of the Portuguese possessions in Asia under a viceroy who had his seat at Goa from 1530. The question equates the state with a company, although Portugal traded mainly through the crown."
+}
+],
+[
+30,
+"In late 1770s and 1780s Khatbandi regulations were related to:",
+[
+"Indian peasants to buy their agricultural tools from the British East India Company",
+"Bind Indian artisans to sell their products exclusively to the British East India Company",
+"Bind Indian peasants to pay their land revenue in cash to the British East India Company",
+"Indian artisans to buy their raw material like cotton exclusively from the British East India Company"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"The khatbandi rules bound weavers who had taken advances to deliver their cloth to the Company alone. They destroyed the freedom of artisans to work for other buyers."
+}
+],
+[
+31,
+"Dada Bhai Naoroji presented the case of 'drain of wealth' from India before which Commission in 1895.",
+[
+"Welby Commission",
+"Mcdonald Commission",
+"Strachey Commission",
+"Remittance Commission"
+],
+0,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"The Welby Commission on Indian expenditure was appointed in 1895. Naoroji was himself a member and submitted statements to it on the drain."
+}
+],
+[
+32,
+"The Fergusson College was developed from which institution of 1880s.",
+[
+"Deccan English School",
+"New English School",
+"Anglo-British School",
+"Poona English School"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Chiplunkar, Tilak and Namjoshi opened the New English School at Poona in 1880. The Deccan Education Society was formed in 1884 and Fergusson College followed in 1885."
+}
+],
+[
+33,
+"Who was the President of the 1929 Congress sub-committee on untouchability?",
+[
+"Subhash Chandra Bose",
+"Jawaharlal Nehru",
+"Pandit Madan Mohan Malaviya",
+"N.G. Chandavarkar"
+],
+2,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-gan",
+"ex":"The Congress committee against untouchability of 1929 had Madan Mohan Malaviya as president and Jamnalal Bajaj as secretary, and it worked for the opening of temples and wells."
+}
+],
+[
+34,
+"Who was the propounder of the theory of 'Utilitarianism'?",
+[
+"Immanuel Kant",
+"J.S. Mill",
+"Jacques Derrida",
+"Michel Faucault"
+],
+1,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-phil",
+"ex":"Jeremy Bentham founded utilitarianism and John Stuart Mill gave it its most widely read form. Kant bases ethics on duty and not on the greatest happiness."
+}
+],
+[
+35,
+"Where was Herodotus born?",
+[
+"Halicarnassus",
+"Peloponnesia",
+"Egypt",
+"Phoenicia"
+],
+0,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-anc",
+"ex":"Herodotus came from Halicarnassus, a Greek city on the coast of Asia Minor under Persian rule, today Bodrum in Turkey."
+}
+],
+[
+36,
+"Leni Riefenstahl's film Triumph of the Will deals with ____",
+[
+"Communist propaganda",
+"Feminist approach",
+"Nazi propaganda",
+"Subaltern approach"
+],
+2,
+{
+"k":"mcq",
+"u":"W1",
+"tp":"w1-war",
+"ex":"Leni Riefenstahl filmed the Nuremberg rally of the National Socialist party in 1934, and the film appeared in 1935 as a work of propaganda for Hitler."
+}
+],
+[
+37,
+"Who said, \"As works of the imagination, the historian's work and the novelist's do not differ. Where they do differ is that the historian's picture is meant to be true\".",
+[
+"R.G. Collingwood",
+"Will Durant",
+"E. H. Carr",
+"William H. Dray"
+],
+0,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-phil",
+"ex":"Collingwood compares the historian with the novelist in The Idea of History. Both construct a coherent picture, but the historian's picture must be localised in space and time and must rest on evidence."
+}
+],
+[
+38,
+"Who said \"History has to be rewritten because history is the selection of those threads of causes or antecedents that we are interested in\".",
+[
+"Max Burbohn",
+"William Zinsser",
+"Oliver Wendell Holmes, Jr",
+"Henry Adams"
+],
+2,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-meth",
+"ex":"The remark is attributed to Oliver Wendell Holmes Jr., judge of the Supreme Court of the United States. It explains the rewriting of history through the changing interests of each generation."
+}
+],
+[
+39,
+"Ramoshi Rebellion of 1831 was led by whom?",
+[
+"Devi Chouharani",
+"Ram Singh",
+"Shah Mal",
+"Umaji Raje"
+],
+3,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-move",
+"ex":"Umaji Naik led the Ramoshis of the Poona region after the harvest failures and the loss of their customary dues. He was captured in 1831 and executed in the following year."
+}
+],
+[
+40,
+"Raja Rammohan Roy's Brahmo Samaj was a successor to:",
+[
+"Sanatan Sabha",
+"Atmiya Sabha",
+"Dharma Sabha",
+"Tattvabodhini Sabha"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Rammohan Roy founded the Atmiya Sabha in 1815 for discussion among friends, and the Brahmo Sabha of 1828 grew out of it. The Dharma Sabha was the organisation of his opponents."
+}
+],
+[
+41,
+"Which of the following statements are correct about Tarikh/Tawarikh during the Medieval period?\nA. They were court chronicles\nB. Baburnama is not based on roznamcha (diaries)\nC. The Persian tradition was not influenced by monarchical institutions\nD. They were commemorative venture that made historiography focal to book writing\nE. This pattern was influenced by the chronicle of the Seljuq Empire.",
+[
+"A, C, E only",
+"A, B, D only",
+"B, C, D only",
+"A, D, E only"
+],
+3,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-src",
+"ex":"The Persian chronicles were court works of commemoration that followed models of the Seljuq age. They were closely tied to monarchy, and Babur's memoirs rest on notes made in the course of events, so B and C are wrong."
+}
+],
+[
+42,
+"Regarding to the role of European Trading Companies which of the following statements are correct?\nA. In 1605, the Dutch captured the Portuguese fort of Amboina\nB. In 1606, Dutch obtained a farman from the ruler of Golconda to setup a factory at Masulipatam.\nC. The Dutch opened their factory at Surat in 1617.\nD. English had already opened a factory at Surat in 1625.\nE. The Dutch captured Malacca in 1639.",
+[
+"B, C and D only",
+"A, D and E only",
+"A, B and C only",
+"B, C and E only"
+],
+2,
+{
+"k":"st",
+"u":"H7",
+"tp":"h7-eur",
+"ex":"The Dutch took Amboina in 1605, obtained their farman for Masulipatam in 1606 and settled at Surat soon after. The English factory at Surat dates from 1613 and Malacca fell to the Dutch in 1641, so D and E carry false dates."
+}
+],
+[
+43,
+"Which of the following are correct?\nA. The Vayu Purana refers to Vindhyasakti, founder of Vakataka dynasty and his son Pravira.\nB. In early epigraphic records the Abhiras figure as Generals of the Saka Mahakshatrapas of Western India.\nC. The Ikshvakus mentioned in the Kautilya Arthashastra, ruled from the city of Madurai.\nD. The Bodhi dynasty flourished in territory that was once within the sphere of Chera\nE. The Mahavamsa does not mention Chola king Karikala invasion of Cylon.",
+[
+"A, B, C, D only",
+"A, B, E only",
+"B, C, D, E only",
+"A, D, E only"
+],
+1,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-sat",
+"ex":"The Puranas name Vindhyashakti and Pravira, and records of the western Kshatrapas mention Abhira generals. The Ikshvakus of the inscriptions ruled at Vijayapuri near Nagarjunakonda and not at Madurai, which makes C wrong."
+}
+],
+[
+44,
+"Which out of these are correct\nA. Brihadisvara Temple in Tanjavur was built by the Chola kings.\nB. The walls of the temple have the paintings of the Chola kings.\nC. Tripurantaka is another name of Siva\nD. Rajarajeshwar Temple symbolises a great phase of art of Chola dynasty.\nE. Rajaraja was a devotee of goddess Durga.",
+[
+"A, B, C, D only",
+"A, C, D, E only",
+"A, C, D only",
+"C, D, E only"
+],
+0,
+{
+"k":"st",
+"u":"H3",
+"tp":"h3-south",
+"ex":"Rajaraja I completed the temple about 1010, its inner walls carry Chola paintings, and Shiva as Tripurantaka is a favourite theme there. Rajaraja was a devotee of Shiva and not of Durga."
+}
+],
+[
+45,
+"Which of the following are correct?\nA. Nagarjunakonda inscription dates to year 278 C. E.\nB. Nagarjunakonda inscription records dedication to the image of Devaparamadeva\nC. Abhir King Vasisthiputra Vasushena was a devotee of goddess Durga.\nD. The Nagarjunakonda inscription records the supreme god as the primordial male\nE. Nagarjunakonda inscription also describes the god as Rumbara-bhava",
+[
+"A, C, D, E only",
+"B, C, D, E only",
+"A, B, D, E only",
+"A, B, C, D only"
+],
+2,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-sat",
+"ex":"The record of the Abhira king Vasushena is dated to the year 30, usually taken as 278 CE, and speaks of an eight-armed image of Vishnu. The king was therefore associated with a Vaishnava shrine and not with Durga."
+}
+],
+[
+46,
+"Regarding the condition of servants and slaves, which of the following statements are correct?\nA. Moreland dwells upon slavery in his 'India at the Death of Akbar'\nB. Firuz Tughlaq was the only one who used slaves for manufacturing purposes\nC. The Portuguese employed slaves on a large scale.\nD. The pilgrim ships to Jeddah did not indulge in slave trade.\nE. Akbar allowed the practice of enslaving prisoners of war.",
+[
+"A, D, E only",
+"A, B, C only",
+"B, D, E only",
+"B, C, D only"
+],
+1,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-econ",
+"ex":"Moreland treats slavery in his survey of 1600, Firuz Tughlaq trained slaves as craftsmen in his workshops and the Portuguese traded in slaves on a large scale. Pilgrim ships also carried slaves, and Akbar forbade the enslavement of prisoners of war."
+}
+],
+[
+47,
+"Which statements are correct in reference to the Treaty of Purandar (1665)?\nA. Out of 35 forts held by Shivaji, 23 forts were to be surrendered to the Mughals.\nB. The surrendered forts yielded a revenue of four lakhs Huns every year.\nC. The remaining 12 forts yielding an annual income of two lakhs Huns were to be left to Shivaji.\nD. A territory in the Bijapuri Konkan was granted to Shivaji\nE. Shivaji had to pay 30 lakhs Huns in installments to the Mughals.",
+[
+"A, D, E only",
+"B, C, D only",
+"A, B, D only",
+"C, D, E only"
+],
+2,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Shivaji surrendered twenty-three forts with a revenue of four lakh huns and kept twelve with one lakh. He was to pay forty lakh huns in instalments for lands in the Konkan, so the figures in C and E are wrong."
+}
+],
+[
+48,
+"Regarding the trade in Medieval period, which statements are correct?\nA. Salt was brought to the capital from Kanauj, Kara and Manikpur.\nB. Betel-leaf was imported from North-Eastern part.\nC. Delhi obtained supplies from fairly distant rural regions.\nD. Barani elaborately mentions Alauddin Khilji's agrarian and price control measures.\nE. Ibn Battuta tells us that grain was mainly supplied from Amroha, situated on the banks of Ganga.",
+[
+"A, B, D only",
+"B, C, D only",
+"C, D, E only",
+"B, C, E only"
+],
+2,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-trade",
+"ex":"Delhi drew grain and other goods from distant regions, Barani describes the price regulations of Alauddin in detail and Ibn Battuta mentions grain sent from Amroha. Betel leaf came from Malwa, and salt did not come from the Doab towns named in A."
+}
+],
+[
+49,
+"Which of these are correct?\nA. On 18 February 1946 the naval ratings started protest on H.M.I.S. Talwar.\nB. The main reason for naval mutiny in Bombay was bad food and racial discrimination.\nC. Bombay city was silent during the Naval mutiny and people's participation in strike was not there.\nD. A Maratha battalion was called in to bring peace to Bombay\nE. Hartal also happened in Karachi in February 1946.",
+[
+"A and B only",
+"A, B and C only",
+"A, B and D only",
+"A, B, D and E only"
+],
+3,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-ind",
+"ex":"The strike of the ratings began on HMIS Talwar on 18 February 1946 over food and racial insult and spread to Karachi. The people of Bombay supported it with strikes and street fighting, so C is wrong."
+}
+],
+[
+50,
+"Which of these are correct?\nA. Dr. B. R. Ambedkar joined as a Professor at Sydenham College\nB. Dr. B. R.Ambedkar founded Independent Labour Party.\nC. Independent Labour Party had a red flag.\nD. Dr. B. R. Ambedkar himself did not support a non-Aryan theory of dalit-shudra identity\nE. In 1936, Dr. B. R. Ambedkar published the book 'The Annihilation of Caste'.",
+[
+"A, B only",
+"A, B, C only",
+"A, B, C, D, E",
+"A, B, C and D only"
+],
+2,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Ambedkar taught economics at Sydenham College from 1918, founded the Independent Labour Party in 1936 with a red flag, rejected the racial theory of caste and published Annihilation of Caste in 1936."
+}
+],
+[
+51,
+"Which of the following are correct?\nA. The adoption of resolution of Boycott and Swadeshi took place at a meeting in Town Hall, Calcutta\nB. Khudiram Bose was executed on 3oth April, 1908\nC. The Arundel Committee submitted its report to Lord Irwin\nD. Shyamaji Krishnavarma founded the India Home Rule Society in London in February 1906.\nE. Madan Lal Dhingra shot dead Curzon Wyllie in London on 1st July 1909.",
+[
+"A, B and E only",
+"A, B and C only",
+"A and B only",
+"A, C and E only"
+],
+0,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-swad",
+"ex":"Boycott was adopted at the Calcutta Town Hall on 7 August 1905 and Dhingra shot Curzon Wyllie on 1 July 1909. Khudiram Bose threw the bomb on 30 April 1908 and was executed on 11 August, so B confuses two dates. The other options are weaker, because the Arundel Committee reported to Minto.",
+"kx":"u"
+}
+],
+[
+52,
+"Which of the these are correct?\nA. Since 1770, even before Cornwallis arrived, company officials, like Alexander Dow, Henre Patullo and Philip Francis were advocating for land tax being permanently fixed.\nB. Physiocratic school assigned primacy to agriculture in country's economy.\nC. Introduction of Permanent Settlement led to assessment forever.\nD. The assessment under the Permanent Settlement would reduce the scope of corruption.\nE. It was hoped that under the Permanent Settlement the landlord will not invest in improving the land.\nChoose the most appropriate answer from the given below:",
+[
+"A, B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, B, D and E only"
+],
+2,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-land",
+"ex":"Dow, Pattullo and Francis recommended a fixed land tax, and physiocratic ideas on the primacy of agriculture lay behind the plan. The Company hoped that landlords would invest in improvement, so E reverses the argument."
+}
+],
+[
+53,
+"Which of these are correct?\nA. The Hindi-Urdu controversy began in the North-Western provinces and Awadh sometime in the 1860s.\nB. The movement acquired greater intensity in 1890s with the foundation of the 'Nagri Pracharani Sabha' in 1893.\nC. Hindi was written in Devnagari script so it has greater sprinkling of Sanskrit words.\nD. Urdu was written in Persian script thus had more Persian and Arabic words.\nE. In April 1900 a Resolution of the Government of North Western Province and Awadh gave Nagari an equal official status with Sanskrit.",
+[
+"A, B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, C, D and E only"
+],
+2,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The controversy began in the 1860s and grew sharper with the Nagari Pracharini Sabha of 1893. The resolution of April 1900 gave Nagari equal status with the Persian script of Urdu and not with Sanskrit."
+}
+],
+[
+54,
+"Which of the following statements are NOT correct.\nA. Dara Shikoh translated the Upanishads into Persian language.\nB. This project was completed in the year 1657 CE.\nC. Dara Shikoh oversees the translation of Yoga Vashisht in 1860.\nD. Dara-Shikoh's Sirr-i-Akbar is a Persian introduction to Bhagavad Gita.\nE. Majma al-Bahrain was not written by Dara Shikoh.",
+[
+"A, B, D and E only",
+"B, C, D and E only",
+"C, D, E only",
+"B, C and D only"
+],
+2,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-mug3",
+"ex":"Dara Shukoh finished the Sirr-i Akbar, a translation of fifty Upanishads, in 1657 and wrote the Majma-ul Bahrain. The year 1860 is impossible, and the Sirr-i Akbar is not an introduction to the Gita."
+}
+],
+[
+55,
+"Which of the following is correct?\nA. Samkaracharya's Prasthanatrayi includes Upanishads, Brahmasutra and the Bhagavad Gita.\nB. Samkaracharya was a disciple of Mandana Mishra.\nC. Jyeshteshwar temple is situated in Srinagar.\nD. Samkaracharya was called a crypto-Buddhist (Pracchanna Bauddha) by his intellectual opponents.\nE. Samkaracharya went to Mandana Mishra for a philosophical debate.",
+[
+"A, B, D, E only",
+"A, C, D, E only",
+"B, C, D, E only",
+"A, B, C, D only"
+],
+1,
+{
+"k":"st",
+"u":"H3",
+"tp":"h3-rel",
+"ex":"Shankara was a pupil of Govindapada and defeated Mandana Mishra in debate, so B is wrong. His opponents called him a hidden Buddhist because his doctrine of appearance recalled the Madhyamaka."
+}
+],
+[
+56,
+"Which statements from below are correct?\nA. A Buddhist believes in the three jewels Buddha, Dhamma and Samgha to seek nirvana.\nB. Sariputra and Tathagata are two different people.\nC. Both the Theravadins and Mahayanist believe in the teachings of the Buddha.\nD. The Buddha delivered his first sermon in Bodhagaya.\nE. Ashoka's Lion capital was first installed in Sarnath, near Varanasi.",
+[
+"A, B, D, E only",
+"A, C, E only",
+"A, C, D only",
+"B, C, D, E only"
+],
+1,
+{
+"k":"st",
+"u":"H1",
+"tp":"h1-het",
+"ex":"The Buddha preached his first sermon at Sarnath, and Bodh Gaya is the place of his enlightenment. The second option is the only one that leaves this false statement out."
+}
+],
+[
+57,
+"Which of the following was NOT a term of the treaty concluded between Maharaja Jai Singh and Prince Muhammad Azam\nA. Maharaja Jai Singh ceded the parganas of Mandal, Pur and Badnor to the Mughals.\nB. In lieu of the above, Jiziya was imposed in his kingdom\nC. He was given mansab of 5000\nD. Jai singh would not be recognized as Rana of Marwar.\nE. Jai Singh was given mansab of 7000.",
+[
+"C and D only",
+"A, B and E only",
+"A, B and C only",
+"B, C and D only"
+],
+null,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-mug3",
+"ex":"Under the settlement of 1681 Rana Jai Singh of Mewar ceded Mandal, Pur and Bidnur in place of the jizya, was recognised as Rana and received a rank of 5,000. Statements B, D and E therefore contradict the treaty, and no printed option contains exactly these three."
+}
+],
+[
+58,
+"Given below are two statements:\nStatement I: The Chandella ruler, Yasovarman constructed the Lakshmana (Vaikuntha) temple at Khajuraho for Vaikuntha Vishnu, which he obtained from the Pratihara ruler, Devapala\nStatement-II: The Kalachuri King, Lakshmanaraja I obtained from the king of Vigraha dynasty an image of Krishna.\nIn the light of the above statements,",
+[
+"Both Statement I and Statement II are true",
+"Both Statement I and Statement II are false",
+"Statement I is the true but Statement II is false",
+"Statement I is false but Statement II is true"
+],
+2,
+{
+"k":"s2",
+"u":"H3",
+"tp":"h3-wn",
+"ex":"The Khajuraho inscription of 954 says that Yashovarman obtained the image of Vaikuntha from Devapala. The second statement names a dynasty that did not exist in this form; the Kalachuri tradition refers to the image of Kaliya taken from the ruler of Odra."
+}
+],
+[
+59,
+"In regard to Bhakti movement, which of the following statements are correct?\nA. Ramanujam wrote devotional poems and inspired the spread of devotional Vaishnavism among the masses.\nB. Basava advocated tantric practices and temples rituals to foster the anti Brahmin lingayat movement\nC. Vallabhacharya created awareness about the importance of Krishna Bhakti\nD. Ramdasa popularized the workship of Vishnu is his avatar as Rama\nE. Namadeva was a famous saint of Bengal.",
+[
+"A, B, C, D only",
+"A, C, D, E only",
+"B, C, D, E only",
+"A, D, E only"
+],
+null,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Vallabhacharya spread the devotion to Krishna and Ramdas that to Rama. Basava rejected temple ritual, and Namdev belonged to Maharashtra and not to Bengal, so both B and E are false and every printed option contains one of them."
+}
+],
+[
+60,
+"Which of the following are correct?\nA. Rani Jindan was kept as a prisoner in Banaras.\nB. Rani Jindan prayed to the king of Nepal to give her shelter.\nC. Dalip Singh embraced Christianity in 1853.\nD. Dalip Singh renounced Christianity and re-embraced the Sikh faith.\nE. Dalip Singh died in London.",
+[
+"A, B, C, E only",
+"B, C, D, E only",
+"A, B, C and D only",
+"C, D, E only"
+],
+2,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Rani Jindan was held at Chunar and Banaras and found refuge in Nepal in 1849. Dalip Singh became a Christian in 1853 and returned to Sikhism in 1886, but he died in Paris in 1893."
+}
+],
+[
+61,
+"Which of the following are correct?\nA. Wasudeo Balwant Phadke worked in the Commissariat (Military Accounts) department for over fifteen years.\nB. Phadke was conviced that the miseries of India were the consequence of foreign rule.\nC. Phadke was sent to Andamans jail.\nD. Phadke was impressed by the loyalty of 'Dhanagars' to his cause.\nE. Phadke did not write an autobiographical account.",
+[
+"B, C and E only",
+"B, C and D only",
+"A, B, C and D only",
+"A, B and D only"
+],
+3,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-inc",
+"ex":"Phadke worked as a clerk in the military accounts at Poona, organised Ramoshis, Kolis and Dhangars in 1879 and left an account of his life. He was transported to Aden and not to the Andamans."
+}
+],
+[
+62,
+"Which out of the following are correct?\nA. Bentinck proposed the formation of a Tea Committee in 1834.\nB. The first coffee plantations had been established at Fort Gloster in Bengal.\nC. Minden Wilson states that Francois Grand started the first indigo factory in Bengal.\nD. The production of machine made paper dates from 1870 when the Bally mills were established in Bengal.\nE. Major Andrew Duncan brought to the notice of the Madras Government the fine quality of Salem steel in 1808.",
+[
+"A, C, D and E only",
+"A, B, C and D only",
+"A, B and D only",
+"A, B and E only"
+],
+2,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"Bentinck set up the Tea Committee in 1834, coffee was planted at Fort Gloster in the 1820s and the Bally mill made paper by machine from about 1870. Grand started indigo manufacture in Tirhut in Bihar, so C is wrong."
+}
+],
+[
+63,
+"Which out of the following are correct?\nA. The Indian Cinematograph Act was passed in 1918.\nB. In 1920, Censor Boards were set up in the four towns of Bombay, Calcutta, Madras and Rangoon.\nC. The Dramatic Performances Act was enacted in 1878.\nD. In Lahore, the Censor Board was established in 1927.\nE. T.P.O.' Connor acted as the President of the British Board of Film Censors.",
+[
+"A, B, C and D only",
+"A, B and E only",
+"A, B, D and E only",
+"A, B and D only"
+],
+2,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"The Cinematograph Act was passed in 1918, the boards of censors followed in 1920 in the three presidency towns and Rangoon, and Lahore came later. The Dramatic Performances Act dates from 1876, which excludes C."
+}
+],
+[
+64,
+"Which of these are correct?\nA. In 1926, the National Council of Women in India was formed.\nB. Lady Mehribai Tata remained main spirit during the early years of the National Council of Women.\nC. All India Women's Conference came into existence in 1928.\nD. Initially All India Women's Conference was a non-political body to promote women's education.\nE. Later on All India Women's Conferenc got involved in national politics and lobbied for all sorts of women's rights.\nChoose the most appropriate answer from the options given below:",
+[
+"A and B only",
+"A, B and C only",
+"B, D and E only",
+"A, B, C and E only"
+],
+2,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"The National Council of Women in India was formed in 1925 and the All India Women's Conference met first in January 1927 at Poona. The remaining three statements describe the two bodies correctly."
+}
+],
+[
+65,
+"Which of these are correct?\nA. In 1921, the European Trading Organization formed an apex body called the Associated Chamber of Commerce (ASSOCHAM).\nB. In 1927, Indian capitalists formed their own organization the FICCI.\nC. The Cotton Protection Act of March 1931 raised the cotton duties from 11% to 15% but were limited to Non-British goods.\nD. The increase in cotton duties was favourable to Lancashire.\nE. Indian industrialists and nationalists protested 'preference' and a number of them resigned from the legislative assembly including Birla and Purshottam Thakurdas.",
+[
+"A and B only",
+"A, B and C only",
+"A, B, C and D only",
+"A, B, D and E only"
+],
+3,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"The Associated Chambers of Commerce date from 1920 to 1921 and FICCI from 1927. The Cotton Protection Act was passed in 1930 and raised the duty to 15 per cent on British and 20 per cent on other goods, so C is wrong and the preference for Lancashire caused the resignations."
+}
+],
+[
+66,
+"Match List I with List II.",
+[
+"A-I, B-II, C-III, D-IV",
+"A-IV, B-II, C-I, D-III",
+"A-IV, B-I, C-II, D-III",
+"A-I, B-III, C-II, D-IV"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"Darsa-Paurnamasas",
+"Agnyadheya",
+"Agrayana",
+"Chaturmasyas"
+],
+[
+"Establishment of the sacred fires",
+"Oblation of the first fruits of the harvest",
+"Yajnas at the beginning of each of the three seasons",
+"Yajnas of the full and new moon"
+]
+],
+"k":"mt",
+"u":"H1",
+"tp":"h1-lved",
+"ex":"The darshapurnamasa sacrifices follow the new and full moon, the agnyadheya sets up the sacred fires, the agrayana offers the first fruits and the chaturmasyas open the three seasons."
+}
+],
+[
+67,
+"Match List I with List II.",
+[
+"A-I, B-II, C-III, D-IV",
+"A-IV, B-III, C-I, D-II",
+"A-I, B-III, C-II, D-IV",
+"A-III, B-I, C-II, D-IV"
+],
+3,
+{
+"t":[
+"",
+"",
+[
+"H.C. Raychaudhuri",
+"A. L. Basham",
+"R.K. Mookerji",
+"Kapila Vatsyayan"
+],
+[
+"A Cultural History of India",
+"Chandragupta Maurya and his times",
+"The History and Culture of the Indian People",
+"The Square and the Circle of the Indian Arts"
+]
+],
+"k":"mt",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Raychaudhuri contributed to The History and Culture of the Indian People, Basham edited A Cultural History of India, R. K. Mookerji wrote Chandragupta Maurya and His Times and Kapila Vatsyayan The Square and the Circle of the Indian Arts."
+}
+],
+[
+68,
+"Match List I with List II.",
+[
+"A-III, B-I, C-II, D-IV",
+"A-II, B-I, C-III, D-IV",
+"A-IV, B-I, C-III, D-II",
+"A-I, B-IV, C-II, D-III"
+],
+0,
+{
+"t":[
+"",
+"",
+[
+"Paisra",
+"Bhimbetka",
+"Anangpur",
+"Hunsgi"
+],
+[
+"Madhya Pradesh",
+"Haryana",
+"Bihar",
+"Karnataka"
+]
+],
+"k":"mt",
+"u":"H1",
+"tp":"h1-pre",
+"ex":"Paisra in Munger district of Bihar is an Acheulian living site, Bhimbetka lies in Madhya Pradesh, Anangpur in Haryana near Delhi and Hunsgi in Karnataka."
+}
+],
+[
+69,
+"Match List I with List II.",
+[
+"A-IV, B-II, C-III, D-I",
+"A-IV, B-I, C-II, D-III",
+"A-II, B-IV, C-I, D-III",
+"A-III, B-I, C-IV, D-II"
+],
+1,
+{
+"t":[
+"",
+"",
+[
+"Col. Tod",
+"G.H. Ojha",
+"Shyamaldas",
+"A. K. Forbes"
+],
+[
+"Bhartiya Prachin Lipimala",
+"Vir Vinod",
+"Ras Mala",
+"Annals and Antiquities of Rajasthan"
+]
+],
+"k":"mt",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Tod wrote the Annals and Antiquities of Rajasthan, Ojha the Bharatiya Prachin Lipimala on palaeography, Shyamaldas the Vir Vinod on Mewar and Forbes the Ras Mala on Gujarat."
+}
+],
+[
+70,
+"Match List I with List II.",
+[
+"A-III, B-II, C-IV, D-I",
+"A-III, B-II, C-I, D-IV",
+"A-II, B-III, C-I, D-IV",
+"A-II, B-III, C-IV, D-I"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"Jama",
+"Hasil",
+"Mahwar",
+"Qabz"
+],
+[
+"Monthly scales",
+"Assessed Land Revenue",
+"Real collected Revenue",
+"Security Money"
+]
+],
+"k":"mt",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"The jama was the assessed revenue and the hasil the amount actually collected. The mahwar was the scale by months at which mansabdars were paid, and the qabz was a security deposit."
+}
+],
+[
+71,
+"Match List I with List II.",
+[
+"A-II, B-IV, C-I, D-III",
+"A-I, B-III, C-II, D-IV",
+"A-IV, B-I, C-III, D-II",
+"A-III, B-I, C-IV, D-II"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"Battle of Ghagra",
+"Battle of Dadrah",
+"Battle of Surajgarh",
+"Siege of Gaur"
+],
+[
+"1532",
+"1537",
+"1534",
+"1529"
+]
+],
+"k":"mt",
+"u":"H4",
+"tp":"h4-mug1",
+"ex":"Babur won at Ghagra in 1529, Humayun at Dadrah in 1532, Sher Khan at Surajgarh in 1534, and the siege of Gaur falls in 1537."
+}
+],
+[
+72,
+"Match List I with List II.",
+[
+"A-II, B-IV, C-I, D-III",
+"A-I, B-II, C-IV, D-III",
+"A-I, B-II, C-III, D-IV",
+"A-II, B-I, C-IV, D-III"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"Leonard A. Gordon",
+"Kitty Kurti",
+"Sisir K. Bose et al ed.",
+"Krishna Bose"
+],
+[
+"Brothers against the Raj: A Biography of Indian Nationalists Sarat and Subhas Chandra Bose",
+"Subhas Chandra Bose as I knew him",
+"A Beacon Across Asia: A Biography of Subhas Chandra Bose",
+"Itihaser Sandhane (In Search of History)"
+]
+],
+"k":"mt",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Gordon wrote Brothers against the Raj, Kitty Kurti her recollections of Bose in Prague, Sisir Bose edited A Beacon Across Asia, and Krishna Bose wrote her account of the search for his history in Bengali."
+}
+],
+[
+73,
+"Match List I with List II.",
+[
+"A-I, B-III, C-IV, D-II",
+"A-I, B-IV, C-III, D-II",
+"A-IV, B-I, C-III, D-II",
+"A-IV, B-III, C-I, D-II"
+],
+3,
+{
+"t":[
+"",
+"",
+[
+"Dayanand Saraswati",
+"Gopal Hari Deshmukh",
+"Vishnukrishna Chipulankar",
+"M.G. Ranade"
+],
+[
+"Nibandhamala",
+"Note on the Growth of Marathi Literature",
+"Satapatra Series",
+"Gaukarunanidhi"
+]
+],
+"k":"mt",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Dayananda wrote the Gokarunanidhi on the protection of cows, Lokahitawadi the Shatapatre, Vishnushastri Chiplunkar the Nibandhamala and Ranade the note on Marathi literature."
+}
+],
+[
+74,
+"Match List I with List II.",
+[
+"A-I, B-II, C-III, D-IV",
+"A-II, B-I, C-III, D-IV",
+"A-II, B-III, C-IV, D-I",
+"A-II, B-III, C-I, D-IV"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"Charter Act, 1793",
+"Royal Army Sanitary Commission Report - 1868",
+"Indian Council Act, 1861",
+"The Bengal District Board Cess Act, 1871"
+],
+[
+"The first step towards provision of local self government in rural Bengal",
+"Put municipal institutions on a statutory basis",
+"Fillip to development of municipal institutions",
+"Inaugurated policy of legislative devolution"
+]
+],
+"k":"mt",
+"u":"H7",
+"tp":"h7-adm",
+"ex":"The Charter Act of 1793 gave a statutory basis to municipal government in the presidency towns, the sanitary commission of the army encouraged it, the Act of 1861 returned legislative power to the provinces and the cess Act of 1871 led to bodies in rural Bengal."
+}
+],
+[
+75,
+"Match List I with List II.",
+[
+"A-I, B-II, C-III, D-IV",
+"A-II, B-I, C-IV, D-III",
+"A-I, B-II, C-IV, D-III",
+"A-II, B-IV, C-I, D-III"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"\"Men resemble their times more than they do their fathers\"",
+"\"The Past is a foreign country, they do things differently there\"",
+"\"Fellow Citizens, we cannot escape history\"",
+"\"A page of history is worth a volume of logic\""
+],
+[
+"Arab Proverb",
+"L.P. Hartley",
+"Oliver Wendell Holmes",
+"Abraham Lincoln"
+]
+],
+"k":"mt",
+"u":"H10",
+"tp":"h10-meth",
+"ex":"Marc Bloch quotes the Arab proverb, L. P. Hartley opens The Go-Between with the foreign country, Lincoln addressed Congress in 1862 with the words on history and Holmes wrote that a page of history is worth a volume of logic."
+}
+],
+[
+76,
+"Which of the following statements are correct?\nA. P.V. Kane wrote the History of Dharmashastra.\nB. The Critical Edition of the Mahabharata was published from the Oriental Institute of Baroda.\nC. The Valkimi Ramayana has seven (7) Kandas.\nD. R.P. Kangle translated the Arthashastra into English.\nE. William Jones translated the Manusmriti into Persian Language.",
+[
+"A, B, D, E",
+"B, C, D",
+"A, C, D",
+"A, B, C, D"
+],
+2,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"The critical edition of the Mahabharata was prepared at the Bhandarkar Oriental Research Institute at Poona, while Baroda edited the Ramayana. William Jones translated Manu into English and not into Persian."
+}
+],
+[
+77,
+"Arrange the following historical events in chronological order:\nA. Alexander's death\nB. Nahapana defeated and killed by Gautamiputra\nC. Coronation of Asoka\nD. Ajatastru's war with Lichchhavis\nE. Fight between Alexander and Porus",
+[
+"D-E-A-C-B",
+"D-A-E-B-C",
+"A-D-B-E-C",
+"D-A-C-B-E"
+],
+0,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-mag",
+"ex":"Ajatashatru fought the Lichchhavis in the fifth century BCE, Alexander met Porus in 326 and died in 323, Ashoka was consecrated about 269 BCE and Gautamiputra Satakarni defeated Nahapana about 124 CE."
+}
+],
+[
+78,
+"Arrange the following persons, who were sent to persuade Rana Amar Singh, in a chronological sequence\nA. Prince Salim\nB. Prince Khurram\nC. Mahabat Khan\nD. Prince Parvez\nE. Abdullah Khan",
+[
+"A, D, C, E, B",
+"D, A, B, E, C",
+"B, A, C, D, E",
+"C, B, D, A, E"
+],
+0,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-mug2",
+"ex":"Akbar sent Salim to Mewar, Jahangir sent Parvez in 1605, Mahabat Khan in 1608 and Abdullah Khan in 1609. The submission was obtained by Khurram in 1615."
+}
+],
+[
+79,
+"Place the following statements in chronological order:\nA. Sikh uprising under Banda Bahadur.\nB. Shahu crowned king.\nC. Jai Singh appointed as governor of Malwa.\nD. Death of Bahadur Shah.\nE. Ajit Singh appointed as governor of Gujarat",
+[
+"A, B, C, D, E",
+"B, A, C, E, D",
+"C, E, A, B, D",
+"B, A, D, C, E"
+],
+3,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-mug3",
+"ex":"Shahu was crowned in January 1708, the Sikh rising under Banda began in 1709, Bahadur Shah died in February 1712, Jai Singh went to Malwa in 1713 and Ajit Singh received Gujarat later under Farrukhsiyar."
+}
+],
+[
+80,
+"Arrange the following events in chronological manner which happened after the battle of Buxar\nA. Grant of Diwani of Bengal, Bihar and Orissa to the British East India Company.\nB. Decennial Settlement in Bengal\nC. Regulating Act\nD. Abolition of Dual Government\nE. Port of Surat annexed",
+[
+"C, E, B, D, A",
+"B, D, E, A, C",
+"A, D, C, B, E",
+"E, A, B, C, D"
+],
+2,
+{
+"k":"ch",
+"u":"H7",
+"tp":"h7-adm",
+"ex":"The Diwani was granted in 1765, Hastings ended the dual government in 1772, the Regulating Act followed in 1773, the Decennial Settlement in 1789 to 1790 and the annexation of Surat in 1800."
+}
+],
+[
+81,
+"Arrange the following in a chronological order:\nA. Atlantic Charter\nB. Announcement of Organization of Indian Independence League at Bangkok\nC. Japan's attack on American Naval base at Pearl Harbour\nD. First division of I.N.A. with 16,300 soldiers was formed\nE. Batalian of I.N.A. captured Mowdok",
+[
+"A, B, C, D, E",
+"A, C, B, D, E",
+"C, B, A, D, E",
+"D, A, B, C, E"
+],
+1,
+{
+"k":"ch",
+"u":"H9",
+"tp":"h9-left",
+"ex":"The Atlantic Charter was signed in August 1941 and Pearl Harbour attacked in December. The Bangkok conference met in June 1942, the first division was formed in September 1942 and Mowdok was taken in 1944."
+}
+],
+[
+82,
+"Arrange the following events in a chronological order:\nA. Annie Besant laid the foundation of the Central Hindu College in Benaras.\nB. The shifting of the Headquarters of the Theosophical Society to India at Adyar.\nC. Establishment of Gurukul Pathshala at Hardwar.\nD. Ramakrishna Mission founded by Swami Vivekananda.\nE. Establishment of the Anglo Vedic School at Lahore.",
+[
+"B, E, A, D, C",
+"B, E, D, A, C",
+"E, B, D, A, C",
+"E, B, A, D, C"
+],
+1,
+{
+"k":"ch",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The Theosophical Society moved to Adyar in 1882, the Lahore school opened in 1886, the Ramakrishna Mission was founded in 1897, the Central Hindu College in 1898 and the Gurukul at Hardwar in 1902."
+}
+],
+[
+83,
+"Arrange the following events in a chronological order:\nA. Bal Gangadhar Tilak was tried and sentenced to four months imprisonment.\nB. At Lucknow session of Congress Tilak's attempt to move a resolution condemning Governor Sandhurst administration of Bombay was also blocked.\nC. Bal Gangadhar Tilak was sent to jail for 18 months\nD. Tilak and his group ousted Ranade and Gokhale from the control of Poona Sarvajanik Sabha\nE. Moderates foiled the attempt of Tilak's admirers to move a resolution praising his spirit of martyrdom at the Congress session at Madras.",
+[
+"D, A, C, B, F, E",
+"A, D, B, C, E",
+"A, D, C, E, B",
+"A, D, C, B, E"
+],
+2,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-inc",
+"ex":"Tilak was first imprisoned in 1882 in the Kolhapur case, gained the Sarvajanik Sabha in 1895 and was sentenced for sedition in 1897. The Congress met at Madras in 1898 and at Lucknow in 1899."
+}
+],
+[
+84,
+"Arrange the following in a chronological order:\nA. Ryotwari experiment was started by Alexander Reed\nB. Bombay Survey System devised by G. Wingate and H.E. Goldsmid\nC. Madras Torture Commission\nD. Code of Civil Procedure was introduced\nE. Thomas Munro was asked to take charge of the revenue administration of the Ceded Districts.",
+[
+"A, E, B, C, D",
+"A, E, C, B, D",
+"E, A, B, C, D",
+"E, A, D, C, B"
+],
+0,
+{
+"k":"ch",
+"u":"H8",
+"tp":"h8-land",
+"ex":"Read began the experiment in Baramahal in 1792, Munro took over the Ceded Districts in 1800, the Bombay survey was worked out from 1835, the Torture Commission reported in 1855 and the civil procedure code was passed in 1859."
+}
+],
+[
+85,
+"Arrange the following events in a chronological order:\nA. The film Seeta was the first Indian film to be shown at the Venice Film Festival\nB. The release of the film Acchut Kanya (Untouchable Girl)\nC. The song Door Haton e duniya Walon (go back go back you foreigners) was shown in the film Kismet\nD. The film Sant Tukaram became the first Indian film to be ranked among the three best pictures at the Fifth International Exhibition of Cinematographic Art, Venice\nE. The film Aurat similar story as that of the film Mother India, was released.",
+[
+"B, A, D, C, E",
+"A, B, E, D, C",
+"A, B, D, E, C",
+"B, A, D, E, C"
+],
+2,
+{
+"k":"ch",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"Seeta was shown at Venice in 1934 and Achhut Kanya appeared in 1936. Sant Tukaram was honoured at the fifth Venice exhibition in 1937, Mehboob made Aurat in 1940 and Kismet was released in 1943."
+}
+],
+[
+86,
+"Given below are two statements: One is labelled as assertion A and the other is labelled as Reason R\nAssertion A: The 5th Pillar Edict of Asoka gives a list of animals that are not to be killed under any circumstances.\nReason R: The king Ashoka thought that the animals that are neither useful nor edible should not be killed.",
+[
+"Both A and R are correct and R is the correct explanation of A",
+"Both A and R are correct but R is not the correct explanation of A",
+"A is correct but R is not correct",
+"A is not correct but R is correct"
+],
+0,
+{
+"k":"ar",
+"u":"H2",
+"tp":"h2-ash",
+"ex":"Pillar Edict V names many birds, fish and other animals as protected and adds all quadrupeds that are neither used nor eaten. The reason takes up this clause and explains the scope of the list."
+}
+],
+[
+87,
+"Given below are two statements: One is labelled as assertion A and the other is labelled as Reason R\nAssertion A: Inscriptions are very valuable source of History.\nReason R: History of Ashoka is known to us through inscriptions.",
+[
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is not the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+0,
+{
+"k":"ar",
+"u":"H1",
+"tp":"h1-src",
+"ex":"The history of Ashoka shows the value of inscriptions, since his edicts were the first source to reveal his policy in his own words. The reason therefore supports the assertion."
+}
+],
+[
+88,
+"Given below are two statements: One is labelled as assertion A and the other is labelled as Reason R\nAssertion A: Indian cultural influence on South East Asia was not there at all.\nReason R: Many shrines dedicated to Lord Siva can be found on the Dieng Plateau in Java.",
+[
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is not the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+3,
+{
+"k":"ar",
+"u":"H3",
+"tp":"h3-south",
+"ex":"The Shaiva shrines on the Dieng Plateau in Java, built from about the seventh or eighth century, are themselves proof of Indian influence, so the assertion is false."
+}
+],
+[
+89,
+"Given below are two statements: One is labelled as assertion A and the other is labelled as Reason R\nAssertion A: Raja Rammohan Roy was prepared to concede the possible existence of the other world mainly due to its utilitarian value\nReason R: Raja Rammohan Roy demonstrated that Sati had no religious sanction.\nIn the light of the statements,",
+[
+"Both A and R are correct and R is the correct explanation of A",
+"Both A and R are correct but R is NOT the correct explanation of A",
+"A is correct but R is not correct",
+"A is not correct but R is correct"
+],
+1,
+{
+"k":"ar",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Rammohan argued that belief in a future life helps to maintain social order, and he showed separately from the texts that the burning of widows was not enjoined. The two statements are correct, but the second does not explain the first."
+}
+],
+[
+90,
+"Given below are two statements:\nStatement I: According to R.C. Dutt, the Home charges in 1901-02 included the 'Interest on Debt and management of Debt'.\nStatement II: According to R.C. Dutt, the Home charges in 1901-02 included the Military charges (including pensions)",
+[
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+0,
+{
+"k":"s2",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Dutt lists interest and management of debt, railway interest, civil and military charges with pensions, and stores among the home charges, which amounted to about 17 million pounds a year."
+}
+],
+[
+91,
+"How would you characterize the relationship on these estates?",
+[
+"Asiatic despotism",
+"Free peasant economy",
+"Laissez Faire",
+"Feudal character"
+],
+3,
+{
+"p":0,
+"k":"cp",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"The passage says that the relations were not feudal in the European sense but that the state took on a feudal character, because it served the extraction of surplus by religious and secular grantees."
+}
+],
+[
+92,
+"What steps were taken by the Saiyids to build social acceptance of their Khanqahs?",
+[
+"By adopting local traditions",
+"By designating their heirs as hereditary administrators",
+"By subjugating peasants and artisans",
+"By creating a new social system"
+],
+0,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"According to the passage the Saiyids gradually adopted local traditions, at least outwardly, in order to build the public character of their khanqahs."
+}
+],
+[
+93,
+"What new features took place in the social system due to these grants?",
+[
+"Increased prosperity of the primary cultivators",
+"Subjection of peasants and artisan working on these land endowments",
+"Relation of production based on the forced extraction of labour",
+"The growth of sizeable rural gentry"
+],
+1,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The passage names the subjection of peasants and craftsmen to the grantees as the feature that defined the social system of the valley."
+}
+],
+[
+94,
+"What was the purpose of making endowments to the Saiyids and their Khanqahs?",
+[
+"To provide a source of income for their families and followers",
+"To encourage them to become full time cultivators",
+"To create new zamindari rights",
+"To promote local trade"
+],
+0,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The endowments were meant to provide relief for the families and followers of the Saiyids, as the first sentence of the passage states."
+}
+],
+[
+95,
+"What was the source of their income?",
+[
+"Produce of their lands tilled by the use of voluntary labour",
+"Gifts from the state officials",
+"Farming out their lands to ijaradars",
+"Offering from the travellers"
+],
+0,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The passage derives their income from the voluntary labour of disciples on the lands and from gifts of produce by peasants and artisans. Gifts from officials, revenue farming and offerings of travellers are not mentioned."
+}
+],
+[
+96,
+"Mahaji Sindhia was honoured with which title by the Mughal emperor",
+[
+"Vakil-i-Mutlaq",
+"Mir Bakshi",
+"Naib-i-Munaib",
+"Khazanadar"
+],
+0,
+{
+"p":1,
+"k":"cp",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Shah Alam II appointed the Peshwa as vakil-i mutlaq in 1784, and Mahadji Sindhia held the office as his deputy and governed in the emperor's name."
+}
+],
+[
+97,
+"Mahaji Sindhia died in the year",
+[
+"1791",
+"1792",
+"1793",
+"1794"
+],
+3,
+{
+"p":1,
+"k":"cp",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Mahadji Sindhia died at Wanowrie near Poona in February 1794."
+}
+],
+[
+98,
+"What is the correct clause of the Treaty of Salbai (1782)?",
+[
+"The Marathas and the British will collaborate against the Mughals",
+"British returned Bassein to the Marathas",
+"Raghunath Rao relinquished his claim to the title of Peshwa",
+"A convention was signed at Wadgaon between the British and the Gaekwad as a part of it"
+],
+1,
+{
+"p":1,
+"k":"cp",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"The treaty of 1782 restored Bassein and the other places taken since the treaty of Purandar, while the English kept Salsette. Raghunath Rao received a pension, and the convention of Wadgaon had been signed earlier, in 1779."
+}
+],
+[
+99,
+"During the regime of which Peshwa, the Maratha state reached its territorial zenith extending from 'Kattack to Attock'",
+[
+"Balaji Vishwanath",
+"Baji Rao I",
+"Balaji Baji Rao",
+"Baji Rao II"
+],
+2,
+{
+"p":1,
+"k":"cp",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Under Balaji Baji Rao the Marathas received the revenue of Orissa and in 1758 reached Attock on the Indus. The defeat at Panipat followed in 1761."
+}
+],
+[
+100,
+"Who followed the policy of expansion of Maratha from 'Krishna to Attock'?",
+[
+"Balaji Vishwanath",
+"Baji Rao I",
+"Balaji Baji Rao",
+"Baji Rao II"
+],
+1,
+{
+"p":1,
+"k":"cp",
+"u":"H4",
+"tp":"h4-mar",
+"ex":"Baji Rao I persuaded Shahu to strike at the withering trunk of the Mughal Empire, so that the Maratha flag might fly from the Krishna to Attock."
+}
+]
+]
+}

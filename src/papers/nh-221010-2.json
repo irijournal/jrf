@@ -1,0 +1,1911 @@
+{
+"ex":"net",
+"p":2,
+"subj":"History",
+"min":120,
+"mk":2,
+"neg":0,
+"id":"nh-221010-2",
+"y":2022,
+"s":"December 2021 and June 2022 (merged)",
+"d":"2022-10-10",
+"sh":2,
+"src":"Question paper of the computer-based examination as shown to candidates by the National Testing Agency; copy in the Internet Archive.",
+"key":"e",
+"miss":[],
+"pas":[
+"The Indian monotheisists call the Vision of God, Sachatkar, that is, to see God with the (ordinary) eyes of the forehead. Know that the Vision of God, either by the Prophets, may peace be on them, or by the perfect divines, may their souls be sanctified, whether in this or the next world and whether with the outer or the inner eyes, cannot be doubted or disputed; and the \"men of the Book\" (ahl-i-kitab), the perfect divines and the seers of all religions- whether they are believers in the Kur'an, the Vedas, the Book of David or the Old and the New Testaments - have a (common) faith in this respect. Now, one who disbelieves the beholding of God is a thoughtless and sightless member of his community, the reason being; if the Holy self is Omnipotent, how can He not have the potency to menifest Himself? This matter has been explained very clearly by the 'Ulama of the Sunni Sect.\nBut, if it is said that (even) the Pure Self (dhat-i-baht) can be beheld, it is an impossiblity; for the Pure Self is elegant and undetermined, and, as He cannot be determined, He is manifest in the veil of elegance only, and as such cannot be beheld, and such beholding is an impossibility.\nAnd the suggestion that he can be beheld in the next and not in this world, is groundless, for if He is Omnipotent, He is potent to manifest Himself in any manner, anywhere, and at any time He likes. (I hold) that one cannot behold Him here (i.e. in this world) will hardly behold Him there (i.e. in the next world); as He has said in the Holy verse: \"And whoever is blind in this, he shall (also) be blind in the hereafter.\"\nThe Mu'tazila and the Shi'a doctors, who are opposed to ruyai (Beholding), have committed a great blunder in this matter, for had they only denied the capability of beholding the Pure Self, there would have been some justification, but their denial of all forms of ruyai (i.e. Beholding) is a great mistake.",
+"\"We who came from the East have sat here on the platform day after day and have been told in a patronising way that we ought to accept Christianity because Christian nations are the most prosperous. We look about us and we see England, the most prosperous Christian nation in the world, with her foot on the neck of 250,000,000 Asiatics. We look back into history and see that the prosperity of Christian Europe began with Spain. Spain's prosperity began with the invasion of Mexico. Christianity wins its prosperity by cutting the throats of its fellowmen. At such a price, the Hindu will not have prosperity. I have sat here today and I have heard the hight of intolerance.\""
+],
+"q":[
+[
+1,
+"'Neminath', the 22nd Tirthankara, was associated with:",
+[
+"Balrama",
+"Rama",
+"Krishna",
+"Vishnu"
+],
+2,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-het",
+"ex":"Jaina tradition makes Neminatha, also called Arishtanemi, a cousin of Krishna. This link brought the Yadava legends into Jaina literature."
+}
+],
+[
+2,
+"Which one of the following Sanskrit dramas gives details of Chandragupta Maurya?",
+[
+"Mrichchhakatikam",
+"Mudrarakshasam",
+"Uttararamcharitam",
+"Malatimadhava"
+],
+1,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"Vishakhadatta's Mudrarakshasa shows how Chanakya wins over Rakshasa, the minister of the Nandas, for Chandragupta. The Mrichchhakatika is by Shudraka and the other two plays by Bhavabhuti."
+}
+],
+[
+3,
+"Which Indian king expanded the Hindu empire in Swarnadweep?",
+[
+"Rajendra-I",
+"Rajaraja",
+"Dantidurga",
+"Mayursarman"
+],
+0,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-south",
+"ex":"Rajendra I sent the naval expedition of 1025 against Srivijaya and its ports in Sumatra and the Malay peninsula, the land called Suvarnadvipa."
+}
+],
+[
+4,
+"In Mathura art, the sculpture which includes kinship triads depicts whom?",
+[
+"Shiva, Parvati and Ganesha",
+"Vasudeva Krishna, Baldeva and Ekanamsha",
+"Vishnu, Lakshmi and Garuda",
+"Brahma, Vishnu, Mahesha"
+],
+1,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-art",
+"ex":"Reliefs of the Kushana period at Mathura show Ekanamsha standing between her brothers Baladeva and Vasudeva Krishna. They are evidence for the early worship of the Vrishni heroes."
+}
+],
+[
+5,
+"The play 'Devichandragupta' by Vishakhadatta was found in a manuscript of Bhoja's, Shringara - Prakasha and some part of this play was found in a manuscript of which writer?",
+[
+"Bilhan's Vikramankadevcharitam",
+"Amar Singh's Amarkosha",
+"Gunachandra's Natyadarpana",
+"Kalidas's Abhigyanashakuntalam"
+],
+2,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"The Natyadarpana of Ramachandra and Gunachandra quotes passages from the lost play on Chandragupta II and Dhruvadevi. Bhoja's Shringaraprakasha has further quotations."
+}
+],
+[
+6,
+"Hastyayurveda which deals with the diagnosis and treatment of the major diseases of elephants was written by",
+[
+"Vagbhata",
+"Kashyapa",
+"Palakapya",
+"Sushruta"
+],
+2,
+{
+"k":"mcq",
+"u":"H2",
+"tp":"h2-gupc",
+"ex":"The treatise on elephants is attributed to the sage Palakapya, who teaches King Romapada of Anga. The Ashvashastra on horses is attributed to Shalihotra."
+}
+],
+[
+7,
+"Who suggested that the prominence of female imagery, especially the female attendants who frequently flank the Bodhisattava, may reflect Tantric or Vajrayana influence?",
+[
+"Hutington",
+"Eliphinston",
+"Marshal",
+"Piggot"
+],
+0,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-char",
+"ex":"Susan Huntington connected the many female attendants beside the Bodhisattvas with the growth of Tantric Buddhism in eastern India and the Deccan."
+}
+],
+[
+8,
+"In which of the sites the overlap between Late Harappan and Ochre Coloured Pottery phase can be traced?",
+[
+"Ahichchhatra and Jhinjhana",
+"Atranjikhera and Noh",
+"Saipai and Atrajikhera",
+"Bargaon and Ambakheri"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-hrp2",
+"ex":"At Bargaon and Ambkheri in the Saharanpur district late Harappan forms occur together with ochre coloured pottery, which points to contact in the upper Doab."
+}
+],
+[
+9,
+"When did Alexander Cunningham find a Harappan seal?",
+[
+"1831",
+"1853",
+"1844",
+"1863"
+],
+1,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-hrp",
+"ex":"Cunningham went to Harappa in 1853 and again in 1856, and he published the seal that he had obtained in his report for 1872 and 1873. The year asked for is that of his first visit.",
+"kx":"u"
+}
+],
+[
+10,
+"Karambha, a dish during the Rig-vedic period was made of",
+[
+"Grain",
+"Barley",
+"Sesame",
+"All of the above"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-ved",
+"ex":"Karambha was a kind of porridge offered chiefly to Pushan. The texts mention it made of parched grain, of barley and of sesame."
+}
+],
+[
+11,
+"In Bhasa drama, Dradiracharudatta, the term yavanika refers to",
+[
+"Youthful maiden",
+"The curtains",
+"The shoes",
+"Tasty dish"
+],
+1,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"Yavanika means the curtain. The word was once used as an argument for Greek influence on the Indian theatre, a view that is no longer generally accepted."
+}
+],
+[
+12,
+"Daojali Hading, a Neolithic site is located in which area?",
+[
+"North Cachar Hills",
+"Mishmi Hills",
+"Abor Hills",
+"Mijo Hills"
+],
+0,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-neo",
+"ex":"Daojali Hading in the North Cachar Hills of Assam has yielded polished tools, cord-marked pottery and grinding stones of the eastern Neolithic."
+}
+],
+[
+13,
+"A painted pot, from which site of Harappan civilization depicts a tree holding a fish and a fox-like animal below reflecting the story of 'The Clever Fox' narrated in the Panchtantra?",
+[
+"Dholavira",
+"Desawal",
+"Rakhigarhi",
+"Lothal"
+],
+3,
+{
+"k":"mcq",
+"u":"H1",
+"tp":"h1-hrp",
+"ex":"The jar from Lothal shows birds in a tree with a fish and a fox-like animal below. S. R. Rao compared the scene with the fable of the clever fox."
+}
+],
+[
+14,
+"In Aihole inscription, the writer Ravikirti compared himself with",
+[
+"Kalidas and Bhasa",
+"Kalidas and Amar Singh",
+"Sudrak and Bhasa",
+"Sudarak and Harisen"
+],
+0,
+{
+"k":"mcq",
+"u":"H3",
+"tp":"h3-dec1",
+"ex":"The inscription of 634 names Kalidasa and Bharavi. None of the options has the name of Bharavi, and the first comes nearest because it contains Kalidasa and seems to print Bhasa in his place.",
+"kx":"u"
+}
+],
+[
+15,
+"Which one of the following saints was a follower of the Vaishnava tradition?",
+[
+"Devaradasimayya",
+"Nammalvar",
+"Appar",
+"Allamaprabhu"
+],
+1,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Nammalvar is the most revered of the twelve Alvars, the devotees of Vishnu. Appar was a Nayanar, and Devara Dasimayya and Allama Prabhu belong to the Virashaiva tradition."
+}
+],
+[
+16,
+"Guru Hargobind founded Miri and Puri",
+[
+"To challenge the Mughal hegemony",
+"To help the peasants resist the increased land tax",
+"To include both temporal and spiritual paradigms in Sikhism",
+"To reduce the growing superstitions among his followers"
+],
+2,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-sikh",
+"ex":"The two swords of Guru Hargobind stood for temporal and spiritual authority. He built the Akal Takht opposite the Harmandir for the same purpose."
+}
+],
+[
+17,
+"How many village functionaries were linked to the Ayagar grants under the Vijayanagar empire?",
+[
+"12",
+"10",
+"11",
+"13"
+],
+0,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"Twelve functionaries, the ayagars, conducted the affairs of the village and held tax-free land, which they could sell or mortgage."
+}
+],
+[
+18,
+"Who among the following first referred to the Chaudhuris (as Jautari) as the headman of non-Muslim revenue payers?",
+[
+"Ibn Battuta",
+"Farishta",
+"Mahru",
+"Shamsuddin Afif"
+],
+0,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-ds2",
+"ex":"Ibn Battuta speaks of the chaudhuri, whom he calls Jautari, as the chief of the infidels in the hundred villages of a sadi."
+}
+],
+[
+19,
+"Which among the following is celebrated as the fifth Veda in Tamil and also remains the twelfth book in the Saiva cannon?",
+[
+"Tiruttondar-Tiruvandadi",
+"Tiruttondaltugar",
+"Tiruvisaippa",
+"Tiruttundar-Puranam"
+],
+3,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Sekkilar wrote the Tiruttondar Puranam, better known as the Periya Puranam, in the twelfth century on the lives of the sixty-three Nayanars."
+}
+],
+[
+20,
+"Dadni system became prevalent in medieval India because",
+[
+"It gave impetus to both inland and foreign trade",
+"The desire of European companies to reduce artisans to the level of wage earners",
+"Crisis in Mughal economy due to continious warfare under Aurangzeb",
+"Shortage of raw materials due to recurring famines in medieval India"
+],
+0,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-trade",
+"ex":"Merchants advanced money or raw material to artisans in order to secure goods for growing inland and foreign trade. Dependence of the weavers was a result of the system and hardly its cause.",
+"kx":"u"
+}
+],
+[
+21,
+"To address which problem the Karori experiment was undertaken by Akbar?",
+[
+"corruption among zamindars",
+"less revenue payment by the peasants",
+"increase Jama assessment",
+"address the gap between Jama and Hasil"
+],
+3,
+{
+"k":"mcq",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"Akbar placed officers called karoris in the crown lands in 1574 and 1575 to ascertain the real yield, because the valuation was much higher than the collection."
+}
+],
+[
+22,
+"According to K.V. Krishna Iyer, the fair of Mamankam ended with the conquest of Kozhikode by which power?",
+[
+"The British East India Company",
+"The Sultanate of Mysore",
+"The French East India Company",
+"The Valluvanatu Chiefs"
+],
+1,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"The assembly at Tirunavaya was held every twelfth year under the Zamorin. It came to an end when Mysore conquered Malabar in the eighteenth century."
+}
+],
+[
+23,
+"Who among the following rued the destruction of Kashmir under Sikander?",
+[
+"Suka Pandit",
+"Srivara",
+"Jonaraja",
+"Prajyabhatta"
+],
+2,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-src",
+"ex":"Jonaraja describes the breaking of images under Sikandar and his minister Suha Bhatta and praises Zain-ul Abidin for restoring peace."
+}
+],
+[
+24,
+"Who among the following gave the theory of 'Pushtimarga'?",
+[
+"Chaitanya",
+"Ramanuja",
+"Vallabha",
+"Ramanand"
+],
+2,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Vallabha called his path the path of grace, in which the soul depends entirely on the favour of Krishna. The theology is known as Shuddhadvaita."
+}
+],
+[
+25,
+"Which among the following Mughal painters drew the portrait of the Shah of Persia?",
+[
+"Bishandas",
+"Mansur",
+"Manohar",
+"Biswan"
+],
+0,
+{
+"k":"mcq",
+"u":"H6",
+"tp":"h6-paint",
+"ex":"Jahangir sent Bishandas with the embassy of Khan Alam to Persia, where he painted Shah Abbas and his court."
+}
+],
+[
+26,
+"Who was elected as the President of Justice Party in 1937?",
+[
+"Dr. T. M. Nair",
+"Ramaswamy Naicker",
+"P. Theagaraya",
+"Shri Narayan Guru"
+],
+1,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"E. V. Ramaswami Naicker was chosen to lead the party while he was in prison for the agitation against Hindi. He transformed it into the Dravidar Kazhagam in 1944."
+}
+],
+[
+27,
+"Who replaced Pethick Lawrence as the Secretary of State for India in April 1947?",
+[
+"Sir Cyril Radcliffe",
+"Lord Listowel",
+"Lord Auchinleck",
+"Lord Ismay"
+],
+1,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-ind",
+"ex":"Lord Listowel took office in April 1947 and was the last Secretary of State for India. Ismay served as chief of staff to Mountbatten."
+}
+],
+[
+28,
+"Which Viceroy earned the derisive epithet of \"Clemency\" prefixed to his name from his own countrymen?",
+[
+"Lord Canning",
+"Lord Lytton",
+"Lord Wavell",
+"Lord Dalhousie"
+],
+0,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-1857",
+"ex":"Canning issued a resolution in July 1857 against indiscriminate punishment, and the angry Europeans called him Clemency Canning."
+}
+],
+[
+29,
+"The Age of Consent Act, 1891 raised the age for the consummation of marriage for women to",
+[
+"14 years",
+"15 years",
+"13 years",
+"12 years"
+],
+3,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The Act raised the age from ten to twelve years after the campaign of Malabari and the death of Phulmoni Dasi. Tilak opposed it as interference by a foreign government."
+}
+],
+[
+30,
+"The Indian Council's Amendment of 1892 was also known as",
+[
+"Lord Robert's Act",
+"Lord Aitchison's Act",
+"Lord Cross's Act",
+"Lord North's Act"
+],
+2,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-const",
+"ex":"Lord Cross was Secretary of State when the Act was prepared. It enlarged the councils and permitted discussion of the budget."
+}
+],
+[
+31,
+"Under whose leadership was the Public Service Commission appointed, which recommended the raising of the maximum age for examination?",
+[
+"Lord William Digby",
+"Charles Aitchison",
+"Herbert Risley",
+"Valentine Chirol"
+],
+1,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-adm",
+"ex":"The commission under Sir Charles Aitchison sat in 1886 and 1887. It proposed the division into imperial, provincial and subordinate services and a higher age limit."
+}
+],
+[
+32,
+"Who took up the issue of cow protection in 1871?",
+[
+"Akalis",
+"Kukas",
+"Arya Samaj",
+"Brahma Samaj"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Kukas attacked slaughterhouses at Amritsar and Raikot in 1871 and were executed for it. The Arya Samaj took up the question about ten years later."
+}
+],
+[
+33,
+"Which leader proposed to Dada Saheb Phalke to start the Hindustan Cinema Film Company which was to collaborate with some American producers in making films for export as well as for the domestic market?",
+[
+"Satyamurti",
+"Bal Gangadhar Tilak",
+"M. G. Ranade",
+"Dadabhai Naoroji"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"Phalke recorded that Tilak and other public men encouraged his plans for a larger company. The Hindustan Cinema Films Company was formed at Nasik in 1918."
+}
+],
+[
+34,
+"Who were the agents of the Lumiere brothers who first exhibited film clips on Cinematograph in Bombay in 1896?",
+[
+"Louis and Vincent",
+"Veyre and Marius Sestier",
+"R. G. Torney and Franz Osten",
+"Karandikar and Divakar"
+],
+1,
+{
+"k":"mcq",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"Marius Sestier showed the films of the Lumieres at Watson's Hotel on 7 July 1896. Gabriel Veyre was another operator of the firm who worked in Asia.",
+"kx":"u"
+}
+],
+[
+35,
+"Bina Das, a woman revolutionary who shot Sir Stanley Jackson, the Governor of Bengal at Calcutta University's convocation belonged to which college?",
+[
+"Presidency College",
+"Diocesan Women's College",
+"Calcutta College",
+"Sanskrit College"
+],
+1,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Bina Das had been a student of the Diocesan College at Calcutta. She fired at Jackson on 6 February 1932 and was sentenced to nine years."
+}
+],
+[
+36,
+"In 1850, the new Enfield rifle replaced which old gun?",
+[
+"Brown Bess",
+"Delvigne",
+"Brunswick",
+"Baker"
+],
+0,
+{
+"k":"mcq",
+"u":"H7",
+"tp":"h7-1857",
+"ex":"The army replaced the smooth-bore musket called Brown Bess with the Enfield rifle, whose cartridge had to be bitten open. The rifle was introduced in India in 1856 and 1857."
+}
+],
+[
+37,
+"Who hoisted the flag at the Gowalia Tank Maidan, Bombay on 9th August 1942 during the Quit India Movement?",
+[
+"Aruna Asaf Ali",
+"Sarojini Naidu",
+"Vinoba Bhave",
+"Asaf Ali"
+],
+0,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Aruna Asaf Ali raised the flag on 9 August 1942 after the leaders had been arrested early in the morning. She then went underground."
+}
+],
+[
+38,
+"Who among the following foreign travellers wrote that the Vijaynagara Empire had an estimated '90,000 men fit to bear arms'?",
+[
+"Nuniz",
+"Stefano",
+"Nikitin",
+"Nicolo Conti"
+],
+3,
+{
+"k":"mcq",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"Nicolo Conti visited the city about 1420 in the time of Devaraya I and gave its circumference as sixty miles and the number of its armed men as ninety thousand."
+}
+],
+[
+39,
+"Which text opens with a provocative opening statement, \"The historiography of Indian nationalism has for a long time been dominated by elitism.\"?",
+[
+"The Elementary Aspects of Peasant Insurgency in Colonial India",
+"Subaltern Studies Vol. I",
+"A Rule of Property for Bengal: An Essay on the Idea of Permanent Settlement in Bengal",
+"Peasant movement in Colonial India: North Bihar, 1917-1942"
+],
+1,
+{
+"k":"mcq",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Ranajit Guha opened the first volume of Subaltern Studies in 1982 with this statement. He distinguished a colonialist and a nationalist form of elitism."
+}
+],
+[
+40,
+"To whom did the Mahatma Gandhi advise the following:\n\"I have sent you messages that you should not die underground. You are reduced to a skeleton. Do come out and surrender yourself and win the prize offered for your arrest.\"",
+[
+"Aruna Asaf Ali",
+"Bhikaji Cama",
+"Bhagat Singh",
+"Sukhdev"
+],
+0,
+{
+"k":"mcq",
+"u":"H9",
+"tp":"h9-left",
+"ex":"Gandhi admired the courage of Aruna Asaf Ali but asked her to give up life underground. She came out of hiding when the warrants were cancelled in 1946."
+}
+],
+[
+41,
+"Consider the following related to the revenue officials in the village system under the Mughals,\nA. Akbar assigned jagirs to Qanungo in lieu of commission of one percent out of the revenue collection\nB. Qanungo was expected to ensure law and order during the revenue collection in the region assigned to him\nC. Qanungo along with Chaudhuri and Muqaddams were the signatories to qabuliyat drawn by amins\nD. Qanungo was expected to report to the state official any illegal exaction of revenue on part of amil\nE. Qanungo was the permanent keeper of information pertaining to revenue records in area under him'",
+[
+"A, B, C, D and E",
+"B, C, D and E only",
+"A, C, D and E only",
+"A, B, C and E only"
+],
+2,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"The qanungo kept the records of assessments and local customs and served as a check on the revenue officers. Keeping law and order was the business of the faujdar and of the chaudhuri."
+}
+],
+[
+42,
+"Which of the following statements are correct?\nA. Balban considered kingship as niyabat-i khudai and adopted the title of Zillullah\nB. Balban considered that the Sultan is exempted from all kind of decorum and etiquettes\nC. Balban recorded his political wisdom in Wasaya to his son\nD. Balban traced his genealogy from the Arabic legendary hero Afrasiyab\nE. Balban considered justice to be very important power of any Sultan",
+[
+"A, B and D only",
+"C, D and E only",
+"A, C and E only",
+"D and E only"
+],
+2,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-ds1",
+"ex":"Balban called kingship the vicegerency of God and insisted on strict ceremony. Afrasiyab was a hero of Turan in Persian legend and not of the Arabs."
+}
+],
+[
+43,
+"Considered the following statement concerning artisans' settlements and organisations in south India\nA. Artisan settlement alongside the Coromandel Coast were autonomous and free from any control\nB. Urban centers broke into the caste cohesion among the artisans\nC. Formation of Kammalas caste in Tamilnadu was inclusion of five inter-community specialities like blacksmiths, carpenters, coppersmiths, stone masons, goldsmiths and silversmiths\nD. Caste solidarity enabled artisans to protect their rights in form of closure of their shops and migration\nE. Castes like Kammalas and Kaikkolas also acted as donors to temples",
+[
+"C, D and E only",
+"B, C and D only",
+"B, C and E only",
+"A, B, C and E only"
+],
+0,
+{
+"k":"st",
+"u":"H3",
+"tp":"h3-econ",
+"ex":"The Kammalas combined several crafts, struck work or moved away to defend their rights and made gifts to temples. The settlements stood under local chiefs and temples and were not free from control.",
+"kx":"u"
+}
+],
+[
+44,
+"Consider the following statements, pick the correct answer\nA. Zamindari was hereditary and thus not saleable\nB. Zamindars were important intermediaries between the state and local population in the villages\nC. The Mughals failed to force zamindar to conform to the imperial authority to a great extent\nD. Zamindari was created only in areas outside the direct imperial authority under the Mughals\nE. Sher Shah found both zamindars and muqaddams appropriating state's share",
+[
+"A and D only",
+"B and E only",
+"A, C and D only",
+"B, C, D and E only"
+],
+1,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-sadm",
+"ex":"Zamindars collected the revenue from the peasants and shared in it, and their rights could be sold. They existed also in the directly administered lands of the empire."
+}
+],
+[
+45,
+"Consider the following statements concerning transportation in Mughal India. Pick the correct one.\nA. Large qafilas offered protection to the movement of the goods.\nB. Qafilas also witnessed internal fights which sometimes resulted in fatalities.\nC. Banjaras' camps were called tanda.\nD. Water transport was found to be less expensive by many contemporary sources.\nE. Loss of draught animals during movement of goods had to be borne by the traders to the full.",
+[
+"A, B, C, D and E",
+"A, B, C and D only",
+"A, C and E only",
+"A, B, D and E only"
+],
+1,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-trade",
+"ex":"Contemporary accounts describe the protection offered by large caravans, quarrels over the right of way, the camps of the Banjaras and the low cost of river transport. The statement on the loss of animals is the doubtful one.",
+"kx":"u"
+}
+],
+[
+46,
+"Consider the following statements about the horse trade in Vijaynagar Empire. Pick the correct ones.\nA. Rulers of Vijaynagar were also addressed as Asupati (Lords of Horses).\nB. Even the tail of a dead horse brought by the horse traders was paid with full amount equal to a live horse.\nC. Nuniz records the purchase of over 30,000 war horses by the rulers of Vijaynagar every year.\nD. The rulers of Vijaynagar patronized horse breeding and their care.\nE. Krishnadevaraya even offered to Albuquerque large amounts in return of exclusive control over horse trade.",
+[
+"A, B and C only",
+"B, C and E only",
+"A, D and E only",
+"A, B and E only"
+],
+3,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"Nuniz says that the king paid even for horses that died at sea when the tail was shown, and he gives thirteen thousand as the number bought. The title Ashvapati is more often used for the northern Sultans, while Vijayanagara had the title Narapati.",
+"kx":"u"
+}
+],
+[
+47,
+"Consider the following statements about village communities and pick the correct ones.\nA. Balutedar were twelve categories of village artisans and servants\nB. Balutedar were further divided into four categories\nC. Hindu temple keepers did not constitute part of balutedar\nD. Balutedar with permanent resident rights in the village were called watan balutedar\nE. Certain categories of balutedar were also given revenue free land for cultivation by the village communities",
+[
+"A, D and E only",
+"A, B and E only",
+"D and E only",
+"A, B, C and D only"
+],
+0,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-dadm",
+"ex":"The twelve balutedars served the village for a share of the crop, and some held land free of revenue. The temple keeper, or gurav, was one of them."
+}
+],
+[
+48,
+"Consider the following statements. Pick the correct ones.\nA. Iltutmish constructed 'Sultan Garhi' for his deceased son\nB. In the original plan, Qutub Minar was to have five storeys\nC. Square type of tombs became prevelant under the Khaljis\nD. Arches with its 'fringe' at Atala Masjid (Jaunpur) are influenced by the Tughlaq style\nE. Slanting walls of the tomb of Sultan Ghiyasuddin Tughlaq shows influence of the Ilbari style",
+[
+"A, D and E only",
+"C, D and E only",
+"B, C and D only",
+"A and D only"
+],
+3,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-arch",
+"ex":"Sultan Garhi was built in 1231 for Nasiruddin Mahmud, and the Atala mosque continues the Tughlaq style. The minar was planned with four storeys, and sloping walls are a mark of the Tughlaqs themselves."
+}
+],
+[
+49,
+"Consider the following statements. Pick the correct ones.\nA. Rekhta is a style of writing which combines both Hindi and Persian phrases and vocabulary\nB. Bhakti saints evolved rekhta in the nagari script\nC. Sufis wrote rekhta in the Persian script\nD. Rekhta also refers to musical terminology prior to the eighteenth century\nE. Rekhta also developed under the patronage of the Mughals",
+[
+"A, C and D only",
+"B, C and D only",
+"A, B, C, D and E",
+"A, B and C only"
+],
+2,
+{
+"k":"st",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"Rekhta means mixed. The word was used for verses that joined Hindi and Persian and also in music, before it became a name of the Urdu language in the eighteenth century.",
+"kx":"u"
+}
+],
+[
+50,
+"Consider the following statements and pick the correct ones.\nA. Tipu Sultan declared himself Padshah and Khutba was read on his name\nB. Tipu Sultan introduced the Muhammadi era\nC. Tipu struck a new currency called Imami\nD. Tipu persecuted Mahdavis under his rule\nE. Kanara Christians faced imprisonment and hardship during Tipu's rule",
+[
+"A, B and D only",
+"B, C, D and E only",
+"A, B, C and D only",
+"A, B, C, D and E"
+],
+3,
+{
+"k":"st",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"Tipu took the title of Padshah, reckoned years by the Mauludi era and struck the gold ahmadi, the silver imami and other coins. He expelled the Mahdavis and imprisoned the Christians of Kanara."
+}
+],
+[
+51,
+"Consider the following statements and pick the correct ones.\nA. Krishnadevaraya wrote Madhura Vijayam\nB. Both Telugu and Kanarese literature were patronized by Vijaynagar rulers\nC. Devraya II composed Amuktamalayada\nD. Parasara Madhaviya by Madhavacharaya was written during the reign of Vijaynagar empire\nE. Queen Gangadevi composed Varadambika Parinayam",
+[
+"A, B, C, D and E",
+"B, D and E only",
+"B and C only",
+"A, B, D and E only"
+],
+1,
+{
+"k":"st",
+"u":"H4",
+"tp":"h4-vij",
+"ex":"The rulers patronised several languages, and Madhava wrote the Parasharamadhaviya. Gangadevi composed the Madhuravijayam and Tirumalamba the Varadambikaparinayam, so E is in fact wrong and no option is fully correct.",
+"kx":"u"
+}
+],
+[
+52,
+"Consider the following statements and pick the correct ones.\nA. Sultan Razia appointed officers name Khwaja to regulate the income and expenditure of iqtas\nB. Sultan Alauddin Khalji introduced agrarian reforms to bring all revenue payers under the state dues without exemptions\nC. Sultan Firoz introduced taccavi loans to help the peasants in distress\nD. Ijara system increased the plight of the peasants\nE. Sher Shah Suri abolished the rights of zamindars to help the farmers",
+[
+"B and D only",
+"B and E only",
+"A and B only",
+"A, B and E only"
+],
+0,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-sadm",
+"ex":"Alauddin taxed even the village headmen and measured the land, and revenue farming increased the pressure on peasants. Balban appointed the khwajas, and Muhammad bin Tughlaq gave agricultural loans before Firoz."
+}
+],
+[
+53,
+"Which of the following were not the basic part of Mughal Rajput alliance\nA. Marriages\nB. Mansabdari\nC. Watan jagir\nD. Inam jagir\nE. Sulh-i-Kul",
+[
+"B and C only",
+"B and D only",
+"C and D only",
+"C and E only"
+],
+1,
+{
+"k":"st",
+"u":"H5",
+"tp":"h5-madm",
+"ex":"Marriage, hereditary watan lands and religious toleration were particular to the relation with the Rajputs. Inam had no part in it, and the mansab was given to nobles of every group.",
+"kx":"u"
+}
+],
+[
+54,
+"Which of the following Sanskrit works are considered as biographies/historical narratives of ancient Indian kings?\nA. Svapnavasavadatta\nB. Harshacharita\nC. Mudrarakshasa\nD. Vikramorvashiya\nE. Shivsangrama",
+[
+"A, B and C only",
+"A, B and D only",
+"A, B and E only",
+"B and C only"
+],
+0,
+{
+"k":"st",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"Bhasa's play deals with Udayana of Vatsa, Bana's work with Harsha and Vishakhadatta's play with Chandragupta Maurya. Kalidasa's Vikramorvashiya is based on a myth."
+}
+],
+[
+55,
+"Which of the following places are famous for generating knowledge through philosophical debates during 12th and 16th centuries?\nA. Banaras\nB. Mithila\nC. Navadvipa\nD. Kanchipuram\nE. Mathura",
+[
+"A, B and C only",
+"B and C only",
+"C and E only",
+"A, D and E only"
+],
+0,
+{
+"k":"st",
+"u":"H3",
+"tp":"h3-soc",
+"ex":"Banaras, Mithila and Navadvipa were centres of the schools of logic and Vedanta. Raghunatha Shiromani made Navadvipa famous for the new logic."
+}
+],
+[
+56,
+"The most defining literary features of the Sangam tradition are\nA. Tamilakam\nB. Puram\nC. Prabandham\nD. Akam\nE. Sodh.",
+[
+"A and E only",
+"B and C only",
+"B and D only",
+"A and B only"
+],
+2,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-sang",
+"ex":"Akam poems deal with love and puram poems with war, kings and public life. Tamilakam is the name of the country."
+}
+],
+[
+57,
+"Which is/are correct out of the following?\nA. Mangal Pandey killed an English Adjutant on 29th March, 1857\nB. 'Doctrine of Lapse' was imposed by Lord Dalhousie\nC. After Faqir-ud-Din's death in 1856, Lord Canning announced that the next in succession prince would have to renounce the regal title\nD. The Religious Disabilities Act was passed in 1852\nE. General Hewitt was the officer commanding at Meerut",
+[
+"A, B, C, D and E",
+"A, B, C and D only",
+"A, B, C and E only",
+"A, B and C only"
+],
+2,
+{
+"k":"st",
+"u":"H7",
+"tp":"h7-1857",
+"ex":"Mangal Pandey attacked and wounded the adjutant Baugh, who survived, so statement A is not exact. The Religious Disabilities Act belongs to 1850, which excludes all options that contain D.",
+"kx":"u"
+}
+],
+[
+58,
+"Which is/are correct regarding the impact of British rule?\nA. The growth of the Indian foreign trade was neither natural nor normal; it was artificially fostered to serve imperialism\nB. The composition and character of the foreign trade was imbalanced\nC. India experienced drain of wealth\nD. The ruin of indigenous industries and the absence of other avenues of employment forced millions of craftsmen to crowd into agriculture\nE. There was a progressive decline and destruction of urban and rural handicraft industries",
+[
+"A, B, C and D only",
+"A, B, C, D and E",
+"A, B and C only",
+"A and B only"
+],
+1,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-ind",
+"ex":"All five statements belong to the nationalist analysis of the colonial economy, as developed by Naoroji and R. C. Dutt."
+}
+],
+[
+59,
+"Which of the following are correct?\nA. History is concerned with human beings operating in society\nB. History is concerned with change through time\nC. History is not concerned with change through time\nD. History is concerned with the concrete and the particular\nE. History is not concerned with human beings operating in society",
+[
+"A, B and D only",
+"A, B, D and E only",
+"A, C, D and E only",
+"A, B and E only"
+],
+0,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-meth",
+"ex":"History studies people in society, change through time and particular events in their context. C and E deny the first two of these statements."
+}
+],
+[
+60,
+"Which of the following are correct?\nA. History provides us a sense of our own identity\nB. History helps us better understand the past\nC. History does not provide the basic background for many other disciplines\nD. History enables us to understand the tendencies of humankind, social institutions and all aspects of the human condition\nE. The careful study of history teaches many critical skills",
+[
+"A, B, D and E only",
+"A, B, C and D only",
+"A, B and C only",
+"A, B and D only"
+],
+0,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-meth",
+"ex":"History gives a sense of identity, helps to understand the past and trains judgement. It also provides the background for many other subjects, so C is wrong."
+}
+],
+[
+61,
+"Which of the following are incorrect?\nA. Rabindranath Tagore was born in Calcutta\nB. In 1912, Tagore composed Jana, Gana, Mana (now India's National Anthem)\nC. In 1920, Tagore received the Noble Prize for Literature\nD. In 1925, Tagore was awarded the knighthood by the British monarch, George V\nE. Tagore was a painter of unusual merit and painted some 3000 pictures",
+[
+"A, B, C and E only",
+"A, B, C and D only",
+"A, B and E only",
+"A, B and D only"
+],
+null,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"The wrong statements are C and D, because the Nobel Prize was awarded in 1913 and the knighthood in 1915. No option lists them, and the question is not scored."
+}
+],
+[
+62,
+"Which of the following are correct?\nA. The first demand for a linguistic province was raised by the Telugu-speaking people of Andhra\nB. On 16th August 1951, Swami Sitaram started a fast unto death in support of the demand for a separate Andhra state\nC. Potti Sriramulu lost his life after fasting for 56 days\nD. A States' Reorganization Commission was setup in 1958\nE. In 1966, Punjab was recosntituted into Punjab, Haryana and Himachal Pradesh",
+[
+"A, B and C only",
+"A, B, D and E only",
+"A, B, C and D only",
+"A, B, C and E only"
+],
+3,
+{
+"k":"st",
+"u":"H9",
+"tp":"h9-post",
+"ex":"The Andhra movement demanded a separate province from the time before the First World War, and Potti Sriramulu died in December 1952. The States Reorganisation Commission was appointed in 1953."
+}
+],
+[
+63,
+"Which of the following are correct?\nA. The Indian Cimenatograph Act was passed in 1918\nB. Vijay Bhatt directed the film 'Ram Rajya' in 1943\nC. The film Bhakt Vidur (1921) related to the epic Mahabharata\nD. 'Neel Darpan' was written by Deshbandhu Chattopadhyay\nE. D. W. Griffith directed the film The Birth of a Nation.",
+[
+"A, B, C and D only",
+"A, B, C and E only",
+"A, B, C, D and E",
+"A, B and C only"
+],
+1,
+{
+"k":"st",
+"u":"H8",
+"tp":"h8-wom",
+"ex":"The Act of 1918 introduced licences and censorship, and Bhakta Vidur was banned in some provinces because Vidura resembled Gandhi. Dinabandhu Mitra wrote Nil Darpan."
+}
+],
+[
+64,
+"Which of the following correct?\nA. R.G. Collingwood said, \"As works of the imagination the historian's work and the novelist's do not differ. Where they do differ is that the historian's picture is meant to be true.\"\nB. Willen de Kooning said, \"The present does not influence me; I influence it.\"\nC. Marc Bloch said, \"But history is neither watch-making nor cabinet construction. It is an endeavour towards better understanding.\"\nD. David Shannon said, \"Life is not simple and therefore history, which is past life, is not simple.\"\nE. Ambrose Bierce said, \"God alone knows the future, but only a historian can alter the past.\"",
+[
+"A, B, C and D only",
+"A, C, D and E only",
+"A, B, C, D and E",
+"A, B and C only"
+],
+1,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-meth",
+"ex":"The saying of de Kooning is that the past does not influence him but he influences it, and the paper changes the word. The other statements are quoted in the usual form."
+}
+],
+[
+65,
+"Which of the following are correct?\nA. Primary source is a piece of evidence written or created during the period under investigation\nB. Primary sources are the records of contemporaries who participated in, witnessed, or commented on the events one is studying\nC. Primary sources do not include newspapers\nD. A secondary source is an account of the period in written after the events have taken place\nE. The distinction between primary and secondary sources is always very clear",
+[
+"A, C and D only",
+"A, B, C and D only",
+"A, B, D and E only",
+"A, B and D only"
+],
+3,
+{
+"k":"st",
+"u":"H10",
+"tp":"h10-meth",
+"ex":"A primary source comes from the period studied and a secondary account is written later. Newspapers can be primary sources, and the line between the two depends on the question asked."
+}
+],
+[
+66,
+"Match List I with List II.",
+[
+"A-IV, B-III, C-I, D-II",
+"A-IV, B-I, C-III, D-II",
+"A-I, B-II, C-III, D-IV",
+"A-III, B-IV, C-I, D-II"
+],
+0,
+{
+"t":[
+"",
+"",
+[
+"Samrat",
+"Virat",
+"Bhoja",
+"Raja"
+],
+[
+"Southern part",
+"Middle country",
+"Western part",
+"Eastern part"
+]
+],
+"k":"mt",
+"u":"H1",
+"tp":"h1-lved",
+"ex":"The Aitareya Brahmana connects samrat with the east, bhoja with the south, svarat with the west, virat with the north and raja with the middle country. The list places virat in the west, which follows by elimination.",
+"kx":"u"
+}
+],
+[
+67,
+"Match List I with List II.",
+[
+"A-I, B-II, C-III, D-IV",
+"A-III, B-II, C-I, D-IV",
+"A-I, B-III, C-IV, D-II",
+"A-III, B-I, C-II, D-IV"
+],
+3,
+{
+"t":[
+"",
+"",
+[
+"Neithal",
+"Mullai",
+"Palai",
+"Kurunji"
+],
+[
+"Forest",
+"Dryland",
+"Seashore",
+"Mountaineous land"
+]
+],
+"k":"mt",
+"u":"H2",
+"tp":"h2-sang",
+"ex":"Neital is the seashore, mullai the forest and pasture, palai the dry land and kurinji the hills. Marutam, the river plain, completes the five tinais."
+}
+],
+[
+68,
+"Match List I with List II.",
+[
+"A-I, B-III, C-II, D-IV",
+"A-III, B-I, C-IV, D-II",
+"A-IV, B-II, C-III, D-I",
+"A-IV, B-I, C-II, D-III"
+],
+3,
+{
+"t":[
+"",
+"",
+[
+"Bhavabhuti",
+"Bharavi",
+"Rajshekhara",
+"Ravi Kirti"
+],
+[
+"Sihavishnu",
+"Mahipala",
+"Pulkesin-II",
+"Yashovarman"
+]
+],
+"k":"mt",
+"u":"H1",
+"tp":"h1-lit",
+"ex":"Bhavabhuti lived at the court of Yashovarman of Kanauj, tradition connects Bharavi with Simhavishnu, Rajashekhara served Mahipala and Ravikirti Pulakeshin II."
+}
+],
+[
+69,
+"Match List I with List II.",
+[
+"A-I, B-III, C-IV, D-II",
+"A-II, B-I, C-III, D-IV",
+"A-III, B-IV, C-I, D-II",
+"A-IV, B-I, C-II, D-III"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"Kamrupa",
+"Bhakti-ratnakara",
+"Markandeya Purana",
+"Vrindavana"
+],
+[
+"Harishchandra",
+"Shri Chaitanya",
+"Bhauma Pala",
+"Shamkaradeva"
+]
+],
+"k":"mt",
+"u":"H6",
+"tp":"h6-bhak",
+"ex":"Bhauma Pala is linked with Kamarupa, the Bhaktiratnakara with Shankaradeva, the story of Harishchandra with the Markandeya Purana and Vrindavan with Chaitanya."
+}
+],
+[
+70,
+"Match List I with List II.",
+[
+"A-IV, B-II, C-I, D-III",
+"A-II, B-III, C-IV, D-I",
+"A-I, B-III, C-II, D-IV",
+"A-III, B-I, C-IV, D-II"
+],
+1,
+{
+"t":[
+"",
+"",
+[
+"Essays on the Gita",
+"Religion and Society",
+"History of Dharmashastra",
+"Hinduism and Buddhism"
+],
+[
+"A.K. Coomaraswamy",
+"Sri Aurobindo",
+"S. Radhakrishnan",
+"P.V. Kane"
+]
+],
+"k":"mt",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"Aurobindo wrote the Essays on the Gita, Radhakrishnan Religion and Society, Kane the History of Dharmashastra and Coomaraswamy Hinduism and Buddhism."
+}
+],
+[
+71,
+"Match List I with List II.",
+[
+"A-III, B-I, C-IV, D-II",
+"A-III, B-IV, C-II, D-I",
+"A-I, B-II, C-IV, D-III",
+"A-II, B-III, C-I, D-IV"
+],
+0,
+{
+"t":[
+"Event under Aurangzeb",
+"Year",
+[
+"Mughal-Sikh conflict",
+"Jat uprising",
+"Mughal-Rajput conflict",
+"Santnami uprising"
+],
+[
+"1669",
+"1672",
+"1675",
+"1679"
+]
+],
+"k":"mt",
+"u":"H4",
+"tp":"h4-mug3",
+"ex":"The Jats rose in 1669, the Satnamis in 1672, Guru Tegh Bahadur was executed in 1675, and the war with Marwar began in 1679."
+}
+],
+[
+72,
+"Match List I with List II.",
+[
+"A-IV, B-III, C-I, D-II",
+"A-I, B-II, C-III, D-IV",
+"A-II, B-III, C-IV, D-I",
+"A-III, B-IV, C-II, D-I"
+],
+0,
+{
+"t":[
+"Events",
+"Year",
+[
+"Appointment of Balaji Baji Rao as Peshwa",
+"Dupleix appointed French Governor of Podicherry",
+"La Bourdonnais, French Governor of Mauritius, captured Madras",
+"Treaty of Aix-La-Chapelle and restoration of Madras to the English Company"
+],
+[
+"1746",
+"1748",
+"1742",
+"1740"
+]
+],
+"k":"mt",
+"u":"H7",
+"tp":"h7-eur",
+"ex":"Balaji Baji Rao became Peshwa in 1740 and Dupleix governor in 1742. La Bourdonnais took Madras in 1746, and the peace of 1748 gave it back."
+}
+],
+[
+73,
+"Match List I with List II.",
+[
+"A-I, B-II, C-IV, D-III",
+"A-III, B-IV, C-I, D-II",
+"A-II, B-III, C-IV, D-I",
+"A-III, B-I, C-IV, D-II"
+],
+3,
+{
+"t":[
+"Events",
+"Year",
+[
+"Society of Trade formed",
+"John Cartier succeeds Verelst",
+"Diwani and Faujdari Adalats established",
+"Nand Kumar executed"
+],
+[
+"1769",
+"1775",
+"1765",
+"1772"
+]
+],
+"k":"mt",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"Clive formed the Society of Trade in 1765, Cartier followed Verelst in 1769, Hastings set up the courts in 1772, and Nandakumar was hanged in 1775."
+}
+],
+[
+74,
+"Match List I with List II.",
+[
+"A-I, B-II, C-IV, D-III",
+"A-I, B-II, C-III, D-IV",
+"A-IV, B-III, C-II, D-I",
+"A-II, B-III, C-I, D-IV"
+],
+0,
+{
+"t":[
+"Books",
+"Authors",
+[
+"History of Freedom Movement in India. Vol I",
+"Rise and Fall of the Christian Power in India",
+"Gokhale: The Indian Moderates and the Raj",
+"Young India"
+],
+[
+"R.C. Majumdar",
+"B.D. Basu",
+"Lajpat Rai",
+"B.R. Nanda"
+]
+],
+"k":"mt",
+"u":"H10",
+"tp":"h10-ind",
+"ex":"B. D. Basu wrote the Rise of the Christian Power in India and B. R. Nanda the study of Gokhale. Lajpat Rai published Young India in America in 1916."
+}
+],
+[
+75,
+"Match List I with List II.",
+[
+"A-II, B-I, C-III, D-IV",
+"A-I, B-II, C-III, D-IV",
+"A-II, B-I, C-IV, D-III",
+"A-I, B-II, C-IV, D-III"
+],
+2,
+{
+"t":[
+"",
+"",
+[
+"The policy of Ring Fence",
+"The policy of Subordinate Union",
+"The policy of Subordinate Isolation",
+"Policy of Equal Federation"
+],
+[
+"1857-1935",
+"1765-1813",
+"1935-1947",
+"1813-1857"
+]
+],
+"k":"mt",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"Lee-Warner distinguished the policy of the ring fence until 1813, subordinate isolation until 1857 and subordinate union afterwards. Equal federation was the aim of the Act of 1935."
+}
+],
+[
+76,
+"Which of the following statements are correct?\nA. Accession of Kanishka - 58 C. E.\nB. Invasion of Alexander of Macedon - 327-325 B. C. E.\nC. Earliest inscriptional evidence of land grants by Satavahanas - 100-200 C.E.\nD. End of the Mauryan rule - 185 B. C. E.\nE. Paddy transplantation started in Magadha region - 400 A.D.",
+[
+"A, B, C and D only",
+"B, C and D only",
+"A, D and E only",
+"A, B, C, D and E"
+],
+1,
+{
+"k":"st",
+"u":"H2",
+"tp":"h2-sat",
+"ex":"The dates of Alexander and of the last Maurya are established, and the Satavahana grants belong to the first centuries of the Christian era. Kanishka is usually placed in 78, and rice was transplanted in Magadha long before 400."
+}
+],
+[
+77,
+"Arrange the following in a chronological manner\nA. Earliest Temples\nB. First Stupas\nC. Early Upanishads\nD. Later Vedic Traditions\nE. Development of Mahayana Buddhism",
+[
+"D, C, B, A, E",
+"D, C, B, E, A",
+"D, B, C, A, E",
+"D, A, B, C, E"
+],
+1,
+{
+"k":"ch",
+"u":"H2",
+"tp":"h2-art",
+"ex":"The later Vedic period comes first and the early Upanishads belong to its end. The first stupas followed, then the Mahayana from about the first century, and the earliest structural temples stand in the Gupta period."
+}
+],
+[
+78,
+"Arrange the following in a chronological manner\nA. Reign of Ashoka\nB. Accession of Chandragupta Maurya\nC. Invasion of Alexannder of Macedon\nD. End of Mauryan Empire\nE. Rulers of Magadha consolidate power",
+[
+"E, C, B, A, D",
+"A, B, C, D, E",
+"E, C, B, D, A",
+"E, C, A, D, B"
+],
+0,
+{
+"k":"ch",
+"u":"H2",
+"tp":"h2-mag",
+"ex":"Magadha grew in the fifth century, Alexander came in 327, Chandragupta became king about 321, Ashoka about 268, and the last Maurya was killed about 185 BCE."
+}
+],
+[
+79,
+"Arrange the following in a chronological manner\nA. Colin Mackanzie collects over 8,000 inscriptions in Sanskrit and Dravidian language\nB. Decipherment of Ashokan Brahmi by James Princep\nC. Alexander Cunningham publishes a set of Ashokan inscriptions\nD. First issue of Epigraphia Carnatica, a journal of South Indian inscriptions\nE. First issue of Epigraphia Indica",
+[
+"B, A, D, C, E",
+"B, A, C, D, E",
+"A, B, C, D, E",
+"A, B, C, E, D"
+],
+2,
+{
+"k":"ch",
+"u":"H1",
+"tp":"h1-src",
+"ex":"Mackenzie collected inscriptions in the early nineteenth century, Prinsep read Brahmi by 1838 and Cunningham published the edicts in 1877. The two journals followed in 1886 and 1888."
+}
+],
+[
+80,
+"Pick the right sequence as per chronological order in terms of visit of the following foreign travellers in India\nA. Marco Polo\nB. Duarte Barbosa\nC. Nikitin\nD. Peter Mundy\nE. Francois Bernier",
+[
+"A, B, C, E, D",
+"A, D, B, C, E",
+"A, C, D, E, B",
+"A, C, B, D, E"
+],
+3,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-src",
+"ex":"Marco Polo came about 1290, Nikitin about 1470, Barbosa soon after 1500, Mundy in 1628 and Bernier in 1658."
+}
+],
+[
+81,
+"Pick the correct sequence of the following historical masnavis in relation to the reign of respective Delhi Sultans.\nA. Dewal Rani Khizr Khan\nB. Qiran-us-Sa'dain\nC. Tughlaqnama\nD. Miftah-ul-Futuh\nE. Nuh Siphr",
+[
+"B, A, D, E, C",
+"B, E, D, A, C",
+"B, D, A, E, C",
+"D, B, A, C, E"
+],
+2,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-src",
+"ex":"The poems belong to the reigns of Kaiqubad, Jalaluddin, Alauddin, Mubarak and Ghiyasuddin Tughlaq in this order."
+}
+],
+[
+82,
+"Arrange the following in a chronological order\nA. Man Singh's conquest in Bihar\nB. Meeting of Jai Singh with Shivaji\nC. Meeting of Raja Bihar Mal with Akbar\nD. Accession of Jai Singh in Kachhawas\nE. Man Singh's campaign against the Yusufzai clan",
+[
+"A, D, C, E, B",
+"A, B, D, C, E",
+"C, E, A, D, B",
+"E, C, D, A, B"
+],
+2,
+{
+"k":"ch",
+"u":"H4",
+"tp":"h4-mug1",
+"ex":"Akbar met Bihari Mal in 1562, Man Singh fought the Yusufzai in 1586 and then governed Bihar. Jai Singh succeeded in 1621 and met Shivaji in 1665."
+}
+],
+[
+83,
+"Arrange the following events chronologically starting from the earliest\nA. Bombay Presidency Association formed\nB. Indian National Social Conference formed in Bombay\nC. The Indian National Conference held its first session at Calcutta\nD. The Mahajana Sabha founded at Madras\nE. Ilbert Bill controversy highlighted racial discrimination in the dispensation of justice in British India",
+[
+"D, E, B, A, C",
+"A, D, B, C, E",
+"B, C, D, E, A",
+"C, E, D, A, B"
+],
+3,
+{
+"k":"ch",
+"u":"H9",
+"tp":"h9-inc",
+"ex":"The two events of 1883 come first, followed by the Mahajana Sabha in May 1884, the Bombay Presidency Association in January 1885 and the Social Conference in 1887, which met at Madras."
+}
+],
+[
+84,
+"Arrange the following events chronologically starting from the earliest\nA. Supreme Court established\nB. House of Commons' resolution against Warren Hastings\nC. Sanyasi and faqir bands begin incursions\nD. Clive succeeded by Harry Verelst\nE. The Bengal famine",
+[
+"A, B, C, D, E",
+"B, C, A, E, D",
+"E, C, A, D, B",
+"D, E, C, A, B"
+],
+3,
+{
+"k":"ch",
+"u":"H7",
+"tp":"h7-bri",
+"ex":"Verelst followed Clive in 1767, the famine came in 1769 and 1770, and the raids of the Sannyasis grew after it. The Supreme Court was set up in 1774, and the Commons censured Hastings in 1782."
+}
+],
+[
+85,
+"Arrange the following events chronologically starting from the earliest\nA. The Cabinet Mission plan\nB. Wavell's plan\nC. Attlee's announcement\nD. Mountbatten's plan\nE. Cripps proposal",
+[
+"B, A, C, E, D",
+"E, B, A, C, D",
+"A, D, E, B, C",
+"A, C, E, B, D"
+],
+1,
+{
+"k":"ch",
+"u":"H9",
+"tp":"h9-ind",
+"ex":"Cripps came in March 1942, Wavell published his plan in June 1945, the Cabinet Mission reported in May 1946, Attlee spoke in February 1947 and Mountbatten in June 1947."
+}
+],
+[
+86,
+"Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R\nAssertion A: Raja Ram Mohun Rai rejected Christianity and denied the divinity of Jesus Christ\nReason R: Raja Ram Mohun Rai wrote the Precepts of Jesus, published in 1820",
+[
+"Both A and R are correct and R is the correct explanation of A",
+"Both A and R are correct but R is NOT the correct explanation of A",
+"A is correct but R is not correct",
+"A is not correct but R is correct"
+],
+1,
+{
+"k":"ar",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Rammohan valued the moral teaching of Jesus and published it in 1820 without the miracles and doctrines. The book therefore does not explain his rejection of the divinity of Christ.",
+"kx":"u"
+}
+],
+[
+87,
+"Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R\nAssertion A: Shaikh Ahmad Sirhindi rued in Ithbat al-Nubuwwah about the decline of interest towards Islam among the people in India\nReason R: Time gap between the prophetic period, science of Philosophy and study of Indian sages were considered reasons for the decline of interest towards Islam among people of India",
+[
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+0,
+{
+"k":"ar",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"In this early work Sirhindi defends prophecy against those whose faith had weakened. He names the distance from the age of the Prophet and the study of philosophy and of the books of the Indian sages as causes.",
+"kx":"u"
+}
+],
+[
+88,
+"Given below are two statements, one is labelled as Assertion A and the other is labelled as Reason R\nAssertion A: The success of Malik Kafur in South India introduced Islamic politics in the region\nReason R: Movement of Sufism into South India became one of the prime reasons for conversion of local population into Islam",
+[
+"Both A and R are true and R is the correct explanation of A",
+"Both A and R are true but R is NOT the correct explanation of A",
+"A is true but R is false",
+"A is false but R is true"
+],
+1,
+{
+"k":"ar",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The campaigns of Malik Kafur opened the south to the power of Delhi, and Sufi saints settled there in the following decades. The second statement describes another process and does not explain the first.",
+"kx":"u"
+}
+],
+[
+89,
+"Given below are two statements\nStatement I: Akbar proclaimed Mahzar in 1579\nStatement II: Matrimonial alliance with Rajputs influenced the religious attitude of Akbar",
+[
+"Both Statement I and Statement II are correct",
+"Both Statement I and Statement II are incorrect",
+"Statement I is correct but Statement II is incorrect",
+"Statement I is incorrect but Statement II is correct"
+],
+0,
+{
+"k":"s2",
+"u":"H4",
+"tp":"h4-mug1",
+"ex":"The mahzar of September 1579 gave Akbar the right to choose between conflicting opinions of the jurists. His Rajput wives and relations are among the influences on his tolerant attitude."
+}
+],
+[
+90,
+"Given below are two statements\nStatement I: Mahabharata's Bhishma Parva mentions the invasion of the Hunas\nStatement II: Skandagupta's Junagarh Inscription mentions about the Huna invasion during the Gupta period",
+[
+"Both Statement I and Statement II are true",
+"Both Statement I and Statement II are false",
+"Statement I is true but Statement II is false",
+"Statement I is false but Statement II is true"
+],
+0,
+{
+"k":"s2",
+"u":"H2",
+"tp":"h2-gup",
+"ex":"The Bhishmaparva lists the Hunas beside the Persians, and the Junagadh inscription speaks of the defeat of the Mlechchhas, whom most historians take as Hunas. The Bhitari pillar names them directly.",
+"kx":"u"
+}
+],
+[
+91,
+"The author believed that beholding of the divine can be manifested in all, except one form",
+[
+"In dreams",
+"In human form",
+"Pure Self",
+"Divine sight"
+],
+2,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The passage says that the pure self cannot be beheld because it is undetermined. God can be seen only when he manifests himself in a form."
+}
+],
+[
+92,
+"The potency of God is highlighted for his capability to",
+[
+"Maintaining elegance",
+"Salvation",
+"Manifestation",
+"Remain hidden"
+],
+2,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The author argues from the omnipotence of God that he must have the power to manifest himself."
+}
+],
+[
+93,
+"The paragraph indulges in the debates concerning:",
+[
+"the idea of God",
+"the vision of God in Hinduism",
+"the Islamic rejection towards the vision of God",
+"the condemnation of Mutazilas and Shias"
+],
+0,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The passage discusses whether and in what sense God can be seen, which belongs to the idea of God in general. The other options name only parts of the discussion or contradict it.",
+"kx":"u"
+}
+],
+[
+94,
+"'Beholding' of the Divine is refuted by which of the following?",
+[
+"Men of the Book (ahl-i-Kitab)",
+"Followers of the Vedas",
+"Shias",
+"Followers of the Old and the New Testaments"
+],
+2,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"The last paragraph names the Mutazila and the Shia doctors as opponents of the doctrine of beholding."
+}
+],
+[
+95,
+"The author favours the idea that",
+[
+"God can be beheld only in the next world",
+"God can be beheld both in this world and the next world",
+"God cannot be beheld in this world",
+"God can neither be beheld in this world nor in the next world"
+],
+1,
+{
+"p":0,
+"k":"cp",
+"u":"H6",
+"tp":"h6-sufi",
+"ex":"Dara Shukoh holds that a person who cannot behold God here will hardly behold him in the next world. He therefore accepts the vision in both worlds."
+}
+],
+[
+96,
+"The said statements were delivered on the occasion of",
+[
+"350 years of the Discovery of America",
+"400 years of the Discovery of America",
+"450 years of the Discovery of Mexico",
+"400 years of the Discovery of Mexico"
+],
+1,
+{
+"p":1,
+"k":"cp",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The World's Parliament of Religions met at Chicago in 1893 as part of the exposition for the four hundredth anniversary of the voyage of Columbus."
+}
+],
+[
+97,
+"The mentioned statement was a part of",
+[
+"Thesis on Philosophy",
+"Paper on Vedanta",
+"Thesis on Humanism",
+"Paper on Hinduism"
+],
+3,
+{
+"p":1,
+"k":"cp",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"Vivekananda read his paper on Hinduism on 19 September 1893, and these remarks were reported from the same occasion.",
+"kx":"u"
+}
+],
+[
+98,
+"The mentioned statement has been cited by",
+[
+"D. D. Kosambi",
+"R. C. Majumdar",
+"M. G. Ranade",
+"Lala Lajpat Rai"
+],
+1,
+{
+"p":1,
+"k":"cp",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"R. C. Majumdar wrote on Vivekananda and edited the volume for his centenary. The citation could not be compared with the printed book.",
+"kx":"u"
+}
+],
+[
+99,
+"Who made this statement?",
+[
+"Debendranath Tagore",
+"Dayananda Sarasvati",
+"Swami Vivekananda",
+"Ramakrishna Paramhamsa"
+],
+2,
+{
+"p":1,
+"k":"cp",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The style and the occasion point to Swami Vivekananda, who represented Hinduism at Chicago in September 1893."
+}
+],
+[
+100,
+"The statement is not recorded in the proceedings but it was published in the",
+[
+"Chicago Daily Tribune",
+"New York Times",
+"Telegraph",
+"The Times"
+],
+0,
+{
+"p":1,
+"k":"cp",
+"u":"H8",
+"tp":"h8-soc",
+"ex":"The local newspaper, the Chicago Daily Tribune, printed the remarks, which are missing in the official record of the Parliament."
+}
+]
+]
+}
