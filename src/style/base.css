@@ -1,0 +1,51 @@
+/* Colours, type and spacing. Peacock is the colour of action, turmeric the highlighter that marks where the student
+   is, brick marks an error. The line from which Devanagari letters hang is the one ornament of the platform. */
+@font-face { font-family: 'Anek'; font-weight: 700; font-display: swap; src: url('../fonts/anek-latin-700.woff2') format('woff2'); }
+@font-face { font-family: 'Anek'; font-weight: 700; font-display: swap; src: url('../fonts/anek-devanagari-700.woff2') format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: 'Lekh'; font-weight: 100 900; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Lekh'; font-weight: 100 900; font-display: swap; src: url('../fonts/noto-sans-devanagari.woff2') format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
+
+:root {
+  --paper: #f6f7f3; --card: #fff; --ink: #20282c; --soft: #566067; --faint: #717c81; --rule: #cfd6d0; --rule2: #e4e8e2;
+  --pea: #155e63; --pea-d: #0e4548; --pea-l: #e3eeec; --tur: #e0a526; --tur-l: #fbf0d2; --tur-d: #7a5500; --red: #b8402f; --red-l: #f9e6e2; --ok: #2e7146; --ok-l: #e2f0e6; --exam: #5b4a8a; --exam-l: #ebe7f4;
+  --btn: #155e63; --btn-t: #fff; --sea: #dfe9ec; --land: #f3f1e8; --back: #e6e6df; --shade: rgba(20, 28, 32, .45); --lift: 0 6px 24px rgba(20, 40, 44, .16);
+  --c1: #0090a0; --c2: #b97a00; --c3: #a8324a; --c4: #4f46a8;
+  --fh: 'Anek', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif; --fb: 'Lekh', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Segoe UI', system-ui, sans-serif;
+  --r: 5px; --gap: 16px; --side: 232px; color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --paper: #12181a; --card: #1a2225; --ink: #e8ece8; --soft: #a9b4b5; --faint: #8b9798; --rule: #38454a; --rule2: #29343a;
+  --pea: #6fbfbd; --pea-d: #a5dcd8; --pea-l: #1d3436; --tur: #e6b34a; --tur-l: #3a2f14; --tur-d: #f0cf86; --red: #e58a78; --red-l: #3d211c; --ok: #7fc796; --ok-l: #1c3325; --exam: #b0a2e0; --exam-l: #2a2540;
+  --btn: #2a7f83; --btn-t: #fff; --sea: #17262b; --land: #29322f; --back: #20292b; --shade: rgba(0, 0, 0, .6); --lift: 0 6px 24px rgba(0, 0, 0, .5);
+  --c1: #1f9eac; --c2: #c98f1e; --c3: #d0506e; --c4: #7a72dc; color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --paper: #12181a; --card: #1a2225; --ink: #e8ece8; --soft: #a9b4b5; --faint: #8b9798; --rule: #38454a; --rule2: #29343a;
+    --pea: #6fbfbd; --pea-d: #a5dcd8; --pea-l: #1d3436; --tur: #e6b34a; --tur-l: #3a2f14; --tur-d: #f0cf86; --red: #e58a78; --red-l: #3d211c; --ok: #7fc796; --ok-l: #1c3325; --exam: #b0a2e0; --exam-l: #2a2540;
+    --btn: #2a7f83; --btn-t: #fff; --sea: #17262b; --land: #29322f; --back: #20292b; --shade: rgba(0, 0, 0, .6); --lift: 0 6px 24px rgba(0, 0, 0, .5);
+    --c1: #1f9eac; --c2: #c98f1e; --c3: #d0506e; --c4: #7a72dc; color-scheme: dark;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 76px; }
+html[data-size='-1'] { font-size: 93.75%; } html[data-size='1'] { font-size: 112.5%; } html[data-size='2'] { font-size: 125%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--fb); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+body:lang(hi) { line-height: 1.78; } body:lang(en) { line-height: 1.62; }
+h1, h2, h3, h4 { font-family: var(--fh); font-weight: 700; margin: 0; text-wrap: balance; }
+h1, h2, h3, h4 { line-height: 1.24; } h1:lang(hi), h2:lang(hi), h3:lang(hi), h4:lang(hi) { line-height: 1.42; }
+h2 { font-size: 1.44rem; } h3 { font-size: 1.16rem; }
+p { margin: 0 0 .8em; } ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; } ul, ol { list-style: none; }
+b, strong { font-weight: 650; } em { font-style: normal; font-weight: 550; } small { font-size: .86em; }
+a { color: var(--pea); text-decoration-thickness: 1px; text-underline-offset: .22em; } a:hover { color: var(--pea-d); text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; line-height: inherit; } button { cursor: pointer; } button:disabled { cursor: default; }
+img, svg, video { max-width: 100%; } img { height: auto; display: block; }
+:focus-visible { outline: 3px solid var(--tur); outline-offset: 2px; border-radius: 3px; } #main:focus, .xq:focus { outline: none; }
+::selection { background: var(--tur-l); color: var(--ink); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.soft { color: var(--soft); } .small { font-size: .88rem; } .r { color: var(--red); } .g { color: var(--ok); } .grow { flex: 1 1 0; } .mt { margin-top: 24px; }
+.ic { flex: none; display: inline-block; vertical-align: -.2em; }
+@media (prefers-reduced-motion: no-preference) { html:not([data-still='1']) { scroll-behavior: smooth; } }
+html[data-still='1'] *, html[data-still='1'] *::before, html[data-still='1'] *::after { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

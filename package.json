@@ -1,0 +1,26 @@
+{
+  "name": "syllabus-ncert",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Hindi first, bilingual NCERT learning and computer based examination platform for Classes 9 to 12",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test tests/unit/ && node tests/browser.mjs",
+    "serve": "node tools/serve.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^5.7.284",
+    "preact": "^10.27.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/anek-devanagari": "^5.3.0",
+    "@fontsource-variable/anek-latin": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/noto-sans-devanagari": "^5.3.0",
+    "@fontsource/anek-devanagari": "^5.3.1",
+    "@fontsource/anek-latin": "^5.3.1",
+    "esbuild": "^0.28.2"
+  }
+}

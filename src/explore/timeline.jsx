@@ -1,0 +1,23 @@
+/* Events on parallel tracks, drawn to scale. m.strands {id: name}, m.ev [{id, y, l, t, d, s, img, pg}] */
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { Btn, Icon, Rich, Tabs, t, cls } from '../ui/kit.jsx';
+import { Pic } from '../ui/pic.jsx';
+import { Order } from '../ui/boards.jsx';
+
+export function Timeline({ m, l, done, start }) {
+  const ev = useMemo(() => m.ev.slice().sort((a, b) => a.y - b.y), [m]), ids = Object.keys(m.strands || { all: '' }), [mode, setMode] = useState(start === 'order' ? 'order' : 'see'), [i, set] = useState(0), [on, setOn] = useState(ids), seen = useRef(new Set()), track = useRef(), list = ev.filter((e) => ids.length < 2 || on.includes(e.s)), e = list[Math.min(i, list.length - 1)] || ev[0];
+  const y0 = m.from != null ? m.from : ev[0].y, y1 = m.to != null ? m.to : ev[ev.length - 1].y, W = Math.max(860, ids.length > 1 ? 940 : 860), step = m.step || [1, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000].find((s) => (y1 - y0) / s <= 13), PL = ids.length > 1 ? 118 : 24, x = (y) => PL + ((y - y0) / (y1 - y0 || 1)) * (W - PL - 40), RH = 54;
+  useEffect(() => { seen.current.add(e.id); if (seen.current.size >= Math.min(ev.length, Math.ceil(ev.length * 0.8))) done(); const el = track.current && track.current.querySelector('.dot.on'); if (el && track.current.scrollWidth > track.current.clientWidth) { const b = el.offsetLeft - track.current.clientWidth / 2; track.current.scrollTo({ left: b, behavior: 'smooth' }); } }, [e.id]);
+  const spots = useMemo(() => { const o = {}; ids.forEach((s) => { let lx = -99, lane = 0; ev.filter((q) => (ids.length < 2 ? true : q.s === s)).forEach((q) => { const px = x(q.y); lane = px - lx < 26 ? lane + 1 : 0; o[q.id] = [Math.max(px, lane ? lx + 0 : px), lane % 2 ? (lane % 4 === 1 ? -14 : 14) : 0]; if (lane && lane % 2 === 0) o[q.id][0] = lx + 26; lx = o[q.id][0]; }); }); return o; }, [m]);
+  const go = (n) => set(Math.max(0, Math.min(list.length - 1, n))), ticks = []; for (let y = Math.ceil(y0 / step) * step; y <= y1; y += step) ticks.push(y);
+  const yr = (y) => (y < 0 ? t('bce', { y: -y }) : String(y));
+  return <div class="tl" lang={l}><Tabs label={m.t} v={mode} on={setMode} items={[['see', t('tlSee')], ['order', t('tlOrder')]]} />
+    {mode === 'order' ? <Order l={l} items={ev.filter((q) => !q.noOrder).map((q) => ({ id: q.id, t: q.o || q.t, d: q.l, k: q.y }))} onDone={done} ask={t('tlAsk')} /> : <>
+      {ids.length > 1 ? <div class="row wrap legend" role="group" aria-label={t('tlTracks')}>{ids.map((s) => <button key={s} type="button" class={cls('chip', on.includes(s) && 'on')} aria-pressed={on.includes(s)} onClick={() => { const n = on.includes(s) ? on.filter((q) => q !== s) : on.concat(s); if (n.length) { setOn(n); set(0); } }}>{m.strands[s]}</button>)}</div> : null}
+      <div class="track" ref={track} tabIndex={0} aria-label={t('tlTrack')} onKeyDown={(k) => { if (k.key === 'ArrowRight') { k.preventDefault(); go(i + 1); } if (k.key === 'ArrowLeft') { k.preventDefault(); go(i - 1); } }}><div class="tin" style={{ width: W + 'px', height: (ids.length > 1 ? on.length : 1) * RH + 34 + 'px' }}>
+        {ticks.map((y) => <span key={y} class="tick2" style={{ left: x(y) + 'px' }}><i />{yr(y)}</span>)}
+        {(ids.length > 1 ? ids.filter((s) => on.includes(s)) : ids).map((s, r) => <div key={s} class="tr" style={{ top: 30 + r * RH + 'px', height: RH + 'px' }}>{ids.length > 1 ? <b>{m.strands[s]}</b> : null}<span class="rail" style={{ left: PL + 'px' }} />{list.filter((q) => ids.length < 2 || q.s === s).map((q) => <button key={q.id} type="button" class={cls('dot', q === e && 'on', seen.current.has(q.id) && 'was')} style={{ left: spots[q.id][0] + 'px', top: RH / 2 + spots[q.id][1] + 'px' }} aria-label={q.l + ': ' + q.t} aria-pressed={q === e} title={q.l + ': ' + q.t} onClick={() => set(list.indexOf(q))} />)}</div>)}
+      </div></div>
+      <div class="evd" aria-live="polite"><div class="tx"><p class="yr">{e.l}</p><h2>{e.t}</h2>{ids.length > 1 ? <p class="soft">{m.strands[e.s]}{e.pg ? ', ' + t('pageRef', { p: e.pg }) : ''}</p> : e.pg ? <p class="soft">{t('pageRef', { p: e.pg })}</p> : null}{[].concat(e.d).map((p, j) => <p key={j}><Rich s={p} /></p>)}{e.more ? <details><summary>{t('more')}</summary><p><Rich s={e.more} /></p></details> : null}</div>{e.img ? <Pic id={e.img} cap={e.cap} /> : null}</div>
+      <div class="pn"><Btn c="line" disabled={i === 0} onClick={() => go(i - 1)}><Icon n="left" s={18} />{t('prev')}</Btn><span>{t('ofN', { a: Math.min(i, list.length - 1) + 1, b: list.length })}</span><Btn disabled={i >= list.length - 1} onClick={() => go(i + 1)}>{t('next')}<Icon n="right" s={18} /></Btn></div></>}</div>;
+}
