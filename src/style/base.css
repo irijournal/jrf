@@ -1,48 +1,76 @@
-/* Colours, type and spacing. Peacock is the colour of action, turmeric the highlighter that marks where the student
-   is, brick marks an error. The line from which Devanagari letters hang is the one ornament of the platform. */
-@font-face { font-family: 'Anek'; font-weight: 700; font-display: swap; src: url('../fonts/anek-latin-700.woff2') format('woff2'); }
-@font-face { font-family: 'Anek'; font-weight: 700; font-display: swap; src: url('../fonts/anek-devanagari-700.woff2') format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
-@font-face { font-family: 'Lekh'; font-weight: 100 900; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
-@font-face { font-family: 'Lekh'; font-weight: 100 900; font-display: swap; src: url('../fonts/noto-sans-devanagari.woff2') format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
+/* Colours, type and spacing. The palettes are those of ctrl + JRF: harbour blue for action and the leaf green of the
+   herb as the highlighter that marks where the student is; night, meadow, archive and high contrast can be chosen in the settings.
+   The line from which Devanagari letters hang is the one ornament of the platform.
+   Hindi is set in Mangal. Mangal belongs to Microsoft and may not be handed out with a website: src/lib/font.js takes it from the
+   reader's own computer, and where there is none the free Lohit Devanagari with the same kind of letters is used. */
+@font-face { font-family: 'Inter'; font-weight: 400 700; font-display: swap; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight'; font-weight: 700 900; font-display: swap; src: url('../fonts/inter-tight.woff2') format('woff2'); }
+@font-face { font-family: 'Source Serif 4'; font-weight: 400 700; font-display: swap; src: url('../fonts/source-serif-4.woff2') format('woff2'); }
+@font-face { font-family: 'Sansita Swashed'; font-weight: 700 800; font-display: swap; src: url('../fonts/sansita-swashed.woff2') format('woff2'); }
+@font-face { font-family: 'Libre Baskerville'; font-weight: 700; font-display: swap; src: url('../fonts/libre-baskerville.woff2') format('woff2'); }
+/* beside Devanagari the same Latin letters and figures a little smaller, so that they end at the upper line */
+@font-face { font-family: 'Inter HI'; font-weight: 400 700; font-display: swap; size-adjust: 94%; src: url('../fonts/inter.woff2') format('woff2'); }
+@font-face { font-family: 'Inter Tight HI'; font-weight: 700 900; font-display: swap; size-adjust: 89%; src: url('../fonts/inter-tight.woff2') format('woff2'); }
+@font-face { font-family: 'Lohit'; font-display: swap; src: url('../fonts/lohit-devanagari.woff2') format('woff2'); unicode-range: U+0900-097F, U+1CD0-1CFF, U+200C-200D, U+25CC, U+A8E0-A8FF; }
 
 :root {
-  --paper: #f6f7f3; --card: #fff; --ink: #20282c; --soft: #566067; --faint: #717c81; --rule: #cfd6d0; --rule2: #e4e8e2;
-  --pea: #155e63; --pea-d: #0e4548; --pea-l: #e3eeec; --tur: #e0a526; --tur-l: #fbf0d2; --tur-d: #7a5500; --red: #b8402f; --red-l: #f9e6e2; --ok: #2e7146; --ok-l: #e2f0e6; --exam: #5b4a8a; --exam-l: #ebe7f4;
-  --btn: #155e63; --btn-t: #fff; --sea: #dfe9ec; --land: #f3f1e8; --back: #e6e6df; --shade: rgba(20, 28, 32, .45); --lift: 0 6px 24px rgba(20, 40, 44, .16);
-  --c1: #0090a0; --c2: #b97a00; --c3: #a8324a; --c4: #4f46a8;
-  --fh: 'Anek', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif; --fb: 'Lekh', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Segoe UI', system-ui, sans-serif;
-  --r: 5px; --gap: 16px; --side: 232px; color-scheme: light;
+  --paper: #F3F6FF; --card: #FFFFFF; --ink: #0B1E3A; --soft: #455873; --edge: #6F8AAE; --rule: #CDDBEE; --rule2: #E1EAF6;
+  --act: #2A5CA6; --act-d: #1D4683; --act-l: #DCE9FB; --btn: #3770BF; --btn-d: #24529A; --btn-t: #FFFFFF; --herb: #CEF26D; --herb-t: #0B1E3A; --hot: #3770BF;
+  --red: #A4293E; --red-l: #FCE8EB; --ok: #4B6210; --ok-l: #EDF6CF; --warn: #735500; --warn-l: #FFF2C9; --exam: #24529A; --exam-l: #DCE9FB; --mark: #8A3FA3;
+  --sea: #DCE9FB; --land: #F6F5E9; --back: #E4EAF4; --shade: rgba(8, 20, 38, .5); --lift: 0 8px 28px rgba(11, 30, 58, .18); --c1: #224D94; --c2: #A86A0B; --c3: #0E9079; --c4: #A01B4A;
+  --fh: 'Inter Tight', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Segoe UI', sans-serif; --fb: 'Inter', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', 'Segoe UI', system-ui, sans-serif;
+  --fr: 'Source Serif 4', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', Georgia, serif; --fn: 'Sansita Swashed', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', Georgia, serif;
+  --wh: 900; --th: -.03em; --r: 7px; --gap: 16px; --side: 232px; color-scheme: light;
 }
 :root[data-theme='dark'] {
-  --paper: #12181a; --card: #1a2225; --ink: #e8ece8; --soft: #a9b4b5; --faint: #8b9798; --rule: #38454a; --rule2: #29343a;
-  --pea: #6fbfbd; --pea-d: #a5dcd8; --pea-l: #1d3436; --tur: #e6b34a; --tur-l: #3a2f14; --tur-d: #f0cf86; --red: #e58a78; --red-l: #3d211c; --ok: #7fc796; --ok-l: #1c3325; --exam: #b0a2e0; --exam-l: #2a2540;
-  --btn: #2a7f83; --btn-t: #fff; --sea: #17262b; --land: #29322f; --back: #20292b; --shade: rgba(0, 0, 0, .6); --lift: 0 6px 24px rgba(0, 0, 0, .5);
-  --c1: #1f9eac; --c2: #c98f1e; --c3: #d0506e; --c4: #7a72dc; color-scheme: dark;
+  --paper: #081426; --card: #0F1F3A; --ink: #E6F1FA; --soft: #AABED9; --edge: #6C8BB6; --rule: #284366; --rule2: #1B3254;
+  --act: #8DC2FF; --act-d: #BBDAFF; --act-l: #17335C; --btn: #3770BF; --btn-d: #2D62AE; --btn-t: #FFFFFF; --herb: #CEF26D; --herb-t: #0B1E3A; --hot: #8DC2FF;
+  --red: #FFA3B0; --red-l: #3D1821; --ok: #C9DC72; --ok-l: #202E12; --warn: #F3D06B; --warn-l: #37300F; --exam: #8DC2FF; --exam-l: #17335C; --mark: #C79BE8;
+  --sea: #0C1A31; --land: #24344F; --back: #1A2942; --shade: rgba(0, 0, 0, .6); --lift: 0 8px 28px rgba(0, 0, 0, .5); --c1: #7A72DC; --c2: #C98F1E; --c3: #1F9EAC; --c4: #D0506E; color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #12181a; --card: #1a2225; --ink: #e8ece8; --soft: #a9b4b5; --faint: #8b9798; --rule: #38454a; --rule2: #29343a;
-    --pea: #6fbfbd; --pea-d: #a5dcd8; --pea-l: #1d3436; --tur: #e6b34a; --tur-l: #3a2f14; --tur-d: #f0cf86; --red: #e58a78; --red-l: #3d211c; --ok: #7fc796; --ok-l: #1c3325; --exam: #b0a2e0; --exam-l: #2a2540;
-    --btn: #2a7f83; --btn-t: #fff; --sea: #17262b; --land: #29322f; --back: #20292b; --shade: rgba(0, 0, 0, .6); --lift: 0 6px 24px rgba(0, 0, 0, .5);
-    --c1: #1f9eac; --c2: #c98f1e; --c3: #d0506e; --c4: #7a72dc; color-scheme: dark;
+  :root:not([data-theme]) {
+    --paper: #081426; --card: #0F1F3A; --ink: #E6F1FA; --soft: #AABED9; --edge: #6C8BB6; --rule: #284366; --rule2: #1B3254;
+    --act: #8DC2FF; --act-d: #BBDAFF; --act-l: #17335C; --btn: #3770BF; --btn-d: #2D62AE; --btn-t: #FFFFFF; --herb: #CEF26D; --herb-t: #0B1E3A; --hot: #8DC2FF;
+    --red: #FFA3B0; --red-l: #3D1821; --ok: #C9DC72; --ok-l: #202E12; --warn: #F3D06B; --warn-l: #37300F; --exam: #8DC2FF; --exam-l: #17335C; --mark: #C79BE8;
+    --sea: #0C1A31; --land: #24344F; --back: #1A2942; --shade: rgba(0, 0, 0, .6); --lift: 0 8px 28px rgba(0, 0, 0, .5); --c1: #7A72DC; --c2: #C98F1E; --c3: #1F9EAC; --c4: #D0506E; color-scheme: dark;
   }
+}
+:root[data-theme='meadow'] {
+  --paper: #F5F6E6; --card: #FFFFFB; --ink: #1B2910; --soft: #47552F; --edge: #7B8A52; --rule: #D2DAAE; --rule2: #E8EDC8;
+  --act: #3C5B17; --act-d: #2F4A12; --act-l: #DFE9BB; --btn: #466A20; --btn-d: #2F4A12; --btn-t: #FBF8E4; --herb: #CEF26D; --herb-t: #1B2910; --hot: #466A20;
+  --red: #9A2C36; --red-l: #FAE6E2; --ok: #3C5B17; --ok-l: #E6F0C4; --warn: #6D5200; --warn-l: #FCEFC2; --exam: #2F4A12; --exam-l: #DFE9BB; --mark: #7E4296;
+  --sea: #DCE8E4; --land: #F4F1DC; --back: #E6E9D2; --shade: rgba(20, 32, 12, .5); --lift: 0 8px 28px rgba(27, 41, 16, .18); --c1: #224D94; --c2: #A86A0B; --c3: #0E9079; --c4: #A01B4A; color-scheme: light;
+}
+:root[data-theme='archive'] {
+  --paper: #F5F0E6; --card: #FFFDF9; --ink: #202E40; --soft: #4C5968; --edge: #8C7B5E; --rule: #D9CDB7; --rule2: #EDE4D3;
+  --act: #742F35; --act-d: #52191F; --act-l: #F0DFDA; --btn: #742F35; --btn-d: #202E40; --btn-t: #FFF9EF; --herb: #E7D3A6; --herb-t: #202E40; --hot: #742F35;
+  --red: #8C2A1E; --red-l: #F6E0DA; --ok: #3E5A2C; --ok-l: #E6ECD8; --warn: #6B4E0B; --warn-l: #F5E7C4; --exam: #202E40; --exam-l: #EDE4D3; --mark: #6E4A8C;
+  --sea: #DFE6E6; --land: #F6EEDB; --back: #E9E0CF; --shade: rgba(32, 46, 64, .5); --lift: 0 8px 28px rgba(32, 46, 64, .2); --c1: #224D94; --c2: #A86A0B; --c3: #0E9079; --c4: #A01B4A; --fh: 'Libre Baskerville', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', Georgia, serif; --wh: 700; --th: -.02em; color-scheme: light;
+}
+:root[data-theme='contrast'] {
+  --paper: #000000; --card: #0B0B0B; --ink: #FFFFFF; --soft: #DADADA; --edge: #BDBDBD; --rule: #8A8A8A; --rule2: #3A3A3A;
+  --act: #FFD83D; --act-d: #FFE98A; --act-l: #332B00; --btn: #FFD83D; --btn-d: #FFE98A; --btn-t: #000000; --herb: #D8FF6B; --herb-t: #000000; --hot: #FFD83D;
+  --red: #FF9A92; --red-l: #3A1210; --ok: #7DF5B4; --ok-l: #0D3322; --warn: #FFE066; --warn-l: #332A00; --exam: #FFD83D; --exam-l: #332B00; --mark: #E0A6FF;
+  --sea: #101418; --land: #2B2B2B; --back: #1A1A1A; --shade: rgba(0, 0, 0, .75); --lift: 0 0 0 2px #BDBDBD; --c1: #7A72DC; --c2: #C98F1E; --c3: #1F9EAC; --c4: #D0506E; color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { font-size: 100%; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 76px; }
 html[data-size='-1'] { font-size: 93.75%; } html[data-size='1'] { font-size: 112.5%; } html[data-size='2'] { font-size: 125%; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--fb); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
-body:lang(hi) { line-height: 1.78; } body:lang(en) { line-height: 1.62; }
+:root:root:lang(hi) { --fh: 'Inter Tight HI', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', sans-serif; --fb: 'Inter HI', 'Mangal Here', 'Lohit', 'Mangal', 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', system-ui, sans-serif; --fr: var(--fb); } body:lang(hi) { font-size: 1.125rem; line-height: 1.76; } body:lang(en) { line-height: 1.62; }
 h1, h2, h3, h4 { font-family: var(--fh); font-weight: 700; margin: 0; text-wrap: balance; }
-h1, h2, h3, h4 { line-height: 1.24; } h1:lang(hi), h2:lang(hi), h3:lang(hi), h4:lang(hi) { line-height: 1.42; }
+h1, h2, h3, h4 { line-height: 1.16; } h1:lang(en), h2:lang(en) { font-weight: var(--wh); letter-spacing: var(--th); } h2:lang(en) { letter-spacing: -.02em; } h3:lang(en), h4:lang(en) { letter-spacing: -.012em; line-height: 1.26; }
+h1:lang(hi), h2:lang(hi), h3:lang(hi), h4:lang(hi) { font-weight: 700; letter-spacing: 0; line-height: 1.42; } h1:lang(hi), h2:lang(hi) { -webkit-text-stroke: .016em currentColor; }
 h2 { font-size: 1.44rem; } h3 { font-size: 1.16rem; }
 p { margin: 0 0 .8em; } ul, ol, dl, dd, figure, fieldset { margin: 0; padding: 0; border: 0; } ul, ol { list-style: none; }
 b, strong { font-weight: 650; } em { font-style: normal; font-weight: 550; } small { font-size: .86em; }
-a { color: var(--pea); text-decoration-thickness: 1px; text-underline-offset: .22em; } a:hover { color: var(--pea-d); text-decoration-thickness: 2px; }
+a { color: var(--act); text-decoration-thickness: 1px; text-underline-offset: .22em; } a:hover { color: var(--act-d); text-decoration-thickness: 2px; }
 button, input, select, textarea { font: inherit; color: inherit; line-height: inherit; } button { cursor: pointer; } button:disabled { cursor: default; }
 img, svg, video { max-width: 100%; } img { height: auto; display: block; }
-:focus-visible { outline: 3px solid var(--tur); outline-offset: 2px; border-radius: 3px; } #main:focus, .xq:focus { outline: none; }
-::selection { background: var(--tur-l); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 2px; border-radius: 3px; } #main:focus, .xq:focus { outline: none; }
+::selection { background: var(--herb); color: var(--herb-t); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .soft { color: var(--soft); } .small { font-size: .88rem; } .r { color: var(--red); } .g { color: var(--ok); } .grow { flex: 1 1 0; } .mt { margin-top: 24px; }
 .ic { flex: none; display: inline-block; vertical-align: -.2em; }

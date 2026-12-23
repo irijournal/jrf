@@ -25,7 +25,7 @@ const NAMES = { explore: 'navExplore', practice: 'navPractice', tests: 'navTests
 
 export function App() {
   useStore(); const [route, set] = useState(() => parse(location.hash));
-  useEffect(() => { const f = () => { set(parse(location.hash)); window.scrollTo(0, 0); const m = document.getElementById('main'); if (m && document.activeElement && document.activeElement !== document.body) m.focus({ preventScroll: true }); }; window.addEventListener('hashchange', f); settle(); return () => window.removeEventListener('hashchange', f); }, []);
+  useEffect(() => { const f = () => { set(parse(location.hash)); window.scrollTo(0, 0); const m = document.getElementById('main'); if (m && document.activeElement && document.activeElement !== document.body) m.focus({ preventScroll: true }); }; window.addEventListener('hashchange', f); if (parse(location.hash).path !== route.path) f(); settle(); return () => window.removeEventListener('hashchange', f); }, []);
   const c = route.cid && chapter(route.cid), name = c ? anyTitle(c) : route.page === 'class' ? t('classN', { n: route.cls }) : route.page === 'subject' && SUBJECTS[route.sub] ? pick(SUBJECTS[route.sub].t) : NAMES[route.page] ? t(NAMES[route.page]) : '';
   useEffect(() => { document.title = (name ? name + ' | ' : '') + pick(BRAND.name); document.documentElement.lang = lang(); const h = document.documentElement; if (D.theme) h.dataset.theme = D.theme; else delete h.dataset.theme; h.dataset.size = D.size || 0; h.dataset.still = D.motion ? '' : '1'; });
   let V = route.page === 'explore' ? (route.chapter ? ExplorePage : ExploreAll) : PAGES[route.page], now = curClass(), body;
