@@ -7,6 +7,7 @@
 //   videos/index.html      the lecture list as a page that needs no JavaScript
 //   manifest.webmanifest, favicon.svg, robots.txt, sitemap.xml, README.md
 // The build stops if tools/lint.mjs finds prohibited punctuation, an earlier brand name or a broken question.
+// --draft reports the faults without stopping; --quick leaves the check out, for a look at the screen while writing.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
@@ -18,7 +19,7 @@ import { videosPage } from './videos.mjs';
 import { readme } from './readme.mjs';
 import { readPapers } from './papers.mjs';
 
-const B = brand(), draft = process.argv.includes('--draft');
+const B = brand(), quick = process.argv.includes('--quick'), draft = quick || process.argv.includes('--draft');
 const read = (p) => readFileSync(join(root, p), 'utf8'), write = (p, s) => writeFileSync(join(root, p), s);
 const kb = (s) => (Buffer.byteLength(s) / 1024).toFixed(0) + ' KB', hash = (s) => createHash('sha256').update(s).digest('hex').slice(0, 10);
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -30,7 +31,7 @@ if (missing().length) console.log('not written yet: ' + missing().join(', '));
 if (unused().length) console.log('not in any bundle: ' + unused().join(', '));
 
 const PAPERS = readPapers();
-const J = load(), problems = [...lint(J), ...PAPERS.problems(J)], waiting = pending(J);
+const J = load(), problems = quick ? [] : [...lint(J), ...PAPERS.problems(J)], waiting = quick ? [] : pending(J);
 if (waiting.length) console.log(`${waiting.length} question(s) still wait for a written explanation`);
 if (problems.length) {
   console.log(`${problems.length} problem(s) found by the content check:`); problems.slice(0, draft ? 12 : 60).forEach((p) => console.log('  ' + p));

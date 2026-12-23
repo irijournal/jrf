@@ -73,7 +73,10 @@
       err: {},            // error notebook: id -> { t: cause, by: 'inferred' | 'reader', note, res: day closed, n: times missed, last, p: option chosen, u: unit, tp: topic }
       marks: { fav: {}, rev: {}, amb: {}, later: {}, note: {}, col: {} },
       hl: {}, bm: {}, read: {}, act: {},
-      diag: null, lib: {}, lab: {}, books2: {}, cmaps: [], boards: [], mnem: [], teach: {}, debates: {}, reports: [], desk: [], exam: null, retest: {}
+      diag: null, lib: {}, lab: {}, books2: {}, cmaps: [], boards: [], mnem: [], teach: {}, debates: {}, reports: [], desk: [], exam: null, retest: {},
+      /* visual studio */
+      mem: {},            // item -> [attempts, unaided, with help, failed, last day, stability, separate days recalled unaided since the last failure, first of those days, kinds of question, seconds, last result, last unaided day]
+      vis: { lv: {}, f: '', cues: true }, vault: [], mmaps: {}
     };
   }
 
@@ -240,6 +243,7 @@
     if (left > 1) n = Math.min(n, Math.max(1, Math.ceil(left / 2)));
     return n;
   }
+  J.nextStability = nextStability; J.interval = interval;
 
   /* ---------- questions ---------- */
   // S.q[id] = [attempts, correct, last day number, box, due day number, stability, lapses, last confidence]

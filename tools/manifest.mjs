@@ -21,6 +21,10 @@ export const bundles = {
   atlas: { files: ['src/ui/order.js', ...c('atlas'), ...f('explore', 'atlas')], needs: ['bank'] },
   research: { files: [...c('library', 'debates', 'concepts', 'primary'), ...f('library', 'studio')], needs: ['topics'] },
   scholars: { files: f('historiography', 'graph'), needs: ['bank', 'research'] },
+  visual: { files: ['src/ui/order.js', 'src/ui/visual.js', 'src/ui/board.js', 'src/ui/signs.js'], needs: ['bank', 'atlas', 'research'] },
+  chronicle: { files: [...c('visual/events-ancient', 'visual/events-medieval', 'visual/events-modern', 'visual/sequences', 'visual/palace'), ...f('v-timeline', 'v-games', 'v-palace')], needs: ['visual'] },
+  shelf: { files: [...c('visual/books', 'visual/relations'), ...f('v-books', 'v-historians')], needs: ['visual', 'scholars'] },
+  process: { files: [...c('visual/charts', 'visual/charts-modern', 'visual/charts-national', 'visual/charts-world'), ...f('v-charts')], needs: ['visual', 'diagrams'] },
   search: { files: f('search'), needs: ['bank', 'atlas', 'diagrams', 'research'] },
   lab: { files: ['src/ui/order.js', ...c('lab'), ...f('lab', 'lab-paper1')], needs: ['bank', 'practice', 'research', 'atlas'] },
   analytics: { files: ['src/ui/charts.js', ...f('analytics', 'reports')], needs: [] },
@@ -32,7 +36,7 @@ export const bundles = {
 /* One bundle of essays and explanations per unit, so that a reader downloads only the units being studied */
 for (const u of [...H, 'p1', 'w1']) bundles['notes-' + u] = { files: [`src/content/notes/${u}.js`], needs: ['topics'] };
 
-export const css = ['tokens', 'base', 'components', 'features'].map((x) => `src/design/${x}.css`);
+export const css = ['tokens', 'base', 'components', 'features', 'studio'].map((x) => `src/design/${x}.css`);
 /* Order used for the single-file copies: dependencies first, boot last, no file twice. */
 export function inOrder(has = (p) => p === INDEX || p === CATALOGUE || existsSync(join(root, p))) {
   const done = new Set(), files = [], add = (name) => { if (done.has(name)) return; done.add(name); bundles[name].needs.forEach(add); bundles[name].files.forEach((p) => { if (has(p) && !files.includes(p) && p !== 'src/boot.js') files.push(p); }); };

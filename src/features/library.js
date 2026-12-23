@@ -4,6 +4,7 @@
   var U = J.UI, h = U.h, ST = [['', 'Not begun'], ['want', 'To read'], ['reading', 'Reading'], ['read', 'Read'], ['understood', 'Understood'], ['applied', 'Applied in answers']];
   function rec(id) { var S = J.S(); return S.lib[id] || {}; }
   function edit(id, fn) { var S = J.S(), r = S.lib[id] || (S.lib[id] = {}); fn(r); r.at = J.date.today(); J.save(); }
+  J.READST = ST; J.libEdit = edit;
   function stName(k) { return (ST.filter(function (x) { return x[0] === (k || ''); })[0] || ST[0])[1]; }
   function surname(r) { var a = (r.author || r.title).split(/,| and /)[0].trim().split(' '); return (a[a.length - 1] + ' ' + (r.author || '')).toLowerCase(); }
   J.libSort = function (a, b) { return surname(a) < surname(b) ? -1 : surname(a) > surname(b) ? 1 : (a.publicationYear || 0) - (b.publicationYear || 0); };

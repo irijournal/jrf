@@ -72,7 +72,7 @@ I|Continued Thucydides’ story; Anabasis tells the march of the Ten Thousand Gr
 W|The Histories (rise of Rome)|
 I|Pragmatic and universal history; explained how Rome conquered the Mediterranean.
 I|Cycle of constitutions (anacyclosis): monarchy, tyranny, aristocracy, oligarchy, democracy and then mob rule.
-@caesar|Julius Caesar|100 to 144 BCE|W|greek
+@caesar|Julius Caesar|100 to 44 BCE|W|greek
 W|Commentaries on the Gallic War|
 I|Plain military memoir written in the third person.
 @sallust|Sallust|86 to 35 BCE|W|greek
@@ -96,7 +96,7 @@ I|Paired biographies of Greeks and Romans to teach character and virtue.
 @suetonius|Suetonius|c. 69 to 122 CE|W|greek
 W|Lives of the Twelve Caesars|
 I|Gossipy imperial biographies.
-@sima-qian|Sima Qian|c. 145 to 186 BCE|W|chinese
+@sima-qian|Sima Qian|c. 145 to 86 BCE|W|chinese
 W|Shiji (Records of the Grand Historian)|
 I|Father of Chinese historiography: annals, tables, treatises and biographies.
 H|Sima = “seema”: drew the borders of Chinese history.
@@ -495,7 +495,7 @@ C|Deconstruction|Reading that exposes unstable meanings and hidden oppositions i
 W|The Modern World-System, vol. I|1974
 I|Capitalist world-economy of core, semi-periphery and periphery from the 16th century.
 C|World-system theory|Global capitalist economy divided into core, semi-periphery and periphery
-@nora|Pierre Nora|b. 1931|W|annales
+@nora|Pierre Nora|1931 to 2025|W|annales
 W|Realms of Memory (Les Lieux de mémoire)|1984
 I|Sites of memory: places, symbols and rituals where a nation remembers.
 C|Lieux de mémoire|Sites of memory where collective memory is anchored
@@ -521,7 +521,7 @@ W|Culture and Imperialism|1993
 I|Western scholarship constructed “the Orient” as exotic and inferior to justify domination.
 C|Orientalism|Western way of representing the East as backward and other, tied to power
 H|Said = “said” things about the East: and power wrote them.
-@ginzburg|Carlo Ginzburg|b. 1939|W|micro
+@ginzburg|Carlo Ginzburg|1939 to 2026|W|micro
 W|The Cheese and the Worms|1976
 I|Microhistory of the miller Menocchio; evidential (clue) paradigm.
 C|Microhistory|Intensive study of a small case to reveal larger structures
@@ -551,7 +551,7 @@ I|Periods look different when seen from women’s lives.
 @rowbotham|Sheila Rowbotham|b. 1943|W|gender
 W|Hidden from History|1973
 I|Recovering women’s lives from socialist-feminist perspective.
-@paul-thompson|Paul Thompson||W|other
+@paul-thompson|Paul Thompson|b. 1935|W|other
 W|The Voice of the Past: Oral History|1978
 I|Pioneer of oral history method.
 @fukuyama|Francis Fukuyama|b. 1952|W|other
@@ -560,7 +560,7 @@ I|After the Cold War, liberal democracy is the end point of ideological evolutio
 @jenkins|Keith Jenkins||W|postmodern
 W|Re-thinking History|1991
 I|History is a discourse about the past, never the past itself.
-@munslow|Alun Munslow||W|postmodern
+@munslow|Alun Munslow|1947 to 2019|W|postmodern
 W|Deconstructing History|1997
 I|History as narrative construction.
 @evans|Richard J. Evans|b. 1947|W|other
@@ -724,7 +724,7 @@ I|Eight volumes of translated Persian chronicles, chosen to show Muslim misrule.
 W|The Indian Musalmans|1871
 W|The Imperial Gazetteer of India|1881
 I|Statistician-administrator; gazetteers.
-@vasmith|Vincent A. Smith|1848 to 1920|I|colonial
+@vasmith|Vincent A. Smith|1843 to 1920|I|colonial
 W|The Early History of India|1904
 W|Akbar the Great Mogul|1917
 W|The Oxford History of India|1919
@@ -844,7 +844,7 @@ W|Communalism in Modern India|1984
 W|India’s Struggle for Independence (with others)|1988
 I|Congress strategy as a Gramscian “war of position”: struggle-truce-struggle (S-T-S).
 C|Struggle-Truce-Struggle|Bipan Chandra’s description of Congress strategy as a war of position
-@sumit-sarkar|Sumit Sarkar|b. 1939|I|marxist-i
+@sumit-sarkar|Sumit Sarkar|1939 to 2026|I|marxist-i
 W|The Swadeshi Movement in Bengal 1903 to 1908|1973
 W|Modern India 1885 to 1947|1983
 W|Writing Social History|1997
@@ -896,7 +896,7 @@ W|Indian Society and the Making of the British Empire|1988
 W|Empire and Information|1996
 W|The Birth of the Modern World|2004
 I|18th century as regional growth, not decline; Indian merchants helped the Company.
-@washbrook|David Washbrook||I|cambridge
+@washbrook|David Washbrook|1948 to 2021|I|cambridge
 W|The Emergence of Provincial Politics: Madras Presidency|1976
 I|Madras politics through local networks.
 @frobinson|Francis Robinson|b. 1944|I|cambridge
@@ -1000,7 +1000,7 @@ I|Braudelian history of the Indian Ocean.
 @das-gupta|Ashin Das Gupta|1932 to 1998|I|econ-i
 W|Indian Merchants and the Decline of Surat|1979
 I|Indian Ocean merchants.
-@om-prakash|Om Prakash||I|econ-i
+@om-prakash|Om Prakash|b. 1940|I|econ-i
 W|The Dutch East India Company and the Economy of Bengal|1985
 I|European trade and Bengal.
 @morris|Morris D. Morris||I|econ-i
@@ -1011,7 +1011,7 @@ W|Peasant State and Society in Medieval South India|1980
 I|Chola state was segmentary: ritual sovereignty at the centre, real power with peasant localities (nadus).
 C|Segmentary state|Ritual sovereignty at the centre, political power in local segments (Southall’s model)
 H|Stein = stone segments: many pieces, one ritual centre.
-@kulke|Hermann Kulke|b. 1938|I|state-i
+@kulke|Hermann Kulke|1938 to 2026|I|state-i
 W|A History of India (with Rothermund)|1986
 I|Processual (integrative) model of state formation; Jagannath cult and Odisha kingship.
 @bdc|B.D. Chattopadhyaya||I|state-i
@@ -1021,7 +1021,7 @@ C|Integrative model|Early medieval states grew by integrating local groups, cult
 @karashima|Noboru Karashima|1933 to 2015|I|state-i
 W|South Indian History and Society|1984
 I|Chola land rights from inscriptions using statistics.
-@champakalakshmi|R. Champakalakshmi||I|state-i
+@champakalakshmi|R. Champakalakshmi|1932 to 2024|I|state-i
 W|Trade, Ideology and Urbanization: South India 300 BC to AD 1300|1996
 I|Temple towns and urbanisation.
 @cohn|Bernard Cohn|1928 to 2003|I|colknow
@@ -1033,7 +1033,7 @@ I|Modern caste shaped by colonial ethnography and census.
 @inden|Ronald Inden||I|colknow
 W|Imagining India|1990
 I|Western scholarship imagined India as essentialised.
-@trautmann|Thomas Trautmann||I|colknow
+@trautmann|Thomas Trautmann|b. 1940|I|colknow
 W|Aryans and British India|1997
 I|Victorian ideas of race and language.
 @basham|A.L. Basham|1914 to 1986|I|other

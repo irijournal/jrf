@@ -9,7 +9,7 @@ import { load, CONTENT } from './content.mjs';
 
 const OUT = join(root, 'src/content/qmask.js');
 export function writeMask() {
-  const h = createHash('sha256'); CONTENT.filter((p) => !p.includes('/notes/') && !p.endsWith('qmask.js') && !p.endsWith('explain.js') && existsSync(join(root, p))).forEach((p) => h.update(readFileSync(join(root, p))));
+  const h = createHash('sha256'); CONTENT.filter((p) => !p.includes('/notes/') && !p.includes('/visual/') && !p.endsWith('qmask.js') && !p.endsWith('explain.js') && existsSync(join(root, p))).forEach((p) => h.update(readFileSync(join(root, p))));
   const from = h.digest('hex').slice(0, 16), old = existsSync(OUT) ? readFileSync(OUT, 'utf8') : '', was = old.match(/(\d+) kept of (\d+), from ([0-9a-f]+)\./);
   if (was && was[3] === from) return { kept: +was[1], raw: +was[2] };
   const G = load({ mask: false }).G, raw = G.rawBank(), keep = G.dedupe(raw);

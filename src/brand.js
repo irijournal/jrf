@@ -30,7 +30,7 @@
       issues: 'https://github.com/irijournal/jrf/issues',
       nta: 'https://ugcnet.nta.nic.in/'
     },
-    edition: '2027.2',
+    edition: '2027.3',
     theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
     storage: {
       key: 'ctrl-jrf-v1',

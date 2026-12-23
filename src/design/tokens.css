@@ -9,6 +9,7 @@
   --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
   --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
   --good: #4B6210; --good-soft: #EDF6CF; --bad: #A4293E; --bad-soft: #FCE8EB; --warn: #735500; --warn-soft: #FFF2C9;
+  --c-anc: #89590E; --c-med: #1F8D79; --c-mod: #224D94; --c-wor: #A24FBA; --c-his: #A01B4A; --c-res: #757A10;
   /* end */
   --copper: var(--good); --copper-soft: var(--good-soft); --gold: var(--herb); --flame: var(--accent);
   --f-ui: 'Inter', 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
@@ -35,6 +36,7 @@
   --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
   --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
   --good: #C9DC72; --good-soft: #202E12; --bad: #FFA3B0; --bad-soft: #3D1821; --warn: #F3D06B; --warn-soft: #37300F;
+  --c-anc: #D97311; --c-med: #2FA98A; --c-mod: #5B8AE8; --c-wor: #B67FE0; --c-his: #E2567A; --c-res: #9BA52C;
   /* end */
   color-scheme: dark;
   }
@@ -47,6 +49,7 @@
   --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
   --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
   --good: #C9DC72; --good-soft: #202E12; --bad: #FFA3B0; --bad-soft: #3D1821; --warn: #F3D06B; --warn-soft: #37300F;
+  --c-anc: #D97311; --c-med: #2FA98A; --c-mod: #5B8AE8; --c-wor: #B67FE0; --c-his: #E2567A; --c-res: #9BA52C;
   color-scheme: dark;
 }
 :root[data-skin="light"] {
@@ -57,6 +60,7 @@
   --sky: #8DC2FF; --sky-ink: #0B1E3A; --denim: #5798D7; --denim-ink: #0B1E3A;
   --herb: #CEF26D; --herb-ink: #0B1E3A; --pist: #B9C255; --pist-ink: #0B1E3A;
   --good: #4B6210; --good-soft: #EDF6CF; --bad: #A4293E; --bad-soft: #FCE8EB; --warn: #735500; --warn-soft: #FFF2C9;
+  --c-anc: #89590E; --c-med: #1F8D79; --c-mod: #224D94; --c-wor: #A24FBA; --c-his: #A01B4A; --c-res: #757A10;
   color-scheme: light;
 }
 /* Meadow: cream lettering over leaf green */
@@ -68,6 +72,7 @@
   --sky: #B9C255; --sky-ink: #1B2910; --denim: #9DB06A; --denim-ink: #1B2910;
   --herb: #CEF26D; --herb-ink: #1B2910; --pist: #B9C255; --pist-ink: #1B2910;
   --good: #3C5B17; --good-soft: #E6F0C4; --bad: #9A2C36; --bad-soft: #FAE6E2; --warn: #6D5200; --warn-soft: #FCEFC2;
+  --c-anc: #89590E; --c-med: #1F8D79; --c-mod: #224D94; --c-wor: #A24FBA; --c-his: #A01B4A; --c-res: #757A10;
   /* end */
   color-scheme: light;
 }
@@ -80,6 +85,7 @@
   --sky: #D8C39A; --sky-ink: #202E40; --denim: #B7A27C; --denim-ink: #202E40;
   --herb: #E7D3A6; --herb-ink: #202E40; --pist: #C9B27F; --pist-ink: #202E40;
   --good: #3E5A2C; --good-soft: #E6ECD8; --bad: #8C2A1E; --bad-soft: #F6E0DA; --warn: #6B4E0B; --warn-soft: #F5E7C4;
+  --c-anc: #89590E; --c-med: #1F8D79; --c-mod: #224D94; --c-wor: #A24FBA; --c-his: #A01B4A; --c-res: #757A10;
   /* end */
   --f-display: 'Libre Baskerville', 'Source Serif 4', Georgia, serif; --f-swash: 'Libre Baskerville', Georgia, serif; --f-num: 'IBM Plex Mono', ui-monospace, Menlo, monospace;
   --w-display: 700; --t-display: -.02em; --lh-display: 1.08;
@@ -93,6 +99,7 @@
   --sky: #9CCBFF; --sky-ink: #000000; --denim: #7FB6F0; --denim-ink: #000000;
   --herb: #D8FF6B; --herb-ink: #000000; --pist: #D5E06A; --pist-ink: #000000;
   --good: #7DF5B4; --good-soft: #0D3322; --bad: #FF9A92; --bad-soft: #3A1210; --warn: #FFE066; --warn-soft: #332A00;
+  --c-anc: #FFA64D; --c-med: #5FE0C0; --c-mod: #8FB4FF; --c-wor: #E0A6FF; --c-his: #FF8FA8; --c-res: #D9E267;
   /* end */
   color-scheme: dark;
 }

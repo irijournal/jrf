@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"c10bbee4a0","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"73c1240f49","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -25,7 +25,7 @@ repo: 'https://github.com/irijournal/jrf',
 issues: 'https://github.com/irijournal/jrf/issues',
 nta: 'https://ugcnet.nta.nic.in/'
 },
-edition: '2027.2',
+edition: '2027.3',
 theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
 storage: {
 key: 'ctrl-jrf-v1',
@@ -464,7 +464,9 @@ att: [],
 err: {},
 marks: { fav: {}, rev: {}, amb: {}, later: {}, note: {}, col: {} },
 hl: {}, bm: {}, read: {}, act: {},
-diag: null, lib: {}, lab: {}, books2: {}, cmaps: [], boards: [], mnem: [], teach: {}, debates: {}, reports: [], desk: [], exam: null, retest: {}
+diag: null, lib: {}, lab: {}, books2: {}, cmaps: [], boards: [], mnem: [], teach: {}, debates: {}, reports: [], desk: [], exam: null, retest: {},
+mem: {},
+vis: { lv: {}, f: '', cues: true }, vault: [], mmaps: {}
 };
 }
 var S;
@@ -614,6 +616,7 @@ var n = Math.max(1, Math.round(s)), left = daysToExam();
 if (left > 1) n = Math.min(n, Math.max(1, Math.ceil(left / 2)));
 return n;
 }
+J.nextStability = nextStability; J.interval = interval;
 var BOX = [0, 1, 3, 7, 16, 35], ATT_MAX = 6000;
 J.qRecord = function (id) {
 var r = S.q[id]; if (!r) return null;
@@ -1195,6 +1198,13 @@ J.SECTIONS = [
 J.ROUTES = {
 today: { s: 'today', t: 'Dashboard', need: [] },
 study: { s: 'study', t: 'Study', need: ['study'], hub: 1 },
+visual: { s: 'study', t: 'Interactive learning studio', d: 'Timelines, books, maps, flowcharts and cards for visual memory and active recall.', need: ['chronicle', 'shelf', 'process'], nav: 1, lv: 1 },
+'timeline-lab': { s: 'study', t: 'Timeline lab', d: 'Events to scale, landmark dates and the record of each event.', need: ['chronicle', 'process'], up: 'visual' },
+event: { s: 'study', t: 'Event', need: ['chronicle', 'process'], up: 'timeline-lab' },
+'book-library': { s: 'study', t: 'Book library', d: 'A shelf of the books of the syllabus, their identity cards and matching games.', need: ['shelf', 'chronicle'], up: 'visual' },
+flowcharts: { s: 'study', t: 'Flowchart studio', d: 'Causes and consequences that can be hidden, rebuilt and tested.', need: ['process', 'chronicle'], up: 'visual' },
+'historian-hub': { s: 'study', t: 'Historian hub', d: 'Historians, their influences and their opponents.', need: ['shelf', 'chronicle'], up: 'visual' },
+'chronology-games': { s: 'study', t: 'Chronology games', d: 'Ordering puzzles, broken sequences, one year rebuilt and escape rooms.', need: ['chronicle', 'practice'], up: 'visual' },
 syllabus: { s: 'study', t: 'Syllabus and topics', d: 'Every unit and topic of both papers with your progress.', need: ['study'], nav: 1, lv: 1 },
 unit: { s: 'study', t: 'Unit workspace', need: ['topics', 'study'], up: 'syllabus' },
 learn: { s: 'study', t: 'Topic', need: ['topics', 'study'], up: 'syllabus' },
@@ -1258,7 +1268,8 @@ desk: { s: '', t: 'Editorial desk', d: 'Draft, check and export questions and re
 welcome: { s: '', t: 'Introduction', need: ['pages'] }
 };
 J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
-J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports'];
+J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports',
+'event', 'timeline-lab', 'book-library', 'flowcharts', 'historian-hub', 'chronology-games'];
 J.inSection = function (s, onlyNav) {
 return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
 };
@@ -1323,6 +1334,7 @@ x: '<path d="m6 6 12 12M18 6 6 18"/>',
 star: '<path d="m12 4 2.4 5 5.5.8-4 3.9.9 5.5L12 16.6l-4.8 2.6.9-5.5-4-3.9 5.5-.8z"/>',
 arrowR: '<path d="M5 12h14M13 6l6 6-6 6"/>', arrowL: '<path d="M19 12H5M11 6l-6 6 6 6"/>', arrowD: '<path d="M7 7l10 10M17 8.5V17H8.5"/>', up: '<path d="m6 14 6-6 6 6"/>', down: '<path d="m6 10 6 6 6-6"/>', chev: '<path d="m9 6 6 6-6 6"/>',
 eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+eyeoff: '<path d="M4 4l16 16M9.9 5.9A9.7 9.7 0 0112 5.7c6 0 9.5 6.3 9.5 6.3a16 16 0 01-3.2 3.7M6.2 7.6C3.8 9.3 2.5 12 2.5 12S6 18.3 12 18.3a9.6 9.6 0 004.3-1M10 10.2a2.8 2.8 0 003.8 3.9"/>',
 list: '<path d="M8.5 6.5H20M8.5 12H20M8.5 17.5H20M4.2 6.5h.1M4.2 12h.1M4.2 17.5h.1"/>',
 layers: '<path d="m12 4 8.5 4.5L12 13 3.5 8.5z"/><path d="m3.5 13 8.5 4.5 8.5-4.5"/>',
 play: '<path d="M7.5 5v14l11-7z"/>', pause: '<path d="M8.5 5v14M15.5 5v14"/>', reset: '<path d="M4 12a8 8 0 1 0 2.7-6"/><path d="M4 4.5V9h4.5"/>',
@@ -1341,6 +1353,18 @@ print: '<path d="M7 9V4h10v5M7 17H4.5v-6A1.5 1.5 0 0 1 6 9.5h12a1.5 1.5 0 0 1 1.
 down2: '<path d="M12 4v11M7.5 11l4.5 4.5L16.5 11M5 19.5h14"/>',
 sound: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>',
 alert: '<path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.1"/>',
+stupa: '<path d="M4.5 16.5a7.5 7.5 0 0 1 15 0z"/><path d="M3 20h18M5 16.5V20M19 16.5V20M12 9V4M9.5 6.5h5"/>',
+dome: '<path d="M6 20v-7.5c0-3 3-4.4 6-7.5 3 3.1 6 4.5 6 7.5V20z"/><path d="M3 20h18M10 20v-4a2 2 0 0 1 4 0v4M12 5V3"/>',
+rail: '<rect x="6" y="4" width="12" height="12.5" rx="2.5"/><path d="M6 10.5h12M9 13.5h.1M15 13.5h.1M8.5 16.5 6.5 20.5M15.5 16.5l2 4M7.5 18.5h9"/>',
+globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.4 3.7 5.2 3.7 8.5s-1.2 6.1-3.7 8.5c-2.5-2.4-3.7-5.2-3.7-8.5S9.5 5.9 12 3.5z"/>',
+quill: '<path d="M5 20c1.5-7.5 5.5-13 14.5-15.5C19 11.5 15.5 15.5 9 16"/><path d="M5 20c2-5 5-8.5 9-11M12 20h7.5"/>',
+lens: '<circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5M8 10.5h5M10.5 8v5"/>',
+flow: '<rect x="3.5" y="4" width="7" height="5" rx="1"/><rect x="13.5" y="9.5" width="7" height="5" rx="1"/><rect x="3.5" y="15" width="7" height="5" rx="1"/><path d="M10.5 6.5H17v3M10.5 17.5H17v-3"/>',
+mind: '<circle cx="12" cy="12" r="2.8"/><path d="M9.5 10.5 6 7.5M14.5 10.5 18 7.5M9.5 13.5 6 16.5M14.5 13.5l3.5 3"/><circle cx="4.7" cy="6.4" r="1.7"/><circle cx="19.3" cy="6.4" r="1.7"/><circle cx="4.7" cy="17.6" r="1.7"/><circle cx="19.3" cy="17.6" r="1.7"/>',
+cards: '<rect x="4" y="7" width="12" height="13" rx="1.5"/><path d="M8.5 4H18.5A1.5 1.5 0 0 1 20 5.5V16.5M7.5 11.5h5M7.5 15h3.5"/>',
+puzzle: '<path d="M5 8h4.2a2 2 0 1 1 3.6 0H17v4.2a2 2 0 1 1 0 3.6V20H5v-4.2a2 2 0 1 0 0-3.6z"/>',
+vault: '<rect x="3.5" y="4.5" width="17" height="14" rx="1.5"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 8.3V6.5M12 16.5v-1.8M15.2 11.5H17M7 11.5h1.8M6 18.5v2M18 18.5v2"/>',
+portrait: '<rect x="4.5" y="3.5" width="15" height="17" rx="1"/><circle cx="12" cy="10" r="2.8"/><path d="M7.5 17c.7-2.4 2.3-3.5 4.5-3.5s3.8 1.1 4.5 3.5"/>',
 plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>', user: '<circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c.8-3.8 3.7-5.7 7.5-5.7s6.7 1.9 7.5 5.7"/>', board: '<rect x="3.5" y="5" width="17" height="12" rx="1.5"/><path d="M8 21l4-4 4 4M7.5 13l2.5-3 2 2 4-4"/>'
 };
 ['flame', 'bolt', 'crownSm'].forEach(function (k) { P[k] = P.chart; });
@@ -1350,6 +1374,17 @@ span.className = 'ic'; span.setAttribute('aria-hidden', 'true');
 span.innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (P[name] || P.grid) + '</svg>';
 return span;
 };
+J.FIELDS = [
+{ id: 'anc', t: 'Ancient', long: 'Ancient and early medieval India', ic: 'stupa', units: ['H1', 'H2', 'H3'] },
+{ id: 'med', t: 'Medieval', long: 'Medieval India', ic: 'dome', units: ['H4', 'H5', 'H6'] },
+{ id: 'mod', t: 'Modern', long: 'Modern India', ic: 'rail', units: ['H7', 'H8', 'H9'] },
+{ id: 'wor', t: 'World', long: 'World history', ic: 'globe', units: ['W1'] },
+{ id: 'his', t: 'Historiography', long: 'Historiography', ic: 'quill', units: ['H10'] },
+{ id: 'res', t: 'Research methodology', long: 'Research methodology', ic: 'lens', units: ['P2'], topics: ['h10-meth', 'h10-res'] }
+];
+J.field = function (id) { return J.FIELDS.filter(function (f) { return f.id === id; })[0]; };
+J.fieldOf = function (unit, topic) { return J.FIELDS.filter(function (f) { return topic && (f.topics || []).indexOf(topic) >= 0; })[0] || J.FIELDS.filter(function (f) { return f.units.indexOf(unit) >= 0; })[0] || null; };
+U.field = function (f, cls) { f = typeof f === 'string' ? J.field(f) : f; return f ? h('span', { class: 'fld f-' + f.id + (cls ? ' ' + cls : '') }, U.icon(f.ic, 16), f.t) : null; };
 U.brand = function (o) {
 o = o || {}; var B = J.BRAND, el = h(o.href ? 'a' : 'span', { class: 'brand' + (o.big ? ' big' : ''), href: o.href, 'aria-label': B.name + (o.href ? ', dashboard' : ''), role: o.href ? null : 'img' });
 el.innerHTML = '<span class="w-lead" aria-hidden="true">' + esc(B.words[0]) + '</span><span class="w-plus" aria-hidden="true">' + esc(B.words[1]) + '</span><span class="w-tail" aria-hidden="true">' + esc(B.words[2]) + '</span>';

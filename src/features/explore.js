@@ -17,6 +17,8 @@
     return 'rule';
   }
 
+  J.EVKINDS = KIND; J.kindOf = kindOf;
+
   /* ---------- timeline ---------- */
   J.V.timeline = function (root, param) {
     var S = J.S(), mode = /^(list|compare|story|test)$/.test(param) ? param : S.tlMode2 || 'list', f = S.tlF || (S.tlF = { u: '', k: '', z: 'century', x: '' });
@@ -61,6 +63,7 @@
 
   /* ---------- dynasties ---------- */
   function span(d) { var m = String(d.span).match(/\d{2,4}/g) || [], b = /BCE/.test(d.span), a = +m[0], z = +(m[1] || m[0]); if (!m.length) return null; if (b) { if (/BCE.*CE|BCE.*\d/.test(d.span.replace(/BCE\)?$/, '')) && !/BCE\)?$/.test(d.span)) a = -a; else { a = -a; z = -z; } } if (Math.abs(z) < 100 && a > 100) z = Math.floor(a / 100) * 100 + z; return a <= z ? [a, z] : null; }
+  J.dynSpan = span;
   J.V.dynasties = function (root) {
     var S = J.S(), era = S.dynEra || 'all', view = S.dynView || 'cards', q = '', n = J.dyn.reduce(function (s, d) { return s + d.kings.length; }, 0);
     root.appendChild(U.pageHead('Dynasties and rulers', J.dyn.length + ' lines and ' + U.num(n) + ' rulers and office-holders, in order of succession. Open a line to read, recall or reorder it.'));
