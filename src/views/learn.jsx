@@ -46,7 +46,7 @@ function Block({ b, terms, onTerm, l }) {
 }
 
 export const ReadPage = withChapter(({ c, d, route, l }) => {
-  const secs = d.read, ix = Math.max(0, secs.findIndex((s) => s.id === route.arg)), s = secs[ix], p = prog(c.id), [quick, setQ] = useState(!!U.quick), [term, setTerm] = useState(null), end = useRef(), voice = useVoice(), terms = useMemo(() => Object.fromEntries((d.terms || []).map((x) => [x[0], x])), [d]);
+  const secs = d.read, ix = Math.max(0, secs.findIndex((s) => s.id === route.arg)), s = secs[ix], p = prog(c.id), [quick, setQ] = useState(!!U.quick), [term, setTerm] = useState(null), end = useRef(), voice = useVoice(), terms = useMemo(() => Object.fromEntries((d.terms || []).flatMap((x) => (x[4] ? [[x[0], x], [x[4], x]] : [[x[0], x]]))), [d]);
   const done = !!p.r[s.id], count = secs.filter((x) => p.r[x.id]).length;
   const mark = (v) => { if (v) { markPart(c.id, 'r', s.id); log('read'); } else delete p.r[s.id]; saveUser(); };
   useEffect(() => { voice.stop(); setTerm(null); }, [s.id, l]);
