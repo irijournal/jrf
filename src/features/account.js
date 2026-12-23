@@ -113,7 +113,7 @@
   /* Saves a file. Inside claude.ai the page has to ask through the downloads capability; elsewhere it is an ordinary
      download. If neither is possible the text is copied instead. */
   J.download = function (name, text, type, done) {
-    function copied() { U.copy(text); U.toast('Files cannot be saved here, so the contents were copied instead'); }
+    function copied() { if (typeof text !== 'string') return U.toast('This file cannot be saved here. Open the website to save it.'); U.copy(text); U.toast('Files cannot be saved here, so the contents were copied instead'); }
     if (onCloud()) {
       window.claude.use('downloads').then(function (dl) {
         if (!dl) return copied();

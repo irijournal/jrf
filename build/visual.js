@@ -217,7 +217,8 @@ tm = setInterval(tick, 1000); tick(); draw();
 };
 U.veil = function (text, label) { var b = h('button', { type: 'button', class: 'veil', 'aria-label': 'Uncover ' + (label || 'this word'), onclick: function () { b.classList.remove('veil'); b.classList.add('unveiled'); b.removeAttribute('aria-label'); b.disabled = true; } }, text); return b; };
 J.bookField = function (r) { var u = (r.units || [])[0]; return (u && J.fieldOf(u, (r.topics || [])[0])) || J.field('his'); };
-J.histoByName = function (n) { return J.H && (J.H.byId[n] || J.historians.filter(function (x) { return x.n === n; })[0]); };
+function initials(n) { return n.replace(/\. (?=[A-Z]\.)/g, '.'); }
+J.histoByName = function (n) { var k = initials(n || ''); return J.H && (J.H.byId[n] || J.historians.filter(function (x) { return initials(x.n) === k; })[0]); };
 U.viewLine = function (v) {
 var H = J.histoByName(v[0]), n = H ? H.n : v[0], name = H ? h('a', { href: '#historian-hub-explore-' + H.id }, h('b', null, n)) : h('b', null, n), m = /^(He|She|They) /.exec(v[1]);
 return m ? [name, ' ' + v[1].slice(m[0].length)] : [name, '. ' + v[1]];

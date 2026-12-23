@@ -24,6 +24,7 @@
     'historian-hub': { s: 'study', t: 'Historian hub', d: 'Historians, their influences and their opponents.', need: ['shelf', 'chronicle'], up: 'visual' },
     'memory-cards': { s: 'study', t: 'Memory cards', d: 'Staged cards, mnemonics, mixed revision and the memory dashboard.', need: ['topics', 'bank', 'memory'], up: 'visual' },
     'error-review': { s: 'study', t: 'Error notebook of the studio', d: 'Mistakes turned into statements to be learned and tested again.', need: ['topics', 'bank', 'memory'], up: 'visual' },
+    'mind-maps': { s: 'study', t: 'Mind map lab', d: 'A map of every major topic, to be hidden, rebuilt and edited.', need: ['minds', 'chronicle'], up: 'visual' },
     'chronology-games': { s: 'study', t: 'Chronology games', d: 'Ordering puzzles, broken sequences, one year rebuilt and escape rooms.', need: ['chronicle', 'practice'], up: 'visual' },
     syllabus: { s: 'study', t: 'Syllabus and topics', d: 'Every unit and topic of both papers with your progress.', need: ['study'], nav: 1, lv: 1 },
     unit: { s: 'study', t: 'Unit workspace', need: ['topics', 'study'], up: 'syllabus' },
@@ -95,7 +96,7 @@
   /* Older addresses that calendars, bookmarks and shared links may still hold */
   J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
   J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports',
-    'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review'];   // the last prefix that fits is used, so longer names stand after shorter ones
+    'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps'];   // the last prefix that fits is used, so longer names stand after shorter ones
   J.inSection = function (s, onlyNav) {
     return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
   };

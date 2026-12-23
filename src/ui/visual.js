@@ -205,7 +205,8 @@
 
   /* ---------- people and books as they appear in every workspace ---------- */
   J.bookField = function (r) { var u = (r.units || [])[0]; return (u && J.fieldOf(u, (r.topics || [])[0])) || J.field('his'); };
-  J.histoByName = function (n) { return J.H && (J.H.byId[n] || J.historians.filter(function (x) { return x.n === n; })[0]); };
+  function initials(n) { return n.replace(/\. (?=[A-Z]\.)/g, '.'); }
+  J.histoByName = function (n) { var k = initials(n || ''); return J.H && (J.H.byId[n] || J.historians.filter(function (x) { return initials(x.n) === k; })[0]); };
   /* "He explains …" becomes a sentence with the scholar's name; other forms receive the name as a heading */
   U.viewLine = function (v) {
     var H = J.histoByName(v[0]), n = H ? H.n : v[0], name = H ? h('a', { href: '#historian-hub-explore-' + H.id }, h('b', null, n)) : h('b', null, n), m = /^(He|She|They) /.exec(v[1]);
