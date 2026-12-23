@@ -1,5 +1,6 @@
 /* Administration: syllabus, chapters and questions of each language, examinations, students, publishing.
    Loaded only when it is opened. Hindi and English are separate records everywhere: nothing here copies or translates. */
+import { plain } from '../lib/marks.js';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Head, H2, Btn, IBtn, Icon, Field, Choice, Note, Tabs, Dialog, Wait, useLoad, useAsk, t, pick, lang, cls, Rich, toast } from '../ui/kit.jsx';
 import { D, O, saveOver, replaceOver, freshOver, setAdmin, checkAdmin, peek, changePass, removeUser, ls } from '../lib/store.js';
@@ -130,7 +131,7 @@ function QEdit({ q, topics, on }) {
 }
 /* A request that can be given to any assistant. What comes back is imported as a draft and must be read by a person. */
 function AiBox({ cid, l, d, on }) {
-  const [n, setN] = useState(10), [back, setB] = useState(''), c = chapter(cid), text = useMemo(() => (d ? d.read.map((s) => '## ' + s.h + ' (' + s.pg + ')\n' + s.p.filter((x) => typeof x === 'string').join('\n')).join('\n\n').replace(/\*\*|\[\[|\]\]/g, '') : ''), [d]), ask = t('aiPrompt', { n, c: c.cls, s: SUBJECTS[c.sub].t[l], h: anyTitle(c, l), l: l === 'hi' ? 'हिंदी' : 'English', cols: COLS.join(','), tp: Object.entries((d || {}).topics || {}).map((x) => x.join('=')).join('; ') }) + '\n\n' + text;
+  const [n, setN] = useState(10), [back, setB] = useState(''), c = chapter(cid), text = useMemo(() => (d ? d.read.map((s) => '## ' + s.h + ' (' + s.pg + ')\n' + s.p.filter((x) => typeof x === 'string').join('\n')).join('\n\n').split('\n').map(plain).join('\n') : ''), [d]), ask = t('aiPrompt', { n, c: c.cls, s: SUBJECTS[c.sub].t[l], h: anyTitle(c, l), l: l === 'hi' ? 'हिंदी' : 'English', cols: COLS.join(','), tp: Object.entries((d || {}).topics || {}).map((x) => x.join('=')).join('; ') }) + '\n\n' + text;
   return <Dialog wide title={t('aiDrafts')} on={() => on(null)} foot={<Btn disabled={!back.trim()} onClick={() => on(back)}>{t('csvCheck')}</Btn>}><Note kind="warn">{t('aiWarn')}</Note><Choice name="an" label={t('howMany')} v={n} on={setN} items={[5, 10, 20].map((x) => [x, String(x)])} /><Field id="ax" label={t('aiCopy')}><textarea id="ax" rows="8" readOnly value={ask} onFocus={(e) => e.currentTarget.select()} /></Field><Btn c="line" onClick={() => { const x = document.getElementById('ax'); x.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) { ok = false; } toast(ok ? t('copied') : t('copyHand')); }}>{t('copy')}</Btn><Field id="ab" label={t('aiPaste')}><textarea id="ab" rows="6" value={back} onInput={(e) => setB(e.currentTarget.value)} /></Field></Dialog>;
 }
 

@@ -6,7 +6,7 @@ import { chPath } from './router.js';
 const VARGA = { 'ङ': 'कखगघ', 'ञ': 'चछजझ', 'ण': 'टठडढ', 'न': 'तथदध', 'म': 'पफबभ' };
 export function fold(s) {
   s = String(s || '').normalize('NFD').replace(/[\u093c\u200c\u200d]/g, '').replace(/ँ/g, 'ं').replace(/[ङञणनम]\u094d(?=([क-ह]))/g, (m, n) => (VARGA[m[0]] && VARGA[m[0]].includes(n) ? 'ं' : m));
-  return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ये(?=$|[\s,।.])/g, 'ए').replace(/यी(?=$|[\s,।.])/g, 'ई').replace(/[*[\]|_^~{}"'“”‘’(),।.;:?!-]/g, ' ').replace(/\s+/g, ' ').trim();
+  return s.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ये(?=$|[\s,।.])/g, 'ए').replace(/यी(?=$|[\s,।.])/g, 'ई').replace(/[*[\]|_^~{}$√"'“”‘’(),।.;:?!-]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 const cache = {};
 async function index(l) { if (!cache[l]) cache[l] = (await SEARCH[l]()).default.map((r) => ({ k: r[0], cid: r[1], to: r[2], t: r[3], x: r[4], f: fold(r[3]), g: fold(r[5] || r[4]) })); return cache[l]; }

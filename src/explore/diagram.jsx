@@ -3,15 +3,15 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Btn, Icon, Rich, Tabs, t, cls } from '../ui/kit.jsx';
 import { useDrag } from '../ui/boards.jsx';
 import { useUrl, picInfo, credit } from '../ui/pic.jsx';
-import { DRAW } from './draw.jsx';
+import { Draw } from './draw.jsx';
 import { shuffle } from '../lib/util.js';
 export function Diagram({ m, l, done, start }) {
-  const [mode, setM] = useState(start === 'label' ? 'label' : 'see'), [sel, set] = useState(null), seen = useRef(new Set()), url = useUrl(m.img || ''), info = m.img && picInfo(m.img), D = m.svg && DRAW[m.svg], p = sel && m.parts.find((x) => x.id === sel), ix = p ? m.parts.indexOf(p) : -1;
+  const [mode, setM] = useState(start === 'label' ? 'label' : 'see'), [sel, set] = useState(null), seen = useRef(new Set()), url = useUrl(m.img || ''), info = m.img && picInfo(m.img), p = sel && m.parts.find((x) => x.id === sel), ix = p ? m.parts.indexOf(p) : -1;
   const show = (id) => { set(id); seen.current.add(id); if (seen.current.size >= m.parts.length * 0.8) done(); };
-  const pic = D ? <D part={mode === 'see' ? sel : null} /> : <img src={url} alt={info ? (typeof info.alt === 'string' ? info.alt : info.alt[l]) : m.t} width={info && info.w} height={info && info.h} />;
+  const pic = m.svg ? <Draw n={m.svg} w={m.w} l={l} part={mode === 'see' ? sel : null} /> : <img src={url} alt={info ? (typeof info.alt === 'string' ? info.alt : info.alt[l]) : m.t} width={info && info.w} height={info && info.h} />;
   return <div class="dia" lang={l}><Tabs label={m.t} v={mode} on={(v) => { setM(v); set(null); }} items={[['see', t('diaSee')], ['label', t('diaLabel')]]} />
     {mode === 'label' ? <Label m={m} pic={pic} done={done} /> : <div class="dgrid"><div class="stage" style={m.max ? { maxWidth: m.max + 'px' } : null}>{pic}{m.parts.map((x, i) => <button key={x.id} type="button" class={cls('hs', sel === x.id && 'on', seen.current.has(x.id) && 'was')} style={{ left: x.x + '%', top: x.y + '%' }} aria-label={x.t} onClick={() => show(x.id)}>{i + 1}</button>)}</div>
-      <div class="dinfo" aria-live="polite">{p ? <><h2>{p.t}</h2>{[].concat(p.d).map((s, i) => <p key={i}><Rich s={s} /></p>)}</> : <p>{m.d2 || t('diaTouch')}</p>}<div class="row"><Btn c="line" disabled={ix <= 0} onClick={() => show(m.parts[ix - 1].id)}>{t('prev')}</Btn><Btn disabled={ix >= m.parts.length - 1} onClick={() => show(m.parts[ix + 1].id)}>{ix < 0 ? t('stepwise') : t('next')}</Btn></div><ol class="plist">{m.parts.map((x) => <li key={x.id}><button type="button" class={cls('lnk', sel === x.id && 'on')} onClick={() => show(x.id)}>{x.t}</button></li>)}</ol></div></div>}
+      <div class="dinfo" aria-live="polite">{p ? <><h2><Rich s={p.t} /></h2>{[].concat(p.d).map((s, i) => <p key={i}><Rich s={s} /></p>)}</> : <p>{m.d2 || t('diaTouch')}</p>}<div class="row"><Btn c="line" disabled={ix <= 0} onClick={() => show(m.parts[ix - 1].id)}>{t('prev')}</Btn><Btn disabled={ix >= m.parts.length - 1} onClick={() => show(m.parts[ix + 1].id)}>{ix < 0 ? t('stepwise') : t('next')}</Btn></div><ol class="plist">{m.parts.map((x) => <li key={x.id}><button type="button" class={cls('lnk', sel === x.id && 'on')} onClick={() => show(x.id)}><Rich s={x.t} /></button></li>)}</ol></div></div>}
     {info ? <p class="soft small">{credit(info)}</p> : null}</div>;
 }
 function Label({ m, pic, done }) {

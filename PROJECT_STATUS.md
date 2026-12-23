@@ -10,14 +10,17 @@ Read this file first when work continues.
 - Outlines of nineteenth-century Europe (`tools/maps.mjs`).
 - Pilot chapter in both languages: Class 10, History, Chapter 1 (55 Hindi and 57 English questions), pictures still missing.
 - Palettes, themes and typefaces of ctrl + JRF; Hindi in Mangal.
-- Unit tests (engine, CSV import, contrast of every palette) and browser tests (acceptance criteria).
+- Tools for Mathematics and Science: marks for formulas (`src/lib/marks.js`), worked examples, questions with changing numbers (`src/lib/drill.js`), laboratories (`src/explore/labs/`), drawings (`src/explore/draw/`).
+- Class 10 chapters ready in both languages: History 1; Mathematics 2.
+- Unit tests (engine, CSV import, maths, contrast of every palette), browser tests (acceptance criteria) and `node tests/chapters.mjs [ids]`, which opens every page of a chapter.
 
 ## In progress
+- Mathematics and Science of Class 10, chapter by chapter, each with a laboratory and number exercises.
 - One complete chapter for every class, with activities that suit the subject.
 - Pictures for the pilot chapter (public domain, Wikimedia Commons).
 
 ## Next
-1. Further chapters: Class 10 Science, Mathematics, Economics, Geography, Political Science; Class 11; Class 12.
+1. The remaining chapters of Class 10 Science and Mathematics, then Classes 11 and 12, then Economics, Geography and Political Science.
 2. Class 9 follows the new books of 2026-27, which have to be read from ncert.nic.in first.
 3. Database schema in `server/`.
 

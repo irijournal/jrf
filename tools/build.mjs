@@ -7,8 +7,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'); const C = join(ROOT, 'src/content');
-const plain = (s) => String(s == null ? '' : s).replace(/\[\[(?:.+?\|)?(.+?)\]\]/g, '$1').replace(/\{\{(.+?)\/\/(.+?)\}\}/g, '$1/$2').replace(/[*_^~{}]/g, '').replace(/\s+/g, ' ').trim();
-const words = (b) => (typeof b === 'string' ? b : b.list ? b.list.join(' ') : b.tab ? b.tab.flat().join(' ') : b.box ? [b.box.t].concat(b.box.p).join(' ') : b.more ? [b.more.t].concat(b.more.p).map(words).join(' ') : b.h || '');
+import { plain as bare } from '../src/lib/marks.js';
+const plain = (s) => bare(s).replace(/\s+/g, ' ').trim();
+const words = (b) => (typeof b === 'string' ? b : b.list ? b.list.join(' ') : b.tab ? b.tab.flat().join(' ') : b.box ? [b.box.t].concat(b.box.p).join(' ') : b.more ? [b.more.t].concat(b.more.p).map(words).join(' ') : b.work ? [b.work.t, b.work.q].join(' ') : b.eq ? [].concat(b.eq).join(' ') : b.h || '');
 export async function chapters() {
   const out = []; for (const l of ['hi', 'en']) for (const f of readdirSync(join(C, l)).filter((x) => x.endsWith('.js')).sort()) { const p = join(C, l, f); out.push({ l, f, p, d: (await import(pathToFileURL(p).href + '?t=' + statSync(p).mtimeMs)).default }); } return out;
 }
@@ -19,7 +20,7 @@ export async function index() {
     (LOAD[d.id] = LOAD[d.id] || {})[l] = `() => import('./${l}/${f}')`; (SRC[d.id] = SRC[d.id] || {})[l] = d.src ? { ed: d.src.ed } : null;
     d.read.forEach((s) => { const x = plain(s.p.map(words).join(' ')); S[l].push(['section', d.id, `${at}-read-${s.id}`, s.h, x.slice(0, 130) + (x.length > 130 ? ' …' : ''), x.slice(0, 2600)]); });
     (d.terms || []).forEach((x) => S[l].push(['term', d.id, `${at}-revise-terms`, x[0], plain(x[1])])); (d.dates || []).forEach((x) => S[l].push(['date', d.id, `${at}-revise-dates`, x[0], plain(x[1])]));
-    d.explore.forEach((m) => S[l].push(['module', d.id, `${at}-explore-${m.id}`, m.t, m.d]));
+    d.explore.forEach((m) => S[l].push(['module', d.id, `${at}-explore-${m.id}`, plain(m.t), plain(m.d)]));
   }
   const maps = existsSync(join(C, 'shared')) ? readdirSync(join(C, 'shared')).filter((x) => x.endsWith('.js')) : [], obj = (o) => '{' + Object.entries(o).map(([k, v]) => JSON.stringify(k) + ':' + (typeof v === 'string' ? v : obj(v))).join(',') + '}';
   writeFileSync(join(C, 'gen.js'), `/* Written by tools/build.mjs */\nexport const META = ${JSON.stringify(META)};\nexport const LOAD = ${obj(LOAD)};\nexport const SRC = ${JSON.stringify(SRC)};\nexport const MAPS = {${maps.map((m) => `${JSON.stringify(m.slice(0, -3))}: () => import('./shared/${m}')`).join(',')}};\nexport const SEARCH = { hi: () => import('./gen-search-hi.js'), en: () => import('./gen-search-en.js') };\nexport const ADMIN = () => import('../views/admin.jsx');\n`);

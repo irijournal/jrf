@@ -5,6 +5,7 @@ import { Ask, options, sourceLine } from '../ui/ask.jsx';
 import { withChapter, CardRun, cardList } from './learn.jsx';
 import { crumbs } from './course.jsx';
 import { Match, Order, Sort, Blanks } from '../ui/boards.jsx';
+import { DrillX } from '../explore/lab.jsx';
 import { chapterName, chapterFull } from '../ui/cards.jsx';
 import { U, saveUser, log, prog } from '../lib/store.js';
 import { curClass, readyChapters, mySubjects, pool, load, SUBJECTS, anyTitle, chapter, meta } from '../lib/content.js';
@@ -29,8 +30,8 @@ function Setup({ list, topics, on, l }) {
     <label class="fld"><span>{t('qType')}</span><select value={y} onChange={(e) => setY(e.currentTarget.value)}><option value="">{t('allTypes')}</option>{types.map((x) => <option key={x} value={x}>{t('y_' + x)}</option>)}</select></label>
     <Choice name="n" label={t('howMany')} v={n} on={setN} items={[5, 10, 20].map((x) => [x, String(x)]).concat([[999, t('all')]])} /><p class="soft">{t('matchN', { n: hit.length })}</p><Btn c="big" disabled={!hit.length} onClick={() => on(choose(hit, Math.min(n, hit.length), Date.now() >>> 0))}>{t('startPractice')}</Btn></div>;
 }
-const Ln = ({ to, ic, h, s, ok }) => <a class="mod" href={'#' + to}><Icon n={ic} s={26} /><span class="tx"><b>{h}</b><span>{s}</span></span>{ok ? <span class="okk"><Icon n="check" s={18} />{t('doneShort')}</span> : null}</a>;
-const EX = { match: ['match', Match], order: ['order', Order], sort: ['sort', Sort], blanks: ['blank', Blanks] };
+const Ln = ({ to, ic, h, s, ok }) => <a class="mod" href={'#' + to}><Icon n={ic} s={26} /><span class="tx"><b><Rich s={h} /></b><span><Rich s={s} /></span></span>{ok ? <span class="okk"><Icon n="check" s={18} />{t('doneShort')}</span> : null}</a>;
+const EX = { match: ['match', Match], order: ['order', Order], sort: ['sort', Sort], blanks: ['blank', Blanks], drill: ['calc', DrillX] };
 
 export const PractisePage = withChapter(({ c, d, route, l }) => {
   const [run, setRun] = useState(null), arg = route.arg || '', ex = d.practise.find((x) => 'x-' + x.id === arg), p = prog(c.id), a = answered(c.id), mis = openMistakes(c.cls, l).filter((k) => k.startsWith(c.id + ':')), label = d.explore.filter((x) => x.kind === 'diagram'), locate = d.explore.filter((x) => x.kind === 'map' && x.quiz), order = d.explore.filter((x) => x.kind === 'timeline'), kinds = new Set(d.q.map((q) => q.y));

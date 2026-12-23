@@ -4,6 +4,7 @@ import { createPortal } from 'preact/compat';
 import { Icon } from './icons.jsx';
 import { t, lang, pick } from '../lib/i18n.js';
 import { cls, pct } from '../lib/util.js';
+import { UP, shut, halves } from '../lib/marks.js';
 import { onChange } from '../lib/store.js';
 
 export const useStore = () => { const [, set] = useState(0); useEffect(() => onChange(() => set((n) => n + 1)), []); };
@@ -27,21 +28,23 @@ export const Tabs = ({ items, v, on, label }) => <div class="tabs" role="tablist
 export function Field({ label, hint, err, children, id }) { return <div class={cls('fld', err && 'bad')}><label for={id}>{label}</label>{children}{hint ? <small id={id + '-h'}>{hint}</small> : null}{err ? <small class="err" role="alert">{err}</small> : null}</div>; }
 export const Choice = ({ name, items, v, on, multi, label }) => <fieldset class="choice"><legend>{label}</legend><div class="chs">{items.map((x) => { const sel = multi ? v.includes(x[0]) : v === x[0]; return <label key={String(x[0])} class={sel ? 'on' : ''}><input type={multi ? 'checkbox' : 'radio'} name={name} checked={sel} onChange={() => on(multi ? (sel ? v.filter((y) => y !== x[0]) : v.concat(x[0])) : x[0])} /><span>{x[1]}</span></label>; })}</div></fieldset>;
 
-/* Text with marks: **bold**, _emphasis_, [[id]] or [[id|shown]] for a term with an explanation,
-   ^{..} raised, ~{..} lowered, {{a//b}} fraction */
-export function Rich({ s, terms, onTerm }) {
-  const out = []; let last = 0, m, k = 0; s = String(s == null ? '' : s);
-  const re = /\*\*(.+?)\*\*|\[\[(.+?)(?:\|(.+?))?\]\]|\{\{(.+?)\/\/(.+?)\}\}|\^\{(.+?)\}|~\{(.+?)\}|(?<![\p{L}\p{N}])_(.+?)_(?![\p{L}\p{N}])/gu;
-  while ((m = re.exec(s))) {
-    if (m.index > last) out.push(s.slice(last, m.index));
-    if (m[1]) out.push(<b key={k++}><Rich s={m[1]} terms={terms} onTerm={onTerm} /></b>);
-    else if (m[2]) { const id = m[2], shown = m[3] || m[2], d = terms && terms[id]; out.push(d ? <button key={k++} type="button" class="term" onClick={(e) => onTerm && onTerm(id, e.currentTarget)}>{shown}</button> : <b key={k++}>{shown}</b>); }
-    else if (m[4]) out.push(<span key={k++} class="fr"><i><Rich s={m[4]} /></i><i><Rich s={m[5]} /></i></span>);
-    else if (m[6]) out.push(<sup key={k++}>{m[6]}</sup>); else if (m[7]) out.push(<sub key={k++}>{m[7]}</sub>); else out.push(<em key={k++}>{m[8]}</em>);
-    last = re.lastIndex;
+/* Text with marks, described in lib/marks.js. A term with an explanation becomes a button. */
+const Bar = () => <svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.500 2 11 5 19 9 .7H10" vector-effect="non-scaling-stroke" /></svg>;
+function draw(s, m, o) {
+  const out = []; let b = '', i = 0, k = 0; const add = (x) => { if (b) { if (m) b.split(/(\p{L}+)/u).forEach((w) => { if (w) out.push(/^[a-zα-ω]{1,3}$/.test(w) && !UP.test(w) ? <var key={k++}>{w}</var> : w); }); else out.push(b); b = ''; } if (x) out.push(x); };
+  while (i < s.length) {
+    const c = s[i], n = s[i + 1]; let e;
+    if (c === '*' && n === '*' && (e = s.indexOf('**', i + 2)) > i + 2) { add(<b key={k++}>{draw(s.slice(i + 2, e), m, o)}</b>); i = e + 2; continue; }
+    if (c === '$' && !m && (e = s.indexOf('$', i + 1)) > 0) { add(<span key={k++} class="mx">{draw(s.slice(i + 1, e), 1, o)}</span>); i = e + 1; continue; }
+    if (c === '[' && n === '[' && (e = s.indexOf(']]', i)) > 0) { const [id, sh] = s.slice(i + 2, e).split('|'), d = o.terms && o.terms[id]; add(d ? <button key={k++} type="button" class="term" onClick={(v) => o.onTerm && o.onTerm(id, v.currentTarget)}>{draw(sh || id, m, {})}</button> : <b key={k++}>{draw(sh || id, m, {})}</b>); i = e + 2; continue; }
+    if (c === '{' && n === '{' && (e = shut(s, i)) > 0) { const [x, y] = halves(s.slice(i + 2, e - 1)); add(<span key={k++} class="fr"><i>{draw(x, m, o)}</i><i>{draw(y, m, o)}</i></span>); i = e + 1; continue; }
+    if ((c === '^' || c === '~' || c === '√') && n === '{' && (e = shut(s, i + 1)) > 0) { const x = draw(s.slice(i + 2, e), m, o); add(c === '^' ? <sup key={k++}>{x}</sup> : c === '~' ? <sub key={k++}>{x}</sub> : <span key={k++} class="rt2"><Bar /><span>{x}</span></span>); i = e + 1; continue; }
+    if (c === '_' && !m && !/[\p{L}\p{N}]/u.test(s[i - 1] || '')) { const z = /^_(.+?)_(?![\p{L}\p{N}])/u.exec(s.slice(i)); if (z) { add(<em key={k++}>{draw(z[1], m, o)}</em>); i += z[0].length; continue; } }
+    b += c; i++;
   }
-  if (last < s.length) out.push(s.slice(last)); return <>{out}</>;
+  add(); return out;
 }
+export const Rich = ({ s, terms, onTerm }) => <>{draw(String(s == null ? '' : s), 0, { terms, onTerm })}</>;
 
 export function Dialog({ title, children, on, foot, wide }) {
   const ref = useRef();
