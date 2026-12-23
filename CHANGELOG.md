@@ -5,6 +5,7 @@
 - Class 10, Mathematics, Chapter 2 (Polynomials) in both languages.
 - `tests/chapters.mjs` opens every page of a chapter in both languages on a phone and on a desktop. The content check now also tries every level of every number exercise.
 - The Explore page failed for students without a record in one of the chapters: corrected. A fault on one page no longer takes the whole platform with it.
+- The website opens whether GitHub Pages serves the root of the repository or the folder `docs`.
 
 ## 0.3.0, December 2026
 - Colours, five themes (harbour, night, meadow, archive, high contrast) and typefaces of ctrl + JRF.
