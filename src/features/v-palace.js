@@ -22,5 +22,10 @@
       out.innerHTML = ''; out.appendChild(h('h2', null, P.t)); var b = h('div', { class: 'stack' }); out.appendChild(b); U.recallRun(b, list, { title: 'The walk', again: U.route, againT: 'Return to the plan' });
     }
   };
+  /* <palace>.<room>.<question> or <palace>.<room>.o<object> */
+  J.CARDS.pr = function (ref) {
+    var a = ref.split('.'), P = J.PALACES.filter(function (p) { return p.id === a[0]; })[0], r = P && P.rooms.filter(function (q) { return q.id === a[1]; })[0], o = r && a[2].charAt(0) === 'o' ? r.see[+a[2].slice(1)] : null, q = r && !o ? r.q[+a[2]] : null; if (!o && !q) return null;
+    return { id: 'pr:' + ref, type: T.fact, unit: P.u, field: P.f, ask: o ? 'In ' + r.n.toLowerCase() + ': ' + o[0] + ' What does it stand for?' : q[0], hints: o ? ['The room is devoted to ' + r.th.toLowerCase() + '.'] : ['Think of the objects in ' + r.n.toLowerCase() + '.', (r.see[+a[2]] || r.see[0])[0]], say: o ? o[1] : q[1], more: h('p', { class: 'small' }, h('a', { href: '#timeline-lab-memorise-palace-' + P.id + '-' + r.id }, 'Go to the room')) };
+  };
   var about = MEM.about; MEM.about = function (id) { if (id.slice(0, 3) !== 'pr:') return about(id); var x = id.slice(3).split('.'), P = J.PALACES.filter(function (p) { return p.id === x[0]; })[0], r = P && P.rooms.filter(function (q) { return q.id === x[1]; })[0]; return r ? { t: r.n + ', ' + r.th.toLowerCase(), href: 'timeline-lab-memorise-palace-' + P.id + '-' + r.id, f: J.field(P.f), kind: 'Memory palace' } : null; };
 })(window.JRF);

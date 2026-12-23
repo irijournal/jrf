@@ -125,9 +125,9 @@
       if (!same) { S.recent = [location.hash.slice(1) || 'today'].concat((S.recent || []).filter(function (x) { return x !== location.hash.slice(1); })).slice(0, 8); }
     }
     /* cards and questions drawn from a reader's own books need the book store before they can be shown */
-    var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
+    var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections|memory-cards)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
     /* questions of previous papers that the reader has answered are fetched before a screen that may show them */
-    var past = /^(revise|quiz|errors|collections|mock|reports|exports|search|learn|insights|papers|practice)$/.test(cur.name) && J.usesPapers() ? 1 : 0; if (past && need.indexOf('papers') < 0) need = need.concat('papers');
+    var past = /^(revise|quiz|errors|collections|mock|reports|exports|search|learn|insights|papers|practice|memory-cards)$/.test(cur.name) && J.usesPapers() ? 1 : 0; if (past && need.indexOf('papers') < 0) need = need.concat('papers');
     if (J.ready(need) && !(books && !J.booksLoaded) && !(past && J.papers.missing(J.paperIds()).length)) { draw(); return; }
     var wait = setTimeout(function () { if (my === seq) { shell.main.innerHTML = ''; var w = h('div', { class: 'wrap' }, U.loading()); shell.main.appendChild(w); drawCrumbs(); } }, 120);
     J.need(need).then(function () { return books ? J.booksReady : null; }).then(function () { return past ? J.papers.need(J.paperIds()).catch(function (e) { if (/^(quiz|mock)$/.test(cur.name)) throw e; }) : null; }).then(function () { clearTimeout(wait); draw(); }, function (e) {

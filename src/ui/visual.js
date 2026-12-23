@@ -49,11 +49,11 @@
     return r[6] >= 3 && r[11] - r[7] >= 7 ? 'durable' : 'building';
   };
   /* res: 2 recalled unaided, 1 recalled with help, 0 not recalled */
-  MEM.put = function (id, res, type, sec, unit) {
+  MEM.put = function (id, res, type, sec, unit, part) {   // part: kinds of question that were known although something else was missed
     var S = J.S(), d = J.date.num(), r = S.mem[id] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; sec = Math.min(180, Math.max(0, Math.round(sec || 0)));
     r[5] = Math.round(J.nextStability(r[0] ? r[5] : 0, r[4], res > 0, res === 2 ? 0 : 1, r[3]) * 100) / 100; r[0]++;
     if (res === 2) { r[1]++; if (!r[6]) { r[6] = 1; r[7] = d; } else if (r[11] !== d) r[6]++; r[11] = d; r[8] |= type || T.fact; }
-    else if (res === 1) r[2]++; else { r[3]++; r[6] = 0; r[7] = 0; }
+    else if (res === 1) { r[2]++; r[8] |= part || 0; } else { r[3]++; r[6] = 0; r[7] = 0; }
     r[4] = d; r[9] += sec; r[10] = res; S.mem[id] = r;
     J.activity('visual', Math.max(.15, sec / 60), unit); J.addXP(res === 2 ? 3 : 1, 'visual'); J.save(); return r;
   };
@@ -63,6 +63,10 @@
   MEM.list = function (prefix, states) { return Object.keys(J.S().mem).filter(function (k) { return (!prefix || k.indexOf(prefix) === 0) && (!states || states.indexOf(MEM.state(k)) >= 0); }); };
   MEM.weak = function (prefix) { var m = J.S().mem; return MEM.list(prefix, ['lost', 'due']).sort(function (a, b) { return m[a][10] - m[b][10] || J.recallNow(m[a][5], m[a][4]) - J.recallNow(m[b][5], m[b][4]); }); };
   MEM.pill = function (id) { var s = MEM.state(id); return h('span', { class: 'pill ' + ({ durable: 'good', building: 'accent', due: 'warn', lost: 'bad' }[s] || 'line') }, ST[s]); };
+  /* One recall card for any item of the record. Each workspace registers here how its own items are asked; o.strict takes
+     away signs, covers and other cues. */
+  J.CARDS = {};
+  MEM.card = function (id, o) { var k = id.split(':')[0], f = J.CARDS[k], c = f ? f(id.slice(k.length + 1), o || {}) : null, i; if (c && o) for (i in o) c[i] = o[i]; return c; };
   /* What an item is called and where it is studied */
   MEM.about = function (id) {
     var k = id.split(':')[0], x = id.slice(k.length + 1), e, r;
@@ -76,7 +80,7 @@
     if (k === 'nd') { r = (J.CHARTS || {})[x.split('.')[0]]; e = r && r.n[x.split('.')[1]]; return e ? { t: e.t, href: 'flowcharts-explore-' + x.split('.')[0], f: J.field(r.f), kind: 'Step in ' + r.t } : null; }
     if (k === 'sq') { r = (J.SEQ || []).filter(function (s) { return s.id === x; })[0]; return r ? { t: r.t, href: 'chronology-games-explore-' + x, f: J.field(r.f), kind: 'Sequence' } : null; }
     if (k === 'mm') { r = J.topic(x); return r ? { t: r.t, href: 'mind-maps-explore-' + x, f: J.fieldOf(r.u, x), kind: 'Mind map' } : null; }
-    if (k === 'cd') { r = J.getCard ? J.getCard(x) : null; return r ? { t: U.plain(r.front), href: 'memory-cards-revise', f: J.fieldOf(r.u, r.tid), kind: 'Card' } : { t: 'A flashcard', href: 'memory-cards-revise', kind: 'Card' }; }
+    if (k === 'cd') { r = J.getCard ? J.getCard(x) : null; return r ? { t: x.charAt(0) === 'c' ? '“' + U.plain(r.back) + '” (' + r.src + ')' : U.plain(r.front).split('\n')[0].replace(/[?.:]$/, ''), href: 'memory-cards-revise', f: J.fieldOf(r.u, r.tid), kind: 'Card' } : { t: 'A flashcard', href: 'memory-cards-revise', kind: 'Card' }; }
     return null;
   };
 
@@ -219,10 +223,10 @@
   /* ---------- what to do next, drawn only from recorded recall ---------- */
   J.recommend = function () {
     var out = [], S = J.S(), m = S.mem, ks = Object.keys(m), lost = MEM.list('', ['lost']), due = MEM.list('', ['due']), by = {}, best = null;
-    var WS = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer' };
+    var WS = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer', cd: 'memory-cards', mm: 'mind-maps' };
     lost.concat(due).forEach(function (k) { var w = WS[k.split(':')[0]]; if (w && MEM.about(k)) (by[w] = by[w] || []).push(k); });
     Object.keys(by).forEach(function (w) { if (!best || by[w].length > by[best].length) best = w; });
-    if (best) { var l = by[best], nm = l.map(MEM.about).slice(0, 2).map(function (a) { return a.t; }); out.push({ t: 'Recall ' + (l.length === 1 ? 'one item' : l.length + ' items') + ' in the ' + J.studioOf(best).t.toLowerCase(), d: 'You missed them on the last attempt or their interval has passed, among them ' + U.list(nm) + '.', href: best + '-revise' }); }
+    if (best) { var l = by[best], nm = l.map(MEM.about).slice(0, 2).map(function (a) { return a.t; }); out.push({ t: 'Recall ' + (l.length === 1 ? 'one item' : l.length + ' items') + ' in the ' + J.studioOf(best).t.toLowerCase(), d: 'You missed them on the last attempt or their interval has passed, among them ' + U.list(nm).replace(/\.$/, '') + '.', href: best + '-revise' }); }
     var half = ks.filter(function (k) { return k.indexOf('bk:') === 0 && m[k][8] & T.author && !(m[k][8] & T.argument); }); if (half.length) out.push({ t: 'Learn what ' + (half.length === 1 ? 'one book argues' : half.length + ' books argue'), d: 'You can name the author of ' + U.list(half.slice(0, 2).map(function (k) { var a = MEM.about(k); return a ? a.t : ''; }).filter(Boolean)) + ', but you have not yet stated the argument unaided.', href: 'book-library-practise-3' });
     var ev = ks.filter(function (k) { return k.indexOf('ev:') === 0 && m[k][8] & T.date && !(m[k][8] & T.cause); }); if (ev.length > 2) out.push({ t: 'Connect the dates that you know with their causes', d: 'The dates of ' + ev.length + ' events have been recalled, but not yet why the events happened.', href: 'flowcharts-practise' });
     var near = ks.filter(function (k) { return m[k][10] === 2 && m[k][6] === 2; }); if (near.length) out.push({ t: 'One more day makes ' + U.n(near.length, 'item') + ' durable', d: 'They have been recalled unaided on two separate days.', href: (WS[near[0].split(':')[0]] || 'timeline-lab') + '-revise' });

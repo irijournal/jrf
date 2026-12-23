@@ -26,6 +26,7 @@ export const bundles = {
   shelf: { files: [...c('visual/books', 'visual/relations'), ...f('v-books', 'v-historians')], needs: ['visual', 'scholars'] },
   process: { files: [...c('visual/charts', 'visual/charts-modern', 'visual/charts-national', 'visual/charts-world'), ...f('v-charts')], needs: ['visual', 'diagrams'] },
   mapping: { files: [...c('visual/stages', 'visual/stages-2', 'visual/stages-3'), ...f('v-maps')], needs: ['visual'] },
+  memory: { files: [...c('visual/words'), ...f('v-cards', 'v-mnemonics')], needs: ['chronicle', 'shelf', 'process', 'mapping', 'study', 'practice'] },
   search: { files: f('search'), needs: ['bank', 'atlas', 'diagrams', 'research'] },
   lab: { files: ['src/ui/order.js', ...c('lab'), ...f('lab', 'lab-paper1')], needs: ['bank', 'practice', 'research', 'atlas'] },
   analytics: { files: ['src/ui/charts.js', ...f('analytics', 'reports')], needs: [] },

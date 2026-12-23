@@ -1064,16 +1064,16 @@ J.SEQ = [
 { e: 233, k: 'Annexation of Awadh', c: 'An ally was annexed on the charge of misgovernment, which alarmed landholders and sepoys alike.' }] },
 { id: 'acts', t: 'Constitutional legislation, 1773 to 1935', f: 'mod', u: 'H7', intro: 'Each act answers a difficulty left by the one before it. Parliament first controls the Company, then the Crown replaces it, and Indians are finally admitted by degrees.', s: [
 { e: 195, k: 'Regulating Act', c: 'Parliament claimed the right to regulate the Company, and the governor of Bengal became Governor-General with a council of four.' },
-{ e: 201, k: 'Pitt', c: 'A Board of Control representing the ministry supervised the political business of the Directors.' },
+{ e: 201, k: 'Pitt', t: 'Pitt’s India Act', c: 'A Board of Control representing the ministry supervised the political business of the Directors.' },
 { e: 211, k: 'Charter Act ends', c: 'The trade with India was opened, one lakh of rupees was set aside for learning, and missionaries were admitted.' },
 { e: 221, k: 'Charter Act: Governor-General', c: 'Legislation was centralised, and the Company ceased to be a trading body.' },
 { y: 1853, l: '1853', t: 'Charter Act opens the civil service to competition', at: ['London', null, null], c: 'The legislative business of the council was separated from the executive, and patronage in the civil service was ended.' },
-{ e: 235, k: 'Government of India Act; Queen', c: 'The Crown replaced the Company, and a Secretary of State with a council of fifteen took charge in London.' },
-{ e: 237, k: 'Indian Councils Act; ASI', c: 'Indians could be nominated to the legislative council, and the power to legislate was returned to Bombay and Madras.' },
-{ e: 250, k: 'Indian Councils Act 1892', c: 'The budget could be discussed, and election entered in the disguised form of recommendation.' },
+{ e: 235, k: 'Government of India Act; Queen', t: 'Government of India Act after the Revolt', c: 'The Crown replaced the Company, and a Secretary of State with a council of fifteen took charge in London.' },
+{ e: 237, k: 'Indian Councils Act; ASI', t: 'Indian Councils Act under Canning', c: 'Indians could be nominated to the legislative council, and the power to legislate was returned to Bombay and Madras.' },
+{ e: 250, k: 'Indian Councils Act 1892', t: 'Indian Councils Act under Lansdowne', c: 'The budget could be discussed, and election entered in the disguised form of recommendation.' },
 { e: 260, k: 'Morley', c: 'Separate electorates were granted to Muslims together with an enlarged council.' },
-{ e: 269, k: 'Rowlatt', c: 'Dyarchy divided provincial subjects into reserved and transferred.' },
-{ e: 285, k: 'Government of India Act 1935', c: 'The provinces became autonomous, while the federation that the act proposed never came into being.' }] },
+{ e: 269, k: 'Rowlatt', t: 'Government of India Act after the Montagu-Chelmsford report', c: 'Dyarchy divided provincial subjects into reserved and transferred.' },
+{ e: 285, k: 'Government of India Act 1935', t: 'Government of India Act with provincial autonomy', c: 'The provinces became autonomous, while the federation that the act proposed never came into being.' }] },
 { id: 'education', t: 'Education under the Company and the Crown', f: 'mod', u: 'H7', intro: 'Patronage of classical learning, the turn to English, and the creation of a system with universities at its head.', s: [
 { e: 199, k: 'Calcutta Madrasa', c: 'Hastings founded a college of Islamic learning that could supply officers for the courts.' },
 { e: 202, k: 'Benares', c: 'Jonathan Duncan established a corresponding institution for Hindu law and learning.' },
@@ -1289,6 +1289,11 @@ return out;
 J.evCard = function (key, o) {
 var x = J.ev(key), qs = J.evQuestions(key), r = MEM.rec(x.id), q = qs.filter(function (q) { return !MEM.has(x.id, q.type); })[0] || qs[(r ? r[0] : 0) % qs.length];
 return Object.assign({ id: x.id, type: T[q.type], field: x.f && x.f.id, unit: x.e.u, ask: q.ask, hints: q.hints, say: q.say, more: h('p', { class: 'small' }, h('a', { href: '#event-' + x.key }, 'Open the event')) }, o || {});
+};
+J.CARDS.ev = function (k) { return J.events[+k] ? J.evCard(k) : null; }; J.CARDS.wv = function (k) { return J.WORLD[+k] ? J.evCard('w' + k) : null; };
+J.CARDS.sq = function (id) {
+var s = J.SEQ.filter(function (x) { return x.id === id; })[0], L; if (!s) return null; L = J.seqItems(s);
+return { id: 'sq:' + id, type: T.order, unit: s.u, field: s.f, ask: 'Name the ' + L.length + ' stages of this sequence in order.', sub: s.t, hints: ['It begins with this: ' + L[0].t + ', ' + L[0].l + '.', 'It ends with this: ' + L[L.length - 1].t + ', ' + L[L.length - 1].l + '.'], say: h('ol', null, L.map(function (z) { return h('li', null, h('b', null, z.l), ' ' + z.t); })), more: h('p', { class: 'small' }, h('a', { href: '#chronology-games-explore-' + id }, 'Go through the sequence')) };
 };
 J.eventPanel = function (key, o) {
 o = o || {}; var x = J.ev(key), d = x.d, e = x.e, c = CERT[x.c], el = h('article', { class: 'evp' + (x.f ? ' f-' + x.f.id : '') }), pics = (d.p || []).filter(U.hasPic), tp = x.w ? null : J.CLASS.event(e);
@@ -1581,7 +1586,7 @@ function explore(F) { var s = seq(F.arg), b = h('div', { class: 'stack loose' })
 function memorise(F) {
 var s = seq(F.arg); if (!s) { U.add(F.box, [U.fieldBar(FL, U.route), J.seqList('chronology-games-memorise-')]); return; }
 var L = J.seqItems(s), what = 'none', box = h('div', { class: 'stack' }); U.add(F.box, [h('h2', null, s.t), h('p', null, s.intro), box]); draw();
-function draw() { box.innerHTML = ''; U.add(box, [U.seg([['none', 'Read'], ['date', 'Cover the dates'], ['event', 'Cover the events'], ['change', 'Cover what changed']], what, function (v) { what = v; draw(); }, 'What is covered'), h('ol', { class: 'covered seqc f-' + s.f }, L.map(function (z) { return h('li', null, h('span', { class: 'num' }, what === 'date' ? U.veil(z.l, 'the date') : z.l), h('span', null, h('b', null, what === 'event' ? U.veil(z.t, 'the event of ' + z.l) : what === 'date' ? mask(z.t) : z.t), h('span', { class: 'sub small' }, what === 'change' ? U.veil(z.c, 'what changed') : z.c))); })), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#chronology-games-practise-restore-' + s.id }, 'Rebuild it from memory'), h('button', { class: 'btn', onclick: function () { F.go(''); } }, 'Choose another sequence'))]); }
+function draw() { box.innerHTML = ''; U.add(box, [U.seg([['none', 'Read'], ['date', 'Cover the dates'], ['event', 'Cover the events'], ['change', 'Cover what changed']], what, function (v) { what = v; draw(); }, 'What is covered'), h('ol', { class: 'covered seqc f-' + s.f }, L.map(function (z) { return h('li', null, h('span', { class: 'num' }, what === 'date' ? U.veil(z.l, 'the date') : z.l), h('span', null, h('b', null, what === 'event' ? U.veil(z.t, 'the event of ' + z.l) : what === 'date' ? mask(z.t) : z.t), h('span', { class: 'sub small' }, what === 'change' ? U.veil(z.c, 'what changed') : z.c))); })), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#chronology-games-practise-restore-' + s.id }, 'Rebuild it from memory'), h('a', { class: 'btn', href: '#memory-cards-memorise-mnemonics-sq-' + s.id }, 'Make a mnemonic'), h('button', { class: 'btn', onclick: function () { F.go(''); } }, 'Choose another sequence'))]); }
 }
 var TABS = [['order', 'Put in order'], ['restore', 'Restore a sequence'], ['year', 'Rebuild a year'], ['escape', 'Escape rooms']];
 function practise(F) {
@@ -1632,6 +1637,10 @@ function walk() {
 var list = []; P.rooms.forEach(function (r) { r.see.slice(0, 3).forEach(function (o, n) { list.push({ id: 'pr:' + P.id + '.' + r.id + '.o' + n, type: T.fact, unit: P.u, field: P.f, ask: 'In ' + r.n.toLowerCase() + ': ' + o[0] + ' What does it stand for?', hints: ['The room is devoted to ' + r.th.toLowerCase() + '.'], say: o[1] }); }); });
 out.innerHTML = ''; out.appendChild(h('h2', null, P.t)); var b = h('div', { class: 'stack' }); out.appendChild(b); U.recallRun(b, list, { title: 'The walk', again: U.route, againT: 'Return to the plan' });
 }
+};
+J.CARDS.pr = function (ref) {
+var a = ref.split('.'), P = J.PALACES.filter(function (p) { return p.id === a[0]; })[0], r = P && P.rooms.filter(function (q) { return q.id === a[1]; })[0], o = r && a[2].charAt(0) === 'o' ? r.see[+a[2].slice(1)] : null, q = r && !o ? r.q[+a[2]] : null; if (!o && !q) return null;
+return { id: 'pr:' + ref, type: T.fact, unit: P.u, field: P.f, ask: o ? 'In ' + r.n.toLowerCase() + ': ' + o[0] + ' What does it stand for?' : q[0], hints: o ? ['The room is devoted to ' + r.th.toLowerCase() + '.'] : ['Think of the objects in ' + r.n.toLowerCase() + '.', (r.see[+a[2]] || r.see[0])[0]], say: o ? o[1] : q[1], more: h('p', { class: 'small' }, h('a', { href: '#timeline-lab-memorise-palace-' + P.id + '-' + r.id }, 'Go to the room')) };
 };
 var about = MEM.about; MEM.about = function (id) { if (id.slice(0, 3) !== 'pr:') return about(id); var x = id.slice(3).split('.'), P = J.PALACES.filter(function (p) { return p.id === x[0]; })[0], r = P && P.rooms.filter(function (q) { return q.id === x[1]; })[0]; return r ? { t: r.n + ', ' + r.th.toLowerCase(), href: 'timeline-lab-memorise-palace-' + P.id + '-' + r.id, f: J.field(P.f), kind: 'Memory palace' } : null; };
 })(window.JRF);

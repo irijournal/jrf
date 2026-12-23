@@ -44,6 +44,13 @@
     return Object.assign({ id: x.id, type: T[q.type], field: x.f && x.f.id, unit: x.e.u, ask: q.ask, hints: q.hints, say: q.say, more: h('p', { class: 'small' }, h('a', { href: '#event-' + x.key }, 'Open the event')) }, o || {});
   };
 
+  J.CARDS.ev = function (k) { return J.events[+k] ? J.evCard(k) : null; }; J.CARDS.wv = function (k) { return J.WORLD[+k] ? J.evCard('w' + k) : null; };
+  /* A sequence is recited from its first stage to its last */
+  J.CARDS.sq = function (id) {
+    var s = J.SEQ.filter(function (x) { return x.id === id; })[0], L; if (!s) return null; L = J.seqItems(s);
+    return { id: 'sq:' + id, type: T.order, unit: s.u, field: s.f, ask: 'Name the ' + L.length + ' stages of this sequence in order.', sub: s.t, hints: ['It begins with this: ' + L[0].t + ', ' + L[0].l + '.', 'It ends with this: ' + L[L.length - 1].t + ', ' + L[L.length - 1].l + '.'], say: h('ol', null, L.map(function (z) { return h('li', null, h('b', null, z.l), ' ' + z.t); })), more: h('p', { class: 'small' }, h('a', { href: '#chronology-games-explore-' + id }, 'Go through the sequence')) };
+  };
+
   /* ---------- the record of an event ---------- */
   J.eventPanel = function (key, o) {
     o = o || {}; var x = J.ev(key), d = x.d, e = x.e, c = CERT[x.c], el = h('article', { class: 'evp' + (x.f ? ' f-' + x.f.id : '') }), pics = (d.p || []).filter(U.hasPic), tp = x.w ? null : J.CLASS.event(e);

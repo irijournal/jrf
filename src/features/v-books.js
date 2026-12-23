@@ -42,6 +42,17 @@
 
   J.V['book-library'] = function (root, param) { var F = U.studio(root, 'book-library', param); ({ explore: explore, memorise: memorise, practise: practise, examine: examine, revise: revise })[F.mode](F); };
 
+  /* A recall card asks first for what has not yet been known without help */
+  J.CARDS.bk = function (id, o) {
+    if (!B(id) || !R(id)) return null; var b = B(id), y = year(id), r = MEM.rec('bk:' + id), t = '“' + short(id) + '”', cr = b.cr && b.cr[0] ? b.cr : null, K = [
+      [T.author, (/^editor/.test(R(id).role || '') ? 'Who edited ' : 'Who wrote ') + t + '?', '', [b.cx, 'It works in this way: ' + b.me], ofEd(R(id)) + '.'],
+      [T.argument, 'What does ' + t + ' argue?', ofEd(R(id)), [b.cx, b.me], b.th],
+      y.approx ? null : [T.date, 'When did ' + t + ' first appear?', ofEd(R(id)), ['It belongs to the ' + J.centuryName(J.century(y.y)) + '.'], y.l + '. ' + b.cx],
+      [T.method, 'On what sources and by what method does ' + t + ' proceed?', ofEd(R(id)), [b.th], b.me],
+      cr ? [T.critic, 'Which objection has been raised against ' + t + '?', b.th, ['It was raised by ' + ((J.H.byId[cr[0]] || {}).n || cr[0]) + '.'], cr[1]] : null].filter(Boolean), k = K.filter(function (x) { return !MEM.has('bk:' + id, Object.keys(T).filter(function (n) { return T[n] === x[0]; })[0]); })[0] || K[(r ? r[0] : 0) % K.length];
+    return { id: 'bk:' + id, type: k[0], unit: (R(id).units || [])[0], field: field(id), pic: o.strict ? null : h('span', { class: 'cw' }, J.bookCover(id, { noAuthor: k[0] === T.author })), ask: k[1], sub: k[2], hints: k[3], say: k[4], more: h('p', { class: 'small' }, h('a', { href: '#book-library-explore-' + id }, 'Open the identity card')) };
+  };
+
   /* ---------- the shelf ---------- */
   var ERAS = [['', 'Any time'], ['a', 'Before 1900'], ['b', '1900 to 1947'], ['c', '1948 to 1979'], ['d', '1980 to 1999'], ['e', '2000 onwards']];
   function eraOf(y) { return y < 1900 ? 'a' : y < 1948 ? 'b' : y < 1980 ? 'c' : y < 2000 ? 'd' : 'e'; }

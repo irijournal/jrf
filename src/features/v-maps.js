@@ -66,7 +66,7 @@
         if (!ok && must) { taken.push([x - w / 2, y - hh, x + w / 2, y + hh]); text(x, y, L, 'zm', 'middle', f); }
       }
       svg.innerHTML = out; svg.setAttribute('viewBox', [b.x, b.y, b.w, b.h].map(function (v) { return v.toFixed(3); }).join(' ')); svg.setAttribute('aria-label', say());
-      if (o.marks) { if (!pins.children.length) o.marks.forEach(function (m, k) { pins.appendChild(h('button', { type: 'button', class: 'mpin', 'aria-label': 'Mark ' + m.l, onclick: function () { if (o.pick) o.pick(k); } }, m.l)); }); o.marks.forEach(function (m, k) { var c = pins.children[k].style; c.left = ((K.px(m.at[0]) - b.x) / b.w * 100).toFixed(2) + '%'; c.top = ((K.py(m.at[1]) - b.y) / b.h * 100).toFixed(2) + '%'; }); }
+      if (o.marks) { if (!pins.children.length) o.marks.forEach(function (m, k) { pins.appendChild(o.pick ? h('button', { type: 'button', class: 'mpin', 'aria-label': 'Mark ' + m.l, onclick: function () { o.pick(k); } }, m.l) : h('span', { class: 'mpin still', role: 'img', 'aria-label': 'Mark ' + m.l }, m.l)); }); o.marks.forEach(function (m, k) { var c = pins.children[k].style; c.left = ((K.px(m.at[0]) - b.x) / b.w * 100).toFixed(2) + '%'; c.top = ((K.py(m.at[1]) - b.y) / b.h * 100).toFixed(2) + '%'; }); }
     }
     function morph(from, to) {
       cancelAnimationFrame(tw); var A = from.slice().sort(big), B = to.slice().sort(big), P = B.map(function (b, k) { var a = A[k] ? resample(A[k], 72) : null, q = resample(b, 72); if (!a) { var c = [0, 1].map(function (d) { return b.reduce(function (n, x) { return n + x[d]; }, 0) / b.length; }); a = q.map(function (x) { return [c[0] + (x[0] - c[0]) * .1, c[1] + (x[1] - c[1]) * .1]; }); return [a, q]; } return [a, align(a, q)]; }), t0 = null;
@@ -129,7 +129,6 @@
   var POWER = { maurya: 'The Mauryas', gupta: 'The Guptas', chola: 'The Cholas', sultanate: 'The Delhi Sultanate', vijayanagara: 'Vijayanagara', mughal: 'The Mughals', maratha: 'The Marathas', company: 'The East India Company' };
   /* the power on the map and the date; the last Mauryan map already shows the kingdom of the Shungas */
   function name(s, i) { var st = s.s[i], m = own(st).map(function (z) { return z[0]; }); return (s.id === 'maurya' && i === 4 ? 'The Shungas' : POWER[s.id] || (m.length === 1 ? m[0] : s.t.replace(/, .*$/, ''))) + ', ' + st.w; }
-  function low(t) { return t.replace(/^The /, 'the '); }
   /* four territories to choose from. Level 1 compares different powers, level 2 different dates of one power, provided that their extents clearly differ */
   function territory(f, lv, seed, four) {
     var r = J.rng(seed), all = [], pick, wrong; J.STAGES.forEach(function (s) { if (f && s.f !== f || STATE.indexOf(s.id) < 0) return; s.s.forEach(function (st, i) { if (own(st).length) all.push([s, i]); }); });
@@ -155,12 +154,18 @@
   }
   function placeId(n) { return J.places.some(function (p) { return p.n === n; }) ? 'pl:' + n : ''; }
   function placeNote(n) { var p = J.places.filter(function (p) { return p.n === n; })[0]; return p ? p.note : ''; }
+  /* the gains that can be connected with one ruler only; stages in which several rulers had a share are left out */
+  var GAIN = { 'maurya.1': 1, 'maurya.3': 1, 'gupta.1': 1, 'gupta.2': 1, 'chola.2': 1, 'chola.3': 1, 'sultanate.1': 1, 'sultanate.3': 1, 'vijayanagara.3': 1, 'mughal.1': 1, 'mughal.4': 1, 'mughal.5': 1, 'mughal.6': 1, 'mughal.7': 1, 'mughal.8': 1, 'maratha.0': 1, 'maratha.1': 1, 'maratha.2': 1, 'maratha.3': 1, 'maratha.4': 1, 'company.0': 1, 'company.1': 1, 'company.3': 1, 'company.4': 1, 'company.6': 'Lord Dalhousie' };
   function rulers(f, seed) {
-    var r = J.rng(seed), all = []; J.STAGES.forEach(function (s) { if (f && s.f !== f || STATE.indexOf(s.id) < 0) return; var w = {}; s.s.forEach(function (st) { w[st.who] = 1; }); if (Object.keys(w).length >= 4) s.s.forEach(function (st, i) { if (st.g && s.s.filter(function (x) { return x.who === st.who; }).length < 3) all.push([s, i]); }); }); if (!all.length) return null;
-    var p = all[Math.floor(r() * all.length)], s = p[0], st = s.s[p[1]], o = {}; s.s.forEach(function (x) { if (x.who !== st.who) o[x.who] = x.w; });
-    return { s: s, i: p[1], opts: mix(st.who, J.shuffle(Object.keys(o), r).slice(0, 3).map(function (k) { return [k, o[k]]; }), r), ask: 'In whose time was this gained: ' + st.g.charAt(0).toLowerCase().replace(/^t$/, 't') + st.g.slice(1) + '?' };
+    var r = J.rng(seed), all = Object.keys(GAIN).map(function (k) { var a = k.split('.'); return [setOf(a[0]), +a[1]]; }).filter(function (p) { return !f || p[0].f === f; }); if (!all.length) return null;
+    var p = all[Math.floor(r() * all.length)], s = p[0], st = s.s[p[1]], g = GAIN[s.id + '.' + p[1]], right = g === 1 ? st.who : g, o = {};
+    s.s.forEach(function (x) { if (x.who.indexOf(right) < 0 && right.indexOf(x.who) < 0) o[x.who] = x.w; });
+    return { s: s, i: p[1], opts: mix(right, J.shuffle(Object.keys(o), r).slice(0, 3).map(function (k) { return [k, o[k]]; }), r), ask: 'In whose time was this gained: ' + low(st.g) + '?' };
   }
   function low(t) { return /^(The|A|An|All|Most|Many|Whole) /.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+
+  function place(n) { var p = J.places.filter(function (x) { return x.n === n; })[0], l; if (!p) return null; l = J.places.filter(function (x) { return x !== p && x.layer === p.layer; }).sort(function (a, b) { return Math.hypot(a.lon - p.lon, a.lat - p.lat) - Math.hypot(b.lon - p.lon, b.lat - p.lat); })[0]; var m = U.miniMap([{ n: '', at: [p.lon, p.lat] }]); return { id: 'pl:' + n, type: T.place, unit: (J.layers.filter(function (y) { return y.id === p.layer; })[0] || {}).unit, pic: h('div', { class: 'evp-map' }, m), ask: 'Which place is marked?', hints: [l ? 'The nearest other place of the same kind is ' + l.n + '.' : '', p.note.split(n.split(' ')[0]).join('it')], say: n + '. ' + p.note, onShow: null }; }
+  J.CARDS.st = function (ref) { var r = J.stageOf(ref); return r ? card(r.s, r.i) : null; }; J.CARDS.pl = function (n) { return place(n); };
 
   /* ---------- memorise, practise, examine, revise ---------- */
   function card(s, i, strict) {
@@ -211,8 +216,7 @@
   }
   function revise(F) {
     var box = h('div', { class: 'stack' }), ids = MEM.weak('st:').concat(MEM.weak('pl:')).slice(0, 12), near = MEM.list('st:', ['building']).length; F.box.appendChild(box);
-    U.recallRun(box, ids.map(function (id) { return function () { var r; if (id.indexOf('st:') === 0) { r = J.stageOf(id.slice(3)); return r ? card(r.s, r.i) : null; } return place(id.slice(3)); }; }), { title: 'Weak places and stages', noneT: near ? 'No map is due today' : 'Nothing to repeat yet', none: near ? U.n(near, 'stage') + ' will come back when the interval has passed.' : 'Stages and places that you miss, or whose interval has passed, will be asked here.', noneA: h('a', { class: 'btn primary', href: '#map-explorer-practise' }, 'Practise with maps') });
-    function place(n) { var p = J.places.filter(function (x) { return x.n === n; })[0], l; if (!p) return null; l = J.places.filter(function (x) { return x !== p && x.layer === p.layer; }).sort(function (a, b) { return Math.hypot(a.lon - p.lon, a.lat - p.lat) - Math.hypot(b.lon - p.lon, b.lat - p.lat); })[0]; var m = U.miniMap([{ n: '', at: [p.lon, p.lat] }]); return { id: 'pl:' + n, type: T.place, unit: 'H1', pic: h('div', { class: 'evp-map' }, m), ask: 'Which place is marked?', hints: [l ? 'The nearest other place of the same kind is ' + l.n + '.' : '', p.note.split(n.split(' ')[0]).join('it')], say: n + '. ' + p.note, onShow: null }; }
+    U.recallRun(box, ids.map(function (id) { return function () { return MEM.card(id); }; }), { title: 'Weak places and stages', noneT: near ? 'No map is due today' : 'Nothing to repeat yet', none: near ? U.n(near, 'stage') + ' will come back when the interval has passed.' : 'Stages and places that you miss, or whose interval has passed, will be asked here.', noneA: h('a', { class: 'btn primary', href: '#map-explorer-practise' }, 'Practise with maps') });
   }
   J.V['map-explorer'] = function (root, param) { var F = U.studio(root, 'map-explorer', param); ({ explore: explore, memorise: memorise, practise: practise, examine: examine, revise: revise })[F.mode](F); };
 })(window.JRF);
