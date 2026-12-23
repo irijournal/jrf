@@ -81,6 +81,10 @@
     if (k === 'sq') { r = (J.SEQ || []).filter(function (s) { return s.id === x; })[0]; return r ? { t: r.t, href: 'chronology-games-explore-' + x, f: J.field(r.f), kind: 'Sequence' } : null; }
     if (k === 'mm') { r = J.topic(x); return r ? { t: r.t, href: 'mind-maps-explore-' + x, f: J.fieldOf(r.u, x), kind: 'Mind map' } : null; }
     if (k === 'cd') { r = J.getCard ? J.getCard(x) : null; return r ? { t: x.charAt(0) === 'c' ? '“' + U.plain(r.back) + '” (' + r.src + ')' : U.plain(r.front).split('\n')[0].replace(/[?.:]$/, ''), href: 'memory-cards-revise', f: J.fieldOf(r.u, r.tid), kind: 'Card' } : { t: 'A flashcard', href: 'memory-cards-revise', kind: 'Card' }; }
+    if (k === 'vo') { r = J.S().vault.filter(function (v) { return v.k === 'own' && v.r === x; })[0]; return r ? { t: r.t, href: 'revision-vault-explore-chart', f: J.field(r.f), kind: 'Your own date' } : null; }
+    if (k === 'vq') { r = J.G.get(x); return r ? { t: J.QZ.head(r, 70).replace(/[:?.]$/, ''), href: 'revision-vault-explore', f: J.fieldOf(r.u, r.topic), kind: 'Saved question' } : null; }
+    if (k === 'im') { r = (J.PICS || {})[x]; return r ? { t: r.cap.split('. ')[0].replace(/\.$/, ''), href: 'revision-vault-explore', f: J.field(r.fl), kind: 'Picture' } : null; }
+    if (k === 'vc') { e = MEM.about(x.split('~')[0]) || {}; r = (J.LIB || []).filter(function (b) { return b.id === x.split('~')[1]; })[0]; return r && e.t ? { t: e.t + ' and ' + r.title, href: 'revision-vault-explore-links', f: e.f, kind: 'Connection' } : null; }
     if (k === 'er') { r = J.G.get(x); if (!r) return null; var X = J.truth && J.truth(r), l0 = X && X.l[0].length > 1 ? X.l[0].map(function (z) { return z.c === undefined ? z : '…'; }).join('').replace(/\.$/, '') : J.QZ.head(r, 70).replace(/[:?.]$/, ''); return r ? { t: l0, href: 'error-review-memorise', f: J.fieldOf(r.u, r.topic), kind: 'Mistake' } : null; }
     return null;
   };
@@ -104,7 +108,7 @@
     m = U.modal(h('div', { class: 'stack' }, h('div', { class: 'row between' }, h('h2', null, 'About this image'), U.closeBtn(function () { m.close(); })), h('div', { class: 'pic-big' }, U.pic(id, { bare: 1 })), h('p', null, p.cap), h('p', null, KIND[p.kind][1]),
       h('dl', { class: 'chron rec' }, [['Maker', p.by || 'Not recorded'], ['Date', p.date], ['Collection or source', p.src], ['Licence', p.lic]].filter(function (x) { return x[1]; }).map(function (x) { return h('div', null, h('dt', null, x[0]), h('dd', null, x[1])); })),
       h('p', { class: 'small muted' }, 'The copy shown here has been reduced in size and in some cases trimmed at the edges.'),
-      h('div', { class: 'row' }, h('a', { class: 'btn', href: p.page, target: '_blank', rel: 'noopener' }, 'Open the original record'), p.licurl ? h('a', { class: 'btn', href: p.licurl, target: '_blank', rel: 'noopener' }, 'Read the licence') : null, J.vault ? J.vault.button('pic', id) : null)), { label: 'About this image', cls: 'wide' });
+      h('div', { class: 'row' }, h('a', { class: 'btn', href: p.page, target: '_blank', rel: 'noopener' }, 'Open the original record'), p.licurl ? h('a', { class: 'btn', href: p.licurl, target: '_blank', rel: 'noopener' }, 'Read the licence') : null, J.vault ? J.vault.button('pic', id) : null, J.vault ? J.vault.write('pic', id, 'Write on this image', function () { m.close(); }) : null)), { label: 'About this image', cls: 'wide' });
   };
   /* A portrait where a free one exists, otherwise the initials; the two are never confused with each other */
   U.portrait = function (hid, name, size) {
@@ -220,11 +224,13 @@
   V.add = function (k, r, more) { var x = V.find(k, r); if (!x) { x = { k: k, r: String(r), at: J.date.today() }; J.S().vault.push(x); } for (var i in more || {}) x[i] = more[i]; J.save(true); return x; };
   V.remove = function (k, r) { var S = J.S(); S.vault = S.vault.filter(function (x) { return !(x.k === k && x.r === String(r)); }); J.save(true); };
   V.button = function (k, r) { if (!J.ROUTES['revision-vault']) return document.createTextNode(''); var b = h('button', { type: 'button', class: 'btn', onclick: function () { if (V.find(k, r)) V.remove(k, r); else V.add(k, r); set(); } }); function set() { var on = !!V.find(k, r); b.innerHTML = ''; b.setAttribute('aria-pressed', String(on)); U.add(b, [U.icon('bookmark', 18), on ? 'Saved in your vault' : 'Save to your vault']); } set(); return b; };
+  /* Saves an item and opens it for marks and notes */
+  V.write = function (k, r, t, before) { return h('button', { type: 'button', class: 'btn', onclick: function () { J.need(['vault']).then(function () { if (before) before(); V.open(V.add(k, r)); }, function (e) { U.toast(e.message); }); } }, U.icon('pen', 18), t); };
   V.note = function (k, r) { if (!J.ROUTES['revision-vault']) return document.createTextNode(''); var x = V.find(k, r), t = h('textarea', { class: 'input', rows: 3, 'aria-label': 'Your note' }), s = h('span', { class: 'small muted', role: 'status' }); t.value = (x && x.n) || ''; t.addEventListener('change', function () { var v = t.value.trim(); if (v || V.find(k, r)) V.add(k, r, { n: v }); s.textContent = v ? 'Saved in your vault.' : ''; }); return U.fold('Your note', h('div', { class: 'stack' }, t, s), !!(x && x.n)); };
 
   /* ---------- what to do next, drawn only from recorded recall ---------- */
   /* The workspace that repeats each kind of item */
-  J.RECKEY = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', wk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer', cd: 'memory-cards', mm: 'mind-maps', er: 'error-review' };
+  J.RECKEY = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', wk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer', cd: 'memory-cards', mm: 'mind-maps', er: 'error-review', vo: 'revision-vault', vq: 'revision-vault', im: 'revision-vault', vc: 'revision-vault' };
   J.recommend = function () {
     var out = [], S = J.S(), m = S.mem, ks = Object.keys(m), lost = MEM.list('', ['lost']), due = MEM.list('', ['due']), by = {}, best = null;
     var WS = J.RECKEY;

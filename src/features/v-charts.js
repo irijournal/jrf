@@ -11,6 +11,7 @@
   function say(c, l) { var a = q(c.n[l.a].t), b = q(c.n[l.b].t); return (l.k === 'c' ? a + ' contributed to ' + b + '.' : l.k === 'd' ? 'Whether ' + a + ' contributed to ' + b + ' is disputed.' : a + ' came before ' + b + ' without causing it.') + (l.n ? ' ' + l.n : ''); }
   function who(v) { var H = J.histoByName(v[0]); return H ? H.n : v[0]; }
 
+  J.CHART_HEADS = STG; J.chartSay = say;
   J.chartBoard = function (c, o) { o = o || {}; o.heads = STG; return U.board(c, o); };
   function legend(c) { var ks = ['c', 'd', 's'].filter(function (k) { return c.l.some(function (l) { return l.k === k; }); }), N = { c: 'contributed to the next step', d: 'a disputed connection', s: 'came earlier without causing it' }; return h('ul', { class: 'fc-leg' }, ks.map(function (k) { return h('li', null, h('i', { class: 'lk-' + k, 'aria-hidden': 'true' }), N[k]); })); }
   function asList(c) { return U.fold('The connections in words', h('ul', { class: 'flatlist' }, c.l.map(function (l) { return h('li', null, say(c, l)); }))); }

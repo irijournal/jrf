@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"900a443a91","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"165b874b9f","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -1207,6 +1207,7 @@ flowcharts: { s: 'study', t: 'Flowchart studio', d: 'Causes and consequences tha
 'historian-hub': { s: 'study', t: 'Historian hub', d: 'Historians, their influences and their opponents.', need: ['shelf', 'chronicle'], up: 'visual' },
 'memory-cards': { s: 'study', t: 'Memory cards', d: 'Staged cards, mnemonics, mixed revision and the memory dashboard.', need: ['topics', 'bank', 'memory'], up: 'visual' },
 'error-review': { s: 'study', t: 'Error notebook of the studio', d: 'Mistakes turned into statements to be learned and tested again.', need: ['topics', 'bank', 'memory'], up: 'visual' },
+'revision-vault': { s: 'study', t: 'Revision vault', d: 'Your own collections of events, books, pictures and maps.', need: ['vault'], up: 'visual' },
 'mind-maps': { s: 'study', t: 'Mind map lab', d: 'A map of every major topic, to be hidden, rebuilt and edited.', need: ['minds', 'chronicle'], up: 'visual' },
 'chronology-games': { s: 'study', t: 'Chronology games', d: 'Ordering puzzles, broken sequences, one year rebuilt and escape rooms.', need: ['chronicle', 'practice'], up: 'visual' },
 syllabus: { s: 'study', t: 'Syllabus and topics', d: 'Every unit and topic of both papers with your progress.', need: ['study'], nav: 1, lv: 1 },
@@ -1273,7 +1274,7 @@ welcome: { s: '', t: 'Introduction', need: ['pages'] }
 };
 J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
 J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports',
-'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps'];
+'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps', 'revision-vault'];
 J.inSection = function (s, onlyNav) {
 return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
 };
