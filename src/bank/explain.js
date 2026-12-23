@@ -12,8 +12,8 @@
   (J.hSchools || []).forEach(function (s) { schools[s.n] = s; });
   (J.hConcepts || []).forEach(function (c) { terms[c.t] = c; });
 
-  function lc(t) { return /^[A-Z][a-z]+ [a-z]/.test(t) && !kings[t.split(' ')[0]] ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
-  function kingLine(n, prefer) { var l = kings[n]; if (!l) return ''; var x = l.filter(function (y) { return y.d === prefer; })[0] || l[0]; return n + ' (' + x.k.r + ')' + (x.d === prefer ? '' : ' belonged to the ' + x.d.name) + (x.k.f ? (x.d === prefer ? ' is known for the following: ' : ' and is known for the following: ') + lc(x.k.f).replace(/\.$/, '') : '') + '.'; }
+  var lc = G.inner;
+  function kingLine(n, prefer) { var l = kings[n]; if (!l) return ''; var x = l.filter(function (y) { return y.d === prefer; })[0] || l[0]; return n + ' (' + x.k.r + ')' + (x.d === prefer ? '' : ' ' + G.belongs(x.d)) + (x.k.f ? (x.d === prefer ? ' is known for the following: ' : ' and is known for the following: ') + lc(x.k.f).replace(/\.$/, '') : '') + '.'; }
   function yl(e) { return (e.approx ? 'c. ' : '') + G.fmtYear(e.y); }
   function workLine(o) { return '*' + (H.show ? H.show(o.w.t) : o.w.t) + '* is by ' + o.h.n + (o.w.y !== null ? ' (' + (o.w.approx ? 'c. ' : '') + G.fmtYear(o.w.y) + ')' : '') + '.'; }
 

@@ -3917,7 +3917,15 @@ concepts: '“{L}” means: {R}.', historians: '{L} wrote “{R}”.', 'ind-hist
 'p1-theory': '{L} is associated with {R}.', 'p1-learning': '{L} is associated with {R}.',
 'p1-teach-terms': '“{L}” means: {R}.', 'p1-res-terms': '“{L}” means: {R}.', 'p1-logic': 'In Indian logic, “{L}” means {R}.'
 };
-J.pairs.forEach(function (p) { if (!p.st && ST[p.id]) p.st = ST[p.id]; });
+var FULL = {
+'hrp-river': '{L} stood on the {R}.', 'hrp-feature': '{L} is known for the following: {R}.', commissions: 'The {L} dealt with this subject: {R}.',
+'acts-year': '“{L}” belongs to the year {R}.', 'p1-env-year': '“{L}” belongs to the year {R}.', 'p1-he-year': '“{L}” belongs to the year {R}.', 'mod-year': '“{L}” belongs to the year {R}.', 'post47-year': '“{L}” belongs to the year {R}.',
+'battles-year': 'The {L} was fought in {R}.', edicts: 'The content of {L} may be summarised as follows: {R}.', plans: 'The following is recorded of the {L}: {R}.',
+painters: 'The following is recorded of {L}: {R}.', music: 'The following is recorded of {L}: {R}.', women: '{L} is remembered for the following: {R}.'
+};
+var LOW = 'hrp-feature commissions concepts p1-env-subject p1-teach-terms p1-res-terms p1-logic med-admin anc-terms early-terms edicts tirthankara tinai plans painters music women p1-polity p1-pollution p1-ict-terms'.split(' ');
+J.CAPITAL = /^(Akbar|Amar |Andhra|Ashoka|Attorney|Bani |Bengal|British|Buddhist|Calcutta|Carnatic|Cemetery R|Christian|Comptroller|Election Com|Finance Com|Gandhi|Garibi|Great Bath|Hindi|Indianisation|Islamic|Jahangir|Jain|Jallianwala|Janata|Kalinga|Kitab|Lumbini|Maratha|Mughal|Muslim|North |Pahari|Persian|Public Service Com|Rani |Sanskrit|Sharada|South |Stri |Sultana|Tamil|Telugu|Vedic|Wellesley|[^A-Z])/;
+J.pairs.forEach(function (p) { p.st = FULL[p.id] || p.st || ST[p.id]; p.low = LOW.indexOf(p.id) >= 0; });
 })(window.JRF);
 
 
@@ -4285,7 +4293,15 @@ var Q = J.Q, rng = J.rng, hash = J.hash, shuffle = J.shuffle;
 function fmtYear(y) { y = +y; if (y < 0) return (-y) + ' BCE'; if (y < 1000) return y + ' CE'; return String(y); }
 G.fmtYear = fmtYear;
 function sent(t) { t = String(t || '').trim(); return t ? t.charAt(0).toUpperCase() + t.slice(1).replace(/[.;]?$/, '.') : ''; }
-function lower(t) { return /^[A-Z][a-z]/.test(t) && /^(Founder|Last|Son|Brother|Built|Defeated|Issued|Shifted|Patron|Moved|Introduced|Killed|Won|Lost|Took|Began|Greatest|First|Began|Conquered|Annexed|Author|Wrote)\b/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
+var COMMON = {}, NAMED = {}, seen = null;
+'moneylenders bill child university reliable action traps counting recurring interpretive collective domination reading despotic recent tracing prison description transfer shaping intensive temporarily treating why nationalist nationalism retired supported shifted assassinated infant lenient puppet rival matrimonial two-thirds scholar-king maharaja son-in-law'.split(' ').forEach(function (w) { COMMON[w] = 1; }); 'major minor pillar rock'.split(' ').forEach(function (w) { NAMED[w] = 1; });
+function census() {
+seen = {}; J.topics.forEach(function (t) { t.p.forEach(function (x) { var re = /(^|[.!?:;("“]\s*)?([A-Za-z\u00C0-\u024F][\w\u00C0-\u024F’'-]*)/g, m, k; x = x.replace(/\*/g, ''); while ((m = re.exec(x))) { k = m[2].toLowerCase(); if (m[2] === k) seen[k] = (seen[k] || 0) + 1; else if (m[1] === undefined) seen[k] = (seen[k] || 0) - 1; } }); });
+}
+function inner(t) {
+var w = /^([A-Z][\w\u00C0-\u024F’'-]*)(?![.\w])/.exec(t), k; if (!w || /[A-Z]/.test(w[1].slice(1)) || (w[1].length === 1 && w[1] !== 'A')) return t; k = w[1].toLowerCase(); if (!seen) census();
+return !NAMED[k] && (COMMON[k] || seen[k] > 0) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+}
 J.UI_list = J.UI_list || function (a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
 G.sent = sent;
 function range(n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; }
@@ -4299,10 +4315,12 @@ G.pairCat = function (id) { return pairById[id]; };
 function disp(p, v) { return p.year ? fmtYear(v) : v; }
 var KIND_NAME = { mcq: 'Single answer', mt: 'Matching lists', ch: 'Chronology', st: 'Multiple statements', s2: 'Statement I and II', ar: 'Assertion and Reason', math: 'Calculation', di: 'Data interpretation', cp: 'Comprehension' };
 G.KIND_NAME = KIND_NAME;
-function fact(p, it) { var R = disp(p, it[1]); return p.st ? p.st.replace('{L}', it[0]).replace('{R}', R) : it[0] + ': ' + R + '.'; }
+function right(p, v) { var R = disp(p, v); return p.low && !J.CAPITAL.test(R) ? R.charAt(0).toLowerCase() + R.slice(1) : R; }
+function fact(p, it) { var R = right(p, it[1]); return p.st ? tidy(p.st.replace('{L}', it[0]).replace('{R}', R)) : it[0] + ': ' + R + '.'; }
+function tidy(t) { return t.replace(/\b(T|t)he (CITES|NITI Aayog)\b/, '$2'); }
 function pairText(p, L, R) { return L + ': ' + disp(p, R); }
 function tableName(p) { return 'Fact table: ' + p.lh + ' and ' + p.rh.charAt(0).toLowerCase() + p.rh.slice(1); }
-G.fact = fact; G.disp = disp; G.tableName = tableName;
+G.inner = inner; G.fact = fact; G.right = right; G.disp = disp; G.tableName = tableName;
 function yearPool(p, R, r) {
 var yr = +R;
 var others = uniq(p.items.map(function (x) { return x[1]; }).filter(function (x) { return x !== R; }));
@@ -4384,7 +4402,7 @@ ex.push(fact(p, it));
 var q = odd ? 'Which ONE of the following pairs (' + p.lh + ' and ' + p.rh + ') is correctly matched?' : 'Which ONE of the following pairs (' + p.lh + ' and ' + p.rh + ') is NOT correctly matched?';
 return { k: 'mcq', q: q, o: opts, a: k0, ex: ex.join(' '), u: p.u, src: tableName(p), ix: ix };
 }
-function pairSentence(p, L, R) { return p.st ? p.st.replace('{L}', L).replace('{R}', disp(p, R)) : L + ' is matched with ' + disp(p, R) + ' (' + p.lh + ' and ' + p.rh + ').'; }
+function pairSentence(p, L, R) { return p.st ? tidy(p.st.replace('{L}', L).replace('{R}', right(p, R))) : L + ' is matched with ' + disp(p, R) + ' (' + p.lh + ' and ' + p.rh + ').'; }
 function genP2(cat, seed) {
 var p = pairById[cat], r = rng(hash('p2|' + cat + '|' + seed));
 var ix = pick4distinct(p, r).slice(0, 2), t = [r() < 0.5, r() < 0.5], st = [], ex = [];
@@ -4398,15 +4416,18 @@ var q = Q.s2(st[0], st[1], t[0], t[1], ex.join(' '));
 q.u = p.u; q.src = tableName(p); q.ix = ix; return q;
 }
 var ROLE = {
-governorgeneral: { who: 'Governor-General/Viceroy', of: '' },
-primeminister: { who: 'Prime Minister of India', of: '' },
-sikhguru: { who: 'Sikh Guru', of: '' },
-peshwa: { who: 'Peshwa', of: '' },
-chhatrapati: { who: 'Maratha Chhatrapati', of: '' }
-};
+governorgeneral: { who: 'Governor-General or Viceroy', all: 'Governors-General and Viceroys' },
+primeminister: { who: 'Prime Minister of India', all: 'Prime Ministers of India' },
+sikhguru: { who: 'Sikh Guru', all: 'Sikh Gurus' },
+peshwa: { who: 'Peshwa', all: 'Peshwas' },
+chhatrapati: { who: 'Maratha Chhatrapati', all: 'Maratha Chhatrapatis' }
+}, HOUSE = { haryanka: 'the Haryanka dynasty of Magadha', shishunaga: 'the Shishunaga dynasty of Magadha', nanda: 'the Nanda dynasty of Magadha', mamluk: 'the Mamluk (Ilbari or Slave) dynasty', vijayanagara: 'Vijayanagara', mysore: 'Mysore', bahmani: 'the Bahmani kingdom', sikhempire: 'the Sikh Empire' };
+function house(d) { return HOUSE[d.id] || 'the ' + d.name; }
+function belongs(d) { return 'belonged to ' + (/^(vijayanagara|mysore|bahmani|sikhempire)$/.test(d.id) ? 'the rulers of ' : '') + house(d); }
+G.house = house; G.belongs = belongs;
 var nameDyn = {};
 J.dyn.forEach(function (d) { d.live = d.kings.map(function (k, i) { return { k: k, i: i }; }).filter(function (x) { return !x.k.skip; }); d.kings.forEach(function (k) { (nameDyn[k.n] = nameDyn[k.n] || []).push(d.id); }); });
-function roleOf(d) { return ROLE[d.id] ? ROLE[d.id].who : 'ruler of the ' + d.name; }
+function roleOf(d) { return ROLE[d.id] ? ROLE[d.id].who : 'ruler of ' + house(d); }
 function genDS(did, k, prev) {
 var d = dynById[did], a = d.kings[k], b = d.kings[prev ? k - 1 : k + 1];
 var r = rng(hash((prev ? 'dp|' : 'ds|') + did + '|' + k));
@@ -4424,24 +4445,24 @@ function genDM(did, k, v) {
 var d = dynById[did], a = d.kings[k], r = rng(hash('dm|' + did + '|' + k + '|' + v));
 var peers = shuffle(eraPeers(d).map(function (x) { return x.name; }), r);
 var po = J.placeOptions(d.name, peers.slice(0, 5), r);
-return { k: 'mcq', q: a.n + ' (' + a.r + ') belonged to which dynasty?', o: po.o, a: po.a, ex: a.n + ' (' + a.r + ') belonged to the ' + d.name + ', which ruled from ' + (d.capital || d.region) + '. ' + sent(a.f), u: d.u, src: 'Dynasty: ' + d.name, dyn: d.id };
+return { k: 'mcq', q: a.n + ' (' + a.r + ') belonged to which dynasty?', o: po.o, a: po.a, ex: a.n + ' (' + a.r + ') ' + belongs(d) + (/dynasty/.test(house(d)) ? ', which' : ', who') + ' ruled from ' + (d.capital || d.region) + '. ' + sent(a.f), u: d.u, src: 'Dynasty: ' + d.name, dyn: d.id };
 }
 function genDN(did, seed) {
 var d = dynById[did], r = rng(hash('dn|' + did + '|' + seed));
 var ins = pick(d.live, 3, r).map(function (x) { return x.k.n; });
 var names = {}; d.kings.forEach(function (k) { names[k.n] = 1; });
 var outPool = [];
-eraPeers(d).forEach(function (x) { x.live.forEach(function (y) { if (!names[y.k.n]) outPool.push(y.k.n + '|' + x.name); }); });
+eraPeers(d).forEach(function (x) { x.live.forEach(function (y) { if (!names[y.k.n]) outPool.push(y.k.n + '|' + x.id); }); });
 var out = shuffle(outPool, r)[0].split('|');
 var opts = shuffle(ins.concat([out[0]]), r);
-var role = ROLE[d.id] ? ROLE[d.id].who + 's' : 'rulers of the ' + d.name;
-return { k: 'mcq', q: 'Which of the following was NOT among the ' + role + '?', o: opts, a: opts.indexOf(out[0]), ex: out[0] + ' belonged to the ' + out[1] + '.', u: d.u, src: 'Dynasty: ' + d.name, dyn: d.id };
+var role = ROLE[d.id] ? ROLE[d.id].all : 'rulers of ' + house(d);
+return { k: 'mcq', q: 'Which of the following was NOT among the ' + role + '?', o: opts, a: opts.indexOf(out[0]), ex: out[0] + ' ' + belongs(dynById[out[1]]) + '.', u: d.u, src: 'Dynasty: ' + d.name, dyn: d.id };
 }
 function genDC(did, seed) {
 var d = dynById[did], r = rng(hash('dc|' + did + '|' + seed));
 var pool = d.live.filter(function (x) { return x.k.n.indexOf('(2nd') < 0 && x.k.n.indexOf('2nd term') < 0; });
 var ch = pick(pool, 4, r).sort(function (a, b) { return a.i - b.i; });
-var role = ROLE[d.id] ? ROLE[d.id].who + 's' : 'rulers of the ' + d.name;
+var role = ROLE[d.id] ? ROLE[d.id].all : 'rulers of ' + house(d);
 var q = Q.ch('Arrange the following ' + role + ' in chronological order:', ch.map(function (x) { return x.k.n; }), 'The order is ' + J.UI_list(ch.map(function (x) { return x.k.n + ' (' + x.k.r + ')'; })) + '.');
 q.u = d.u; q.src = 'Dynasty: ' + d.name; q.dyn = d.id; return q;
 }
@@ -4464,12 +4485,10 @@ var pool = d.live.filter(function (x) { return x.i !== e[1]; }).map(function (x)
 if (pool.length < 3) eraPeers(d).forEach(function (x) { x.live.forEach(function (y) { pool.push(y.k.n); }); });
 pool = uniq(shuffle(pool, r)).filter(function (n2) { return n2 !== a.n; });
 var po = J.placeOptions(a.n, pool.slice(0, 5), r), q;
-if (/^Founder/.test(f)) q = 'Who founded the ' + d.name + '?';
-else if (/^Last\b/.test(f)) q = 'Who was the last ' + (ROLE[d.id] ? ROLE[d.id].who : 'ruler of the ' + d.name) + '?';
-else if (d.id === 'governorgeneral') q = 'Who was the Governor-General/Viceroy associated with: “' + f + '”?';
-else if (d.id === 'primeminister') q = 'Which Prime Minister is associated with: “' + f + '”?';
-else q = 'Which ruler is associated with: “' + f + '”? (' + d.name + ')';
-return { k: 'mcq', q: q, o: po.o, a: po.a, ex: a.n + ' (' + a.r + ') is remembered for the following: ' + lower(a.f).replace(/\.$/, '') + '.', u: d.u, src: 'Dynasty: ' + d.name, dyn: d.id };
+if (/^Founder/.test(f)) q = 'Who founded ' + (ROLE[d.id] ? 'the line of the ' + ROLE[d.id].all : (/^the .*(dynasty|kingdom|Empire)|^[VM]/.test(house(d)) ? '' : 'the line of ') + house(d)) + '?';
+else if (/^Last\b/.test(f)) q = 'Who was the last ' + roleOf(d) + '?';
+else q = 'Which ' + roleOf(d) + ' is associated with: “' + f.replace(/“/g, '‘').replace(/”/g, '’') + '”?';
+return { k: 'mcq', q: q, o: po.o, a: po.a, ex: a.n + ' (' + a.r + ') is remembered for the following: ' + inner(a.f).replace(/\.$/, '') + '.', u: d.u, src: 'Dynasty: ' + d.name, dyn: d.id };
 }
 var evByUnit = {};
 J.events.forEach(function (e, i) { e.i = i; (evByUnit[e.u] = evByUnit[e.u] || []).push(e); });
@@ -5210,8 +5229,8 @@ J.places.forEach(function (p) { if (p.st) (placeBySt[p.st] = placeBySt[p.st] || 
 ((H.works) || []).forEach(function (o) { works[(H.wdisp ? H.wdisp(o) : o.w.t)] = o; works[o.w.t] = works[o.w.t] || o; });
 (J.hSchools || []).forEach(function (s) { schools[s.n] = s; });
 (J.hConcepts || []).forEach(function (c) { terms[c.t] = c; });
-function lc(t) { return /^[A-Z][a-z]+ [a-z]/.test(t) && !kings[t.split(' ')[0]] ? t.charAt(0).toLowerCase() + t.slice(1) : t; }
-function kingLine(n, prefer) { var l = kings[n]; if (!l) return ''; var x = l.filter(function (y) { return y.d === prefer; })[0] || l[0]; return n + ' (' + x.k.r + ')' + (x.d === prefer ? '' : ' belonged to the ' + x.d.name) + (x.k.f ? (x.d === prefer ? ' is known for the following: ' : ' and is known for the following: ') + lc(x.k.f).replace(/\.$/, '') : '') + '.'; }
+var lc = G.inner;
+function kingLine(n, prefer) { var l = kings[n]; if (!l) return ''; var x = l.filter(function (y) { return y.d === prefer; })[0] || l[0]; return n + ' (' + x.k.r + ')' + (x.d === prefer ? '' : ' ' + G.belongs(x.d)) + (x.k.f ? (x.d === prefer ? ' is known for the following: ' : ' and is known for the following: ') + lc(x.k.f).replace(/\.$/, '') : '') + '.'; }
 function yl(e) { return (e.approx ? 'c. ' : '') + G.fmtYear(e.y); }
 function workLine(o) { return '*' + (H.show ? H.show(o.w.t) : o.w.t) + '* is by ' + o.h.n + (o.w.y !== null ? ' (' + (o.w.approx ? 'c. ' : '') + G.fmtYear(o.w.y) + ')' : '') + '.'; }
 function codeReasons(q) {

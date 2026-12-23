@@ -592,5 +592,15 @@ Operating system = Software that manages hardware and runs programs
     'p1-theory': '{L} is associated with {R}.', 'p1-learning': '{L} is associated with {R}.',
     'p1-teach-terms': '“{L}” means: {R}.', 'p1-res-terms': '“{L}” means: {R}.', 'p1-logic': 'In Indian logic, “{L}” means {R}.'
   };
-  J.pairs.forEach(function (p) { if (!p.st && ST[p.id]) p.st = ST[p.id]; });
+  /* Tables whose two columns used to be joined by a colon alone */
+  var FULL = {
+    'hrp-river': '{L} stood on the {R}.', 'hrp-feature': '{L} is known for the following: {R}.', commissions: 'The {L} dealt with this subject: {R}.',
+    'acts-year': '“{L}” belongs to the year {R}.', 'p1-env-year': '“{L}” belongs to the year {R}.', 'p1-he-year': '“{L}” belongs to the year {R}.', 'mod-year': '“{L}” belongs to the year {R}.', 'post47-year': '“{L}” belongs to the year {R}.',
+    'battles-year': 'The {L} was fought in {R}.', edicts: 'The content of {L} may be summarised as follows: {R}.', plans: 'The following is recorded of the {L}: {R}.',
+    painters: 'The following is recorded of {L}: {R}.', music: 'The following is recorded of {L}: {R}.', women: '{L} is remembered for the following: {R}.'
+  };
+  /* The right-hand entries of these tables are common nouns, which begin with a small letter inside a sentence. Names keep their capital. */
+  var LOW = 'hrp-feature commissions concepts p1-env-subject p1-teach-terms p1-res-terms p1-logic med-admin anc-terms early-terms edicts tirthankara tinai plans painters music women p1-polity p1-pollution p1-ict-terms'.split(' ');
+  J.CAPITAL = /^(Akbar|Amar |Andhra|Ashoka|Attorney|Bani |Bengal|British|Buddhist|Calcutta|Carnatic|Cemetery R|Christian|Comptroller|Election Com|Finance Com|Gandhi|Garibi|Great Bath|Hindi|Indianisation|Islamic|Jahangir|Jain|Jallianwala|Janata|Kalinga|Kitab|Lumbini|Maratha|Mughal|Muslim|North |Pahari|Persian|Public Service Com|Rani |Sanskrit|Sharada|South |Stri |Sultana|Tamil|Telugu|Vedic|Wellesley|[^A-Z])/;
+  J.pairs.forEach(function (p) { p.st = FULL[p.id] || p.st || ST[p.id]; p.low = LOW.indexOf(p.id) >= 0; });
 })(window.JRF);

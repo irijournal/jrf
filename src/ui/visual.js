@@ -81,6 +81,7 @@
     if (k === 'sq') { r = (J.SEQ || []).filter(function (s) { return s.id === x; })[0]; return r ? { t: r.t, href: 'chronology-games-explore-' + x, f: J.field(r.f), kind: 'Sequence' } : null; }
     if (k === 'mm') { r = J.topic(x); return r ? { t: r.t, href: 'mind-maps-explore-' + x, f: J.fieldOf(r.u, x), kind: 'Mind map' } : null; }
     if (k === 'cd') { r = J.getCard ? J.getCard(x) : null; return r ? { t: x.charAt(0) === 'c' ? '“' + U.plain(r.back) + '” (' + r.src + ')' : U.plain(r.front).split('\n')[0].replace(/[?.:]$/, ''), href: 'memory-cards-revise', f: J.fieldOf(r.u, r.tid), kind: 'Card' } : { t: 'A flashcard', href: 'memory-cards-revise', kind: 'Card' }; }
+    if (k === 'er') { r = J.G.get(x); if (!r) return null; var X = J.truth && J.truth(r), l0 = X && X.l[0].length > 1 ? X.l[0].map(function (z) { return z.c === undefined ? z : '…'; }).join('').replace(/\.$/, '') : J.QZ.head(r, 70).replace(/[:?.]$/, ''); return r ? { t: l0, href: 'error-review-memorise', f: J.fieldOf(r.u, r.topic), kind: 'Mistake' } : null; }
     return null;
   };
 
@@ -221,9 +222,11 @@
   V.note = function (k, r) { if (!J.ROUTES['revision-vault']) return document.createTextNode(''); var x = V.find(k, r), t = h('textarea', { class: 'input', rows: 3, 'aria-label': 'Your note' }), s = h('span', { class: 'small muted', role: 'status' }); t.value = (x && x.n) || ''; t.addEventListener('change', function () { var v = t.value.trim(); if (v || V.find(k, r)) V.add(k, r, { n: v }); s.textContent = v ? 'Saved in your vault.' : ''; }); return U.fold('Your note', h('div', { class: 'stack' }, t, s), !!(x && x.n)); };
 
   /* ---------- what to do next, drawn only from recorded recall ---------- */
+  /* The workspace that repeats each kind of item */
+  J.RECKEY = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', wk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer', cd: 'memory-cards', mm: 'mind-maps', er: 'error-review' };
   J.recommend = function () {
     var out = [], S = J.S(), m = S.mem, ks = Object.keys(m), lost = MEM.list('', ['lost']), due = MEM.list('', ['due']), by = {}, best = null;
-    var WS = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer', cd: 'memory-cards', mm: 'mind-maps' };
+    var WS = J.RECKEY;
     lost.concat(due).forEach(function (k) { var w = WS[k.split(':')[0]]; if (w && MEM.about(k)) (by[w] = by[w] || []).push(k); });
     Object.keys(by).forEach(function (w) { if (!best || by[w].length > by[best].length) best = w; });
     if (best) { var l = by[best], nm = l.map(MEM.about).slice(0, 2).map(function (a) { return a.t; }); out.push({ t: 'Recall ' + (l.length === 1 ? 'one item' : l.length + ' items') + ' in the ' + J.studioOf(best).t.toLowerCase(), d: 'You missed them on the last attempt or their interval has passed, among them ' + U.list(nm).replace(/\.$/, '') + '.', href: best + '-revise' }); }
