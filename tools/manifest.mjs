@@ -25,6 +25,7 @@ export const bundles = {
   chronicle: { files: [...c('visual/events-ancient', 'visual/events-medieval', 'visual/events-modern', 'visual/sequences', 'visual/palace'), ...f('v-timeline', 'v-games', 'v-palace')], needs: ['visual'] },
   shelf: { files: [...c('visual/books', 'visual/relations'), ...f('v-books', 'v-historians')], needs: ['visual', 'scholars'] },
   process: { files: [...c('visual/charts', 'visual/charts-modern', 'visual/charts-national', 'visual/charts-world'), ...f('v-charts')], needs: ['visual', 'diagrams'] },
+  mapping: { files: [...c('visual/stages', 'visual/stages-2', 'visual/stages-3'), ...f('v-maps')], needs: ['visual'] },
   search: { files: f('search'), needs: ['bank', 'atlas', 'diagrams', 'research'] },
   lab: { files: ['src/ui/order.js', ...c('lab'), ...f('lab', 'lab-paper1')], needs: ['bank', 'practice', 'research', 'atlas'] },
   analytics: { files: ['src/ui/charts.js', ...f('analytics', 'reports')], needs: [] },
