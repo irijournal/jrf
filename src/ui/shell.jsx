@@ -51,7 +51,7 @@ export function Shell({ route, children }) {
     <div class="body">
       <div class="bar"><IBtn icon="menu" label={t('menu')} c="burger" aria-expanded={menu} onClick={() => setMenu(!menu)} /><a class="brand" href="#home">{pick(BRAND.name)}</a><span class="grow" />
         <a class="ib" href="#search" aria-label={t('search')} title={t('search')}><Icon n="search" /></a><LangSwitch />
-        {a ? <a class="who" href="#prefs" title={a.name}><Icon n="user" s={18} /><span>{a.name}</span></a> : <a class="who" href="#signin"><Icon n="user" s={18} /><span>{t('signIn')}</span></a>}
+        {a ? <a class="who" href="#prefs" title={a.name} aria-label={a.name}><Icon n="user" s={18} /><span>{a.name}</span></a> : <a class="who" href="#signin" aria-label={t('signIn')}><Icon n="user" s={18} /><span>{t('signIn')}</span></a>}
       </div>
       {route.page !== 'exam' ? <ExamBand /> : null}
       {storageFull() ? <div class="band red" role="alert"><Icon n="flag" s={18} /><span>{t('storageFull')}</span></div> : null}

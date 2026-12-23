@@ -7,7 +7,8 @@ import { cls, pct } from '../lib/util.js';
 import { onChange } from '../lib/store.js';
 
 export const useStore = () => { const [, set] = useState(0); useEffect(() => onChange(() => set((n) => n + 1)), []); };
-export function useLoad(f, deps) { const [v, set] = useState({ wait: true }); useEffect(() => { let on = true; set({ wait: true }); Promise.resolve().then(f).then((d) => on && set({ d }), (e) => { console.error(e); on && set({ err: e }); }); return () => { on = false; }; }, deps); return v; }
+/* same: while this value stays the same, the old content remains visible until the new one has arrived */
+export function useLoad(f, deps, same) { const [v, set] = useState({ wait: true }), was = useRef(); useEffect(() => { let on = true; if (same == null || was.current !== same) set({ wait: true }); was.current = same; Promise.resolve().then(f).then((d) => on && set({ d }), (e) => { console.error(e); on && set({ err: e }); }); return () => { on = false; }; }, deps); return v; }
 
 /* Page title. The head line of the letters runs on to the edge and fills with progress. */
 export function Head({ children, p, note, back, lang: l }) {

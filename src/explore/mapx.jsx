@@ -13,10 +13,9 @@ export function MapX({ m, l, done, start }) {
 }
 function MapIn({ m, l, done, g, start }) {
   const [mode, setMode] = useState(start || 'learn'), [li, setL] = useState(0), [sel, setSel] = useState(null), [names, setN] = useState(true), seen = useRef(new Set()), all = Object.keys(m.reg || {}).length + Object.keys(m.pl || {}).length;
-  const [qs, setQs] = useState(null), [qi, setQi] = useState(0), [got, setGot] = useState([]), [foc, setFoc] = useState(null);
+  const draw = (md) => (md === 'learn' || !m.quiz ? null : shuffle(m.quiz).slice(0, md === 'exam' ? 8 : m.quiz.length)), [qs, setQs] = useState(() => draw(start || 'learn')), [qi, setQi] = useState(0), [got, setGot] = useState([]), [foc, setFoc] = useState(null);
   const q = qs && qs[qi], exam = mode === 'exam', quiz = mode !== 'learn', L = m.layers ? m.layers[quiz && q && q.layer != null ? m.layers.findIndex((x) => x.id === q.layer) : li] : null;
-  const begin = (md) => { setMode(md); setSel(null); setFoc(null); if (md === 'learn') { setQs(null); return; } setQs(shuffle(m.quiz).slice(0, md === 'exam' ? 8 : m.quiz.length)); setQi(0); setGot([]); };
-  useEffect(() => { if (start && start !== 'learn') begin(start); }, []);
+  const begin = (md) => { setMode(md); setSel(null); setFoc(null); setQs(draw(md)); setQi(0); setGot([]); };
   const label = (id) => (L && L.names && L.names[id]) || (m.reg && m.reg[id] && m.reg[id].t) || (m.pl && m.pl[id] && m.pl[id].t) || '';
   const hit = (id) => { if (quiz) { if (!q || got[qi] != null) return; const ok = [].concat(q.at).includes(id); const n = got.slice(); n[qi] = { id, ok }; setGot(n); if (exam) setTimeout(() => next(n), 350); return; } if (!info(id)) return; setSel(id); seen.current.add(id); if (seen.current.size >= Math.min(all, Math.max(4, Math.ceil(all * 0.6)))) done(); };
   const next = (n) => { if (qi + 1 >= qs.length) { setQi(qs.length); if ((n || got).filter((x) => x && x.ok).length >= qs.length * 0.6) done(); } else setQi(qi + 1); };

@@ -18,7 +18,7 @@ import { fmtDate } from '../lib/i18n.js';
 export function Run({ list, title, back, onEnd }) {
   const [i, set] = useState(0), [res, setR] = useState([]), [ls, setL] = useState(list), q = ls[i], ok = res.filter((x) => x.ok).length;
   if (!q) { const bad = res.filter((x) => !x.ok).map((x) => x.q); return <div class="fin"><Head p={ls.length ? ok / ls.length : 0}>{t('runEnd')}</Head><p class="lead">{t('runScore', { a: ok, b: ls.length })}</p>{bad.length ? <><H2>{t('runWrong')}</H2><ul class="lines">{bad.map((x) => <li key={x.id}><Icon n="cross" c="r" /><span lang={x.id.split(':')[1]}><Rich s={x.q || x.as} /><small>{t('rightAnswer')} <Rich s={options(x)[x.a]} /></small></span></li>)}</ul></> : null}<div class="row wrap">{bad.length ? <Btn onClick={() => { setL(shuffle(bad)); set(0); setR([]); }}>{t('runRetry')}</Btn> : null}<Btn c={bad.length ? 'line' : ''} onClick={back}>{t('back')}</Btn></div></div>; }
-  return <div class="run"><div class="row"><b>{title}</b><span class="grow" /><span class="soft">{t('ofN', { a: i + 1, b: ls.length })}</span><IBtn icon="cross" label={t('close')} onClick={back} /></div><Line f={i / ls.length} label={title} />
+  return <div class="run"><div class="row"><h1 class="rt">{title}</h1><span class="grow" /><span class="soft">{t('ofN', { a: i + 1, b: ls.length })}</span><IBtn icon="cross" label={t('close')} onClick={back} /></div><Line f={i / ls.length} label={title} />
     <Ask key={q.id + i} q={q} n={i + 1} last={i === ls.length - 1} onDone={(k, right) => setR(res.concat({ q, ok: right }))} onNext={() => { set(i + 1); window.scrollTo(0, 0); if (i === ls.length - 1 && onEnd) onEnd(ok); }} /></div>;
 }
 const TYPES = ['std', 'con', 'fac', 'ar', 'st', 'mt', 'cs', 'src', 'app', 'ana'];

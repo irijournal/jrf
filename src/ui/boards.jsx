@@ -23,7 +23,7 @@ function Verdict({ ok, n, all, tries, onAgain, onNew, children }) {
 
 /* items: [{id, t, d (shown after checking), k (sort key)}] in the right order */
 export function Order({ items, size = 6, onDone, ask, l }) {
-  const [round, setRound] = useState(0), set = useMemo(() => { const p = items.length > size ? shuffle(items).slice(0, size) : items.slice(); const right = items.filter((x) => p.includes(x)); let s = shuffle(right); if (s.length > 1 && s.every((x, i) => x === right[i])) s = s.slice(1).concat(s[0]); return { right, s }; }, [round, items]);
+  const [round, setRound] = useState(0), set = useMemo(() => { const p = items.length > size ? shuffle(items).slice(0, size) : items.slice(); const right = items.filter((x) => p.includes(x)); let s = shuffle(right); if (s.length > 1 && s.every((x, i) => x === right[i])) s = s.slice(1).concat(s[0]); return { right, s }; }, [round, items.map((x) => x.id).join()]);
   const [seq, setS] = useState(set.s), [seen, setSeen] = useState(null), [tries, setT] = useState(0), live = useRef();
   useEffect(() => { setS(set.s); setSeen(null); setT(0); }, [set]);
   const mv = (id, to) => { const i = seq.findIndex((x) => x.id === id); if (i < 0 || to < 0 || to >= seq.length || to === i) return; const n = seq.slice(), [x] = n.splice(i, 1); n.splice(to, 0, x); setS(n); if (live.current) live.current.textContent = t('movedTo', { t: x.t, n: to + 1 }); };
@@ -36,7 +36,7 @@ export function Order({ items, size = 6, onDone, ask, l }) {
 
 /* pairs: [[left, right]] */
 export function Match({ pairs, size = 6, onDone, ask, l, heads }) {
-  const [round, setRound] = useState(0), set = useMemo(() => { const p = shuffle(pairs.map((x, i) => ({ id: 'p' + i, a: x[0], b: x[1], w: x[2] }))).slice(0, size); return { p, b: shuffle(p) }; }, [round, pairs]);
+  const [round, setRound] = useState(0), set = useMemo(() => { const p = shuffle(pairs.map((x, i) => ({ id: 'p' + i, a: x[0], b: x[1], w: x[2] }))).slice(0, size); return { p, b: shuffle(p) }; }, [round, pairs.map((x) => x[0]).join()]);
   const [at, setAt] = useState({}), [sel, setSel] = useState(null), [seen, setSeen] = useState(null), [tries, setT] = useState(0);
   useEffect(() => { setAt({}); setSel(null); setSeen(null); setT(0); }, [set]);
   const put = (tile, slot) => { const n = { ...at }; Object.keys(n).forEach((k) => { if (n[k] === tile) delete n[k]; }); if (slot !== 'pool') n[slot] = tile; setAt(n); setSel(null); setSeen(null); };
@@ -51,7 +51,7 @@ export function Match({ pairs, size = 6, onDone, ask, l, heads }) {
 
 /* bins: [name], items: [{t, b, w}] */
 export function Sort({ bins, items, size = 8, onDone, ask, l }) {
-  const [round, setRound] = useState(0), set = useMemo(() => shuffle(items.map((x, i) => ({ ...x, id: 'i' + i }))).slice(0, size), [round, items]), [at, setAt] = useState({}), [sel, setSel] = useState(null), [seen, setSeen] = useState(null), [tries, setT] = useState(0);
+  const [round, setRound] = useState(0), set = useMemo(() => shuffle(items.map((x, i) => ({ ...x, id: 'i' + i }))).slice(0, size), [round, items.map((x) => x.t).join()]), [at, setAt] = useState({}), [sel, setSel] = useState(null), [seen, setSeen] = useState(null), [tries, setT] = useState(0);
   useEffect(() => { setAt({}); setSel(null); setSeen(null); setT(0); }, [set]);
   const put = (id, b) => { const n = { ...at }; if (b === 'pool') delete n[id]; else n[id] = +b; setAt(n); setSel(null); setSeen(null); }, drag = useDrag(put), full = Object.keys(at).length === set.length;
   const check = () => { const n = set.filter((x) => at[x.id] === x.b).length, ok = n === set.length; setSeen({ ok, n }); setT(tries + 1); if (ok && onDone) onDone(tries === 0); };

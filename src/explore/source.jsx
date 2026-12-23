@@ -17,7 +17,8 @@ export function Source({ m, l, done, cid }) {
 }
 
 /* A gallery of paintings, portraits and symbols; a picture may have marked places */
-export function Archive({ m, l, done }) {
+export function Archive({ m: m0, l, done }) {
+  const m = { ...m0, items: m0.items.filter((y) => picInfo(y.img)) };
   const [i, set] = useState(null), seen = useRef(new Set()), x = i == null ? null : m.items[i], [sp, setSp] = useState(null);
   const open = (j) => { set(j); setSp(null); seen.current.add(j); if (seen.current.size >= Math.ceil(m.items.length * 0.7)) done(); };
   return <div class="arch" lang={l}>{x ? <div class="az"><button type="button" class="lnk" onClick={() => set(null)}><Icon n="left" s={18} />{t('archBack')}</button><div class="dgrid wide"><div class="stage"><Big id={x.img} />{(x.spots || []).map((s, j) => <button key={j} type="button" class={cls('hs', sp === j && 'on')} style={{ left: s.x + '%', top: s.y + '%' }} aria-label={s.t} onClick={() => setSp(j)}>{j + 1}</button>)}</div><div class="dinfo"><h2>{x.t}</h2>{sp != null ? <div class="mk1" role="status"><b>{x.spots[sp].t}</b><p><Rich s={x.spots[sp].d} /></p></div> : x.spots ? <p class="soft">{t('archTap')}</p> : null}{[].concat(x.d).map((p, j) => <p key={j}><Rich s={p} /></p>)}<p class="soft small">{credit(picInfo(x.img))}</p><div class="pn"><button type="button" class="btn line" disabled={!i} onClick={() => open(i - 1)}>{t('prev')}</button><span>{t('ofN', { a: i + 1, b: m.items.length })}</span><button type="button" class="btn" disabled={i === m.items.length - 1} onClick={() => open(i + 1)}>{t('next')}</button></div></div></div></div>

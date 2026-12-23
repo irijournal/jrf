@@ -1,5 +1,5 @@
 /* Frame: sections on the left on a wide screen, behind a button on a tablet, at the bottom on a phone */
-.skip { position: fixed; left: 12px; top: -80px; z-index: 90; background: var(--card); border: 2px solid var(--pea); padding: 8px 14px; border-radius: var(--r); } .skip:focus { top: 10px; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 90; background: var(--card); border: 2px solid var(--pea); padding: 8px 14px; border-radius: var(--r); opacity: 0; } .skip:focus { top: 10px; opacity: 1; }
 .app { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: 100vh; min-height: 100dvh; } .app.solo { display: block; }
 .side { position: sticky; top: 0; height: 100vh; height: 100dvh; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 18px 14px 20px; background: var(--card); border-right: 1px solid var(--rule); }
 .brand { font: 700 1.55rem/1.35 var(--fh); color: var(--ink); text-decoration: none; padding: 0 8px; position: relative; } .brand:hover { color: var(--pea); }
