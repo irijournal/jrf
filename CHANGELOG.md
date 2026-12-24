@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0, December 2026
+- Class 10 Science in both languages: Chemical Reactions and Equations, Acids, Bases and Salts, Metals and Non-metals, Life Processes. Class 10 Mathematics: Real Numbers.
+- Chemistry in the text: equations with raised and lowered figures, arrows with conditions, ions. The counting of atoms is checked for every equation.
+- Laboratories: balancing equations, pH scale with indicators, displacement of metals, factor trees, photosynthesis. Drawings of the body, of electrolysis, refining and rusting.
+- GitHub Actions puts the folder `docs` on the website after every push to `main`.
+
 ## 0.4.0, December 2026
 - Mathematics and Science: formulas, fractions and roots in the text, worked examples opened step by step, questions with new numbers every time and their solution, laboratories with tasks that tick themselves, drawings that load when they are needed.
 - Class 10, Mathematics, Chapter 2 (Polynomials) in both languages.
