@@ -1,1 +1,0 @@
-import{a as e,b as i,c as f}from"./c-3CXL4PBZ.js";function s(a,m){let[o,p,l]=a.pick(f[m-1]),r=l.map((n,u)=>u).filter(n=>l[n]>1),t=a.pick(r),c=e(o,p,l);return{t:i(o,p,l,t),full:i(o,p,l),v:l[t],f:o.concat(p)[t],el:c.el.map(n=>[n,c.a[n]])}}export{s as a};

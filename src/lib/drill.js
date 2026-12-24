@@ -30,3 +30,13 @@ export function judge(k, typed) {
   const v = typed.map(read), f = k.f.map((x) => x[1]); if (v.some(Number.isNaN)) return null;
   if (!k.free) return f.map((x, i) => same(v[i], x, k.tol)); const left = f.slice(); return v.map((x) => { const i = left.findIndex((y) => same(x, y, k.tol)); if (i < 0) return false; left.splice(i, 1); return true; });
 }
+/* √n = k√m with the smallest m: surd(72) = [6, 2] */
+export const surd = (n) => { let k = 1; for (let i = 2; i * i <= n; i++) while (n % (i * i) === 0) { n /= i * i; k *= i; } return [k, n]; };
+export const root = (n) => { const [k, m] = surd(n); return m === 1 ? N(k) : (k > 1 ? k : '') + `√{${m}}`; };
+/* roots of ax² + bx + c = 0 (whole numbers): {D, n, x: [values], t: [texts], both: '3 ± √{2}' when they are not rational} */
+export function roots(a, b, c) {
+  const D = b * b - 4 * a * c; if (D < 0) return { D, n: 0, x: [], t: [] }; const q = Math.sqrt(D), x = [(-b - q) / (2 * a), (-b + q) / (2 * a)].sort((u, v) => u - v), [k, m] = surd(D || 1);
+  if (!D) return { D, n: 1, x: [x[0]], t: [F(-b, 2 * a)] }; if (m === 1) return { D, n: 2, x, t: [F(-b - k, 2 * a), F(-b + k, 2 * a)].sort((u, v) => read(u.replace(/[{}]/g, '').replace('//', '/')) - read(v.replace(/[{}]/g, '').replace('//', '/'))) };
+  let P0 = -b, d = 2 * a, g = gcd(gcd(b, k), d) || 1; if (d < 0) { P0 = -P0; d = -d; } P0 /= g; d /= g; const w = (k / g > 1 ? k / g : '') + `√{${m}}`, one = (sg) => { const top = P0 ? `${N(P0)} ${sg} ${w}` : (sg === '−' ? '−' : sg === '±' ? '± ' : '') + w; return d === 1 ? top : `{{${top}//${d}}}`; };
+  return { D, n: 2, x, t: [one('−'), one('+')], both: one('±') };
+}

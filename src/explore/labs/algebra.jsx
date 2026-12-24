@@ -1,7 +1,7 @@
 /* Laboratories of algebra */
 import { useState } from 'preact/hooks';
 import { Lab, Slide, Pickers, Tasks, Plane, Rich, trace, zeroes, N, C } from './base.jsx';
-import { P, B, F } from '../../lib/drill.js';
+import { P, B, F, roots } from '../../lib/drill.js';
 
 /* Graph of a polynomial of degree 1, 2 or 3 and its zeroes. w: deg [3 names], none, zero (n) => text, sum, prod, open [up, down, line, cubic], big */
 export function Curve({ m, w, done }) {
@@ -26,5 +26,15 @@ export function Lines({ m, w, done }) {
     {['a', 'b', 'c'].map((n, i) => <Slide key={n} n={`$${n}${sub[k]}$`} v={v[k][i]} a={-6} b={6} on={(z) => put(i, z)} />)}
     <p class="out" aria-live="polite"><b>{w.kinds[kind]}</b><br />{kind === 'one' ? w.one.replace('{p}', `(${N(x)}, ${N(y)})`) : w[kind]}</p>
     <p><Rich s={`$${[0, 1, 2].slice(0, q[2] ? 3 : 2).map((i) => `{{${'abc'[i]}₁//${'abc'[i]}₂}} = ${rat(i)}`).join(', ')}$${q[2] ? '' : `, ${w.zero}`}`} /></p><p class="soft"><Rich s={`$${rel}$`} /></p>
+    <Tasks m={m} now={now} done={done} /></Lab>;
+}
+
+/* Quadratic equation ax² + bx + c = 0, its discriminant and its roots. w: disc, kinds [none, one, two], more [3 texts], roots */
+export function Disc({ m, w, done }) {
+  const [v, set] = useState(m.start || { a: 1, b: -2, c: -3 }), { a, b, c } = v, k = roots(a, b, c), f = (x) => a * x * x + b * x + c, is = (...l) => k.x.length === l.length && k.x.every((x, i) => Math.abs(x - l[i]) < 1e-9), rat = k.n === 2 && !k.both;
+  const now = { equal: k.n === 1, none: k.D < 0, two: is(2, 3), surd: !!k.both, neg: k.n === 2 && k.x[1] < 0, zero: k.n === 2 && k.x.some((x) => !x) }, text = P([a, 'x²'], [b, 'x'], [c, '']);
+  return <Lab view={<Plane x0={-7} x1={7} y0={-8} y1={8} u={40} name={text + ' = 0'}>{(X, Y, W, H) => <><path class="cl" style={{ stroke: C[k.n === 2 ? 0 : k.n ? 2 : 1] }} d={trace(f, X, Y, -7, 7, H)} />{k.x.filter((x) => Math.abs(x) <= 7).map((x, i) => <circle key={i} class="zero" cx={X(x)} cy={Y(0)} r="8" />)}</>}</Plane>}>
+    <p class="eqn"><Rich s={'$' + text + ' = 0$'} /></p>{['a', 'b', 'c'].map((n) => <Slide key={n} n={'$' + n + '$'} v={v[n]} a={n === 'a' ? -3 : -6} b={n === 'a' ? 3 : 6} on={(q) => set({ ...v, [n]: n === 'a' && !q ? (a > 0 ? -1 : 1) : q })} />)}
+    <p><Rich s={`${w.disc} $b² − 4ac = ${B(b)}² − 4 × ${B(a)} × ${B(c)} = ${N(k.D)}$`} /></p><p class="out" aria-live="polite"><b>{w.kinds[k.n]}</b><br /><Rich s={k.n ? `$x = ${k.both || k.t.join('$ ' + w.or + ' $')}$` : w.none} /></p><p class="soft">{k.n === 2 ? (rat ? w.more[1] : w.more[2]) : k.n ? w.more[0] : null}</p>
     <Tasks m={m} now={now} done={done} /></Lab>;
 }
