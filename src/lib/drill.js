@@ -7,6 +7,9 @@ export function rnd(seed) {
 }
 export const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
 export const lcm = (a, b) => (a / gcd(a, b)) * b;
+/* prime factors of a number, smallest first; the same list as powers: 2³ × 3 × 5 */
+export const primes = (n) => { const o = []; for (let p = 2; p * p <= n; p++) while (n % p === 0) { o.push(p); n /= p; } if (n > 1) o.push(n); return o; };
+export const powers = (l) => { const o = []; l.forEach((p) => { const x = o.find((y) => y[0] === p); if (x) x[1]++; else o.push([p, 1]); }); return o.map(([p, k]) => p + (k < 2 ? '' : k === 2 ? '²' : k === 3 ? '³' : `^{${k}}`)).join(' × ') || '1'; };
 /* a number as it is written in a text: a true minus sign, at most d places */
 export const N = (v, d = 2) => { const q = Math.round((v + Number.EPSILON) * 10 ** d) / 10 ** d; return (Object.is(q, -0) ? '0' : String(q)).replace('-', '−'); };
 /* a fraction in lowest terms, with the marks of lib/marks.js */

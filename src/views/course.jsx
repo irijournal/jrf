@@ -1,5 +1,5 @@
 /* Class, subject and chapter pages */
-import { Head, H2, Crumb, Go, Btn, Icon, Line, Empty, Note, useLoad, Wait, t, pick, lang, cls } from '../ui/kit.jsx';
+import { Head, H2, Crumb, Go, Btn, Icon, Line, Empty, Note, Rich, useLoad, Wait, t, pick, lang, cls } from '../ui/kit.jsx';
 import { SubjectCard, ChapterRow, resources } from '../ui/cards.jsx';
 import { GROUPS, SUBJECTS, STREAMS, books, chapter, chapters, load, meta, mySubjects, subjects, ready, anyTitle, titleOf, oneLang, curClass } from '../lib/content.js';
 import { classProgress, subjectProgress, chapterProgress } from '../lib/progress.js';
@@ -45,11 +45,11 @@ export function ChapterPage({ route }) {
   const text = { explore: m.m.map((x) => x[2]).slice(0, 3).join(', '), read: t('cRead', { n: m.s.length }), watch: t('cWatch', { n: m.w }), revise: t('cRevise', { n: m.c }), practise: t('cPractise', { n: m.q }), test: t('cTest') };
   const one = oneLang(c);
   return <><Crumb items={crumbs(c)} /><Head p={p.f} lang={one || l}>{titleOf(c, l) || anyTitle(c)}</Head>
-    <p class="lead" lang={l}>{d.intro || m.line}</p>
+    <p class="lead" lang={l}><Rich s={d.intro || m.line} /></p>
     <p class="facts"><span><Icon n="clock" s={18} />{t('minutes', { n: m.min })}</span><span><Icon n="check" s={18} />{t('actDone', { p: Math.round(p.f * 100), a: p.done, b: p.all })}</span>{d.src ? <span><Icon n="read" s={18} />{t('bookPages', { p: d.src.pages })}</span> : null}</p>
     {nxt ? <div class="nextbar"><span>{p.f > 0 ? t('nextIn') : t('beginWith')} <b>{t('m_' + nxt)}</b></span><Go to={chPath(c.id, nxt)}>{p.f > 0 ? t('continue') : t('start')}</Go></div> : <div class="nextbar done"><span>{t('allDone')}</span><Go to={chPath(c.id, 'test')} c="line">{t('testAgain')}</Go></div>}
     <div class="six">{MODES.map(([id, ic]) => { const on = have.includes(id) || id === 'watch', x = by[id]; return on ? <a key={id} class="card mode" href={'#' + chPath(c.id, id)}><Icon n={ic} s={26} /><h3>{t('m_' + id)}</h3><p>{id === 'watch' && !m.w ? t('cListen') : text[id]}</p>{x ? <><Line f={x.f} label={t('m_' + id)} /><small>{id === 'test' ? (x.f ? t('attempted') : t('notAttempted')) : t('ofN', { a: x.a, b: x.b })}</small></> : null}</a> : <div key={id} class="card mode off"><Icon n={ic} s={26} /><h3>{t('m_' + id)}</h3><p>{t('modeSoon')}</p></div>; })}</div>
-    {d.goals ? <section class="split"><div><H2>{t('goals')}</H2><ul class="ticks" lang={l}>{d.goals.map((x, i) => <li key={i}>{x}</li>)}</ul></div>{d.src ? <div><H2>{t('sourceTitle')}</H2><p>{t('sourceText', { b: d.src.book, e: d.src.ed, p: d.src.pages })}</p>{d.src.url ? <p><a href={d.src.url} target="_blank" rel="noopener">{t('sourceLink')}</a></p> : null}<p class="soft">{t(d.st === 'approved' ? 'sourceApproved' : 'sourceChecked')}</p></div> : null}</section> : null}
+    {d.goals ? <section class="split"><div><H2>{t('goals')}</H2><ul class="ticks" lang={l}>{d.goals.map((x, i) => <li key={i}><Rich s={x} /></li>)}</ul></div>{d.src ? <div><H2>{t('sourceTitle')}</H2><p>{t('sourceText', { b: d.src.book, e: d.src.ed, p: d.src.pages })}</p>{d.src.url ? <p><a href={d.src.url} target="_blank" rel="noopener">{t('sourceLink')}</a></p> : null}<p class="soft">{t(d.st === 'approved' ? 'sourceApproved' : 'sourceChecked')}</p></div> : null}</section> : null}
     <Around c={c} /></>;
 }
 export function Around({ c }) { const l = chapters(c.cls, c.sub), i = l.findIndex((x) => x.id === c.id), a = l[i - 1], b = l[i + 1]; return <nav class="around" aria-label={t('aroundLabel')}>{a ? <a href={'#' + chPath(a.id)}><Icon n="left" s={18} /><span><small>{t('chapterN', { n: a.no })}</small>{anyTitle(a)}</span></a> : <span />}{b ? <a class="r" href={'#' + chPath(b.id)}><span><small>{t('chapterN', { n: b.no })}</small>{anyTitle(b)}</span><Icon n="right" s={18} /></a> : <span />}</nav>; }
