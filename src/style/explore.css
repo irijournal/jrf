@@ -46,7 +46,7 @@
 
 /* laboratories and questions with new numbers */
 .lab { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(270px, 1fr); gap: 26px; align-items: start; margin-bottom: 22px; } .lab.wide { grid-template-columns: minmax(0, 1fr); } .labv > svg, .labv > .pane { background: var(--card); border: 1px solid var(--rule); border-top: 4px solid var(--ink); } .labc p { margin: 0 0 10px; } .labc .lgb { margin-bottom: 14px; }
-.sl { display: block; margin-bottom: 9px; } .sl > span { display: flex; justify-content: space-between; gap: 12px; line-height: 1.5; } .sl b { white-space: nowrap; font-variant-numeric: tabular-nums; } .sl input { width: 100%; }
+.sl { display: block; margin-bottom: 9px; } .sl > span { display: flex; justify-content: space-between; gap: 12px; line-height: 1.5; } .sl i { font-style: normal; } .sl b { white-space: nowrap; font-variant-numeric: tabular-nums; } .sl input { width: 100%; }
 .out { padding: 9px 14px; background: var(--act-l); border-radius: var(--r); } .out b { font-weight: 650; }
 .tasks { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--rule); } .tasks ol { list-style: none; padding: 0; margin: 8px 0 0; } .tasks li { display: flex; gap: 10px; padding: 6px 0; line-height: 1.5; } .tasks .ic { flex: none; margin-top: 3px; color: var(--edge); } .tasks li.ok { color: var(--soft); } .tasks li.ok .ic { color: var(--ok); }
 .grip { cursor: grab; outline: none; touch-action: none; } .grip circle { fill: var(--herb); stroke: var(--ink); stroke-width: 2; } .grip .hit { fill: transparent; stroke: none; } .grip:focus-visible .hit { stroke: var(--hot); stroke-width: 2.5; } .grip:active { cursor: grabbing; }

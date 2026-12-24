@@ -4,7 +4,7 @@ import { Icon, Rich, t, cls } from '../../ui/kit.jsx';
 import { N } from '../../lib/drill.js';
 export { N, Rich, t, cls };
 export const C = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)'];
-export const Slide = ({ n, v, on, a, b, s = 1, u, show }) => <label class="sl"><span><Rich s={n} /> <b>{show != null ? show : N(v, 3)}{u ? ' ' + u : ''}</b></span><input type="range" min={a} max={b} step={s} value={v} onInput={(e) => on(+e.currentTarget.value)} /></label>;
+export const Slide = ({ n, v, on, a, b, s = 1, u, show }) => <label class="sl"><span><i><Rich s={n} /></i> <b>{show != null ? show : N(v, 3)}{u ? ' ' + u : ''}</b></span><input type="range" min={a} max={b} step={s} value={v} onInput={(e) => on(+e.currentTarget.value)} /></label>;
 export const Pickers = ({ v, on, items, label }) => <div class="row wrap lgb" role="group" aria-label={label}>{items.map(([k, n]) => <button key={k} type="button" class={cls('chip', v === k && 'on')} aria-pressed={v === k} onClick={() => on(k)}><Rich s={n} /></button>)}</div>;
 /* now: {id: true when the student has reached it} */
 export function Tasks({ m, now, done }) {

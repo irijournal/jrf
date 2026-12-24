@@ -1,0 +1,38 @@
+/* Question bank, Class 10, Mathematics, Chapter 5, English. Written for this platform; every answer has been worked out twice. */
+import { bank } from '../../bank.js';
+const TREES = 'A village plants trees along its roads. In the first week 12 trees are planted, and in every following week 5 more than in the week before. The work goes on for 16 weeks.';
+export default bank('10-mat-5', 'en', [
+  [1, 'std', 't1', 1, '95', 'What is the common difference of 11, 8, 5, 2, …?', ['−3', '3', '8', '−2'], 0, '$8 − 11 = −3$. Always subtract the earlier term from the later one.'],
+  [2, 'std', 't1', 1, '95', 'Which of these lists is an AP?', ['3, 3.5, 4, 4.5', '1, 4, 9, 16', '2, 6, 18, 54', '1, 1, 2, 3'], 0, 'Only here the difference is always the same, namely 0.5.'],
+  [3, 'con', 't1', 2, '96', 'When is the common difference of an AP zero?', ['When all its terms are equal', 'When its first term is zero', 'When its last term is zero', 'When the sum of its terms is zero'], 0, 'If nothing is added, the number stays the same: 6, 6, 6, …'],
+  [4, 'app', 't1', 2, '98', 'For which $k$ are $k$, $3k − 1$ and $4k + 1$ neighbouring terms of an AP?', ['3', '2', '4', '5'], 0, '$2(3k − 1) = k + 4k + 1$ gives $k = 3$. The terms are 3, 8 and 13.'],
+  [5, 'std', 't1', 1, '96', 'An AP begins with −4 and has the common difference 6. What are its first four terms?', ['−4, 2, 8, 14', '−4, −10, −16, −22', '6, 2, −2, −6', '−4, 6, 16, 26'], 0, 'Add 6 each time, beginning with −4.'],
+  [6, 'std', 't2', 1, '100', 'Which formula gives the $n$th term of an AP?', ['$a + (n − 1)d$', '$a + nd$', '$a + (n + 1)d$', '$na + d$'], 0, 'From the first term to the $n$th there are $n − 1$ steps.'],
+  [7, 'std', 't2', 1, '100', 'What is the 11th term of 9, 13, 17, …?', ['49', '53', '45', '44'], 0, '$9 + 10 × 4 = 49$'],
+  [8, 'app', 't2', 2, '101', 'Which term of 3, 10, 17, … is 136?', ['the 20th', 'the 19th', 'the 21st', 'the 18th'], 0, '${{136 − 3//7}} = 19$ steps, so it is the 20th term.'],
+  [9, 'app', 't2', 2, '101', 'Is 200 a term of 7, 12, 17, …?', ['No, 193 is not a multiple of 5', 'Yes, it is the 39th term', 'Yes, it is the 40th term', 'No, the list has only odd numbers'], 0, 'The distance from 7 must be a multiple of 5. All terms end in 7 or 2.'],
+  [10, 'app', 't2', 2, '102', 'The 5th term of an AP is 22, the 12th is 50. What is the first term?', ['6', '4', '2', '10'], 0, 'Seven steps make 28, so $d = 4$. Then $a = 22 − 16 = 6$.'],
+  [11, 'app', 't2', 3, '103', 'How many multiples of 6 lie between 100 and 400?', ['50', '49', '51', '66'], 0, 'The first is 102, the last 396: ${{396 − 102//6}} + 1 = 50$.'],
+  [12, 'app', 't2', 2, '104', 'What is the 6th term from the end of 2, 9, 16, …, 142?', ['107', '100', '114', '35'], 0, 'Backwards: $142 − 5 × 7 = 107$.'],
+  [13, 'con', 't2', 2, '102', 'The $n$th term of an AP is $5n − 3$. What is its common difference?', ['5', '2', '−3', '8'], 0, 'If $n$ grows by 1, the term grows by 5. The first term is 2.'],
+  [14, 'ana', 't2', 3, '106', 'The 7th term of an AP is zero. What is true of its 17th and 27th terms?', ['The 27th is twice the 17th', 'The 27th is 10 more than the 17th', 'Both are equal', 'The 17th is twice the 27th'], 0, 'From the 7th term it is 10 steps to the 17th and 20 steps to the 27th: $10d$ and $20d$.'],
+  [15, 'std', 't3', 1, '109', 'First term $a$, last term $l$, $n$ terms: what is the sum?', ['${{n//2}}(a + l)$', '$n(a + l)$', '${{n//2}}(a − l)$', '${{a + l//2}}$'], 0, 'The mean of the first and last term, multiplied by the number of terms.'],
+  [16, 'std', 't3', 1, '110', 'What is the sum of the first 40 natural numbers?', ['820', '800', '780', '1640'], 0, '${{40 × 41//2}} = 820$'],
+  [17, 'app', 't3', 2, '111', 'What is the sum of the first 20 terms of 6, 11, 16, …?', ['1070', '1010', '1120', '535'], 0, 'The 20th term is 101. ${{20//2}}(6 + 101) = 1070$'],
+  [18, 'app', 't3', 2, '112', 'What is $8 + 15 + 22 + … + 113$?', ['968', '907.5', '1089', '847'], 0, 'There are ${{105//7}} + 1 = 16$ terms: $8 × (8 + 113) = 968$.'],
+  [19, 'app', 't3', 2, '110', 'How many terms of 3, 7, 11, … make the sum 210?', ['10', '12', '9', '21'], 0, '${{n//2}}[6 + (n − 1) × 4] = n(2n + 1)$, and $10 × 21 = 210$.'],
+  [20, 'app', 't3', 3, '113', 'The sum of the first $n$ terms of an AP is $2n² + 3n$. What is its 5th term?', ['21', '65', '19', '23'], 0, '$S~{5} − S~{4} = 65 − 44 = 21$'],
+  [21, 'ana', 't3', 3, '110', 'With how many terms is the sum of 20, 17, 14, … greatest?', ['7', '6', '8', '20'], 0, 'The 7th term is 2, the 8th is −1. From there on the sum becomes smaller.'],
+  [22, 'app', 't3', 2, '111', 'What is the sum of the first 15 odd numbers?', ['225', '240', '210', '450'], 0, 'The last one is 29: ${{15//2}}(1 + 29) = 225$. It is $15²$.'],
+  [23, 'app', 't4', 2, '98', 'A runner covers 3 km on the first day and half a kilometre more on every further day. How far is it on the 9th day?', ['7 km', '7.5 km', '6.5 km', '4.5 km'], 0, '$3 + 8 × 0.5 = 7$'],
+  [24, 'app', 't4', 3, '115', 'Tins are stacked. The lowest row has 19 tins, every row above it 2 fewer, the top row has 5. How many tins are there?', ['96', '84', '108', '192'], 0, '${{19 − 5//2}} + 1 = 8$ rows. ${{8//2}}(19 + 5) = 96$'],
+  [25, 'con', 't4', 2, '94', 'In which case do the amounts at the end of each year form an AP?', ['₹500 are added every year', '10 per cent are added every year', 'The amount doubles every year', 'The amount is halved every year'], 0, 'Only here the difference between neighbouring years is always the same.'],
+  [26, 'ar', 't1', 1, '96', '', null, 0, 'In 5, 5, 5, 5 the number zero is added every time. That is allowed.', { as: 'The list 5, 5, 5, 5 is an AP.', rs: 'The common difference of an AP may be zero.' }],
+  [27, 'ar', 't2', 2, '100', '', null, 3, '$2 + 9 × 3 = 29$. Whoever adds ten times gets 32.', { as: 'The 10th term of 2, 5, 8, … is 32.', rs: 'To reach the $n$th term, the common difference is added $n − 1$ times.' }],
+  [28, 'ar', 't1', 2, '95', '', null, 1, 'Both are true. But 4, 9, 14 is an AP because the difference is 5 each time, not because of the sum.', { as: 'The numbers 4, 9, 14 form an AP.', rs: 'The sum of 4, 9 and 14 is 27.' }],
+  [29, 'st', 't3', 2, '110', 'Look at the AP 6, 10, 14, …', ['Only 1 and 2', 'Only 1 and 3', 'Only 2 and 3', '1, 2 and 3'], 0, '$6 + 9 × 4 = 42$ and $5 × 48 = 240$. For 100 the number of steps would be 23.5.', { stm: ['Its 10th term is 42.', 'The sum of its first 10 terms is 240.', 'The number 100 is one of its terms.'], ask: 'Which statements are right?' }],
+  [30, 'mt', 't2', 2, '101', 'Match each AP with its 8th term.', ['A-3, B-1, C-4, D-2', 'A-3, B-4, C-1, D-2', 'A-1, B-3, C-4, D-2', 'A-2, B-1, C-4, D-3'], 0, 'Add seven steps: $2 + 21$, $30 − 28$, $−10 + 21$, $1 + 49$.', { la: ['2, 5, 8, …', '30, 26, 22, …', '−10, −7, −4, …', '1, 8, 15, …'], lb: ['2', '50', '23', '11'] }],
+  [31, 'cs', 't4', 1, '100', 'How many trees are planted in the last week?', ['87', '92', '80', '82'], 0, '$12 + 15 × 5 = 87$', { cs: TREES, cg: 'trees', by: 'Case written for this platform' }],
+  [32, 'cs', 't4', 2, '110', 'How many trees are planted altogether?', ['792', '1584', '704', '960'], 0, '${{16//2}}(12 + 87) = 8 × 99 = 792$', { cs: TREES, cg: 'trees', by: 'Case written for this platform' }],
+  [33, 'cs', 't4', 2, '101', 'In which week are exactly 47 trees planted?', ['the 8th', 'the 7th', 'the 9th', 'the 10th'], 0, '${{47 − 12//5}} = 7$ steps after the first week.', { cs: TREES, cg: 'trees', by: 'Case written for this platform' }]
+]);
