@@ -33,7 +33,7 @@ export function useVoice() {
   const say = (id, text, l) => { speechSynthesis.cancel(); if (on === id) { set(null); return; } const parts = bare(text).match(/[^।.!?\n]+[।.!?\n]*/g) || []; set(id); parts.forEach((p, i) => { const u = new SpeechSynthesisUtterance(p); u.lang = l + '-IN'; const v = find(l); if (v) u.voice = v; u.rate = D.rate || 0.95; if (i === parts.length - 1) u.onend = () => set((x) => (x === id ? null : x)); speechSynthesis.speak(u); }); };
   return { ok, has: (l) => ok && !!find(l), ready: vs.length > 0, on, say, stop: () => { if (ok) speechSynthesis.cancel(); set(null); } };
 }
-const plain = (sec) => [sec.h].concat(sec.p.map((x) => (typeof x === 'string' ? x : x.list ? x.list.join('। ') : x.box ? x.box.t + '. ' + [].concat(x.box.p).join(' ') : x.eq ? [].concat(x.eq).join('\n') : x.work ? [x.work.t, x.work.q].concat(x.work.s, x.work.a || []).join('\n') : ''))).join('\n');
+const plain = (sec) => [sec.h].concat(sec.p.map((x) => (typeof x === 'string' ? x : x.list ? x.list.join('। ') : x.box ? x.box.t + '. ' + [].concat(x.box.p).join(' ') : x.eq || x.rx ? [].concat(x.eq || x.rx).join('\n') : x.work ? [x.work.t, x.work.q].concat(x.work.s, x.work.a || []).join('\n') : ''))).join('\n');
 /* A worked example: the student sees the question first and opens the solution one step at a time */
 function Work({ w, l }) {
   const [n, set] = useState(0), all = w.s.length;
@@ -49,6 +49,7 @@ function Block({ b, terms, onTerm, l }) {
   if (b.img) return <Pic id={b.img} cap={b.cap} />;
   if (b.tab) return <div class="tw"><table class="tb"><thead><tr>{b.tab[0].map((x, i) => <th key={i}><Rich s={x} /></th>)}</tr></thead><tbody>{b.tab.slice(1).map((r, i) => <tr key={i}>{r.map((x, j) => (j ? <td key={j}><Rich s={x} terms={terms} onTerm={onTerm} /></td> : <th key={j} scope="row"><Rich s={x} /></th>))}</tr>)}</tbody></table>{b.cap ? <p class="soft">{b.cap}</p> : null}</div>;
   if (b.box) return <aside class={cls('box', b.box.k)}><h3>{b.box.t}</h3>{[].concat(b.box.p).map((x, i) => <p key={i}><Rich s={x} terms={terms} onTerm={onTerm} /></p>)}{b.box.by ? <small>{b.box.by}</small> : null}</aside>;
+  if (b.rx) return <div class="eq rxn">{[].concat(b.rx).map((x, i) => <p key={i}><Rich s={'#' + x + '#'} /></p>)}{b.cap ? <small><Rich s={b.cap} /></small> : null}</div>;
   if (b.eq) return <div class="eq">{[].concat(b.eq).map((x, i) => <p key={i}><Rich s={'$' + x + '$'} /></p>)}</div>;
   if (b.work) return <Work w={b.work} l={l} />;
   if (b.fig) return <Fig b={b} l={l} />;

@@ -10,6 +10,7 @@ export default {
   footNote: 'An independent study platform. It is not affiliated with NCERT.',
   classChange: 'Change class', classOpen: ({ c }) => (c ? `Open Class ${c}` : 'Choose a class'), classChangeWhy: 'Reading, questions and results are kept separately for each class. Changing the class does not delete earlier progress.',
   change: 'Change', class: 'Class', stream: 'Stream', youAreHere: 'You are here', loading: 'Opening', storageFull: 'This device has run out of space, so new progress is not being saved. Make a backup in Settings.',
+  gives: 'gives',
   failTitle: 'This page could not be shown', failText: 'Your progress is safe. Open the page again, or go to another one from the menu.',
   notFound: 'This page was not found', notFoundText: 'The address may have changed, or the chapter may have been taken off the list.',
 

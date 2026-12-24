@@ -9,7 +9,7 @@ import { gzipSync } from 'node:zlib';
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'); const C = join(ROOT, 'src/content');
 import { plain as bare } from '../src/lib/marks.js';
 const plain = (s) => bare(s).replace(/\s+/g, ' ').trim();
-const words = (b) => (typeof b === 'string' ? b : b.list ? b.list.join(' ') : b.tab ? b.tab.flat().join(' ') : b.box ? [b.box.t].concat(b.box.p).join(' ') : b.more ? [b.more.t].concat(b.more.p).map(words).join(' ') : b.work ? [b.work.t, b.work.q].join(' ') : b.eq ? [].concat(b.eq).join(' ') : b.h || '');
+const words = (b) => (typeof b === 'string' ? b : b.list ? b.list.join(' ') : b.tab ? b.tab.flat().join(' ') : b.box ? [b.box.t].concat(b.box.p).join(' ') : b.more ? [b.more.t].concat(b.more.p).map(words).join(' ') : b.work ? [b.work.t, b.work.q].join(' ') : b.eq || b.rx ? [].concat(b.eq || b.rx).join(' ') : b.h || '');
 export async function chapters() {
   const out = []; for (const l of ['hi', 'en']) for (const f of readdirSync(join(C, l)).filter((x) => x.endsWith('.js')).sort()) { const p = join(C, l, f); out.push({ l, f, p, d: (await import(pathToFileURL(p).href + '?t=' + statSync(p).mtimeMs)).default }); } return out;
 }

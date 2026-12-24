@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { plain, halves, shut } from '../../src/lib/marks.js';
+import { plain, halves, shut, chem } from '../../src/lib/marks.js';
 import { rnd, gcd, lcm, N, F, P, B, read, same, judge } from '../../src/lib/drill.js';
 
 test('marks become plain text for search, voice and labels', () => {
@@ -16,3 +16,4 @@ test('what a student types is understood', () => {
   const k = { free: true, f: [['', -1], ['', 4]] }; assert.deepEqual(judge(k, ['4', '-1']), [true, true]); assert.deepEqual(judge(k, ['4', '4']), [true, false]); assert.equal(judge(k, ['4', '']), null); assert.deepEqual(judge({ f: [['', -1], ['', 4]] }, ['4', '-1']), [false, false]);
 });
 test('the same seed gives the same question', () => { const a = rnd(5), b = rnd(5); for (let i = 0; i < 20; i++) assert.equal(a.int(-9, 9), b.int(-9, 9)); const r = rnd(1); for (let i = 0; i < 200; i++) { const v = r.nz(-2, 2); assert.ok(v && v >= -2 && v <= 2); } assert.deepEqual(rnd(3).mix([1, 2, 3, 4]).sort(), [1, 2, 3, 4]); });
+test('chemistry is read as plain text and drawn with lowered figures', () => { assert.equal(plain('#6CO2 + 12H2O -->{sunlight//chlorophyll} C6H12O6#'), '6CO2 + 12H2O ⟶ (sunlight, chlorophyll) C6H12O6'); assert.equal(plain('#Ca(OH)2 <=> CaO#'), 'Ca(OH)2 ⇌ CaO'); assert.equal(chem('2Al2(SO4)3'), '2Al~{2}(SO~{4})~{3}'); });

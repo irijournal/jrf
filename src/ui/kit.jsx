@@ -4,7 +4,7 @@ import { createPortal } from 'preact/compat';
 import { Icon } from './icons.jsx';
 import { t, lang, pick } from '../lib/i18n.js';
 import { cls, pct } from '../lib/util.js';
-import { UP, shut, halves } from '../lib/marks.js';
+import { UP, shut, halves, chem } from '../lib/marks.js';
 import { onChange } from '../lib/store.js';
 
 export const useStore = () => { const [, set] = useState(0); useEffect(() => onChange(() => set((n) => n + 1)), []); };
@@ -31,9 +31,11 @@ export const Choice = ({ name, items, v, on, multi, label }) => <fieldset class=
 /* Text with marks, described in lib/marks.js. A term with an explanation becomes a button. */
 const Bar = () => <svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12.500 2 11 5 19 9 .7H10" vector-effect="non-scaling-stroke" /></svg>;
 function draw(s, m, o) {
-  const out = []; let b = '', i = 0, k = 0; const add = (x) => { if (b) { if (m) b.split(/(\p{L}+)/u).forEach((w) => { if (w) out.push(/^[a-zα-ω]{1,3}$/.test(w) && !UP.test(w) ? <var key={k++}>{w}</var> : w); }); else out.push(b); b = ''; } if (x) out.push(x); };
+  const out = []; let b = '', i = 0, k = 0; const add = (x) => { if (b) { if (m === 1) b.split(/(\p{L}+)/u).forEach((w) => { if (w) out.push(/^[a-zα-ω]{1,3}$/.test(w) && !UP.test(w) ? <var key={k++}>{w}</var> : w); }); else out.push(b); b = ''; } if (x) out.push(x); };
   while (i < s.length) {
     const c = s[i], n = s[i + 1]; let e;
+    if ((c === '-' || c === '<') && (s.startsWith('-->', i) || s.startsWith('<=>', i))) { const two = c === '<'; i += 3; let a = '', z = ''; if (s[i] === '{' && (e = shut(s, i)) > 0) { [a, z] = halves(s.slice(i + 1, e)); i = e + 1; } add(<span key={k++} class={two ? 'rx two' : 'rx'}><i>{draw(a, m, o)}</i><u aria-hidden="true" /><span class="sr">{t('gives')}</span><i>{draw(z, m, o)}</i></span>); continue; }
+    if (c === '#' && (e = s.indexOf('#', i + 1)) > 0) { add(<span key={k++} class="mx ch">{draw(chem(s.slice(i + 1, e)), 2, o)}</span>); i = e + 1; continue; }
     if (c === '*' && n === '*' && (e = s.indexOf('**', i + 2)) > i + 2) { add(<b key={k++}>{draw(s.slice(i + 2, e), m, o)}</b>); i = e + 2; continue; }
     if (c === '$' && !m && (e = s.indexOf('$', i + 1)) > 0) { add(<span key={k++} class="mx">{draw(s.slice(i + 1, e), 1, o)}</span>); i = e + 1; continue; }
     if (c === '[' && n === '[' && (e = s.indexOf(']]', i)) > 0) { const [id, sh] = s.slice(i + 2, e).split('|'), d = o.terms && o.terms[id]; add(d ? <button key={k++} type="button" class="term" onClick={(v) => o.onTerm && o.onTerm(id, v.currentTarget)}>{draw(sh || id, m, {})}</button> : <b key={k++}>{draw(sh || id, m, {})}</b>); i = e + 2; continue; }

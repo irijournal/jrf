@@ -1,8 +1,8 @@
 /* Drawings made for this platform. Each set is loaded when one of its drawings is shown for the first time.
    A drawing gets w (its words in the language of the chapter), part or step (what is to be highlighted) and l (language). */
 import { useEffect, useState } from 'preact/hooks';
-const mat = () => import('./draw/mat.jsx');
-const WHERE = { parabolas: mat };
+const mat = () => import('./draw/mat.jsx'), body = () => import('./draw/body.jsx');
+const WHERE = { parabolas: mat, gut: body, heart: body, circ: body, lungs: body, nephron: body, kidneys: body, stoma: body };
 const got = {};
 export const hasDraw = (n) => !!WHERE[n];
 export function Draw({ n, ...p }) {
