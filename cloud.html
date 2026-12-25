@@ -66,7 +66,7 @@ function paint(session){
  if(session){$('who').textContent='Signed in as '+session.user.email; say('Checking your private cloud copy…');}
 }
 async function row(){
- var {data,error}=await client.from('jrf_cloud_backups').select('*').eq('user_id',(await client.auth.getUser()).data.user.id).maybeSingle();
+ var {data,error}=await client.from('jrf_cloud_backups').select('*').eq('user_id',(await client.auth.getUser()).data.user.id).eq('workspace',$('workspace').value).maybeSingle();
  if(error) throw error; return data;
 }
 async function saveCloud(){
@@ -123,7 +123,7 @@ $('useLocal').onclick=async function(){
  preserveLocal(); $('conflict').style.display='none'; ready=true;
  say('Keeping this device’s copy and uploading it to the cloud…'); await saveCloud();
 };
-$('workspace').onchange=function(){if(ready)saveCloud()};
+$('workspace').onchange=async function(){if(!ready)return;ready=false;try{cloudRow=await row();if(cloudRow){$('conflict').style.display='block';$('conflictText').textContent='This workspace already has a cloud copy updated '+new Date(cloudRow.updated_at).toLocaleString()+'. Choose which version to use.';say('Choose a copy for this workspace.');}else{$('conflict').style.display='none';ready=true;await saveCloud();}}catch(e){say('Could not open this workspace: '+e.message)}};
 $('signout').onclick=async function(){ready=false;await client.auth.signOut();paint(null);say('Signed out.')};
 client.auth.getSession().then(function(r){if(r.data.session)start(r.data.session)});
 client.auth.onAuthStateChange(function(event,session){if(event==='SIGNED_IN')start(session);if(event==='SIGNED_OUT')paint(null)});
