@@ -2,13 +2,14 @@
 -- Deliberately does not alter the existing profiles/notes/bookmarks/progress tables.
 -- Each signed-in user can read and write only their own complete backup.
 create table if not exists public.jrf_cloud_backups (
-  user_id uuid primary key references auth.users(id) on delete cascade,
+  user_id uuid not null references auth.users(id) on delete cascade,
   workspace text not null default 'personal'
     check (workspace in ('personal', 'student')),
   payload jsonb not null,
   schema_version integer not null default 1 check (schema_version = 1),
   revision bigint not null default 1 check (revision > 0),
-  updated_at timestamptz not null default now()
+  updated_at timestamptz not null default now(),
+  primary key (user_id, workspace)
 );
 
 alter table public.jrf_cloud_backups enable row level security;
