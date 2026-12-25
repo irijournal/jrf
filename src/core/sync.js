@@ -1,5 +1,5 @@
 /* Private cloud sync for GitHub Pages, with the older Artifact sync retained as a fallback. */
-/* Build verification marker: main-app cloud sync v1. */
+/* Build verification marker: main-app cloud sync v1; syntax check enabled. */
 (function (J) {
   'use strict';
   var client = null, user = null, timer = null, poll = null, busy = false, lastRemoteAt = 0, ready = false;
