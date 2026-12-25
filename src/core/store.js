@@ -38,8 +38,9 @@
     return moved;
   }
   J.migrated = migrate();
-  var reg = readReg();
-  var KEY = keyFor(reg ? reg.active : 'main');
+  var reg = readReg(), workspaceOwner = reg ? reg.active : 'main';
+  var WORKSPACE = localStorage.getItem('jrf-workspace:' + workspaceOwner) === 'student' ? 'student' : 'personal';
+  var KEY = keyFor(workspaceOwner) + (WORKSPACE === 'student' ? ':workspace:student' : '');
 
   function todayStr(d) {
     d = d || new Date();
@@ -178,14 +179,16 @@
   J.resetAll = function () { S = fresh(); save(true); };
   J.exportData = function () { return JSON.stringify(S); };
   /* The last three automatic copies: one a week, and one before anything that replaces the record */
-  var COPIES = KEY + '~copies', WORKSPACE = 'personal';
+  var COPIES = KEY + '~copies';
   J.workspace = function () { return WORKSPACE; };
   J.switchWorkspace = function (name) {
     if (name !== 'personal' && name !== 'student') throw new Error('Unknown workspace.');
     if (name === WORKSPACE) return false;
     save(true);
     WORKSPACE = name;
-    KEY = keyFor(reg ? reg.active : 'main') + (name === 'student' ? ':workspace:student' : '');
+    var owner = reg ? reg.active : 'main';
+    try { localStorage.setItem('jrf-workspace:' + owner, name); } catch (e) {}
+    KEY = keyFor(owner) + (name === 'student' ? ':workspace:student' : '');
     COPIES = KEY + '~copies';
     load();
     J.bootActiveAt = S.activeAt || 0;
