@@ -1,6 +1,6 @@
 /* Laboratories of Biology */
 import { useState } from 'preact/hooks';
-import { Lab, Pickers, Tasks, Rich, cls } from './base.jsx';
+import { Lab, Slide, Pickers, Tasks, Rich, cls } from './base.jsx';
 import { Btn } from '../../ui/kit.jsx';
 
 /* What does a leaf need to make starch? The student sets the conditions, waits, removes the green colour and tests with iodine.
@@ -21,4 +21,24 @@ export function Leaf({ m, w, done }) {
     <fieldset class="bare" disabled={s > 0}><Pickers label={w.pick[0]} v={light} on={setL} items={[[true, w.light[0]], [false, w.light[1]]]} /><Pickers label={w.pick[1]} v={koh} on={setK} items={[[false, w.air[0]], [true, w.air[1]]]} /></fieldset>
     <p aria-live="polite"><Rich s={w.step[s]} /></p>{s === 3 ? <p class="out" role="status"><Rich s={starch ? w.res.full : !light && koh ? w.res.both : light ? w.res.koh : w.res.dark} /></p> : null}
     <Btn onClick={next}>{w.btn[s]}</Btn><Tasks m={m} now={got} done={done} /></Lab>;
+}
+/* A seedling that answers light and gravity. w: light, from [left, above, right], pose, poses [upright, lying], days, say {none, left, right, lie}, auxin */
+export function Shoot({ m, w, done }) {
+  const [v, set] = useState({ l: 1, p: 0, t: 0 }), { l, p, t } = v, k = Math.min(1, t / 4), put = (x) => (q) => set({ ...v, [x]: q, ...(x === 't' ? {} : { t: 0 }) }), side = 1 - l;
+  /* angles in degrees, 90 = upwards; the bend grows with the days */
+  const grow = (x, y, a0, bend, len) => { const out = [[x, y, a0]]; for (let i = 1; i <= 24; i++) { const a = a0 + bend * k * (i / 24), q = (a * Math.PI) / 180; x += (Math.cos(q) * len) / 24; y -= (Math.sin(q) * len) / 24; out.push([x, y, a]); } return out; }, d = (z) => 'M' + z.map((q) => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L');
+  const shoot = p ? grow(330, 236, 0, 92, 190 + 10 * t) : grow(320, 230, 90, side * 78, 160 + 10 * t), root = p ? grow(306, 236, 180, 92, 100 + 6 * t) : grow(320, 250, 270, side * -44, 100 + 6 * t), tip = shoot[24], more = p ? 1 : side, dark = 0.5 + 0.34 * k * Math.abs(more);
+  const leaf = (sg) => <path class="o3 edge" transform={`translate(${tip[0]} ${tip[1]}) rotate(${90 - tip[2]}) scale(${sg} 1)`} d="M0 2C14 -20 40 -24 54 -12C44 6 18 14 0 2Z" />;
+  /* dots of auxin: on the shaded side (upright) or on the lower side (lying) more of them */
+  const dots = Array.from({ length: 22 }, (_, i) => { const q = shoot[4 + Math.floor(i * 0.9)], much = (i * 0.618034) % 1 < dark, s = (more || 1) * (much ? -1 : 1), a = ((q[2] + 90) * Math.PI) / 180; return <circle key={i} class="o6" cx={q[0] + Math.cos(a) * 4.6 * s} cy={q[1] - Math.sin(a) * 4.6 * s} r="2.7" />; });
+  const now = { left: !p && l === 0 && t > 2, right: !p && l === 2 && t > 2, up: !p && l === 1 && t === 4, lie: !!p && t > 2 }, sun = [[70, 70], [320, 34], [570, 70]][l];
+  return <Lab view={<svg viewBox="0 0 640 400" class="dw wd" role="img" aria-label={p ? w.say.lie : w.say[t ? ['left', 'none', 'right'][l] : 'none']}>
+    <path class="o0" d="M0 240H640V400H0Z" style={{ fill: 'var(--o2)', opacity: 0.35 }} /><path class="aw" d="M0 240H640" />
+    {!p ? <g><circle class="o2 edge" cx={sun[0]} cy={sun[1]} r="22" />{Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return <path key={i} class="aw" d={`M${sun[0] + Math.cos(a) * 29} ${sun[1] + Math.sin(a) * 29}L${sun[0] + Math.cos(a) * 39} ${sun[1] + Math.sin(a) * 39}`} />; })}</g> : null}
+    <path class="tube q0 rd" style={{ strokeWidth: 12 }} d={d(root)} /><path class="tube q0" style={{ strokeWidth: 9, stroke: 'var(--card)' }} d={d(root)} />
+    <path class="tube q0 rd" style={{ strokeWidth: 19 }} d={d(shoot)} /><path class="tube q3 rd" style={{ strokeWidth: 15.6 }} d={d(shoot)} />{leaf(1)}{leaf(-1)}{dots}
+    <ellipse class="o1 edge" cx={p ? 318 : 320} cy={p ? 236 : 240} rx={p ? 20 : 15} ry={p ? 15 : 19} /></svg>}>
+    <p class="soft">{w.pose}</p><Pickers v={p} on={put('p')} label={w.pose} items={w.poses.map((x, i) => [i, x])} />{p ? null : <><p class="soft">{w.light}</p><Pickers v={l} on={put('l')} label={w.light} items={w.from.map((x, i) => [i, x])} /></>}
+    <Slide n={w.days} v={t} on={put('t')} a={0} b={4} /><p class="out" role="status"><Rich s={!t ? w.start : p ? w.say.lie : w.say[['left', 'none', 'right'][l]]} /></p><p class="soft"><svg viewBox="0 0 12 12" width="12" height="12" class="dw" style={{ display: 'inline-block', width: '12px', verticalAlign: '-1px' }} aria-hidden="true"><circle class="o6" cx="6" cy="6" r="4" /></svg> {w.auxin}</p>
+    <Tasks m={m} now={now} done={done} /></Lab>;
 }

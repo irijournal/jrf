@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.6.0, December 2026
+- Class 10 Science in both languages: Carbon and its Compounds, Control and Coordination. Class 10 Mathematics: Pair of Linear Equations, Quadratic Equations, Arithmetic Progressions.
+- Laboratories: chains of carbon atoms, discriminant of a parabola, columns of an arithmetic progression, a seedling that answers light and gravity.
+- Drawings: methane, micelle, neuron, reflex arc, brain, endocrine glands.
+
 ## 0.5.0, December 2026
 - Class 10 Science in both languages: Chemical Reactions and Equations, Acids, Bases and Salts, Metals and Non-metals, Life Processes. Class 10 Mathematics: Real Numbers.
 - Chemistry in the text: equations with raised and lowered figures, arrows with conditions, ions. The counting of atoms is checked for every equation.
