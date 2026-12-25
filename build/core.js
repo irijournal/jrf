@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"165b874b9f","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"b06771b344","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -560,6 +560,7 @@ color: function (a) { return (a && a.color) || COLORS[0]; }
 };
 J.S = function () { return S; };
 J.save = save;
+J.normalize = normalize;
 J.resetAll = function () { S = fresh(); save(true); };
 J.exportData = function () { return JSON.stringify(S); };
 var COPIES = KEY + '~copies';
