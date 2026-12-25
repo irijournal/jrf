@@ -38,8 +38,8 @@
     return moved;
   }
   J.migrated = migrate();
-  var reg = readReg(), workspaceOwner = reg ? reg.active : 'main';
-  var WORKSPACE = localStorage.getItem('jrf-workspace:' + workspaceOwner) === 'student' ? 'student' : 'personal';
+  var reg = readReg(), workspaceOwner = reg ? reg.active : 'main', WORKSPACE = 'personal';
+  try { WORKSPACE = localStorage.getItem('jrf-workspace:' + workspaceOwner) === 'student' ? 'student' : 'personal'; } catch (e) {}
   var KEY = keyFor(workspaceOwner) + (WORKSPACE === 'student' ? ':workspace:student' : '');
 
   function todayStr(d) {
