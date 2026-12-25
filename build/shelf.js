@@ -445,6 +445,15 @@ h('span', { class: 'bs', 'aria-hidden': 'true' }, cues ? J.sign(b.sign, 64) : nu
 };
 function stateName(s) { return (J.READST.filter(function (x) { return x[0] === s; })[0] || ['', ''])[1]; }
 J.V['book-library'] = function (root, param) { var F = U.studio(root, 'book-library', param); ({ explore: explore, memorise: memorise, practise: practise, examine: examine, revise: revise })[F.mode](F); };
+J.CARDS.bk = function (id, o) {
+if (!B(id) || !R(id)) return null; var b = B(id), y = year(id), r = MEM.rec('bk:' + id), t = '“' + short(id) + '”', cr = b.cr && b.cr[0] ? b.cr : null, K = [
+[T.author, (/^editor/.test(R(id).role || '') ? 'Who edited ' : 'Who wrote ') + t + '?', '', [b.cx, 'It works in this way: ' + b.me], ofEd(R(id)) + '.'],
+[T.argument, 'What does ' + t + ' argue?', ofEd(R(id)), [b.cx, b.me], b.th],
+y.approx ? null : [T.date, 'When did ' + t + ' first appear?', ofEd(R(id)), ['It belongs to the ' + J.centuryName(J.century(y.y)) + '.'], y.l + '. ' + b.cx],
+[T.method, 'On what sources and by what method does ' + t + ' proceed?', ofEd(R(id)), [b.th], b.me],
+cr ? [T.critic, 'Which objection has been raised against ' + t + '?', b.th, ['It was raised by ' + ((J.H.byId[cr[0]] || {}).n || cr[0]) + '.'], cr[1]] : null].filter(Boolean), k = K.filter(function (x) { return !MEM.has('bk:' + id, Object.keys(T).filter(function (n) { return T[n] === x[0]; })[0]); })[0] || K[(r ? r[0] : 0) % K.length];
+return { id: 'bk:' + id, type: k[0], unit: (R(id).units || [])[0], field: field(id), pic: o.strict ? null : h('span', { class: 'cw' }, J.bookCover(id, { noAuthor: k[0] === T.author })), ask: k[1], sub: k[2], hints: k[3], say: k[4], more: h('p', { class: 'small' }, h('a', { href: '#book-library-explore-' + id }, 'Open the identity card')) };
+};
 var ERAS = [['', 'Any time'], ['a', 'Before 1900'], ['b', '1900 to 1947'], ['c', '1948 to 1979'], ['d', '1980 to 1999'], ['e', '2000 onwards']];
 function eraOf(y) { return y < 1900 ? 'a' : y < 1948 ? 'b' : y < 1980 ? 'c' : y < 2000 ? 'd' : 'e'; }
 function explore(F) {
@@ -649,6 +658,14 @@ function quiz(box, x, after) {
 var k = known(x.id).map(function (n) { return n[0]; }), L = ['work', 'arg', 'school', 'side', 'date'].sort(function (a, b) { return (k.indexOf(a) >= 0) - (k.indexOf(b) >= 0); }).map(function (z) { return J.histoAsk(x, z) || (z === 'arg' ? J.histoAsk(x, 'con') : null); }).filter(Boolean).slice(0, 4), i = 0; step();
 function step() { box.innerHTML = ''; if (i >= L.length) { box.appendChild(h('div', { class: 'card stack' }, h('p', null, h('b', null, x.n), ': ', known(x.id).length + ' of ' + need(x.id).length + ' kinds of question answered without help.'), chips(x.id), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: after || function () { box.innerHTML = ''; } }, after ? 'Next card' : 'Close')))); return; } var q = L[i++]; askInto(box, q, step, i < L.length ? 'Next question' : 'See the record'); }
 }
+J.CARDS.hi = function (hid) {
+var x = H(hid); if (!x) return null; var r = MEM.rec('hi:' + hid), w = works(x)[0] || x.w[0], c = x.c[0], s = schools(x), about = J.UI.plain(J.H.about(x)), L = x.w.slice(0, 5), K = [
+[T.person, 'Which scholar is meant?', [c ? 'Signature concept: ' + c[0] + '.' : '', w ? 'Principal work: ' + J.H.show(w.t) + '.' : '', !c && !w ? hide(x, x.i[0] || '') : ''].filter(Boolean).join(' '), [s[0] ? 'The scholar is connected with ' + s[0] + '.' : 'It is ' + era(x) + '.', 'The name begins with “' + x.n.charAt(0) + '”.'], x.n + '. ' + about],
+x.w.length ? [T.work, 'Which works is ' + x.n + ' known for?', '', [c ? 'A concept of the author is “' + c[0] + '”.' : '', 'One of them begins with “' + J.H.show(L[0].t).split(' ').slice(0, 2).join(' ') + '”.'], h('ul', { class: 'flatlist' }, L.map(function (z) { return h('li', null, h('i', null, J.H.show(z.t)), z.y !== null ? ', ' + (z.approx ? 'c. ' : '') + J.G.fmtYear(z.y) : ''); }))] : null,
+x.i.length ? [T.argument, 'What is ' + x.n + ' known for arguing?', '', [w ? 'Think of “' + J.H.show(w.t) + '”.' : '', c ? 'The key term is “' + c[0] + '”.' : ''], h('div', { class: 'stack' }, x.i.map(function (t) { return h('p', null, t); }))] : null,
+s.length ? [T.school, 'With which school or tendency is ' + x.n + ' connected, and what does it hold?', '', [w ? 'Think of “' + J.H.show(w.t) + '”.' : ''], s[0].charAt(0).toUpperCase() + s[0].slice(1) + '. ' + J.H.school[x.s.filter(function (z) { return J.H.school[z]; })[0]].core] : null].filter(Boolean), k = K.filter(function (z) { return !((r || [])[8] & z[0]); })[0] || K[(r ? r[0] : 0) % K.length];
+return { id: 'hi:' + hid, type: k[0], unit: 'H10', field: field(x), ask: k[1], sub: k[2], hints: k[3], say: k[4], more: h('p', { class: 'small' }, h('a', { href: '#historian-hub-explore-' + hid }, 'Open the profile')) };
+};
 var CORE = ['ranke', 'marx', 'bloch', 'braudel', 'carr', 'collingwood', 'thompson', 'foucault', 'herodotus', 'thucydides', 'ibn-khaldun', 'gibbon', 'kalhana', 'alberuni', 'barani', 'abul-fazl', 'jones', 'mill', 'naoroji', 'rcdutt', 'jsarkar', 'majumdar', 'kosambi', 'rssharma', 'thapar', 'ihabib', 'bipan', 'sumit-sarkar', 'rguha', 'pchatterjee', 'seal', 'bayly', 'said', 'ambedkar', 'uma-chakravarti', 'stein'];
 function memorise(F) {
 var f = fam(F.arg), set = (f ? [].concat.apply([], f.g) : CORE).slice(), box = h('div', { class: 'stack' }), i = 0; set.sort(function (a, b) { return known(a).length - known(b).length; });

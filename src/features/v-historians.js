@@ -95,6 +95,15 @@
     function step() { box.innerHTML = ''; if (i >= L.length) { box.appendChild(h('div', { class: 'card stack' }, h('p', null, h('b', null, x.n), ': ', known(x.id).length + ' of ' + need(x.id).length + ' kinds of question answered without help.'), chips(x.id), h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: after || function () { box.innerHTML = ''; } }, after ? 'Next card' : 'Close')))); return; } var q = L[i++]; askInto(box, q, step, i < L.length ? 'Next question' : 'See the record'); }
   }
 
+  J.CARDS.hi = function (hid) {
+    var x = H(hid); if (!x) return null; var r = MEM.rec('hi:' + hid), w = works(x)[0] || x.w[0], c = x.c[0], s = schools(x), about = J.UI.plain(J.H.about(x)), L = x.w.slice(0, 5), K = [
+      [T.person, 'Which scholar is meant?', [c ? 'Signature concept: ' + c[0] + '.' : '', w ? 'Principal work: ' + J.H.show(w.t) + '.' : '', !c && !w ? hide(x, x.i[0] || '') : ''].filter(Boolean).join(' '), [s[0] ? 'The scholar is connected with ' + s[0] + '.' : 'It is ' + era(x) + '.', 'The name begins with “' + x.n.charAt(0) + '”.'], x.n + '. ' + about],
+      x.w.length ? [T.work, 'Which works is ' + x.n + ' known for?', '', [c ? 'A concept of the author is “' + c[0] + '”.' : '', 'One of them begins with “' + J.H.show(L[0].t).split(' ').slice(0, 2).join(' ') + '”.'], h('ul', { class: 'flatlist' }, L.map(function (z) { return h('li', null, h('i', null, J.H.show(z.t)), z.y !== null ? ', ' + (z.approx ? 'c. ' : '') + J.G.fmtYear(z.y) : ''); }))] : null,
+      x.i.length ? [T.argument, 'What is ' + x.n + ' known for arguing?', '', [w ? 'Think of “' + J.H.show(w.t) + '”.' : '', c ? 'The key term is “' + c[0] + '”.' : ''], h('div', { class: 'stack' }, x.i.map(function (t) { return h('p', null, t); }))] : null,
+      s.length ? [T.school, 'With which school or tendency is ' + x.n + ' connected, and what does it hold?', '', [w ? 'Think of “' + J.H.show(w.t) + '”.' : ''], s[0].charAt(0).toUpperCase() + s[0].slice(1) + '. ' + J.H.school[x.s.filter(function (z) { return J.H.school[z]; })[0]].core] : null].filter(Boolean), k = K.filter(function (z) { return !((r || [])[8] & z[0]); })[0] || K[(r ? r[0] : 0) % K.length];
+    return { id: 'hi:' + hid, type: k[0], unit: 'H10', field: field(x), ask: k[1], sub: k[2], hints: k[3], say: k[4], more: h('p', { class: 'small' }, h('a', { href: '#historian-hub-explore-' + hid }, 'Open the profile')) };
+  };
+
   /* ---------- two-sided cards ---------- */
   var CORE = ['ranke', 'marx', 'bloch', 'braudel', 'carr', 'collingwood', 'thompson', 'foucault', 'herodotus', 'thucydides', 'ibn-khaldun', 'gibbon', 'kalhana', 'alberuni', 'barani', 'abul-fazl', 'jones', 'mill', 'naoroji', 'rcdutt', 'jsarkar', 'majumdar', 'kosambi', 'rssharma', 'thapar', 'ihabib', 'bipan', 'sumit-sarkar', 'rguha', 'pchatterjee', 'seal', 'bayly', 'said', 'ambedkar', 'uma-chakravarti', 'stein'];
   function memorise(F) {

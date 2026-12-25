@@ -83,11 +83,11 @@ var r = MEM.rec(id), d = J.date.num(); if (!r) return 'fresh'; if (!r[10]) retur
 if (r[4] < d && d - r[4] >= J.interval(r[5])) return 'due';
 return r[6] >= 3 && r[11] - r[7] >= 7 ? 'durable' : 'building';
 };
-MEM.put = function (id, res, type, sec, unit) {
+MEM.put = function (id, res, type, sec, unit, part) {
 var S = J.S(), d = J.date.num(), r = S.mem[id] || [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]; sec = Math.min(180, Math.max(0, Math.round(sec || 0)));
 r[5] = Math.round(J.nextStability(r[0] ? r[5] : 0, r[4], res > 0, res === 2 ? 0 : 1, r[3]) * 100) / 100; r[0]++;
 if (res === 2) { r[1]++; if (!r[6]) { r[6] = 1; r[7] = d; } else if (r[11] !== d) r[6]++; r[11] = d; r[8] |= type || T.fact; }
-else if (res === 1) r[2]++; else { r[3]++; r[6] = 0; r[7] = 0; }
+else if (res === 1) { r[2]++; r[8] |= part || 0; } else { r[3]++; r[6] = 0; r[7] = 0; }
 r[4] = d; r[9] += sec; r[10] = res; S.mem[id] = r;
 J.activity('visual', Math.max(.15, sec / 60), unit); J.addXP(res === 2 ? 3 : 1, 'visual'); J.save(); return r;
 };
@@ -97,6 +97,8 @@ MEM.has = function (id, type) { var r = MEM.rec(id); return !!(r && r[8] & T[typ
 MEM.list = function (prefix, states) { return Object.keys(J.S().mem).filter(function (k) { return (!prefix || k.indexOf(prefix) === 0) && (!states || states.indexOf(MEM.state(k)) >= 0); }); };
 MEM.weak = function (prefix) { var m = J.S().mem; return MEM.list(prefix, ['lost', 'due']).sort(function (a, b) { return m[a][10] - m[b][10] || J.recallNow(m[a][5], m[a][4]) - J.recallNow(m[b][5], m[b][4]); }); };
 MEM.pill = function (id) { var s = MEM.state(id); return h('span', { class: 'pill ' + ({ durable: 'good', building: 'accent', due: 'warn', lost: 'bad' }[s] || 'line') }, ST[s]); };
+J.CARDS = {};
+MEM.card = function (id, o) { var k = id.split(':')[0], f = J.CARDS[k], c = f ? f(id.slice(k.length + 1), o || {}) : null, i; if (c && o) for (i in o) c[i] = o[i]; return c; };
 MEM.about = function (id) {
 var k = id.split(':')[0], x = id.slice(k.length + 1), e, r;
 if (k === 'ev') { e = J.events[+x]; return e ? { t: e.t, href: 'event-' + x, f: J.fieldOf(e.u), kind: 'Event' } : null; }
@@ -109,7 +111,12 @@ if (k === 'st') { r = (J.STAGES || []).filter(function (s) { return x.indexOf(s.
 if (k === 'nd') { r = (J.CHARTS || {})[x.split('.')[0]]; e = r && r.n[x.split('.')[1]]; return e ? { t: e.t, href: 'flowcharts-explore-' + x.split('.')[0], f: J.field(r.f), kind: 'Step in ' + r.t } : null; }
 if (k === 'sq') { r = (J.SEQ || []).filter(function (s) { return s.id === x; })[0]; return r ? { t: r.t, href: 'chronology-games-explore-' + x, f: J.field(r.f), kind: 'Sequence' } : null; }
 if (k === 'mm') { r = J.topic(x); return r ? { t: r.t, href: 'mind-maps-explore-' + x, f: J.fieldOf(r.u, x), kind: 'Mind map' } : null; }
-if (k === 'cd') { r = J.getCard ? J.getCard(x) : null; return r ? { t: U.plain(r.front), href: 'memory-cards-revise', f: J.fieldOf(r.u, r.tid), kind: 'Card' } : { t: 'A flashcard', href: 'memory-cards-revise', kind: 'Card' }; }
+if (k === 'cd') { r = J.getCard ? J.getCard(x) : null; return r ? { t: x.charAt(0) === 'c' ? '“' + U.plain(r.back) + '” (' + r.src + ')' : U.plain(r.front).split('\n')[0].replace(/[?.:]$/, ''), href: 'memory-cards-revise', f: J.fieldOf(r.u, r.tid), kind: 'Card' } : { t: 'A flashcard', href: 'memory-cards-revise', kind: 'Card' }; }
+if (k === 'vo') { r = J.S().vault.filter(function (v) { return v.k === 'own' && v.r === x; })[0]; return r ? { t: r.t, href: 'revision-vault-explore-chart', f: J.field(r.f), kind: 'Your own date' } : null; }
+if (k === 'vq') { r = J.G.get(x); return r ? { t: J.QZ.head(r, 70).replace(/[:?.]$/, ''), href: 'revision-vault-explore', f: J.fieldOf(r.u, r.topic), kind: 'Saved question' } : null; }
+if (k === 'im') { r = (J.PICS || {})[x]; return r ? { t: r.cap.split('. ')[0].replace(/\.$/, ''), href: 'revision-vault-explore', f: J.field(r.fl), kind: 'Picture' } : null; }
+if (k === 'vc') { e = MEM.about(x.split('~')[0]) || {}; r = (J.LIB || []).filter(function (b) { return b.id === x.split('~')[1]; })[0]; return r && e.t ? { t: e.t + ' and ' + r.title, href: 'revision-vault-explore-links', f: e.f, kind: 'Connection' } : null; }
+if (k === 'er') { r = J.G.get(x); if (!r) return null; var X = J.truth && J.truth(r), l0 = X && X.l[0].length > 1 ? X.l[0].map(function (z) { return z.c === undefined ? z : '…'; }).join('').replace(/\.$/, '') : J.QZ.head(r, 70).replace(/[:?.]$/, ''); return r ? { t: l0, href: 'error-review-memorise', f: J.fieldOf(r.u, r.topic), kind: 'Mistake' } : null; }
 return null;
 };
 var KIND = U.PICKIND = { original: ['Work of the period', 'This is a work made in the period that it shows, or very close to it.'], photo: ['Photograph', 'This is a photograph of the site, the building or the object itself.'], later: ['Later depiction', 'This was made long after the event or person that it shows. It is evidence of how a later age imagined the subject, not of how the subject looked.'], reconstruction: ['Modern reconstruction', 'This is a modern reconstruction. It is not a historical source.'], map: ['Map', 'This is a map or a document of the kind described in the caption.'] };
@@ -129,7 +136,7 @@ var p = J.PICS[id], m; if (!p) return;
 m = U.modal(h('div', { class: 'stack' }, h('div', { class: 'row between' }, h('h2', null, 'About this image'), U.closeBtn(function () { m.close(); })), h('div', { class: 'pic-big' }, U.pic(id, { bare: 1 })), h('p', null, p.cap), h('p', null, KIND[p.kind][1]),
 h('dl', { class: 'chron rec' }, [['Maker', p.by || 'Not recorded'], ['Date', p.date], ['Collection or source', p.src], ['Licence', p.lic]].filter(function (x) { return x[1]; }).map(function (x) { return h('div', null, h('dt', null, x[0]), h('dd', null, x[1])); })),
 h('p', { class: 'small muted' }, 'The copy shown here has been reduced in size and in some cases trimmed at the edges.'),
-h('div', { class: 'row' }, h('a', { class: 'btn', href: p.page, target: '_blank', rel: 'noopener' }, 'Open the original record'), p.licurl ? h('a', { class: 'btn', href: p.licurl, target: '_blank', rel: 'noopener' }, 'Read the licence') : null, J.vault ? J.vault.button('pic', id) : null)), { label: 'About this image', cls: 'wide' });
+h('div', { class: 'row' }, h('a', { class: 'btn', href: p.page, target: '_blank', rel: 'noopener' }, 'Open the original record'), p.licurl ? h('a', { class: 'btn', href: p.licurl, target: '_blank', rel: 'noopener' }, 'Read the licence') : null, J.vault ? J.vault.button('pic', id) : null, J.vault ? J.vault.write('pic', id, 'Write on this image', function () { m.close(); }) : null)), { label: 'About this image', cls: 'wide' });
 };
 U.portrait = function (hid, name, size) {
 var id = 'h-' + hid, el = h('span', { class: 'face', style: { '--s': (size || 56) + 'px' } });
@@ -214,7 +221,8 @@ tm = setInterval(tick, 1000); tick(); draw();
 };
 U.veil = function (text, label) { var b = h('button', { type: 'button', class: 'veil', 'aria-label': 'Uncover ' + (label || 'this word'), onclick: function () { b.classList.remove('veil'); b.classList.add('unveiled'); b.removeAttribute('aria-label'); b.disabled = true; } }, text); return b; };
 J.bookField = function (r) { var u = (r.units || [])[0]; return (u && J.fieldOf(u, (r.topics || [])[0])) || J.field('his'); };
-J.histoByName = function (n) { return J.H && (J.H.byId[n] || J.historians.filter(function (x) { return x.n === n; })[0]); };
+function initials(n) { return n.replace(/\. (?=[A-Z]\.)/g, '.'); }
+J.histoByName = function (n) { var k = initials(n || ''); return J.H && (J.H.byId[n] || J.historians.filter(function (x) { return initials(x.n) === k; })[0]); };
 U.viewLine = function (v) {
 var H = J.histoByName(v[0]), n = H ? H.n : v[0], name = H ? h('a', { href: '#historian-hub-explore-' + H.id }, h('b', null, n)) : h('b', null, n), m = /^(He|She|They) /.exec(v[1]);
 return m ? [name, ' ' + v[1].slice(m[0].length)] : [name, '. ' + v[1]];
@@ -224,13 +232,15 @@ V.find = function (k, r) { return J.S().vault.filter(function (x) { return x.k =
 V.add = function (k, r, more) { var x = V.find(k, r); if (!x) { x = { k: k, r: String(r), at: J.date.today() }; J.S().vault.push(x); } for (var i in more || {}) x[i] = more[i]; J.save(true); return x; };
 V.remove = function (k, r) { var S = J.S(); S.vault = S.vault.filter(function (x) { return !(x.k === k && x.r === String(r)); }); J.save(true); };
 V.button = function (k, r) { if (!J.ROUTES['revision-vault']) return document.createTextNode(''); var b = h('button', { type: 'button', class: 'btn', onclick: function () { if (V.find(k, r)) V.remove(k, r); else V.add(k, r); set(); } }); function set() { var on = !!V.find(k, r); b.innerHTML = ''; b.setAttribute('aria-pressed', String(on)); U.add(b, [U.icon('bookmark', 18), on ? 'Saved in your vault' : 'Save to your vault']); } set(); return b; };
+V.write = function (k, r, t, before) { return h('button', { type: 'button', class: 'btn', onclick: function () { J.need(['vault']).then(function () { if (before) before(); V.open(V.add(k, r)); }, function (e) { U.toast(e.message); }); } }, U.icon('pen', 18), t); };
 V.note = function (k, r) { if (!J.ROUTES['revision-vault']) return document.createTextNode(''); var x = V.find(k, r), t = h('textarea', { class: 'input', rows: 3, 'aria-label': 'Your note' }), s = h('span', { class: 'small muted', role: 'status' }); t.value = (x && x.n) || ''; t.addEventListener('change', function () { var v = t.value.trim(); if (v || V.find(k, r)) V.add(k, r, { n: v }); s.textContent = v ? 'Saved in your vault.' : ''; }); return U.fold('Your note', h('div', { class: 'stack' }, t, s), !!(x && x.n)); };
+J.RECKEY = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', wk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab', st: 'map-explorer', pl: 'map-explorer', cd: 'memory-cards', mm: 'mind-maps', er: 'error-review', vo: 'revision-vault', vq: 'revision-vault', im: 'revision-vault', vc: 'revision-vault' };
 J.recommend = function () {
 var out = [], S = J.S(), m = S.mem, ks = Object.keys(m), lost = MEM.list('', ['lost']), due = MEM.list('', ['due']), by = {}, best = null;
-var WS = { ev: 'timeline-lab', wv: 'timeline-lab', bk: 'book-library', hi: 'historian-hub', nd: 'flowcharts', sq: 'chronology-games', pr: 'timeline-lab' };
+var WS = J.RECKEY;
 lost.concat(due).forEach(function (k) { var w = WS[k.split(':')[0]]; if (w && MEM.about(k)) (by[w] = by[w] || []).push(k); });
 Object.keys(by).forEach(function (w) { if (!best || by[w].length > by[best].length) best = w; });
-if (best) { var l = by[best], nm = l.map(MEM.about).slice(0, 2).map(function (a) { return a.t; }); out.push({ t: 'Recall ' + (l.length === 1 ? 'one item' : l.length + ' items') + ' in the ' + J.studioOf(best).t.toLowerCase(), d: 'You missed them on the last attempt or their interval has passed, among them ' + U.list(nm) + '.', href: best + '-revise' }); }
+if (best) { var l = by[best], nm = l.map(MEM.about).slice(0, 2).map(function (a) { return a.t; }); out.push({ t: 'Recall ' + (l.length === 1 ? 'one item' : l.length + ' items') + ' in the ' + J.studioOf(best).t.toLowerCase(), d: 'You missed them on the last attempt or their interval has passed, among them ' + U.list(nm).replace(/\.$/, '') + '.', href: best + '-revise' }); }
 var half = ks.filter(function (k) { return k.indexOf('bk:') === 0 && m[k][8] & T.author && !(m[k][8] & T.argument); }); if (half.length) out.push({ t: 'Learn what ' + (half.length === 1 ? 'one book argues' : half.length + ' books argue'), d: 'You can name the author of ' + U.list(half.slice(0, 2).map(function (k) { var a = MEM.about(k); return a ? a.t : ''; }).filter(Boolean)) + ', but you have not yet stated the argument unaided.', href: 'book-library-practise-3' });
 var ev = ks.filter(function (k) { return k.indexOf('ev:') === 0 && m[k][8] & T.date && !(m[k][8] & T.cause); }); if (ev.length > 2) out.push({ t: 'Connect the dates that you know with their causes', d: 'The dates of ' + ev.length + ' events have been recalled, but not yet why the events happened.', href: 'flowcharts-practise' });
 var near = ks.filter(function (k) { return m[k][10] === 2 && m[k][6] === 2; }); if (near.length) out.push({ t: 'One more day makes ' + U.n(near.length, 'item') + ' durable', d: 'They have been recalled unaided on two separate days.', href: (WS[near[0].split(':')[0]] || 'timeline-lab') + '-revise' });
@@ -245,7 +255,7 @@ Object.keys(J.S().mem).forEach(function (k) { var a = MEM.about(k); if (a && a.f
 };
 J.V.visual = function (root) {
 var S = J.S(), n = Object.keys(S.mem).length, rec = J.recommend(), open = J.STUDIO.filter(function (s) { return J.ROUTES[s.id]; }), NUM = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']; root.classList.add('wide');
-U.add(root, [U.pageHead('Interactive learning studio', NUM[open.length] + ' workspaces in which events, books and historians are first seen, then recalled and finally tested. Whatever you recall without help on three separate days counts as learned, and nothing else does.'),
+U.add(root, [U.pageHead('Interactive learning studio', NUM[open.length] + ' workspaces in which events, books, historians and places are first seen, then recalled and finally tested. Whatever you recall without help on three separate days counts as learned, and nothing else does.'),
 h('div', { class: 'vs-open' }, riddle(), h('section', { class: 'card' }, h('h2', null, n ? 'What your record suggests' : 'Where to begin'), h('ul', { class: 'linklist reco' }, rec.map(function (r) { return h('li', null, h('a', { href: '#' + r.href }, r.t), h('span', { class: 'small muted sub' }, r.d)); })), n ? h('p', { class: 'small muted' }, 'These suggestions come from ' + U.n(n, 'item') + ' that you have tried to recall. ', J.ROUTES['memory-cards'] ? h('a', { href: '#memory-cards-revise' }, 'See the memory dashboard') : null) : null)),
 h('section', { class: 'stack' }, h('h2', null, 'Workspaces'), h('ul', { class: 'vs-dir' }, open.map(function (s) { return h('li', null, h('span', { class: 'vi' }, U.icon(s.ic, 26)), h('div', null, h('h3', null, h('a', { href: '#' + s.id + '-explore' }, s.t)), h('p', { class: 'small muted' }, s.sub), h('p', null, s.d), h('p', { class: 'vm' }, J.MODES.map(function (x) { return h('a', { href: '#' + s.id + '-' + x[0] }, x[1]); })))); }))),
 h('section', { class: 'stack' }, h('h2', null, 'The six fields'), h('p', { class: 'muted' }, 'Each field keeps the same colour, icon and name on every page, so that a glance tells you where a question belongs.'), h('div', { class: 'row' }, J.FIELDS.map(function (f) { return U.field(f); })))]);

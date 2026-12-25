@@ -255,7 +255,7 @@ var is = !!M[map][id];
 return h('button', { class: 'btn small ' + (is ? 'on' : 'ghost'), 'aria-pressed': String(is), onclick: function () { if (is) delete M[map][id]; else M[map][id] = D.num(); if (after) after(!is); J.save(); U.toast(is ? 'Removed' : msg); redraw(); } }, U.icon(ic, 17), is ? off : on);
 }
 U.add(box, [
-tgl('fav', 'Bookmark', 'Bookmarked', 'bookmark', 'Bookmarked'),
+tgl('fav', 'Bookmark', 'Bookmarked', 'bookmark', 'Bookmarked. The question is kept in your revision vault'),
 tgl('rev', 'Revise', 'In revision', 'repeat', 'Added to tomorrow\u2019s revision', function (on) { if (on) { var r = J.qRecord(id); if (r) r[4] = D.num() + 1; } }),
 h('button', { class: 'btn small ' + (M.note[id] ? 'on' : 'ghost'), onclick: function () { noteBox(q, redraw); } }, U.icon('note', 17), M.note[id] ? 'Edit note' : 'Note'),
 h('button', { class: 'btn small ghost', onclick: function () { more(q, redraw); } }, U.icon('list', 17), 'More')
@@ -875,7 +875,7 @@ sum.innerHTML = ''; var op = open(), by = {}; op.forEach(function (id) { var t =
 sum.appendChild(h('section', { class: 'card' }, h('div', { class: 'row between' }, h('h2', null, U.n(op.length, 'open entry', 'open entries')), h('span', { class: 'muted' }, all.length - op.length + ' settled')),
 op.length ? U.chart.bars({ label: 'Open entries by cause', rows: CAUSES.map(function (c) { return { l: LN.ERR[c].t, v: by[c] || 0, run: function () { f.cause = f.cause === c ? '' : c; f.state = 'open'; filters(); draw(); } }; }) }) : h('p', null, 'Everything recorded so far has been settled.'),
 conf ? h('p', { class: 'small' }, U.n(conf, 'entry', 'entries') + ' ' + (conf === 1 ? 'was' : 'were') + ' answered with certainty. These are misconceptions and not gaps, and they come first in the list.') : null,
-op.length ? h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: function () { J.startQuiz({ ids: sorted(op).slice(0, 30), title: 'Error notebook' }); } }, 'Practise ' + Math.min(30, op.length) + ' open ' + (op.length === 1 ? 'entry' : 'entries')), h('a', { class: 'btn', href: '#exports-errors' }, 'Print the notebook')) : null));
+op.length ? h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: function () { J.startQuiz({ ids: sorted(op).slice(0, 30), title: 'Error notebook' }); } }, 'Practise ' + Math.min(30, op.length) + ' open ' + (op.length === 1 ? 'entry' : 'entries')), J.ROUTES['error-review'] ? h('a', { class: 'btn', href: '#error-review-memorise' }, 'Learn the correct statements') : null, h('a', { class: 'btn', href: '#exports-errors' }, 'Print the notebook')) : null));
 }
 function sorted(l) { return l.slice().sort(function (a, b) { var x = S.err[a], y = S.err[b]; return (y.c === 3) - (x.c === 3) || (y.n || 0) - (x.n || 0) || (y.last || 0) - (x.last || 0); }); }
 function sel(label, list, key) { var s = h('select', { class: 'input', onchange: function () { f[key] = s.value; shown = 20; draw(); } }, list.map(function (x) { return h('option', { value: x[0], selected: f[key] === x[0] ? true : null }, x[1]); })); return h('label', { class: 'field' }, label, s); }

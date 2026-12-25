@@ -1,4 +1,4 @@
-/* The historical atlas: places by layer, schematic extents of states at fourteen dates, roads and campaigns, and an
+/* The historical atlas: places by layer, schematic extents of states at thirteen dates, roads and campaigns, and an
    exercise in locating places. Everything on the map is also listed beneath it, so the map is never the only way in. */
 (function (J) {
   'use strict';
@@ -18,6 +18,7 @@
   /* a closed Catmull-Rom curve through the points, so that extents do not look like surveyed borders */
   function blob(p) { var n = p.length, q = p.map(function (a) { return [px(a[0]), py(a[1])]; }), s = 'M' + q[0][0].toFixed(2) + ' ' + q[0][1].toFixed(2); for (var i = 0; i < n; i++) { var a = q[(i - 1 + n) % n], b = q[i], c = q[(i + 1) % n], d = q[(i + 2) % n]; s += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]].map(function (v) { return v.toFixed(2); }).join(' '); } return s + 'Z'; }
   var FILL = ['var(--denim)', 'var(--herb)', 'var(--pist)', 'var(--brand)', 'var(--sky)'];
+  J.MAPKIT = { px: px, py: py, blob: blob, shape: shape };   // shared with the map explorer
 
   J.V.maps = function (root, param) {
     var S = J.S(), lay = J.layers.filter(function (l) { return l.id === param || l.unit === param; }).map(function (l) { return l.id; }), on = lay.length ? lay : S.mapLayers || ['hrp'], quiz = null, sel = null, home = function () { return { x: px(60), y: py(38), w: 38 * KX, h: 33 }; }, vb = home(), pol = null, trk = null;

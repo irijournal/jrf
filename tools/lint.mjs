@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { root } from './manifest.mjs';
 import { load } from './content.mjs';
+import { studioProblems } from './studio.mjs';
 
 /* En dash and its relatives. The em dash is excluded too, because the house style recasts such sentences. */
 export const PROHIBITED = [['\u2013', 'en dash'], ['\u2014', 'em dash'], ['\u2012', 'figure dash'], ['\u2015', 'horizontal bar'], ['\u2192', 'arrow used as punctuation']];
@@ -56,11 +57,11 @@ export function referenceProblems(J) {
   for (const id of Object.keys(J.NOTES)) { if (!J.topic(id)) out.push(`note for an unknown topic: ${id}`); (J.NOTES[id].refs || []).forEach((r) => { if (!lib.has(String(r).split('@')[0])) out.push(`note ${id}: unknown source ${r}`); }); }
   return out;
 }
-export function lint(J) { return [...sourceProblems(), ...dataProblems(J), ...referenceProblems(J)]; }
+export function lint(J) { return [...sourceProblems(), ...dataProblems(J), ...referenceProblems(J), ...studioProblems(J)]; }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const only = process.argv[2] ? new RegExp(process.argv[2]) : null;
   const p = only ? sourceProblems(only) : lint(load());
-  p.slice(0, 200).forEach((x) => console.log(x)); console.log(p.length ? `${p.length} problem(s)` : 'Content check passed: no prohibited punctuation, no earlier brand name, every question sound.');
+  p.slice(0, 200).forEach((x) => console.log(x)); console.log(p.length ? `${p.length} problem(s)` : 'Content check passed: no prohibited punctuation, no earlier brand name, every question sound, every link of the studio leads somewhere.');
   process.exit(p.length ? 1 : 0);
 }

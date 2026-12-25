@@ -97,7 +97,8 @@
     U.crumbs([['Dynasties and rulers', 'dynasties'], [d.name]]);
     root.appendChild(U.pageHead(d.name, null)); root.appendChild(U.meta4([['Period', d.span], ['Region', d.region], ['Capital', d.capital], ['Unit', J.unitLabel(d.u, 0)]]));
     if (!d.full) root.appendChild(h('p', { class: 'muted small' }, 'This is a selection of the rulers most often examined, in order of rule. It is not a complete list.'));
-    if (d.mn) root.appendChild(h('div', { class: 'mnem' }, h('b', null, 'Memory aid'), h('span', null, d.mn)));
+    var aid = function (t, x) { return h('div', { class: 'mnem' }, h('b', null, t), h('span', null, x)); }; if (d.mn) root.appendChild(aid('Memory aid', d.mn)); S.mnem.forEach(function (m) { if (m.r === 'dyn:' + id) root.appendChild(aid('Your memory aid', m.x)); });
+    if (live.length > 2) root.appendChild(h('p', { class: 'small' }, h('a', { href: '#memory-cards-memorise-mnemonics-dyn-' + id }, 'Make a memory aid of your own')));
     root.appendChild(U.seg([['story', 'Read'], ['hide', 'Recall the names'], ['order', 'Put them in order']], mode, function (m) { S.dynMode = m; J.save(); U.route(); }, 'Mode'));
     if (mode === 'order') { var ks = J.shuffle(live, J.rng(Date.now())).slice(0, Math.min(6, live.length)); root.appendChild(U.order({ items: ks.map(function (k) { return { t: k.n, y: d.kings.indexOf(k) + 1, l: k.r }; }), first: 'The first to rule', last: 'The last', praise: 'The order of succession is right.', done: function (a, b) { J.labResult('succession', a, b, d.u); }, again: U.route })); }
     else {

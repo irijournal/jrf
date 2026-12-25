@@ -171,7 +171,7 @@
       return h('button', { class: 'btn small ' + (is ? 'on' : 'ghost'), 'aria-pressed': String(is), onclick: function () { if (is) delete M[map][id]; else M[map][id] = D.num(); if (after) after(!is); J.save(); U.toast(is ? 'Removed' : msg); redraw(); } }, U.icon(ic, 17), is ? off : on);
     }
     U.add(box, [
-      tgl('fav', 'Bookmark', 'Bookmarked', 'bookmark', 'Bookmarked'),
+      tgl('fav', 'Bookmark', 'Bookmarked', 'bookmark', 'Bookmarked. The question is kept in your revision vault'),
       tgl('rev', 'Revise', 'In revision', 'repeat', 'Added to tomorrow\u2019s revision', function (on) { if (on) { var r = J.qRecord(id); if (r) r[4] = D.num() + 1; } }),
       h('button', { class: 'btn small ' + (M.note[id] ? 'on' : 'ghost'), onclick: function () { noteBox(q, redraw); } }, U.icon('note', 17), M.note[id] ? 'Edit note' : 'Note'),
       h('button', { class: 'btn small ghost', onclick: function () { more(q, redraw); } }, U.icon('list', 17), 'More')

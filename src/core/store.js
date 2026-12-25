@@ -174,6 +174,7 @@
   };
   J.S = function () { return S; };
   J.save = save;
+  J.normalize = normalize;
   J.resetAll = function () { S = fresh(); save(true); };
   J.exportData = function () { return JSON.stringify(S); };
   /* The last three automatic copies: one a week, and one before anything that replaces the record */

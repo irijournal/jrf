@@ -44,6 +44,13 @@
     return Object.assign({ id: x.id, type: T[q.type], field: x.f && x.f.id, unit: x.e.u, ask: q.ask, hints: q.hints, say: q.say, more: h('p', { class: 'small' }, h('a', { href: '#event-' + x.key }, 'Open the event')) }, o || {});
   };
 
+  J.CARDS.ev = function (k) { return J.events[+k] ? J.evCard(k) : null; }; J.CARDS.wv = function (k) { return J.WORLD[+k] ? J.evCard('w' + k) : null; };
+  /* A sequence is recited from its first stage to its last */
+  J.CARDS.sq = function (id) {
+    var s = J.SEQ.filter(function (x) { return x.id === id; })[0], L; if (!s) return null; L = J.seqItems(s);
+    return { id: 'sq:' + id, type: T.order, unit: s.u, field: s.f, ask: 'Name the ' + L.length + ' stages of this sequence in order.', sub: s.t, hints: ['It begins with this: ' + L[0].t + ', ' + L[0].l + '.', 'It ends with this: ' + L[L.length - 1].t + ', ' + L[L.length - 1].l + '.'], say: h('ol', null, L.map(function (z) { return h('li', null, h('b', null, z.l), ' ' + z.t); })), more: h('p', { class: 'small' }, h('a', { href: '#chronology-games-explore-' + id }, 'Go through the sequence')) };
+  };
+
   /* ---------- the record of an event ---------- */
   J.eventPanel = function (key, o) {
     o = o || {}; var x = J.ev(key), d = x.d, e = x.e, c = CERT[x.c], el = h('article', { class: 'evp' + (x.f ? ' f-' + x.f.id : '') }), pics = (d.p || []).filter(U.hasPic), tp = x.w ? null : J.CLASS.event(e);
@@ -145,7 +152,7 @@
     }
     function pick(x, b) { open = x.key; det.innerHTML = ''; U.add(det, [h('div', { class: 'row between' }, h('span', { class: 'small muted' }, 'Selected on the line'), h('span', { class: 'row' }, h('a', { class: 'btn small', href: '#event-' + x.key }, 'Open as a page'), U.closeBtn(function () { det.innerHTML = ''; open = null; mark(); if (b && b.isConnected) b.focus(); }))), J.eventPanel(x.key)]); mark(); det.setAttribute('tabindex', '-1'); det.focus({ preventScroll: true }); det.scrollIntoView({ block: 'start', behavior: S.prefs.motion === 'off' ? 'auto' : 'smooth' }); }
     function mark() { [].forEach.call(main.querySelectorAll('[data-k]'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-k') === String(open))); }); }
-    function evb(x, st) { return h('button', { type: 'button', class: 'evc f-' + (x.f ? x.f.id : 'his') + (x.d.s ? ' full' : ''), 'data-k': x.key, 'aria-pressed': 'false', style: st || null, onclick: function (e) { pick(x, e.currentTarget); } }, thumb(x), h('span', { class: 'tx' }, h('b', { class: 'num' }, J.eventYear(x.e)), h('span', null, x.t))); }
+    function evb(x, st) { var sv = J.vault.find(x.w ? 'wv' : 'ev', x.i); return h('button', { type: 'button', class: 'evc f-' + (x.f ? x.f.id : 'his') + (x.d.s ? ' full' : '') + (sv && sv.hl ? ' mk' : ''), 'data-k': x.key, 'aria-pressed': 'false', style: st || null, onclick: function (e) { pick(x, e.currentTarget); } }, thumb(x), h('span', { class: 'tx' }, h('b', { class: 'num' }, J.eventYear(x.e)), h('span', null, x.t))); }
     function draw() { main.innerHTML = ''; var D = data(); if (!D.ev.length && !D.wo.length && !D.bk.length && !D.dy.length) { main.appendChild(h('p', { class: 'muted' }, 'Nothing is shown. Switch on a lane or choose every kind of event.')); return; } (down ? vertical : across)(D); mark(); }
 
     function across(D) {

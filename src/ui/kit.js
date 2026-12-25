@@ -343,6 +343,8 @@
     if (!(window.claude && typeof window.claude.use === 'function')) { var old = document.title; document.title = name; setTimeout(function () { window.print(); document.title = old; back(); }, 60); return; }
     var copy = main.cloneNode(true), css = [].map.call(document.querySelectorAll('style'), function (s) { return s.textContent; }).join('\n'), boards = main.querySelectorAll('canvas');
     [].forEach.call(copy.querySelectorAll('canvas'), function (c, i) { var im = document.createElement('img'); im.src = boards[i].toDataURL(); im.alt = 'Drawing'; im.style.width = '100%'; c.replaceWith(im); });
+    /* a button that carries a heading keeps its text on paper */
+    [].forEach.call(copy.querySelectorAll('button[data-print]'), function (e) { var sp = document.createElement('span'); while (e.firstChild) sp.appendChild(e.firstChild); e.replaceWith(sp); });
     [].forEach.call(copy.querySelectorAll('.no-print, button, input, select, textarea, .site-foot'), function (e) { e.remove(); }); back();
     [].forEach.call(copy.querySelectorAll('a[href^="#"]'), function (a) { a.removeAttribute('href'); });
     J.download(title.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.html', '<!doctype html><html lang="en" data-skin="light"><head><meta charset="utf-8"><title>' + U.esc(name) + '</title><style>' + css + '</style></head><body>' + copy.outerHTML + '<script>addEventListener("load",function(){setTimeout(function(){print()},300)})<\/script></body></html>', 'text/html', 'The page has been saved. Open the file, then print it or save it as a PDF.');

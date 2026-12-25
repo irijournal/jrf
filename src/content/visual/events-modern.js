@@ -324,7 +324,7 @@
     ca: ['The Simon report, three Round Table Conferences and a White Paper of 1933 had prepared the scheme.', 'Civil disobedience had shown that concessions were necessary, and the Conservatives insisted on safeguards.'],
     co: ['The Congress won large majorities in the elections of 1937 and formed ministries in seven and later eight provinces.', 'Many provisions on federal lists, governors and services were taken over by the Constitution of 1950.', 'Burma was separated from India, and Sindh and Orissa became provinces.'],
     v: [['nehru', 'He called the Act a new charter of slavery and a machine with strong brakes but no engine.'], ['Carl Bridge', 'He argues that the Act was meant to hold India to the empire through conservative allies.'], ['Granville Austin', 'Granville Austin shows how the Constituent Assembly used its administrative framework.', 'austin']],
-    b: ['Granville Austin', 'bipan-isi', 'bandy-pp'], ch: 'acts', k: 'Act (of )?1935|Reserve Bank|provincial autonomy', hook: 'A great machine of brakes, says its critic, and nobody can find the engine.',
+    b: ['austin', 'bipan-isi', 'bandy-pp'], ch: 'acts', k: 'Act (of )?1935|Reserve Bank|provincial autonomy', hook: 'A great machine of brakes, says its critic, and nobody can find the engine.',
     q: [['Why did the federation of 1935 never come into being?', 'The required number of princely states did not accede'], ['Who described the Act as a charter of slavery?', 'Jawaharlal Nehru']] });
 
   d(289, 'Lahore Resolution', { w: '23 March and 8 August 1940', c: 'e', n: 'The resolution was moved on 23 March and adopted on 24 March.', p: ['jinnah'], at: ['Lahore', 74.31, 31.59], th: ['movement', 'state'],
@@ -378,7 +378,7 @@
     ca: ['The Congress had demanded a constituent assembly since the middle of the 1930s.', 'Partition and the integration of the states made a strong centre appear necessary.', 'The Act of 1935 supplied an administrative frame, and other constitutions supplied models for rights and procedure.'],
     co: ['The first general election of 1951 to 1952 gave the vote to about 173 million people.', 'Land reform produced the first amendment in 1951 and a long contest between Parliament and the courts.'],
     v: [['Granville Austin', 'He called it a seamless web of national unity, democracy and social revolution made by consensus.', 'austin'], ['Rohit De', 'He shows how ordinary citizens used the new constitution in court.'], ['ambedkar', 'He warned that political equality would be in danger while social and economic inequality continued.'], ['ramachandra-guha', 'He describes the debates as an argument about the kind of nation India should be.', 'guha-iag']],
-    b: ['Granville Austin', 'guha-iag'], ch: 'republic', k: 'Constituent Assembly|Constitution of India|Ambedkar.*(draft|constitution)|Objectives Resolution', hook: 'A volume written out by hand, with a page of signatures at the end.',
+    b: ['austin', 'guha-iag'], ch: 'republic', k: 'Constituent Assembly|Constitution of India|Ambedkar.*(draft|constitution)|Objectives Resolution', hook: 'A volume written out by hand, with a page of signatures at the end.',
     q: [['How long did the Constituent Assembly work?', 'Two years, eleven months and eighteen days'], ['Who moved the Objectives Resolution, and when?', 'Jawaharlal Nehru on 13 December 1946']] });
 
   d(306, 'States Reorganisation Act', { w: '14 October and 1 November 1956', c: 'e', p: ['ambedkar'], at: ['Nagpur', 79.07, 21.13], th: ['law', 'state', 'religion', 'society'],

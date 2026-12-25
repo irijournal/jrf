@@ -246,7 +246,8 @@ S.seen.dyn[id] = J.date.today(); J.save(); J.checkBadges(); var mode = /^(story|
 U.crumbs([['Dynasties and rulers', 'dynasties'], [d.name]]);
 root.appendChild(U.pageHead(d.name, null)); root.appendChild(U.meta4([['Period', d.span], ['Region', d.region], ['Capital', d.capital], ['Unit', J.unitLabel(d.u, 0)]]));
 if (!d.full) root.appendChild(h('p', { class: 'muted small' }, 'This is a selection of the rulers most often examined, in order of rule. It is not a complete list.'));
-if (d.mn) root.appendChild(h('div', { class: 'mnem' }, h('b', null, 'Memory aid'), h('span', null, d.mn)));
+var aid = function (t, x) { return h('div', { class: 'mnem' }, h('b', null, t), h('span', null, x)); }; if (d.mn) root.appendChild(aid('Memory aid', d.mn)); S.mnem.forEach(function (m) { if (m.r === 'dyn:' + id) root.appendChild(aid('Your memory aid', m.x)); });
+if (live.length > 2) root.appendChild(h('p', { class: 'small' }, h('a', { href: '#memory-cards-memorise-mnemonics-dyn-' + id }, 'Make a memory aid of your own')));
 root.appendChild(U.seg([['story', 'Read'], ['hide', 'Recall the names'], ['order', 'Put them in order']], mode, function (m) { S.dynMode = m; J.save(); U.route(); }, 'Mode'));
 if (mode === 'order') { var ks = J.shuffle(live, J.rng(Date.now())).slice(0, Math.min(6, live.length)); root.appendChild(U.order({ items: ks.map(function (k) { return { t: k.n, y: d.kings.indexOf(k) + 1, l: k.r }; }), first: 'The first to rule', last: 'The last', praise: 'The order of succession is right.', done: function (a, b) { J.labResult('succession', a, b, d.u); }, again: U.route })); }
 else {
@@ -300,6 +301,7 @@ return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '"' + a + '/>';
 function swatch(l) { var s = h('span', { class: 'sw', 'aria-hidden': 'true' }); s.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16">' + shape(MARK[l][0], 8, 8, 5, MARK[l][1]) + '</svg>'; return s; }
 function blob(p) { var n = p.length, q = p.map(function (a) { return [px(a[0]), py(a[1])]; }), s = 'M' + q[0][0].toFixed(2) + ' ' + q[0][1].toFixed(2); for (var i = 0; i < n; i++) { var a = q[(i - 1 + n) % n], b = q[i], c = q[(i + 1) % n], d = q[(i + 2) % n]; s += 'C' + [b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (d[0] - b[0]) / 6, c[1] - (d[1] - b[1]) / 6, c[0], c[1]].map(function (v) { return v.toFixed(2); }).join(' '); } return s + 'Z'; }
 var FILL = ['var(--denim)', 'var(--herb)', 'var(--pist)', 'var(--brand)', 'var(--sky)'];
+J.MAPKIT = { px: px, py: py, blob: blob, shape: shape };
 J.V.maps = function (root, param) {
 var S = J.S(), lay = J.layers.filter(function (l) { return l.id === param || l.unit === param; }).map(function (l) { return l.id; }), on = lay.length ? lay : S.mapLayers || ['hrp'], quiz = null, sel = null, home = function () { return { x: px(60), y: py(38), w: 38 * KX, h: 33 }; }, vb = home(), pol = null, trk = null;
 if (!lay.length) { pol = J.POLITIES.filter(function (p) { return p.id === S.mapPol; })[0] || null; trk = J.TRACKS.filter(function (t) { return t.id === S.mapTrk; })[0] || null; }

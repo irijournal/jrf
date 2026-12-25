@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"ad68535507","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"165b874b9f","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -25,7 +25,7 @@ repo: 'https://github.com/irijournal/jrf',
 issues: 'https://github.com/irijournal/jrf/issues',
 nta: 'https://ugcnet.nta.nic.in/'
 },
-edition: '2027.3',
+edition: '2027.4',
 theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
 storage: {
 key: 'ctrl-jrf-v1',
@@ -1198,12 +1198,17 @@ J.SECTIONS = [
 J.ROUTES = {
 today: { s: 'today', t: 'Dashboard', need: [] },
 study: { s: 'study', t: 'Study', need: ['study'], hub: 1 },
-visual: { s: 'study', t: 'Interactive learning studio', d: 'Timelines, books, maps, flowcharts and cards for visual memory and active recall.', need: ['chronicle', 'shelf', 'process'], nav: 1, lv: 1 },
+visual: { s: 'study', t: 'Interactive learning studio', d: 'Timelines, books, maps, flowcharts and cards for visual memory and active recall.', need: ['chronicle', 'shelf', 'process', 'mapping'], nav: 1, lv: 1 },
 'timeline-lab': { s: 'study', t: 'Timeline lab', d: 'Events to scale, landmark dates and the record of each event.', need: ['chronicle', 'process'], up: 'visual' },
 event: { s: 'study', t: 'Event', need: ['chronicle', 'process'], up: 'timeline-lab' },
 'book-library': { s: 'study', t: 'Book library', d: 'A shelf of the books of the syllabus, their identity cards and matching games.', need: ['shelf', 'chronicle'], up: 'visual' },
+'map-explorer': { s: 'study', t: 'Map explorer', d: 'Territory and movement stage by stage, with questions that follow.', need: ['mapping', 'chronicle'], up: 'visual' },
 flowcharts: { s: 'study', t: 'Flowchart studio', d: 'Causes and consequences that can be hidden, rebuilt and tested.', need: ['process', 'chronicle'], up: 'visual' },
 'historian-hub': { s: 'study', t: 'Historian hub', d: 'Historians, their influences and their opponents.', need: ['shelf', 'chronicle'], up: 'visual' },
+'memory-cards': { s: 'study', t: 'Memory cards', d: 'Staged cards, mnemonics, mixed revision and the memory dashboard.', need: ['topics', 'bank', 'memory'], up: 'visual' },
+'error-review': { s: 'study', t: 'Error notebook of the studio', d: 'Mistakes turned into statements to be learned and tested again.', need: ['topics', 'bank', 'memory'], up: 'visual' },
+'revision-vault': { s: 'study', t: 'Revision vault', d: 'Your own collections of events, books, pictures and maps.', need: ['vault'], up: 'visual' },
+'mind-maps': { s: 'study', t: 'Mind map lab', d: 'A map of every major topic, to be hidden, rebuilt and edited.', need: ['minds', 'chronicle'], up: 'visual' },
 'chronology-games': { s: 'study', t: 'Chronology games', d: 'Ordering puzzles, broken sequences, one year rebuilt and escape rooms.', need: ['chronicle', 'practice'], up: 'visual' },
 syllabus: { s: 'study', t: 'Syllabus and topics', d: 'Every unit and topic of both papers with your progress.', need: ['study'], nav: 1, lv: 1 },
 unit: { s: 'study', t: 'Unit workspace', need: ['topics', 'study'], up: 'syllabus' },
@@ -1269,7 +1274,7 @@ welcome: { s: '', t: 'Introduction', need: ['pages'] }
 };
 J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
 J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports',
-'event', 'timeline-lab', 'book-library', 'flowcharts', 'historian-hub', 'chronology-games'];
+'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps', 'revision-vault'];
 J.inSection = function (s, onlyNav) {
 return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
 };
@@ -1594,6 +1599,7 @@ function back() { shut.forEach(function (d) { d.open = false; }); }
 if (!(window.claude && typeof window.claude.use === 'function')) { var old = document.title; document.title = name; setTimeout(function () { window.print(); document.title = old; back(); }, 60); return; }
 var copy = main.cloneNode(true), css = [].map.call(document.querySelectorAll('style'), function (s) { return s.textContent; }).join('\n'), boards = main.querySelectorAll('canvas');
 [].forEach.call(copy.querySelectorAll('canvas'), function (c, i) { var im = document.createElement('img'); im.src = boards[i].toDataURL(); im.alt = 'Drawing'; im.style.width = '100%'; c.replaceWith(im); });
+[].forEach.call(copy.querySelectorAll('button[data-print]'), function (e) { var sp = document.createElement('span'); while (e.firstChild) sp.appendChild(e.firstChild); e.replaceWith(sp); });
 [].forEach.call(copy.querySelectorAll('.no-print, button, input, select, textarea, .site-foot'), function (e) { e.remove(); }); back();
 [].forEach.call(copy.querySelectorAll('a[href^="#"]'), function (a) { a.removeAttribute('href'); });
 J.download(title.replace(/[^\w]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) + '.html', '<!doctype html><html lang="en" data-skin="light"><head><meta charset="utf-8"><title>' + U.esc(name) + '</title><style>' + css + '</style></head><body>' + copy.outerHTML + '<script>addEventListener("load",function(){setTimeout(function(){print()},300)})<\/script></body></html>', 'text/html', 'The page has been saved. Open the file, then print it or save it as a PDF.');
@@ -1786,8 +1792,8 @@ if (focusLost && !same) shell.main.focus({ preventScroll: true });
 U.refreshChips();
 if (!same) { S.recent = [location.hash.slice(1) || 'today'].concat((S.recent || []).filter(function (x) { return x !== location.hash.slice(1); })).slice(0, 8); }
 }
-var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
-var past = /^(revise|quiz|errors|collections|mock|reports|exports|search|learn|insights|papers|practice)$/.test(cur.name) && J.usesPapers() ? 1 : 0; if (past && need.indexOf('papers') < 0) need = need.concat('papers');
+var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections|memory-cards|error-review|revision-vault)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
+var past = /^(revise|quiz|errors|collections|mock|reports|exports|search|learn|insights|papers|practice|memory-cards|error-review|revision-vault)$/.test(cur.name) && J.usesPapers() ? 1 : 0; if (past && need.indexOf('papers') < 0) need = need.concat('papers');
 if (J.ready(need) && !(books && !J.booksLoaded) && !(past && J.papers.missing(J.paperIds()).length)) { draw(); return; }
 var wait = setTimeout(function () { if (my === seq) { shell.main.innerHTML = ''; var w = h('div', { class: 'wrap' }, U.loading()); shell.main.appendChild(w); drawCrumbs(); } }, 120);
 J.need(need).then(function () { return books ? J.booksReady : null; }).then(function () { return past ? J.papers.need(J.paperIds()).catch(function (e) { if (/^(quiz|mock)$/.test(cur.name)) throw e; }) : null; }).then(function () { clearTimeout(wait); draw(); }, function (e) {
@@ -1961,7 +1967,7 @@ h('p', { class: 'small muted' }, S.lastBackup ? 'Last backup: ' + U.date(S.lastB
 h('details', { class: 'fold' }, h('summary', null, 'Use text instead of a file'), h('div', { class: 'in' }, h('button', { class: 'btn', style: { justifySelf: 'start' }, onclick: function () { U.copy(J.exportData()); } }, 'Copy the backup as text'), ta, h('button', { class: 'btn', style: { justifySelf: 'start' }, onclick: function () { restore(ta.value); } }, 'Restore from this text'))));
 };
 J.download = function (name, text, type, done) {
-function copied() { U.copy(text); U.toast('Files cannot be saved here, so the contents were copied instead'); }
+function copied() { if (typeof text !== 'string') return U.toast('This file cannot be saved here. Open the website to save it.'); U.copy(text); U.toast('Files cannot be saved here, so the contents were copied instead'); }
 if (onCloud()) {
 window.claude.use('downloads').then(function (dl) {
 if (!dl) return copied();
