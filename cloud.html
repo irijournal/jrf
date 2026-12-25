@@ -79,7 +79,7 @@ async function saveCloud(){
   var {data,error}=await client.from('jrf_cloud_backups').upsert({
    user_id:user.id,workspace:workspace,payload:payload,schema_version:1,
    revision:cloudRow?(cloudRow.revision||1)+1:1,updated_at:new Date().toISOString()
-  },{onConflict:'user_id'}).select().single();
+  },{onConflict:'user_id,workspace'}).select().single();
   if(error)throw error;
   cloudRow=data; say('Synced just now. This device and your cloud copy are connected.');
  }catch(e){say('Cloud save failed: '+(e.message||'Check the database setup.'))}
