@@ -8,7 +8,7 @@ permissions:
   contents: write
 jobs:
   build:
-    if: github.event.pull_request.head.repo.full_name == github.repository
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'github-actions[bot]'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,5 +29,7 @@ jobs:
           git add index.html build dist sw.js videos/index.html favicon.svg manifest.webmanifest robots.txt sitemap.xml README.md
           if ! git diff --cached --quiet; then
             git commit -m "Build published JRF site"
+            git fetch origin ${{ github.event.pull_request.head.ref }}
+            git rebase origin/${{ github.event.pull_request.head.ref }}
             git push origin HEAD:${{ github.event.pull_request.head.ref }}
           fi
