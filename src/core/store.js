@@ -178,7 +178,21 @@
   J.resetAll = function () { S = fresh(); save(true); };
   J.exportData = function () { return JSON.stringify(S); };
   /* The last three automatic copies: one a week, and one before anything that replaces the record */
-  var COPIES = KEY + '~copies';
+  var COPIES = KEY + '~copies', WORKSPACE = 'personal';
+  J.workspace = function () { return WORKSPACE; };
+  J.switchWorkspace = function (name) {
+    if (name !== 'personal' && name !== 'student') throw new Error('Unknown workspace.');
+    if (name === WORKSPACE) return false;
+    save(true);
+    WORKSPACE = name;
+    KEY = keyFor(reg ? reg.active : 'main') + (name === 'student' ? ':workspace:student' : '');
+    COPIES = KEY + '~copies';
+    load();
+    J.bootActiveAt = S.activeAt || 0;
+    J.emit('workspace', WORKSPACE);
+    J.emit('saved');
+    return true;
+  };
   J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
   J.keepCopy = function (why) {
     var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: JSON.stringify(S) }); l = l.slice(0, 3);
