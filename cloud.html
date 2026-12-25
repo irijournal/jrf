@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cloud account · ctrl + JRF</title>
+<style>
+:root{color-scheme:light dark;font:16px/1.55 Inter,system-ui,sans-serif;background:#f3f6ff;color:#0b1e3a}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}
+main{width:min(100%,520px);background:white;border:1px solid #dce4f2;border-radius:20px;padding:28px;box-shadow:0 16px 48px #0b1e3a12}
+h1{font-size:1.55rem;margin:0 0 6px}p{color:#52627a}.field{display:grid;gap:6px;margin:14px 0;font-weight:600}
+input,select{font:inherit;padding:12px;border:1px solid #b9c6d9;border-radius:10px;width:100%;color:#0b1e3a;background:white}
+button{font:inherit;font-weight:650;border:0;border-radius:10px;padding:12px 16px;background:#0b1e3a;color:white;cursor:pointer;margin:5px 5px 5px 0}
+button.secondary{background:#e8eef8;color:#0b1e3a}button:disabled{opacity:.5;cursor:wait}
+#status{min-height:28px;font-size:.92rem}#conflict{display:none;border-top:1px solid #dce4f2;margin-top:18px;padding-top:14px}
+small{color:#66758b}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>ctrl + JRF · Cloud account</h1>
+<p>Sign in with email and password to keep a private copy of your study record across devices. Google sign-in is not used.</p>
+<section id="auth">
+<label class="field">Email<input id="email" type="email" autocomplete="email" required></label>
+<label class="field">Password<input id="password" type="password" autocomplete="current-password" minlength="8" required></label>
+<button id="signin">Sign in</button><button class="secondary" id="signup">Create account</button>
+<p><small>New accounts may need to confirm their email before signing in.</small></p>
+</section>
+<section id="session" class="hidden">
+<p id="who"></p>
+<label class="field">Workspace<select id="workspace"><option value="personal">Personal</option><option value="student">Student</option></select></label>
+<div id="conflict">
+<strong id="conflictTitle">A cloud copy already exists.</strong>
+<p id="conflictText">Choose which copy to keep. The other copy will be preserved before replacing local data.</p>
+<button id="useCloud">Use cloud copy</button><button class="secondary" id="useLocal">Keep this device's copy</button>
+</div>
+<p id="status" role="status"></p>
+<button class="secondary" id="signout">Sign out</button>
+</section>
+<p id="status" role="status"></p>
+<p><a href="./">← Back to study site</a></p>
+<small>Local progress remains on this device. The cloud copy excludes local account lists and PIN hashes.</small>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="build/core.js"></script>
+<script>
+(function(){
+'use strict';
+var URL='https://aympkmbzjvcxridqigln.supabase.co';
+var KEY='sb_publishable_uzf_JwfZX4-hVwewu4TAlA_hfNOagUv';
+var client=window.supabase.createClient(URL,KEY);
+var $=function(id){return document.getElementById(id)};
+var localData=null, cloudRow=null, busy=false, ready=false;
+function say(t){$('status').textContent=t}
+function safePayload(){
+ var s=JSON.parse(JRF.exportData());
+ // Local-only account registry and PIN hashes are not part of study data.
+ delete s.accounts; delete s.accountRegistry; delete s.pin; delete s.pinHash;
+ return s;
+}
+function preserveLocal(){
+ try{localStorage.setItem('jrf-before-cloud-'+Date.now(),JSON.stringify(safePayload()))}catch(e){}
+}
+function paint(session){
+ $('auth').classList.toggle('hidden',!!session);
+ $('session').classList.toggle('hidden',!session);
+ if(session){$('who').textContent='Signed in as '+session.user.email; say('Checking your private cloud copy…');}
+}
+async function row(){
+ var {data,error}=await client.from('jrf_cloud_backups').select('*').eq('user_id',(await client.auth.getUser()).data.user.id).eq('workspace',$('workspace').value).maybeSingle();
+ if(error) throw error; return data;
+}
+async function saveCloud(){
+ if(!ready||busy)return;
+ busy=true;
+ try{
+  var user=(await client.auth.getUser()).data.user;
+  if(!user) return;
+  var payload=safePayload(), workspace=$('workspace').value;
+  var {data,error}=await client.from('jrf_cloud_backups').upsert({
+   user_id:user.id,workspace:workspace,payload:payload,schema_version:1,
+   revision:cloudRow?(cloudRow.revision||1)+1:1,updated_at:new Date().toISOString()
+  },{onConflict:'user_id,workspace'}).select().single();
+  if(error)throw error;
+  cloudRow=data; say('Synced just now. This device and your cloud copy are connected.');
+ }catch(e){say('Cloud save failed: '+(e.message||'Check the database setup.'))}
+ finally{busy=false}
+}
+async function start(session){
+ paint(session);
+ if(!session)return;
+ try{
+  cloudRow=await row();
+  localData=safePayload();
+  if(cloudRow){
+   $('workspace').value=cloudRow.workspace||'personal';
+   $('conflict').style.display='block';
+   $('conflictText').textContent='Cloud copy updated '+new Date(cloudRow.updated_at).toLocaleString()+'. Choose which version to use. Your local copy will be preserved before restoring cloud data.';
+   say('Choose a copy to continue. Automatic sync is paused until you choose.');
+  }else{
+   $('conflict').style.display='none'; ready=true;
+   await saveCloud();
+  }
+ }catch(e){say('Could not read cloud storage: '+(e.message||'Apply the cloud-backup SQL migration first.'))}
+}
+$('signin').onclick=async function(){
+ var {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){say(error.message);return} await start(data.session);
+};
+$('signup').onclick=async function(){
+ var {data,error}=await client.auth.signUp({email:$('email').value.trim(),password:$('password').value});
+ if(error){say(error.message);return}
+ say(data.session?'Account created.':'Check your email to confirm the account, then sign in.');
+};
+$('useCloud').onclick=function(){
+ try{
+  if(!cloudRow||!cloudRow.payload)throw new Error('Cloud copy is empty.');
+  preserveLocal(); JRF.importData(JSON.stringify(cloudRow.payload));
+  $('conflict').style.display='none'; ready=true; say('Cloud copy restored. Automatic sync is on.');
+  saveCloud();
+ }catch(e){say('Could not restore cloud copy: '+e.message)}
+};
+$('useLocal').onclick=async function(){
+ preserveLocal(); $('conflict').style.display='none'; ready=true;
+ say('Keeping this device’s copy and uploading it to the cloud…'); await saveCloud();
+};
+$('workspace').onchange=async function(){if(!ready)return;ready=false;try{cloudRow=await row();if(cloudRow){$('conflict').style.display='block';$('conflictText').textContent='This workspace already has a cloud copy updated '+new Date(cloudRow.updated_at).toLocaleString()+'. Choose which version to use.';say('Choose a copy for this workspace.');}else{$('conflict').style.display='none';ready=true;await saveCloud();}}catch(e){say('Could not open this workspace: '+e.message)}};
+$('signout').onclick=async function(){ready=false;await client.auth.signOut();paint(null);say('Signed out.')};
+client.auth.getSession().then(function(r){if(r.data.session)start(r.data.session)});
+client.auth.onAuthStateChange(function(event,session){if(event==='SIGNED_IN')start(session);if(event==='SIGNED_OUT')paint(null)});
+JRF.on('saved',function(){if(ready){clearTimeout(window.__jrfCloudTimer);window.__jrfCloudTimer=setTimeout(saveCloud,1800)}});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&ready)saveCloud()});
+})();
+</script>
+</body></html>
