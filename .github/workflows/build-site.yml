@@ -20,6 +20,8 @@ jobs:
           node-version: 22
       - name: Build published site and run content checks
         run: node tools/build.mjs --draft
+      - name: Check generated JavaScript syntax
+        run: node --check build/core.js
       - name: Commit generated site files
         run: |
           git config user.name "github-actions[bot]"
