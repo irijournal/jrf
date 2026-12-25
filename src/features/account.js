@@ -87,7 +87,42 @@
       })) : h('p', { class: 'muted' }, 'This is the only account on the device. Another person can study here with a separate record.'),
       h('div', { class: 'row' }, h('button', { class: 'btn', onclick: function () { A.logout(); location.hash = '#today'; location.reload(); } }, others.length ? 'Sign out' : 'Sign out or add an account'))));
 
+    root.appendChild(J.cloudCard());
     root.appendChild(J.backupCard(a));
+  };
+
+  /* Email/password cloud account and independent local/cloud workspaces. */
+  J.cloudCard = function () {
+    var email = h('input', { class: 'input', type: 'email', autocomplete: 'email', required: true, placeholder: 'Email address' });
+    var password = h('input', { class: 'input', type: 'password', autocomplete: 'current-password', minlength: '8', required: true, placeholder: 'Password (at least 8 characters)' });
+    var message = h('p', { class: 'small muted', role: 'status' }, J.cloud ? J.cloud.status() : 'Cloud sync is unavailable.');
+    var workspace = h('select', { class: 'input', onchange: function () {
+      try { J.switchWorkspace(workspace.value); message.textContent = 'Opened ' + workspace.value + ' workspace. Checking its cloud copy…'; }
+      catch (e) { message.textContent = e.message; }
+    } }, h('option', { value: 'personal', selected: J.workspace() === 'personal' }, 'Personal workspace'),
+       h('option', { value: 'student', selected: J.workspace() === 'student' }, 'Student workspace'));
+    function report(p) { Promise.resolve(p).then(function (r) {
+      if (r && r.user && !r.session) message.textContent = 'Account created. Check your email to confirm it, then sign in.';
+      else message.textContent = J.cloud.status();
+    }).catch(function (e) { message.textContent = e.message || 'Cloud action failed.'; }); }
+    var signIn = h('button', { class: 'btn primary', type: 'button', onclick: function () {
+      if (!email.value || !password.value) { message.textContent = 'Enter your email and password.'; return; }
+      report(J.cloud.signIn(email.value.trim(), password.value));
+    } }, 'Sign in');
+    var create = h('button', { class: 'btn', type: 'button', onclick: function () {
+      if (!email.value || password.value.length < 8) { message.textContent = 'Enter an email and a password of at least 8 characters.'; return; }
+      report(J.cloud.signUp(email.value.trim(), password.value));
+    } }, 'Create account');
+    var sync = h('button', { class: 'btn', type: 'button', onclick: function () { report(J.cloud.syncNow()); } }, 'Sync now');
+    var signOut = h('button', { class: 'btn ghost', type: 'button', onclick: function () { report(J.cloud.signOut()); } }, 'Sign out');
+    J.on('sync', function (t) { message.textContent = t; });
+    return h('section', { class: 'card' }, h('h2', null, 'Cloud account and workspaces'),
+      h('p', { class: 'muted' }, 'Use email and password to sync this workspace across your devices. Personal and Student keep separate study records on this device and in the cloud. Google sign-in is not used.'),
+      h('label', { class: 'field' }, 'Workspace', workspace),
+      h('label', { class: 'field' }, 'Email', email),
+      h('label', { class: 'field' }, 'Password', password),
+      h('div', { class: 'row' }, signIn, create, sync, signOut), message,
+      h('p', { class: 'small muted' }, 'Your study data is saved locally first. Cloud restore keeps a local recovery copy. Your device-only account list and PIN hashes are not uploaded.'));
   };
 
   /* Backup, restore and moving between devices; shown here and in Settings */
