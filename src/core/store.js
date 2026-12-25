@@ -38,8 +38,9 @@
     return moved;
   }
   J.migrated = migrate();
-  var reg = readReg();
-  var KEY = keyFor(reg ? reg.active : 'main');
+  var reg = readReg(), workspaceOwner = reg ? reg.active : 'main', WORKSPACE = 'personal';
+  try { WORKSPACE = localStorage.getItem('jrf-workspace:' + workspaceOwner) === 'student' ? 'student' : 'personal'; } catch (e) {}
+  var KEY = keyFor(workspaceOwner) + (WORKSPACE === 'student' ? ':workspace:student' : '');
 
   function todayStr(d) {
     d = d || new Date();
@@ -179,6 +180,22 @@
   J.exportData = function () { return JSON.stringify(S); };
   /* The last three automatic copies: one a week, and one before anything that replaces the record */
   var COPIES = KEY + '~copies';
+  J.workspace = function () { return WORKSPACE; };
+  J.switchWorkspace = function (name) {
+    if (name !== 'personal' && name !== 'student') throw new Error('Unknown workspace.');
+    if (name === WORKSPACE) return false;
+    save(true);
+    WORKSPACE = name;
+    var owner = reg ? reg.active : 'main';
+    try { localStorage.setItem('jrf-workspace:' + owner, name); } catch (e) {}
+    KEY = keyFor(owner) + (name === 'student' ? ':workspace:student' : '');
+    COPIES = KEY + '~copies';
+    load();
+    J.bootActiveAt = S.activeAt || 0;
+    J.emit('workspace', WORKSPACE);
+    J.emit('saved');
+    return true;
+  };
   J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
   J.keepCopy = function (why) {
     var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: JSON.stringify(S) }); l = l.slice(0, 3);
