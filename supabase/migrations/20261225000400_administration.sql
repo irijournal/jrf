@@ -107,10 +107,12 @@ declare v_uid uuid := app.enter_owner(p_device); v_days integer;
 begin
   perform app.student(p_user);
   if p_state = 'active' then perform app.admit(p_user, v_uid);
-  elsif p_state = 'paused' then update public.profiles set status = 'paused', leave_at = null, updated_at = now() where user_id = p_user;
+  elsif p_state = 'paused' then
+    update public.profiles set status = 'paused', updated_at = now() where user_id = p_user and status <> 'leaving';      -- a request to delete an account is not set aside by pausing it
+    if not found then perform app.fail('account-leaving'); end if;
   elsif p_state = 'leaving' then
     select leave_days into v_days from public.platform_settings;
-    update public.profiles set status = 'leaving', leave_at = now() + make_interval(days => v_days), updated_at = now() where user_id = p_user;
+    update public.profiles set status = 'leaving', leave_at = now() + make_interval(days => v_days), leave_by = v_uid, updated_at = now() where user_id = p_user and status <> 'leaving';
     update public.student_enrollments set ended_at = now() where user_id = p_user;
   else perform app.fail('bad-request');
   end if;
@@ -253,7 +255,7 @@ do $$
 declare f record;
 begin
   for f in select p.oid::regprocedure as sig, n.nspname, p.proname from pg_catalog.pg_proc p join pg_catalog.pg_namespace n on n.oid = p.pronamespace
-           where n.nspname = 'app' or (n.nspname = 'public' and p.proname = any (array['platform_info', 'open_session', 'close_session', 'list_devices', 'rename_device', 'revoke_device', 'revoke_other_devices',
+           where n.nspname = 'app' or (n.nspname = 'public' and p.proname = any (array['platform_info', 'device_revoked', 'open_session', 'close_session', 'list_devices', 'rename_device', 'revoke_device', 'revoke_other_devices',
              'update_profile', 'request_deletion', 'cancel_deletion', 'list_activity', 'sync_pull', 'sync_push', 'list_conflicts', 'resolve_conflict', 'record_history', 'list_versions', 'restore_record',
              'list_snapshots', 'create_snapshot', 'delete_snapshot', 'compare_snapshot', 'snapshot_records', 'restore_snapshot', 'export_account', 'begin_move', 'put_move', 'finish_move', 'undo_move', 'list_moves',
              'owner_overview', 'owner_students', 'owner_student', 'owner_invite', 'owner_invitations', 'owner_withdraw_invitation', 'owner_set_status', 'owner_save_enrollment', 'owner_snapshot', 'owner_compare',
@@ -262,5 +264,5 @@ begin
     if f.nspname = 'public' then execute format('grant execute on function %s to authenticated', f.sig); end if;
   end loop;
 end $$;
-grant execute on function public.platform_info() to anon;
+grant execute on function public.platform_info(), public.device_revoked(uuid, uuid) to anon;
 grant execute on function app.uid(), app.session_id(), app.is_owner() to authenticated;

@@ -92,12 +92,25 @@
     resources: { s: '', t: 'Resource centre', d: 'Open samples: a unit note, an essay, questions and the syllabus.', need: ['topics', 'bank', 'pages'], up: 'about' },
     digest: { s: '', t: 'Weekly digest', d: 'One debate, five questions, one historian, one chronology and one exam insight.', need: ['topics', 'bank', 'practice', 'research', 'pages'] },
     desk: { s: '', t: 'Editorial desk', d: 'Draft, check and export questions and references.', need: ['topics', 'bank', 'practice', 'research', 'desk'], up: 'editorial', lv: 3 },
-    welcome: { s: '', t: 'Introduction', need: ['pages'] }
+    welcome: { s: '', t: 'Introduction', need: ['pages'] },
+
+    'sign-in': { s: '', t: 'Sign in', need: [] },
+    register: { s: '', t: 'Create account', need: [] },
+    reset: { s: '', t: 'Set a new password', need: [] },
+    workspace: { s: '', t: 'Workspace', d: 'Sync, backups, devices and activity of your account.', need: [], ic: 'vault', cloud: 1 },
+    'workspace-backup': { s: '', t: 'Cloud backup', d: 'Back up, compare and restore the record in your account.', need: [], up: 'workspace', cloud: 1 },
+    'workspace-devices': { s: '', t: 'Device sync', d: 'Devices signed in to your account, with the time of the last sync.', need: [], up: 'workspace', cloud: 1 },
+    'workspace-versions': { s: '', t: 'Versions', d: 'Two versions of one entry, and earlier or deleted notes.', need: [], up: 'workspace', cloud: 1 },
+    'workspace-activity': { s: '', t: 'Activity history', d: 'Sign-ins, backups and restorations of your account.', need: [], up: 'workspace', cloud: 1 },
+    'workspace-profile': { s: '', t: 'Your account', d: 'Name, password, signing out and deletion of the account.', need: [], up: 'workspace', cloud: 1 },
+    'workspace-move': { s: '', t: 'Bring a record into the account', need: [], up: 'workspace' },
+    'workspace-students': { s: '', t: 'Students', need: [], up: 'workspace' },
+    'workspace-student': { s: '', t: 'Student', need: [], up: 'workspace-students' }
   };
   /* Older addresses that calendars, bookmarks and shared links may still hold */
   J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
   J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports',
-    'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps', 'revision-vault'];   // the last prefix that fits is used, so longer names stand after shorter ones
+    'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps', 'revision-vault', 'workspace-backup', 'workspace-activity', 'workspace-student'];   // the last prefix that fits is used, so longer names stand after shorter ones
   J.inSection = function (s, onlyNav) {
     return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
   };

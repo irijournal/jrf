@@ -11,7 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, existsSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
-import { root, bundles, css as cssFiles, INDEX, CATALOGUE, inOrder, missing, unused } from './manifest.mjs';
+import { root, bundles, css as cssFiles, INDEX, CATALOGUE, ONLINE, inOrder, missing, unused } from './manifest.mjs';
 import { brand, load } from './content.mjs';
 import { writeMask } from './qmask.mjs';
 import { lint, pending } from './lint.mjs';
@@ -48,11 +48,11 @@ const src = (p) => p === INDEX ? index + `\nJRF.PAPER_COUNT = ${JSON.stringify(P
 /* Comments and indentation are dropped; nothing else is changed, so errors still point to readable code */
 const slim = (s) => s.replace(/^\s*\/\*[\s\S]*?\*\/\s*$/gm, '').replace(/^[ \t]+/gm, '').replace(/^\/\/.*$/gm, '').replace(/[ \t]+\/\/ .*$/gm, '').replace(/\n{2,}/g, '\n');
 const has = (p) => p === INDEX || p === CATALOGUE || existsSync(join(root, p));
-const bundleSrc = Object.fromEntries(Object.entries(bundles).map(([n, b]) => [n, b.files.filter(has).map((p) => slim(src(p))).join('\n')]));
+const bundleSrc = Object.fromEntries(Object.entries(bundles).map(([n, b]) => [n, b.files.filter(has).map((p) => p.startsWith('vendor/') ? src(p) : slim(src(p))).join('\n')]));
 const cssAll = cssFiles.map(read).join('\n'), cssSlim = cssAll.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').replace(/\n{2,}/g, '\n');
 const build = hash(Object.values(bundleSrc).join('') + cssSlim);
 const needs = Object.fromEntries(Object.entries(bundles).filter(([n]) => n !== 'core').map(([n, b]) => [n, b.needs]));
-const boot = (base) => `window.JRF = window.JRF || {}; JRF.BUNDLE = ${JSON.stringify({ base, build, needs })}; JRF.loaded = {${base ? '' : Object.keys(needs).map((n) => `'${n}':1`).join(',')}};`;
+const boot = (base) => `window.JRF = window.JRF || {}; JRF.BUNDLE = ${JSON.stringify({ base, build, needs })}; JRF.loaded = {${base ? '' : Object.keys(needs).filter((n) => !ONLINE.includes(n)).map((n) => `'${n}':1`).join(',')}};`;
 
 rmSync(join(root, 'build'), { recursive: true, force: true }); mkdirSync(join(root, 'build')); mkdirSync(join(root, 'dist'), { recursive: true }); mkdirSync(join(root, 'videos'), { recursive: true });
 for (const [n, s] of Object.entries(bundleSrc)) write(`build/${n}.js`, (n === 'core' ? boot('build/') + '\n' : '') + s);

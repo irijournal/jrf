@@ -4,6 +4,9 @@
   var U = J.UI;
   function start() {
     U.applyPrefs();
+    if (!J.gate.begin(go)) go();
+  }
+  function go() {
     var need = J.accounts && J.accounts.needsLogin();
     if (need) { U.loginScreen(need, run); return; }
     run();
@@ -17,6 +20,7 @@
     J.checkBadges(true); J.weeklyCopy();
     U.route();
     if (J.syncInit) J.syncInit();
+    J.gate.wake();
     if (J.offlineInit) J.offlineInit();
     // Save on hide so nothing is lost when the phone locks
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') J.save(true); });

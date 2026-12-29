@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"165b874b9f","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"65a5dc3ccb","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"supabase":[],"cloud":["supabase"],"owner":["cloud","analytics"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -32,6 +32,7 @@ key: 'ctrl-jrf-v1',
 legacy: ['jrf-sadhana-v1'],
 registry: 'jrf-accounts-v1'
 },
+cloud: { url: '', key: '' },
 mark: mark
 };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -488,18 +489,20 @@ if (raw) { S = normalize(JSON.parse(raw)); return; }
 } catch (e) { /* storage blocked: run in memory */ }
 S = fresh();
 }
-var saveTimer = null;
+var saveTimer = null, kept = true, closed = false;
+function put() { if (closed) return; try { localStorage.setItem(KEY, JSON.stringify(S)); kept = true; } catch (e) { kept = false; } J.emit('saved'); }
 function save(now) {
 S.savedAt = Date.now();
 try { if (sessionStorage.getItem('jrf-in')) sessionStorage.setItem('jrf-in-at', String(S.savedAt)); } catch (e) {}
-if (now) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} J.emit('saved'); return; }
 clearTimeout(saveTimer);
-saveTimer = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} J.emit('saved'); }, 250);
+if (now) put(); else saveTimer = setTimeout(put, 250);
 }
+J.kept = function () { return kept; };
 load();
 J.bootActiveAt = S.activeAt || 0;
 function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
 function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
+function wipe(id) { [keyFor(id), keyFor(id) + '~copies', 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
 function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
 var COLORS = ['#2F62A8', '#4E6413', '#0B1E3A', '#742F35', '#1C6E72', '#6A4A9C', '#7A5B00'];
 J.accounts = {
@@ -510,7 +513,7 @@ needsLogin: function () {
 if (!storageOK) return '';
 if (!reg) return 'create';
 var a = findAcc(reg.active);
-if (!a) return 'pick';
+if (!a || a.out) return 'pick';
 if (sess('jrf-in') === a.id) {
 var at = +(sess('jrf-in-at') || 0);
 if (!a.pin || Date.now() - at < 30 * 60000) { sess('jrf-in-at', String(Date.now())); return ''; }
@@ -533,7 +536,10 @@ return { reload: true, acc: acc };
 },
 checkPin: function (id, pin) { var a = findAcc(id); return !!a && (!a.pin || a.pin === pinHash(id, pin)); },
 login: function (id, pin) {
-var a = findAcc(id); if (!a || !J.accounts.checkPin(id, pin)) return false;
+var a = findAcc(id); if (!a || a.out || !J.accounts.checkPin(id, pin)) return false;
+return J.accounts.open(id);
+},
+open: function (id) {
 var same = reg.active === id && KEY === keyFor(id);
 if (!same) save(true);
 reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now()));
@@ -545,8 +551,13 @@ setPin: function (id, pin) { var a = findAcc(id); if (!a) return; a.pin = pin ? 
 remove: function (id) {
 if (!reg || id === reg.active) return false;
 reg.list = reg.list.filter(function (a) { return a.id !== id; }); writeReg(reg);
-try { localStorage.removeItem(keyFor(id)); } catch (e) {}
-return true;
+wipe(id); return true;
+},
+note: function (id, fields) { var a = findAcc(id); if (!a) return null; for (var k in fields) { if (fields[k] === null) delete a[k]; else a[k] = fields[k]; } writeReg(reg); return a; },
+connected: function (uid) { return reg ? reg.list.filter(function (a) { return a.cloud === uid; })[0] || null : null; },
+forget: function (id) {
+closed = closed || !!reg && reg.active === id; if (!reg) return; reg.list = reg.list.filter(function (a) { return a.id !== id; }); wipe(id);
+if (!reg.list.length) { try { localStorage.removeItem(REG); } catch (e) {} } else { if (reg.active === id) reg.active = ''; reg.remember = false; writeReg(reg); } sess('jrf-in', null);
 },
 peek: function (id) { try { var o = JSON.parse(localStorage.getItem(keyFor(id)) || 'null'); return o ? { xp: o.xp || 0, streak: (o.streak || {}).cur || 0, learned: Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length } : null; } catch (e) { return null; } },
 cloudPrefix: function () { return !reg || reg.active === 'main' ? 'jrf_' : 'jrf-' + reg.active + '_'; },
@@ -560,12 +571,14 @@ color: function (a) { return (a && a.color) || COLORS[0]; }
 };
 J.S = function () { return S; };
 J.save = save;
-J.resetAll = function () { S = fresh(); save(true); };
-J.exportData = function () { return JSON.stringify(S); };
+J.normalize = normalize;
+function replace(o, why) { var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
+J.resetAll = function () { replace(fresh(), 'reset'); };
+J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws') o[k] = S[k]; return JSON.stringify(o); };
 var COPIES = KEY + '~copies';
 J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
 J.keepCopy = function (why) {
-var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: JSON.stringify(S) }); l = l.slice(0, 3);
+var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: J.exportData() }); l = l.slice(0, 3);
 while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { l.pop(); } }
 return false;
 };
@@ -574,7 +587,7 @@ J.weeklyCopy = function () { if ((!S.copyAt || diffDays(S.copyAt, todayStr()) >=
 J.importData = function (txt) {
 var o = JSON.parse(txt);
 if (!o || o.v !== 1 || !o.profile) throw new Error('This file is not a ' + J.BRAND.name + ' backup.');
-S = normalize(o); save(true);
+replace(normalize(o), 'import');
 };
 function L(day) {
 day = day || todayStr();
@@ -1270,11 +1283,23 @@ contact: { s: '', t: 'Contact', d: 'How to reach the maintainer.', need: ['pages
 resources: { s: '', t: 'Resource centre', d: 'Open samples: a unit note, an essay, questions and the syllabus.', need: ['topics', 'bank', 'pages'], up: 'about' },
 digest: { s: '', t: 'Weekly digest', d: 'One debate, five questions, one historian, one chronology and one exam insight.', need: ['topics', 'bank', 'practice', 'research', 'pages'] },
 desk: { s: '', t: 'Editorial desk', d: 'Draft, check and export questions and references.', need: ['topics', 'bank', 'practice', 'research', 'desk'], up: 'editorial', lv: 3 },
-welcome: { s: '', t: 'Introduction', need: ['pages'] }
+welcome: { s: '', t: 'Introduction', need: ['pages'] },
+'sign-in': { s: '', t: 'Sign in', need: [] },
+register: { s: '', t: 'Create account', need: [] },
+reset: { s: '', t: 'Set a new password', need: [] },
+workspace: { s: '', t: 'Workspace', d: 'Sync, backups, devices and activity of your account.', need: [], ic: 'vault', cloud: 1 },
+'workspace-backup': { s: '', t: 'Cloud backup', d: 'Back up, compare and restore the record in your account.', need: [], up: 'workspace', cloud: 1 },
+'workspace-devices': { s: '', t: 'Device sync', d: 'Devices signed in to your account, with the time of the last sync.', need: [], up: 'workspace', cloud: 1 },
+'workspace-versions': { s: '', t: 'Versions', d: 'Two versions of one entry, and earlier or deleted notes.', need: [], up: 'workspace', cloud: 1 },
+'workspace-activity': { s: '', t: 'Activity history', d: 'Sign-ins, backups and restorations of your account.', need: [], up: 'workspace', cloud: 1 },
+'workspace-profile': { s: '', t: 'Your account', d: 'Name, password, signing out and deletion of the account.', need: [], up: 'workspace', cloud: 1 },
+'workspace-move': { s: '', t: 'Bring a record into the account', need: [], up: 'workspace' },
+'workspace-students': { s: '', t: 'Students', need: [], up: 'workspace' },
+'workspace-student': { s: '', t: 'Student', need: [], up: 'workspace-students' }
 };
 J.ALIAS = { more: 'study', settings: 'tweaks', paper2: 'syllabus', paper1: 'syllabus', mistakes: 'errors', home: 'today', dashboard: 'today', lectures: 'videos', atlas: 'maps', historians: 'histo', stats: 'analytics' };
 J.PREFIXES = ['paper', 'learn', 'dyn', 'quiz', 'cards', 'unit', 'book', 'histo', 'diag', 'source', 'debate', 'studio', 'lab', 'exports', 'library', 'insights', 'mock', 'errors', 'corrections', 'pyq', 'maps', 'timeline', 'graph', 'mastery', 'reports',
-'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps', 'revision-vault'];
+'event', 'timeline-lab', 'book-library', 'map-explorer', 'flowcharts', 'historian-hub', 'chronology-games', 'memory-cards', 'error-review', 'mind-maps', 'revision-vault', 'workspace-backup', 'workspace-activity', 'workspace-student'];
 J.inSection = function (s, onlyNav) {
 return Object.keys(J.ROUTES).filter(function (k) { var r = J.ROUTES[k]; return r.s === s && !r.hub && r.d && (!onlyNav || r.nav); });
 };
@@ -1704,7 +1729,7 @@ return h('a', { href: '#' + k, 'aria-current': on ? 'page' : null, onclick: onGo
 det.addEventListener('toggle', function () { S.navOpen = S.navOpen || {}; S.navOpen[s.id] = det.open; J.save(); });
 nav.appendChild(det);
 });
-var foot = h('div', { class: 'foot' }, ['tweaks', 'help'].map(function (k) { return h('a', { class: 'sec' + (cur.name === k ? ' here' : ''), href: '#' + k, 'aria-current': cur.name === k ? 'page' : null, onclick: onGo }, U.icon(J.ROUTES[k].ic, 20), J.ROUTES[k].t); }));
+var foot = h('div', { class: 'foot' }, (J.cloudOn() ? ['workspace'] : []).concat(['tweaks', 'help']).map(function (k) { return h('a', { class: 'sec' + (cur.name === k || (cur.r.up || '').indexOf(k) === 0 ? ' here' : ''), href: '#' + k, 'aria-current': cur.name === k ? 'page' : null, onclick: onGo }, U.icon(J.ROUTES[k].ic, 20), J.ROUTES[k].t); }));
 return [U.brand({ href: '#today' }), nav, foot];
 }
 U.openMenu = function () {
@@ -1745,14 +1770,14 @@ var B = J.BRAND, col = function (title, links) { return h('div', null, h('h2', n
 return h('footer', { class: 'site-foot hide-in-focus' }, h('div', { class: 'in' },
 h('div', { class: 'lead' }, U.brand(), h('p', null, B.descriptor + '. ' + B.summary)),
 col('Study', ['syllabus', 'revise', 'videos', 'plan']), col('Practice', ['practice', 'papers', 'mock', 'errors']), col('Research', ['library', 'studio', 'histo', 'maps']),
-col('The platform', ['about', 'editorial', 'methodology', 'corrections', 'changelog']), col('Your data', ['privacy', 'terms', 'account', 'contact']),
+col('The platform', ['about', 'editorial', 'methodology', 'corrections', 'changelog']), col('Your data', (J.cloudOn() ? ['workspace'] : []).concat(['privacy', 'terms', 'account', 'contact'])),
 h('p', { class: 'legal' }, B.affiliation + ' Content edition ' + B.edition + '. ', h('a', { href: B.links.nta, target: '_blank', rel: 'noopener' }, 'Official UGC NET website'), '.')));
 };
 U.refreshChips = function () {
 var acc = J.accounts && J.accounts.active();
 if (!shell.acc) return;
 shell.acc.innerHTML = '';
-U.add(shell.acc, acc && U.avatar ? U.avatar(acc, 28) : U.icon('user', 20)); shell.acc.setAttribute('aria-label', acc ? 'Account: ' + acc.name : 'Account');
+U.add(shell.acc, acc && U.avatar ? U.avatar(acc, 28) : U.icon('user', 20)); shell.acc.setAttribute('aria-label', acc ? 'Account: ' + acc.name : 'Account'); if (J.gate) J.gate.mark(shell.acc);
 };
 var tail = null;
 U.crumbs = function (t) { tail = t; drawCrumbs(); };
@@ -1790,6 +1815,7 @@ if (!wrap.querySelector('h1')) wrap.insertBefore(h('h1', { class: 'visually-hidd
 window.scrollTo(0, keepY);
 if (focusLost && !same) shell.main.focus({ preventScroll: true });
 U.refreshChips();
+J.emit('route', cur.name);
 if (!same) { S.recent = [location.hash.slice(1) || 'today'].concat((S.recent || []).filter(function (x) { return x !== location.hash.slice(1); })).slice(0, 8); }
 }
 var need = S.hasBooks && /^(revise|cards|quiz|practice|errors|collections|memory-cards|error-review|revision-vault)$/.test(cur.name) ? cur.r.need.concat('books') : cur.r.need, books = need !== cur.r.need;
@@ -1810,7 +1836,7 @@ var out = [], lv = 3;
 [['study', 'Open the study plan for today', function () { U.go('plan'); }], ['timer', 'Start the study timer', U.openTimer], ['note', 'Open the notepad', U.openDump], ['sliders', 'Adjust text size and reading width', U.openSize],
 ['eye', 'Turn focus mode on or off', function () { var p = J.S().prefs; p.focus = !p.focus; J.save(); U.applyPrefs(); U.toast(p.focus ? 'Focus mode is on: navigation is hidden. Press Ctrl K to leave it.' : 'Focus mode is off'); }],
 ['target', 'Practise ten mixed questions', function () { J.need(['topics', 'bank', 'practice']).then(function () { J.quickSet(10); }); }]].forEach(function (c) { out.push({ g: 'Actions', ic: c[0] === 'study' ? 'book' : c[0], t: c[1], run: c[2] }); });
-Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
+Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv && (!r.cloud || J.cloudOn())) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
 return out;
 }
 var openPal = null;
@@ -1868,6 +1894,56 @@ U.routeLabel = label;
 
 (function (J) {
 'use strict';
+var U = J.UI, h = U.h, A = J.accounts, CFG = window.JRF_CLOUD || J.BRAND.cloud || {}, G = (J.gate = {});
+var SCREENS = ['sign-in', 'register', 'reset', 'workspace', 'workspace-profile', 'workspace-move', 'workspace-backup', 'workspace-versions', 'workspace-devices', 'workspace-activity', 'workspace-students', 'workspace-student'];
+J.cloudConfig = { url: String(CFG.url || '').replace(/\/+$/, ''), key: String(CFG.key || '') };
+J.cloudOn = function () { return !!(J.cloudConfig.url && J.cloudConfig.key && A && A.ok && J.BUNDLE.base && /^https?:$/.test(location.protocol) && !(window.claude && typeof window.claude.use === 'function')); };
+var ST = J.cloudState = { state: 'off', why: '', at: 0 };
+var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' };
+J.cloudSet = function (state, why, more) { ST.state = state; ST.why = why || ''; for (var k in more || {}) ST[k] = more[k]; J.emit('cloud', ST); mark(); };
+J.cloudWords = function () { return WORDS[ST.state] || ''; };
+function kind() { return { synced: 'good', working: 'busy', opening: 'busy', held: 'busy', waiting: 'wait' }[ST.state] || 'bad'; }
+J.cloudDot = function () { return h('span', { class: 'cloud-dot ' + kind(), 'aria-hidden': 'true' }); };
+var host = null;
+function mark(el) {
+host = el || host; if (!host) return; var old = host.querySelector('.cloud-dot'), a = A.active(); if (old) old.remove(); if (ST.state === 'off' || !a) return;
+host.appendChild(J.cloudDot()); host.setAttribute('aria-label', 'Account: ' + a.name + '. ' + J.cloudWords()); host.title = J.cloudWords(); host.href = a.cloud ? '#workspace' : '#account';
+}
+G.mark = mark;
+G.read = function () {
+var q = new URLSearchParams(location.search), f = new URLSearchParams(/[=&]/.test(location.hash) ? location.hash.slice(1) : ''), o = null, inv = /^#join-([\w-]{4,40})$/.exec(location.hash);
+if (inv) { try { localStorage.setItem('ctrl-jrf-invite', inv[1].toUpperCase()); } catch (e) {} G.want = 'register'; history.replaceState(null, '', location.pathname + '#register'); }
+if (q.get('error') || f.get('error') || f.get('error_code')) o = { error: f.get('error_description') || q.get('error_description') || q.get('error') || f.get('error') || '', code: f.get('error_code') || q.get('error_code') || '' };
+else if (q.get('code')) o = { code: q.get('code') };
+else if (f.get('access_token')) o = { access: f.get('access_token'), refresh: f.get('refresh_token') || '', type: f.get('type') || '' };
+else if (q.get('token_hash')) o = { hash: q.get('token_hash'), type: q.get('type') || 'email' };
+if (o) history.replaceState(null, '', location.pathname + '#today');
+return o;
+};
+G.begin = function (go) {
+if (!J.cloudOn()) return false; var back = G.read(); if (!back) return false;
+var splash = document.getElementById('splash'); if (splash) splash.remove();
+var wait = h('main', { class: 'login' }, h('div', { class: 'login-mid' }, h('div', { class: 'login-card' }, h('h1', null, 'Opening your account'), U.loading()))); document.body.appendChild(wait);
+function on() { wait.remove(); go(); }
+J.need(['cloud']).then(function () { J.cloudAuth.returned(back, on, wait); }, function () { on(); U.toast('The sign-in could not be completed without a connection. Please try again.', 6000); }); return true;
+};
+G.wake = function () {
+if (!J.cloudOn()) return; var a = A.active(), open = false; try { open = !!localStorage.getItem('ctrl-jrf-auth:new'); } catch (e) {}
+if (!(a && a.cloud) && !open) return; if (a && a.cloud) J.cloudSet('opening');
+var load = function () { J.need(['cloud']).then(function () { if (a && a.cloud) J.cloudAuth.start(); else J.cloudAuth.resume(); }, function () { J.cloudSet('waiting', 'network'); window.addEventListener('online', load, { once: true }); }); };
+if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300);
+};
+SCREENS.forEach(function (name) {
+J.V[name] = function (root, param) {
+if (!J.cloudOn()) { root.classList.add('narrow'); root.appendChild(U.empty('Accounts are not connected on this copy', 'Your record is kept in this browser. To use it on another device, download a backup here and restore it there.', h('a', { class: 'btn primary', href: '#account' }, 'Open the account page'))); return; }
+U.later(root, /student/.test(name) ? ['owner'] : ['cloud'], function (b) { J.VC[name](b, param); });
+};
+});
+})(window.JRF);
+
+
+(function (J) {
+'use strict';
 var U = J.UI, h = U.h, A = J.accounts, B = J.BRAND;
 function onCloud() { return !!(window.claude && typeof window.claude.use === 'function'); }
 J.onCloud = onCloud;
@@ -1883,6 +1959,13 @@ U.loginScreen = function (mode, done) {
 var splash = document.getElementById('splash'); if (splash) splash.remove();
 var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
 function finish(res) { if (res && res.reload) { location.reload(); return; } wrap.remove(); done(); }
+var on = J.cloudOn();
+function top(more) { return h('div', { class: 'land-in land-top' }, U.brand(), more || h('p', { class: 'small muted' }, B.descriptor)); }
+function sign(card, o) {
+wrap.innerHTML = ''; var box = h('div', { class: 'login-mid' }), back = h('button', { class: 'btn ghost', type: 'button', style: { justifySelf: 'center' }, onclick: function () { history.replaceState(null, '', location.pathname + '#today'); entrance(); } }, mode === 'create' ? 'Return to the introduction' : 'Choose a record on this device');
+U.add(wrap, [top(), box, h('div', { class: 'login-back' }, back)]); wrap.scrollTop = 0; U.later(box, ['cloud'], function (b) { J.VC.enter(b, card, o || {}); });
+}
+function entrance() { wrap.innerHTML = ''; if (mode === 'create') landing(); else pick(); }
 function createForm(first) {
 var S = J.S(), had = first && (S.xp > 0 || Object.keys(S.log || {}).length > 1);
 var name = h('input', { class: 'input', type: 'text', maxlength: '40', autocomplete: 'name', value: first ? (S.profile.name || '') : '' }), pin = pinInput('PIN'), err = h('p', { class: 'small bad-text', role: 'alert' });
@@ -1891,9 +1974,10 @@ e.preventDefault();
 if (!name.value.trim()) { err.textContent = 'Enter a name so that progress can be kept under it.'; name.focus(); return; }
 if (!validPin(pin.value)) { err.textContent = 'A PIN has four to six digits. It can also be left empty.'; pin.focus(); return; }
 finish(A.create(name.value, pin.value));
-} }, h('h2', null, first ? 'Begin' : 'New account'), h('p', { class: 'muted small' }, had ? 'The progress already on this device will be kept in this account.' : first ? 'Progress is kept on this device under the name you give. No email address is asked for.' : 'Progress in this account stays separate from the others on this device.'),
+} }, h('h2', null, first ? 'Begin' : 'New record'), first && on ? [h('p', { class: 'muted small' }, 'With an account the same record opens on every device and is backed up every day.'), h('div', { class: 'row' }, h('button', { class: 'btn primary big', type: 'button', onclick: function () { sign('register'); } }, 'Create account'), h('button', { class: 'btn big', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in')), h('div', { class: 'or' }, 'or'), h('h3', null, 'Without an account')] : null,
+h('p', { class: 'muted small' }, had ? 'The progress already on this device will be kept under this name.' : first ? 'Progress is kept on this device under the name you give. No email address is asked for' + (on ? ', and the record can be brought into an account later.' : '.') : 'It stays separate from the other records on this device.'),
 h('label', { class: 'field' }, 'Name', name), h('label', { class: 'field' }, h('span', null, 'PIN ', h('span', { class: 'hint' }, 'optional, four to six digits, for a shared device')), pin), err,
-h('button', { class: 'btn primary big', type: 'submit' }, first ? 'Start studying' : 'Create account'), first ? null : h('button', { class: 'btn ghost', type: 'button', onclick: pick }, 'Back'));
+h('button', { class: 'btn big' + (first && on ? '' : ' primary'), type: 'submit' }, first ? 'Start studying' : 'Create the record'), first ? null : h('button', { class: 'btn ghost', type: 'button', onclick: pick }, 'Back'));
 }
 function units(paper, title) {
 return h('section', { class: 'stack' }, h('h3', null, title), h('ul', { class: 'linklist' }, J.units.filter(function (u) { return u.paper === paper && /^[HP]/.test(u.id); }).map(function (u) { return h('li', null, h('span', null, 'Unit ' + u.n), h('span', { style: { flex: '1' } }, u.name), h('span', { class: 'muted small' }, U.n(J.unitTopics(u.id).length, 'topic'))); })));
@@ -1902,7 +1986,7 @@ function landing() {
 var C = J.COUNTS || {}, form = createForm(true), syl = h('section', { class: 'land-in', id: 'land-syllabus', tabindex: '-1' }, h('div', { class: 'stack loose', style: { paddingBlock: '36px' } }, h('h2', null, 'The syllabus'), h('div', { class: 'grid2' }, units(2, 'Paper 2, History'), units(1, 'Paper 1, teaching and research aptitude'))));
 var row = function (n, t) { return n ? h('li', null, h('b', { class: 'num' }, U.num(n)), h('span', { style: { flex: '1' } }, t)) : null; };
 U.add(wrap, h('div', { class: 'land' },
-h('div', { class: 'land-in land-top' }, U.brand(), h('p', { class: 'small muted' }, B.descriptor)),
+top(on ? h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in')) : null),
 h('div', { class: 'land-hero' }, h('div', { class: 'sun', html: U.sun(false) }), h('div', { class: 'land-in' },
 h('p', null, 'UGC NET and JRF, History'), h('h1', null, B.invitation), h('p', null, 'Structured syllabus study, historiographical debates, source-based practice and adaptive revision.'),
 h('div', { class: 'row' }, h('button', { class: 'btn herb big', onclick: function () { form.scrollIntoView({ block: 'center' }); form.querySelector('input').focus(); } }, 'Begin'), h('button', { class: 'btn big', style: { background: 'transparent', color: 'inherit', borderColor: 'currentColor' }, onclick: function () { syl.scrollIntoView(); syl.focus(); } }, 'Explore the syllabus')))),
@@ -1912,40 +1996,45 @@ h('p', { class: 'muted' }, 'Question papers of past years are kept apart from th
 form), syl));
 }
 function pick() {
-wrap.innerHTML = ''; var card = h('div', { class: 'login-card' }); wrap.appendChild(h('div', { class: 'land-in' }, h('div', { class: 'land-top' }, U.brand(), h('p', { class: 'small muted' }, B.descriptor)), h('div', { style: { display: 'grid', justifyItems: 'center', paddingBlock: '24px' } }, card)));
-card.appendChild(h('h1', null, 'Choose your account'));
+wrap.innerHTML = ''; var card = h('div', { class: 'login-card' }); U.add(wrap, [top(), h('div', { class: 'login-mid' }, card)]);
+card.appendChild(h('h1', null, 'Choose your record'));
 card.appendChild(h('div', { class: 'acc-grid' }, A.list().map(function (a) {
 return h('button', { class: 'acc-tile', type: 'button', onclick: function () {
+if (a.out && on) { sign('sign-in', { mail: a.mail, note: 'The record of ' + a.name + ' is locked until you sign in again.' }); return; }
+if (a.out) A.note(a.id, { out: null });
 if (!a.pin) { finish(A.login(a.id, '')); return; }
 var p = pinInput('PIN for ' + a.name), e2 = h('p', { class: 'small bad-text', role: 'alert' });
 card.innerHTML = '';
-U.add(card, [h('h1', null, a.name), h('form', { class: 'stack', onsubmit: function (ev) { ev.preventDefault(); var r = A.login(a.id, p.value); if (!r) { e2.textContent = 'That PIN does not match this account.'; p.value = ''; p.focus(); return; } finish(r); } }, h('label', { class: 'field' }, 'PIN', p), e2, h('button', { class: 'btn primary big', type: 'submit' }, 'Open account'), h('button', { class: 'btn ghost', type: 'button', onclick: pick }, 'Back'))]);
+U.add(card, [h('h1', null, a.name), h('form', { class: 'stack', onsubmit: function (ev) { ev.preventDefault(); var r = A.login(a.id, p.value); if (!r) { e2.textContent = 'That PIN does not match this account.'; p.value = ''; p.focus(); return; } finish(r); } }, h('label', { class: 'field' }, 'PIN', p), e2, h('button', { class: 'btn primary big', type: 'submit' }, 'Open the record'), h('button', { class: 'btn ghost', type: 'button', onclick: pick }, 'Back'))]);
 p.focus();
-} }, avatar(a, 52), h('b', null, a.name), h('span', { class: 'tiny muted' }, summary(A.peek(a.id) || {}) + (a.pin ? ', PIN set' : '')));
-}), h('button', { class: 'acc-tile', type: 'button', onclick: function () { card.replaceWith(createForm(false)); wrap.querySelector('input').focus(); } }, h('span', { class: 'avatar add', 'aria-hidden': 'true' }, '+'), h('b', null, 'New account'))));
+} }, avatar(a, 52), h('b', null, a.name), h('span', { class: 'tiny muted' }, a.out && on ? 'Signed out' : summary(A.peek(a.id) || {}) + (a.pin ? ', PIN set' : '')));
+}), h('button', { class: 'acc-tile', type: 'button', onclick: function () { card.replaceWith(createForm(false)); wrap.querySelector('input').focus(); } }, h('span', { class: 'avatar add', 'aria-hidden': 'true' }, '+'), h('b', null, 'New record'))));
+if (on) card.appendChild(h('button', { class: 'btn', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in to an account'));
 }
-if (mode === 'create') landing(); else pick();
+var asked = on && /^#(sign-in|register|reset)$/.exec(location.hash); if (asked) sign(asked[1]); else entrance();
 };
 J.V.account = function (root) {
-var a = A.active(), S = J.S();
+var a = A.active(), S = J.S(), on = J.cloudOn();
 root.classList.add('narrow');
 if (!a) { root.appendChild(U.empty('Accounts are not available here', 'This browser does not allow the page to store data, so progress lasts only until the page is closed. Turning off private browsing usually restores storage.')); return; }
-root.appendChild(h('header', { class: 'row' }, avatar(a, 56), h('div', null, h('h1', null, a.name), h('p', { class: 'muted small' }, 'Account opened on ' + U.date(a.created, { y: 1 }) + (a.pin ? ', protected by a PIN' : '')))));
+root.appendChild(h('header', { class: 'row' }, avatar(a, 56), h('div', null, h('h1', null, a.name), h('p', { class: 'muted small' }, 'Record begun on ' + U.date(a.created, { y: 1 }) + (a.pin ? ', protected by a PIN' : '')))));
 root.appendChild(h('div', { class: 'stat-row' }, U.stat(U.num(J.totalQ()), 'questions answered'), U.stat(J.learnedCount(), 'topics studied'), U.stat(S.streak.best, 'longest run of study days')));
-root.appendChild(h('p', { class: 'muted small' }, J.syncStatus ? 'Progress is stored on this device and in your claude.ai account. ' + J.syncStatus + '.' : 'Progress is stored on this device only. Use a backup to carry it to another device.'));
+if (on && a.cloud) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Connected with your account'), h('p', null, 'This record is kept on this device and in the account of ', h('b', null, a.mail || a.name), '. ' + J.cloudWords() + '.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#workspace' }, 'Open the workspace'), h('a', { class: 'btn', href: '#workspace-profile' }, 'Password, signing out and deletion'))));
+else if (on) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Use this record on all your devices'), h('p', null, 'At present the record exists on this device only. Connected with an account, it opens wherever you sign in, and it is backed up every day. Nothing here is deleted or changed before you have seen a summary.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#register' }, 'Create account'), h('a', { class: 'btn', href: '#sign-in' }, 'Sign in'))));
+else root.appendChild(h('p', { class: 'muted small' }, J.syncStatus ? 'Progress is stored on this device and in your claude.ai account. ' + J.syncStatus + '.' : 'Progress is stored on this device only. Use a backup to carry it to another device.'));
 var name = h('input', { class: 'input', value: a.name, maxlength: '40' }), pin = pinInput(a.pin ? 'New PIN' : 'PIN');
 root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Name and PIN'),
 h('form', { class: 'row', onsubmit: function (e) { e.preventDefault(); A.rename(a.id, name.value); U.toast('Name saved'); U.route(); } }, h('label', { class: 'field', style: { flex: '1', minWidth: '14rem' } }, 'Name', name), h('button', { class: 'btn', style: { alignSelf: 'end' } }, 'Save name')),
 h('form', { class: 'row', onsubmit: function (e) { e.preventDefault(); if (!/^[0-9]{4,6}$/.test(pin.value)) { U.toast('A PIN has four to six digits'); return; } A.setPin(a.id, pin.value); U.toast('PIN saved'); U.route(); } }, h('label', { class: 'field', style: { flex: '1', minWidth: '14rem' } }, a.pin ? 'New PIN' : 'PIN, four to six digits', pin), h('button', { class: 'btn', style: { alignSelf: 'end' } }, a.pin ? 'Change PIN' : 'Set PIN'), a.pin ? h('button', { class: 'btn ghost', type: 'button', style: { alignSelf: 'end' }, onclick: function () { A.setPin(a.id, ''); U.toast('PIN removed'); U.route(); } }, 'Remove PIN') : null),
 h('p', { class: 'small muted' }, 'The PIN keeps other users of a shared device out of your record. It is a simple lock, not encryption, so do not reuse a PIN that protects anything valuable.')));
 var others = A.list().filter(function (x) { return x.id !== a.id; });
-root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Accounts on this device'),
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Records on this device'),
 others.length ? h('div', null, others.map(function (x) {
-return h('div', { class: 'row between acc-row' }, h('div', { class: 'row' }, avatar(x, 36), h('div', null, h('b', null, x.name), h('div', { class: 'small muted' }, summary(A.peek(x.id) || {})))),
+return h('div', { class: 'row between acc-row' }, h('div', { class: 'row' }, avatar(x, 36), h('div', null, h('b', null, x.name), h('div', { class: 'small muted' }, x.out && on ? 'Signed out' : summary(A.peek(x.id) || {}) + (x.cloud && on ? ', in the account of ' + x.mail : '')))),
 h('div', { class: 'row' }, h('button', { class: 'btn small', onclick: function () { A.logout(); location.hash = '#today'; location.reload(); } }, 'Switch'),
-h('button', { class: 'btn small ghost', onclick: function () { U.confirm('Delete the account of ' + x.name + '?', 'All progress stored for this account on this device will be removed. This cannot be undone.', 'Delete account', function () { A.remove(x.id); U.route(); }, true); } }, 'Delete')));
-})) : h('p', { class: 'muted' }, 'This is the only account on the device. Another person can study here with a separate record.'),
-h('div', { class: 'row' }, h('button', { class: 'btn', onclick: function () { A.logout(); location.hash = '#today'; location.reload(); } }, others.length ? 'Sign out' : 'Sign out or add an account'))));
+h('button', { class: 'btn small ghost', onclick: function () { U.confirm('Delete the record of ' + x.name + '?', x.cloud && on ? 'Only the copy on this device is removed. The account keeps everything that had been synchronised.' : 'All progress stored in this record on this device will be removed. This cannot be undone.', 'Delete the record', function () { A.remove(x.id); U.route(); }, true); } }, 'Delete')));
+})) : h('p', { class: 'muted' }, 'This is the only record on the device. Another person can study here with a separate one.'),
+h('div', { class: 'row' }, h('button', { class: 'btn', onclick: function () { A.logout(); location.hash = '#today'; location.reload(); } }, others.length ? 'Choose another record' : 'Add another record'))));
 root.appendChild(J.backupCard(a));
 };
 J.backupCard = function (a) {
@@ -1953,9 +2042,17 @@ var S = J.S(), ta = h('textarea', { class: 'input', 'aria-label': 'Backup text' 
 function restore(txt) {
 var o; try { o = JSON.parse(txt); if (!o || o.v !== 1 || !o.profile) throw 0; } catch (e) { U.toast('This is not a ' + B.name + ' backup.'); return; }
 var days = Object.keys(o.log || {}).sort(), when = days.length ? U.date(days[days.length - 1], { y: 1 }) : 'an unknown date';
+if (J.cloudOn() && A.active() && A.active().cloud) { both(txt, o, when); return; }
 U.confirm('Restore this backup?', 'It holds ' + U.n(Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length, 'studied topic') + ' and activity up to ' + when + '. It replaces the progress now on this device; a copy of the present record is kept and can be brought back from Settings.', 'Restore', function () {
 J.keepCopy('before restoring a backup'); J.importData(txt); if (a) A.rename(a.id, a.name); U.applyPrefs(); U.toast('The backup has been restored'); U.go('today');
 });
+}
+function both(txt, o, when) {
+var out = h('p', { class: 'small bad-text', role: 'alert' });
+function b(label, fn, cls) { var el = h('button', { class: 'btn big ' + (cls || ''), type: 'button', onclick: function () { el.disabled = true; J.need(['cloud']).then(fn).then(function () { m.close(); }).catch(function (e) { el.disabled = false; out.textContent = e.message; }); } }, label); return el; }
+var m = U.modal([h('h2', null, 'Restore from this file'), h('p', null, 'The file holds ' + U.n(Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length, 'studied topic') + ' and activity up to ' + when + '.'), h('div', { class: 'choice2' },
+b('Only add what is missing', function () { J.keepCopy('before adding a backup'); var n = J.cloud.addMissing(J.S(), J.normalize(o)); J.save(true); U.applyPrefs(); U.toast(n ? U.n(n, 'entry was', 'entries were').replace(/^./, function (c) { return c.toUpperCase(); }) + ' added from the file' : 'The record already holds everything in this file'); U.route(); }, 'primary'), h('p', { class: 'small muted' }, 'Everything in your present record stays as it is.'),
+b('Replace the record', function () { J.keepCopy('before restoring a backup'); J.importData(txt); if (a) A.rename(a.id, a.name); U.applyPrefs(); U.toast('The backup has been restored'); U.go('today'); }), h('p', { class: 'small muted' }, 'The record becomes what it was in the file, here and on your other devices. The account first keeps a backup of the present state.')), out, h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Restore from this file' });
 }
 var file = h('input', { type: 'file', accept: '.json,application/json,text/plain', class: 'visually-hidden', 'aria-label': 'Backup file', onchange: function () { var f = file.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { restore(String(rd.result)); file.value = ''; }; rd.readAsText(f); } });
 return h('section', { class: 'card' }, h('h2', null, 'Backup and transfer'),
@@ -2114,7 +2211,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 O.supported = function () { return !!(J.BUNDLE.base && 'serviceWorker' in navigator && window.caches && /^https?:$/.test(location.protocol)); };
 function url(name) { return J.BUNDLE.base + name + '.js?v=' + J.BUNDLE.build; }
 O.units = function () { return J.bundleNames().filter(function (n) { return n.indexOf('notes-') === 0; }); };
-O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0; }); };
+O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0 && (n !== 'supabase' && n !== 'cloud' && n !== 'owner' || J.cloudOn()); }); };
 O.saved = function () {
 if (!window.caches) return Promise.resolve([]);
 return caches.open(PACK).then(function (c) { return c.keys(); }).then(function (ks) { var have = ks.map(function (r) { return r.url; }); return J.bundleNames().filter(function (n) { return have.some(function (x) { return x.indexOf('/' + url(n)) >= 0; }); }); });
@@ -2151,6 +2248,9 @@ window.addEventListener('offline', function () { J.UI.toast('You are offline. Se
 var U = J.UI;
 function start() {
 U.applyPrefs();
+if (!J.gate.begin(go)) go();
+}
+function go() {
 var need = J.accounts && J.accounts.needsLogin();
 if (need) { U.loginScreen(need, run); return; }
 run();
@@ -2164,6 +2264,7 @@ window.addEventListener('hashchange', U.route);
 J.checkBadges(true); J.weeklyCopy();
 U.route();
 if (J.syncInit) J.syncInit();
+J.gate.wake();
 if (J.offlineInit) J.offlineInit();
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') J.save(true); });
 }

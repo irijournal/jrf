@@ -56,7 +56,7 @@ begin
     raise exception 'No confirmed account uses this address. Create the account on the website, confirm the address, then run this again.';
   end if;
   insert into public.profiles (user_id, email, display_name, status) values (v_id, v_email, left(v_name, 80), 'active')
-    on conflict (user_id) do update set status = 'active', leave_at = null, updated_at = now();
+    on conflict (user_id) do update set status = 'active', leave_at = null, leave_by = null, updated_at = now();
   insert into public.sync_metadata (user_id) values (v_id) on conflict do nothing;
   insert into public.user_roles (user_id, role) values (v_id, 'owner') on conflict do nothing;
   perform app.log(null, v_id, 'owner-appointed');
@@ -86,7 +86,7 @@ $$;
 create function app.admit(p_uid uuid, p_by uuid, p_cohort text default '', p_name text default '') returns void
 language plpgsql security definer set search_path = '' as $$
 begin
-  update public.profiles set status = 'active', leave_at = null, updated_at = now(),
+  update public.profiles set status = 'active', leave_at = null, leave_by = null, updated_at = now(),
     display_name = case when display_name = '' then left(coalesce(p_name, ''), 80) else display_name end
   where user_id = p_uid;
   if app.role_of(p_uid) = '' then insert into public.user_roles (user_id, role, granted_by) values (p_uid, 'student', p_by); end if;
@@ -119,11 +119,17 @@ create function public.platform_info() returns jsonb language sql stable securit
   select jsonb_build_object('registration', registration) from public.platform_settings
 $$;
 
+-- Tells a browser whose session has ended whether it was signed out from another device. Both numbers are random and known
+-- only to that browser and to the account, so the answer says nothing to anyone else.
+create function public.device_revoked(p_user uuid, p_device uuid) returns boolean language sql stable security definer set search_path = '' as $$
+  select exists (select 1 from public.devices where user_id = p_user and id = p_device and revoked_at is not null)
+$$;
+
 -- ---------------------------------------------------------------- one session on one device
 create function app.account_state(p_uid uuid, p_device uuid) returns jsonb language sql stable security definer set search_path = '' as $$
   select jsonb_strip_nulls(jsonb_build_object(
     'user', p.user_id, 'status', p.status, 'name', p.display_name, 'email', p.email, 'role', app.role_of(p.user_id),
-    'leave_at', p.leave_at, 'since', p.created_at, 'now', now(),
+    'leave_at', p.leave_at, 'leave_own', case when p.status = 'leaving' then p.leave_by = p.user_id end, 'since', p.created_at, 'now', now(),
     'student_no', e.student_no, 'cohort', nullif(e.cohort, ''),
     'rev', coalesce(m.rev, 0), 'epoch', coalesce(m.epoch, 1), 'changed_at', m.changed_at,
     'conflicts', (select count(*) from public.sync_conflicts c where c.user_id = p.user_id and c.resolved_at is null),
@@ -243,16 +249,18 @@ begin
   if app.role_of(v_uid) = 'owner' then perform app.fail('owner-stays'); end if;
   select leave_days into v_days from public.platform_settings;
   v_at := now() + make_interval(days => v_days);
-  update public.profiles set status = 'leaving', leave_at = v_at, updated_at = now() where user_id = v_uid;
+  update public.profiles set status = 'leaving', leave_at = v_at, leave_by = v_uid, updated_at = now() where user_id = v_uid;
   perform app.log(v_uid, v_uid, 'deletion-requested', jsonb_build_object('on', v_at));
   return app.account_state(v_uid, p_device);
 end $$;
 
+-- Only a request of one's own can be taken back. An account that the owner has closed stays closed until the owner admits it again.
 create function public.cancel_deletion(p_device uuid) returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_uid uuid := app.enter(p_device, '{leaving}');
 begin
-  update public.profiles set status = 'active', leave_at = null, updated_at = now() where user_id = v_uid and status = 'leaving';
-  if found then perform app.log(v_uid, v_uid, 'deletion-cancelled'); end if;
+  update public.profiles set status = 'active', leave_at = null, leave_by = null, updated_at = now() where user_id = v_uid and status = 'leaving' and leave_by = v_uid;
+  if found then perform app.log(v_uid, v_uid, 'deletion-cancelled');
+  elsif exists (select 1 from public.profiles where user_id = v_uid and status = 'leaving') then perform app.fail('account-leaving'); end if;
   return app.account_state(v_uid, p_device);
 end $$;
 

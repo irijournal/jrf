@@ -8,7 +8,7 @@
   O.supported = function () { return !!(J.BUNDLE.base && 'serviceWorker' in navigator && window.caches && /^https?:$/.test(location.protocol)); };
   function url(name) { return J.BUNDLE.base + name + '.js?v=' + J.BUNDLE.build; }
   O.units = function () { return J.bundleNames().filter(function (n) { return n.indexOf('notes-') === 0; }); };
-  O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0; }); };
+  O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0 && (n !== 'supabase' && n !== 'cloud' && n !== 'owner' || J.cloudOn()); }); };
   /* Names of the bundles already stored for the present edition */
   O.saved = function () {
     if (!window.caches) return Promise.resolve([]);

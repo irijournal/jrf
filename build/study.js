@@ -357,7 +357,7 @@ return h('section', { class: 'card' }, h('h2', null, 'When the topic is understo
 h('div', { class: 'row' }, h('button', { class: 'btn primary big', onclick: function () { J.markLearned(t.id); U.toast('Marked as studied. The first revision falls tomorrow.'); U.sound('good'); U.route(); } }, U.icon('check', 20), 'Mark as studied'), h('button', { class: 'btn big', onclick: topicQuiz(t) }, 'Practise this topic')));
 }
 function more(t, u, note) {
-var S = J.S(), box = h('div', { class: 'stack' }), ta = h('textarea', { class: 'input', 'aria-label': 'Your notes on this topic', style: { minHeight: '140px' } }); ta.value = S.notes[t.id] || '';
+var S = J.S(), box = h('div', { class: 'stack' }), ta = h('textarea', { class: 'input', 'data-rec': 'note|' + t.id, 'aria-label': 'Your notes on this topic', style: { minHeight: '140px' } }); ta.value = S.notes[t.id] || '';
 var tm; ta.addEventListener('input', function () { S.notes[t.id] = ta.value; J.save(); clearTimeout(tm); tm = setTimeout(function () { J.activity('notes', 0.5, t.u); }, 4000); });
 box.appendChild(U.fold('Your notes', [ta, h('p', { class: 'small muted' }, 'Saved as you type.')], !!ta.value, ta.value ? U.n(ta.value.trim().split(/\s+/).length, 'word') : 'none yet'));
 if (J.bundleNames().indexOf('diagrams') >= 0 || J.diagramsFor) { var dg = h('div', { class: 'row' }), df = U.fold('Diagrams', dg); df.addEventListener('toggle', function () { if (dg.childNodes.length) return; U.later(dg, ['topics', 'diagrams'], function (b) { var l = J.diagramsFor(t.id); if (!l.length) b.appendChild(h('p', { class: 'muted small' }, 'No diagram is attached to this topic.')); l.forEach(function (d) { b.appendChild(h('a', { class: 'btn small', href: '#diag-' + d.id }, d.t)); }); }); }); box.appendChild(df); }

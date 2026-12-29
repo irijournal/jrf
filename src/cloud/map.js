@@ -286,6 +286,23 @@
     return n;
   };
 
+  /* Imported questions are numbered by their place. A question that the account holds under another number takes that
+     number; one whose number is taken by a different question gets a free one. */
+  C.moves = function (R, T) {
+    var out = {}, by = {}, top = 0, id; function no(id) { return +id.slice(9); } function im(id) { return id.slice(0, 9) === 'imported|'; }
+    for (id in T) if (im(id)) { if (by[T[id].s] === undefined) by[T[id].s] = no(id); top = Math.max(top, no(id) + 1); } for (id in R) if (im(id)) top = Math.max(top, no(id) + 1);
+    for (id in R) if (im(id) && !(T[id] && T[id].s === R[id].s)) { if (by[R[id].s] !== undefined) out[no(id)] = by[R[id].s]; else if (T[id]) out[no(id)] = top++; }
+    return out;
+  };
+  /* Adds to S every entry of the record T that S does not have. Entries that exist in both stay as they are in S.
+     Answer: how many entries were added. */
+  C.addMissing = function (S, T) {
+    T = JSON.parse(JSON.stringify(T)); delete T.ws; var R = C.records(S), t = C.records(T), m = C.moves(t, R), n = 0;
+    if (Object.keys(m).length) { C.renumber(T, m); t = C.records(T); }
+    Object.keys(t).forEach(function (id) { var x = t[id]; if (R[id] || x.k === 'prefs' || x.k === 'profile' || x.k === 'view' || x.k === 'studio') return; C.apply(S, x.k, x.i, x.d); n++; });
+    return n;
+  };
+
   /* What the logs of answers can say about two records that have never met: how often each question was answered in
      both together, and on which days the two devices were used apart from one another. */
   C.compareLogs = function (mine, theirs) {

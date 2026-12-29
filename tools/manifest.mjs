@@ -11,7 +11,7 @@ const H = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9', 'h10'];
 export const INDEX = '@topic-index';            // written by the build from the topic files
 export const CATALOGUE = '@paper-catalogue';     // written by the build from src/papers
 export const bundles = {
-  core: { files: ['src/brand.js', 'src/core/namespace.js', 'src/core/loader.js', ...c('units'), INDEX, 'src/core/store.js', 'src/core/learner.js', 'src/core/sync.js', 'src/core/plan.js', 'src/core/routes.js', 'src/ui/kit.js', 'src/ui/shell.js', ...f('account', 'dashboard'), 'src/core/offline.js', 'src/boot.js'], needs: [] },
+  core: { files: ['src/brand.js', 'src/core/namespace.js', 'src/core/loader.js', ...c('units'), INDEX, 'src/core/store.js', 'src/core/learner.js', 'src/core/sync.js', 'src/core/plan.js', 'src/core/routes.js', 'src/ui/kit.js', 'src/ui/shell.js', 'src/core/gate.js', ...f('account', 'dashboard'), 'src/core/offline.js', 'src/boot.js'], needs: [] },
   topics: { files: [...H.map((x) => `src/content/topics/${x}.js`), 'src/content/topics/p1.js', 'src/content/topics/w1.js', ...c('passages', 'outline')], needs: [] },
   bank: { files: [...c('historians', 'bookfacts', 'extraq', 'dynasties', 'events', 'pairs', 'pairs2', 'places', 'classify', 'qmask'), 'src/bank/generators.js', 'src/bank/historiography.js', 'src/bank/explain.js'], needs: ['topics'] },
   practice: { files: ['src/ui/marks.js', 'src/ui/charts.js', ...f('quiz', 'exam', 'pyq', 'errors')], needs: ['bank'] },
@@ -35,8 +35,13 @@ export const bundles = {
   lectures: { files: [...c('lectures'), ...f('lectures')], needs: [] },
   books: { files: f('books'), needs: ['bank', 'practice', 'study'] },
   pages: { files: ['src/ui/order.js', ...c('changelog'), ...f('guide', 'calendar', 'pages', 'welcome')], needs: [] },
-  desk: { files: f('desk'), needs: ['bank', 'practice', 'research'] }
+  desk: { files: f('desk'), needs: ['bank', 'practice', 'research'] },
+  /* accounts and synchronisation; needed only on the website, so the single-file copies leave them out */
+  supabase: { files: ['vendor/supabase.js'], needs: [] },
+  cloud: { files: ['src/cloud/map.js', 'src/cloud/engine.js', 'src/cloud/auth.js', ...f('cloud')], needs: ['supabase'] },
+  owner: { files: f('cloud-owner'), needs: ['cloud', 'analytics'] }
 };
+export const ONLINE = ['supabase', 'cloud', 'owner'];
 /* One bundle of essays and explanations per unit, so that a reader downloads only the units being studied */
 for (const u of [...H, 'p1', 'w1']) bundles['notes-' + u] = { files: [`src/content/notes/${u}.js`], needs: ['topics'] };
 
@@ -44,7 +49,7 @@ export const css = ['tokens', 'base', 'components', 'features', 'studio'].map((x
 /* Order used for the single-file copies: dependencies first, boot last, no file twice. */
 export function inOrder(has = (p) => p === INDEX || p === CATALOGUE || existsSync(join(root, p))) {
   const done = new Set(), files = [], add = (name) => { if (done.has(name)) return; done.add(name); bundles[name].needs.forEach(add); bundles[name].files.forEach((p) => { if (has(p) && !files.includes(p) && p !== 'src/boot.js') files.push(p); }); };
-  Object.keys(bundles).forEach(add); files.push('src/boot.js');
+  Object.keys(bundles).filter((n) => !ONLINE.includes(n)).forEach(add); files.push('src/boot.js');
   return files;
 }
 export function missing() { return [...new Set(Object.values(bundles).flatMap((b) => b.files))].filter((p) => p !== INDEX && p !== CATALOGUE && !existsSync(join(root, p))); }

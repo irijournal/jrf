@@ -9,8 +9,8 @@ self.addEventListener('message', function (e) { if (e.data === 'activate-now') s
 self.addEventListener('fetch', function (e) {
   var r = e.request, u = new URL(r.url);
   if (r.method !== 'GET' || u.origin !== location.origin) return;
-  if (r.mode === 'navigate') {              // pages: the network first, the saved copy when offline
-    e.respondWith(fetch(r).then(function (res) { if (res.ok) { var copy = res.clone(); caches.open(SHELL).then(function (c) { c.put(r, copy); }); } return res; }).catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match('./'); }); }));
+  if (r.mode === 'navigate') {              // pages: the network first, the saved copy when offline; an address with a query (return from a sign-in) is not stored
+    e.respondWith(fetch(r).then(function (res) { if (res.ok && !u.search) { var copy = res.clone(); caches.open(SHELL).then(function (c) { c.put(r, copy); }); } return res; }).catch(function () { return caches.match(r, { ignoreSearch: true }).then(function (m) { return m || caches.match('./'); }); }));
     return;
   }
   e.respondWith(caches.match(r).then(function (m) {

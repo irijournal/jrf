@@ -19,6 +19,7 @@ create table public.profiles (
   email text not null default '',
   status text not null default 'pending' check (status in ('pending', 'active', 'paused', 'leaving')),
   leave_at timestamptz,                                  -- the day on which a requested deletion is carried out
+  leave_by uuid,                                         -- who asked for it; only the person can take back a request of their own
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   last_seen_at timestamptz

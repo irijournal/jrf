@@ -12,7 +12,7 @@ import { studioProblems } from './studio.mjs';
 export const PROHIBITED = [['\u2013', 'en dash'], ['\u2014', 'em dash'], ['\u2012', 'figure dash'], ['\u2015', 'horizontal bar'], ['\u2192', 'arrow used as punctuation']];
 const OLD = new RegExp('jrf' + '[\\s_-]*' + 'sad' + 'hana|' + 'sad' + 'hana', 'i');
 const TEXT = /\.(js|mjs|html|css|md|json|webmanifest|svg|txt|xml)$/;
-const SKIP = /^(build|dist|node_modules|tests\/fixtures|\.git)(\/|$)|qmask\.js$|\.woff2$/;   // the fixture is a record written by the earlier version
+const SKIP = /^(build|dist|node_modules|vendor|tests\/fixtures|\.git)(\/|$)|qmask\.js$|\.woff2$/;   // the fixture is a record written by the earlier version
 
 export function sourceProblems(only) {
   const out = [];

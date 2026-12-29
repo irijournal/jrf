@@ -37,7 +37,7 @@
   C.engine = function (o) {
     var E = { state: 'off', why: '', uid: '', at: 0, conflicts: 0, refused: {}, open: 0, gone: 0 };
     var B = {}, rows = {}, whole = false, inbox = {}, pending = {}, touched = {}, seen = null, flight = null, memo = {}, since = 0, safe = 0, epoch = null, skew = 0, n = 0;
-    var stopped = true, running = null, again = false, needPull = true, joining = false, timer = null, due = 0, wait = 0, lazyAt = 0, flush = false, allowed = false, copied = false, release = null;
+    var stopped = true, running = null, again = false, needPull = true, joining = false, timer = null, due = 0, wait = 0, lazyAt = 0, flush = false, allowed = false, copied = false, gives = false, release = null;
 
     function set(state, why) { E.state = state; E.why = why || ''; if (o.changed) o.changed(E); }
     function ws() { return o.record().ws || {}; }
@@ -62,7 +62,7 @@
       for (id in touched) if (!change(id, R)) delete touched[id];
       seen = now; return R;
     }
-    function later(id, t) { return (touched[id] || o.record().savedAt || 0) + skew >= (t.ms || 0) ? 'm' : 't'; }
+    function later(id, t) { return gives ? 't' : (touched[id] || o.record().savedAt || 0) + skew >= (t.ms || 0) ? 'm' : 't'; }
 
     /* ---------- storing: the record first, the base afterwards ---------- */
     function meta() { return { u: E.uid, n: n, since: safe, epoch: epoch, touched: touched, pending: pending, flight: flight, at: o.now() }; }
@@ -236,22 +236,14 @@
     };
 
     /* ---------- the first connection ---------- */
-    /* Imported questions are numbered by their place. A question that the account holds under another number takes that
-       number; one whose number is taken by a different question gets a free one. */
-    function moves(R, T) {
-      var out = {}, by = {}, top = 0, id; function no(id) { return +id.slice(9); } function im(id) { return id.slice(0, 9) === 'imported|'; }
-      for (id in T) if (im(id)) { if (by[T[id].s] === undefined) by[T[id].s] = no(id); top = Math.max(top, no(id) + 1); } for (id in R) if (im(id)) top = Math.max(top, no(id) + 1);
-      for (id in R) if (im(id) && !(T[id] && T[id].s === R[id].s)) { if (by[R[id].s] !== undefined) out[no(id)] = by[R[id].s]; else if (T[id]) out[no(id)] = top++; }
-      return out;
-    }
     /* Reads both records without changing either. Answer: { blank, mine, theirs, sum, clashes } */
     E.compare = function () {
       B = {}; inbox = {}; since = safe = 0; epoch = null; pending = {}; touched = {}; seen = null; flight = null;
       return pull().then(function () {
-        var S = J.normalize(JSON.parse(JSON.stringify(o.record()))), R = C.records(S), m = moves(R, inbox), id, blank = true, r, theirs = 0; if (size(m)) { C.renumber(S, m); R = C.records(S); }
+        var S = J.normalize(JSON.parse(JSON.stringify(o.record()))), R = C.records(S), m = C.moves(R, inbox), id, blank = true, r, theirs = 0; if (size(m)) { C.renumber(S, m); R = C.records(S); }
         for (id in R) if (!BLANK[R[id].k]) blank = false; for (id in inbox) if (!BLANK[inbox[id].k]) theirs++;
-        r = C.joinAll(R, inbox, { later: function (id) { return later(id, inbox[id] || {}); } });
-        return { blank: blank, mine: size(R), theirs: size(inbox), used: theirs, sum: r.sum, clashes: r.clashes };
+        gives = blank; r = C.joinAll(R, inbox, { later: function (id) { return later(id, inbox[id] || {}); } });
+        gives = false; return { blank: blank, mine: size(R), theirs: size(inbox), used: theirs, sum: r.sum, clashes: r.clashes };
       });
     };
     /* Joins both records, sends the result and tests that it can be read back. `step` hears about the progress. */
@@ -263,13 +255,13 @@
         batch = r.batch; var parts = [], bytes = 0; list.forEach(function (x) { var p = parts[parts.length - 1], l = JSON.stringify(x[3]).length; if (!p || p.length >= BATCH || bytes + l > BYTES) { parts.push(p = []); bytes = 0; } p.push(x); bytes += l; });
         return parts.reduce(function (w, p) { return w.then(function () { return o.rpc('put_move', { p_batch: batch, p_rows: p }); }); }, Promise.resolve());
       }) : Promise.resolve()).then(function () { tell('join'); B = {}; inbox = {}; since = safe = 0; epoch = null; return pull(); }).then(function () {
-        var S = o.record(), m = moves(C.records(S), inbox), out; if (size(m)) C.renumber(S, m);
-        S.ws = { u: E.uid, g: C.newId(), n: 0 }; if (batch) S.ws.move = batch; n = 0; whole = true; seen = null; out = joinWhole(); safe = since;
+        var S = o.record(), m = C.moves(C.records(S), inbox), out; if (size(m)) C.renumber(S, m);
+        S.ws = { u: E.uid, g: C.newId(), n: 0 }; if (batch) S.ws.move = batch; else S.ws.ok = 1; n = 0; whole = true; seen = null; gives = !used; out = joinWhole(); gives = false; safe = since;   // an unused record gives way to the account
         return commit().then(function (kept) { if (!kept) { delete S.ws; throw { code: 'no-space' }; } if (o.applied) o.applied(out); });
       }).then(function () { return o.lock ? o.lock(o.record().ws.g).then(function (f) { release = f; }) : null; }).then(function () {
         tell('send'); stopped = false; needPull = false; return E.now();
       }).then(function () {
-        if (E.state !== 'synced') throw { code: E.why || E.state }; tell('test'); return batch ? E.verify() : { state: 'verified', counts: {} };
+        if (E.state !== 'synced' && E.state !== 'held') throw { code: E.why || E.state }; tell('test'); return batch ? E.verify() : { state: 'verified', counts: {} };
       });
     };
     function read(id, at, out) { return o.rpc('snapshot_records', { p_id: id, p_offset: at, p_limit: PAGE }).then(function (r) { out = out.concat(r.rows); return r.more ? read(id, at + r.rows.length, out) : out; }); }

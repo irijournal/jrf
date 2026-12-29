@@ -133,7 +133,7 @@ do $$
 declare f record;
 begin
   for f in select p.oid::regprocedure::text as s, n.nspname, p.proname, p.prosecdef, p.proconfig from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname in ('app', 'public') loop
-    if has_function_privilege('anon', f.s, 'execute') and f.proname <> 'platform_info' then raise exception 'a visitor may run %', f.s; end if;
+    if has_function_privilege('anon', f.s, 'execute') and f.proname not in ('platform_info', 'device_revoked') then raise exception 'a visitor may run %', f.s; end if;
     if f.nspname = 'app' and has_function_privilege('authenticated', f.s, 'execute') and f.proname not in ('uid', 'session_id', 'is_owner') then raise exception 'an account may run %', f.s; end if;
     if f.prosecdef and not coalesce(f.proconfig::text like '%search_path=%', false) then raise exception '% has no fixed search path', f.s; end if;
   end loop;
@@ -156,13 +156,13 @@ begin
   -- the same content twice, as after a lost answer
   r2 := t.push('asha', t.c('notes', 'note', 'h1-src', 2, '"Changed on the laptop"')); perform t.is(r2 #>> '{0,1}', 'ok', 'a repeated change is recognised'); perform t.is(r2 #>> '{0,3}', r #>> '{0,3}', 'and has no effect');
   -- a numbered parcel whose answer was lost, sent again after another device has already changed the same record
-  perform t.be('asha'); r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 0, '"first"')), '00000000-0000-4000-8000-0000000000aa');
-  perform t.push('asha-phone', t.c('notes', 'note', 'parcel', 1, '"second"')); perform t.be('asha');
-  r2 := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 0, '"first"')), '00000000-0000-4000-8000-0000000000aa');
+  perform t.be('asha'); r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('bookmarks', 'page', 'parcel', 0, '"first"')), '00000000-0000-4000-8000-0000000000aa');
+  perform t.push('asha-phone', t.c('bookmarks', 'page', 'parcel', 1, '"second"')); perform t.be('asha');
+  r2 := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('bookmarks', 'page', 'parcel', 0, '"first"')), '00000000-0000-4000-8000-0000000000aa');
   perform t.is(r2 -> 'results', r -> 'results', 'the same parcel gets the same answer'); perform t.is(public.sync_pull(t.dev('asha'), (r ->> 'rev')::bigint) #>> '{rows,0,5}', 'second', 'and changes nothing');
-  r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 1, '"late"')), '00000000-0000-4000-8000-0000000000ab'); perform t.is(r #>> '{results,0,4}', 'second', 'a conflict names the stored content');
-  r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 1, '"late"')), '00000000-0000-4000-8000-0000000000ab'); perform t.is(jsonb_array_length(r #> '{results,0}'), 2, 'and is remembered without it');
-  perform t.push('asha', t.c('notes', 'note', 'parcel', 2, null));
+  r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('bookmarks', 'page', 'parcel', 1, '"late"')), '00000000-0000-4000-8000-0000000000ab'); perform t.is(r #>> '{results,0,4}', 'second', 'a conflict names the stored content');
+  r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('bookmarks', 'page', 'parcel', 1, '"late"')), '00000000-0000-4000-8000-0000000000ab'); perform t.is(jsonb_array_length(r #> '{results,0}'), 2, 'and is remembered without it');
+  perform t.push('asha', t.c('bookmarks', 'page', 'parcel', 2, null));
   r := public.sync_pull(t.dev('asha'), 0); perform t.is((r ->> 'conflicts')::int, 1, 'one pair of versions is open');
   -- refused records do not stop the others
   r := t.push('asha', t.c('secrets', 'x', 'y', 0, '1'), t.c('notes', 'Bad Kind', 'y', 0, '1'), t.c('notes', 'dump', 'd1', 0, '{"t": "Idea"}'), t.c('notes', 'dump', 'none', 0, null));
@@ -268,6 +268,7 @@ begin
   perform t.fails(format('select public.revoke_device(%L, %L)', t.dev('asha'), t.dev('asha')), 'same-device', 'the present device is signed out differently');
   perform t.is(public.revoke_device(t.dev('asha'), t.dev('asha-phone')), true, 'the phone is signed out');
   perform t.be('asha-phone'); perform t.fails(format('select public.sync_pull(%L, 0)', t.dev('asha-phone')), 'signed-out', 'its token is refused at once'); select count(*) into n from public.notes; perform t.is(n, 0::bigint, 'and reads nothing from the tables');
+  perform t.is(public.device_revoked(v, t.dev('asha-phone')), true, 'the phone can learn why'); perform t.is(public.device_revoked(v, t.dev('asha')), false, 'the other device is not concerned'); perform t.is(public.device_revoked(v_ravi, t.dev('asha-phone')), false, 'nor another account');
   reset role; select count(*) into n from auth.sessions where user_id = v; perform t.is(n, 1::bigint, 'its session is gone from the authentication service');
   update t.people set session = gen_random_uuid() where name = 'asha-phone';
   perform t.be('asha-phone'); perform t.is(public.open_session(t.dev('asha-phone'), 'Phone') ->> 'status', 'active', 'a new sign-in opens it again');
@@ -277,7 +278,10 @@ begin
   perform t.fails(format('select public.owner_set_status(%L, %L, ''paused'')', t.dev('owner'), app.uid()), 'student-unknown', 'an owner is not managed as a student');
   perform t.be('ravi'); r := public.request_deletion(t.dev('ravi')); perform t.is(r ->> 'status', 'leaving', 'a student can leave'); perform t.fails(format('select public.sync_push(%L, ''[]'')', t.dev('ravi')), 'account-leaving', 'nothing new is stored');
   perform t.is(jsonb_array_length(public.sync_pull(t.dev('ravi'), 0) -> 'rows') > 0, true, 'but everything can still be downloaded');
-  perform t.is(public.cancel_deletion(t.dev('ravi')) ->> 'status', 'active', 'and the decision can be withdrawn'); perform public.request_deletion(t.dev('ravi'));
+  perform t.is((r ->> 'leave_own')::boolean, true, 'it was a request of their own'); perform t.is(public.cancel_deletion(t.dev('ravi')) ->> 'status', 'active', 'and the decision can be withdrawn');
+  perform t.be('owner'); perform public.owner_set_status(t.dev('owner'), v_ravi, 'leaving'); perform t.be('ravi'); perform t.is((public.open_session(t.dev('ravi'), '') ->> 'leave_own')::boolean, false, 'the owner has closed the account');
+  perform t.fails(format('select public.cancel_deletion(%L)', t.dev('ravi')), 'account-leaving', 'a closed account cannot open itself again'); perform t.be('owner'); perform t.fails(format('select public.owner_set_status(%L, %L, ''paused'')', t.dev('owner'), v_ravi), 'account-leaving', 'pausing does not set a deletion aside');
+  perform public.owner_set_status(t.dev('owner'), v_ravi, 'active'); perform t.be('ravi'); perform public.request_deletion(t.dev('ravi'));
   reset role; perform app.nightly(); select count(*) into n from auth.users where id = v_ravi; perform t.is(n, 1::bigint, 'before the day nothing is deleted');
   update public.profiles set leave_at = now() - interval '1 minute' where user_id = v_ravi; perform app.nightly();
   select count(*) into n from auth.users where id = v_ravi; perform t.is(n, 0::bigint, 'on the day the account is deleted'); select count(*) into n from public.records where user_id = v_ravi; perform t.is(n, 0::bigint, 'with all its records');

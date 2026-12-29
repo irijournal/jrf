@@ -30,7 +30,7 @@
       det.addEventListener('toggle', function () { S.navOpen = S.navOpen || {}; S.navOpen[s.id] = det.open; J.save(); });
       nav.appendChild(det);
     });
-    var foot = h('div', { class: 'foot' }, ['tweaks', 'help'].map(function (k) { return h('a', { class: 'sec' + (cur.name === k ? ' here' : ''), href: '#' + k, 'aria-current': cur.name === k ? 'page' : null, onclick: onGo }, U.icon(J.ROUTES[k].ic, 20), J.ROUTES[k].t); }));
+    var foot = h('div', { class: 'foot' }, (J.cloudOn() ? ['workspace'] : []).concat(['tweaks', 'help']).map(function (k) { return h('a', { class: 'sec' + (cur.name === k || (cur.r.up || '').indexOf(k) === 0 ? ' here' : ''), href: '#' + k, 'aria-current': cur.name === k ? 'page' : null, onclick: onGo }, U.icon(J.ROUTES[k].ic, 20), J.ROUTES[k].t); }));
     return [U.brand({ href: '#today' }), nav, foot];
   }
   U.openMenu = function () {
@@ -72,14 +72,14 @@
     return h('footer', { class: 'site-foot hide-in-focus' }, h('div', { class: 'in' },
       h('div', { class: 'lead' }, U.brand(), h('p', null, B.descriptor + '. ' + B.summary)),
       col('Study', ['syllabus', 'revise', 'videos', 'plan']), col('Practice', ['practice', 'papers', 'mock', 'errors']), col('Research', ['library', 'studio', 'histo', 'maps']),
-      col('The platform', ['about', 'editorial', 'methodology', 'corrections', 'changelog']), col('Your data', ['privacy', 'terms', 'account', 'contact']),
+      col('The platform', ['about', 'editorial', 'methodology', 'corrections', 'changelog']), col('Your data', (J.cloudOn() ? ['workspace'] : []).concat(['privacy', 'terms', 'account', 'contact'])),
       h('p', { class: 'legal' }, B.affiliation + ' Content edition ' + B.edition + '. ', h('a', { href: B.links.nta, target: '_blank', rel: 'noopener' }, 'Official UGC NET website'), '.')));
   };
   U.refreshChips = function () {
     var acc = J.accounts && J.accounts.active();
     if (!shell.acc) return;
     shell.acc.innerHTML = '';
-    U.add(shell.acc, acc && U.avatar ? U.avatar(acc, 28) : U.icon('user', 20)); shell.acc.setAttribute('aria-label', acc ? 'Account: ' + acc.name : 'Account');
+    U.add(shell.acc, acc && U.avatar ? U.avatar(acc, 28) : U.icon('user', 20)); shell.acc.setAttribute('aria-label', acc ? 'Account: ' + acc.name : 'Account'); if (J.gate) J.gate.mark(shell.acc);
   };
 
   /* ---------- breadcrumbs ---------- */
@@ -122,6 +122,7 @@
       window.scrollTo(0, keepY);
       if (focusLost && !same) shell.main.focus({ preventScroll: true });
       U.refreshChips();
+      J.emit('route', cur.name);
       if (!same) { S.recent = [location.hash.slice(1) || 'today'].concat((S.recent || []).filter(function (x) { return x !== location.hash.slice(1); })).slice(0, 8); }
     }
     /* cards and questions drawn from a reader's own books need the book store before they can be shown */
@@ -146,7 +147,7 @@
     [['study', 'Open the study plan for today', function () { U.go('plan'); }], ['timer', 'Start the study timer', U.openTimer], ['note', 'Open the notepad', U.openDump], ['sliders', 'Adjust text size and reading width', U.openSize],
       ['eye', 'Turn focus mode on or off', function () { var p = J.S().prefs; p.focus = !p.focus; J.save(); U.applyPrefs(); U.toast(p.focus ? 'Focus mode is on: navigation is hidden. Press Ctrl K to leave it.' : 'Focus mode is off'); }],
       ['target', 'Practise ten mixed questions', function () { J.need(['topics', 'bank', 'practice']).then(function () { J.quickSet(10); }); }]].forEach(function (c) { out.push({ g: 'Actions', ic: c[0] === 'study' ? 'book' : c[0], t: c[1], run: c[2] }); });
-    Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
+    Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv && (!r.cloud || J.cloudOn())) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
     return out;
   }
   var openPal = null;
