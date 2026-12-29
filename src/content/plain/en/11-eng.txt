@@ -1,0 +1,79 @@
+=== 11-eng-1
+@ Khushwant Singh | The author who tells about his grandmother in the lesson
+@ The grandmother | An old, short and slightly bent woman who always told the beads of her rosary
+@ The grandfather | A man known only from a portrait, with a big turban and a long white beard
+@ The sparrows | Birds that the grandmother fed every afternoon in the city
+@ The village school | A school attached to the temple, where the alphabet and prayers were taught
+@ The spinning wheel | The thing at which the grandmother sat all day after the author went to university
+? Why did the author live with the grandmother in the village? | His parents had gone to live in the city | His parents had died | The city school was closed | She was ill and alone | She woke him, washed his slate and walked with him to school.
+? What did the grandmother give the village dogs? | Stale chapattis | Milk | Bones | Rice | She carried several of them to the temple.
+? What was the turning point in their friendship? | The move to the city | The death of the grandfather | The author's marriage | The first school report | They shared a room, but she could no longer help him with his lessons.
+?2 What displeased the grandmother about the English school? | There was no teaching about God, and music was taught | The fees were too high | The bus was always late | The teacher was too strict | She thought that music was not meant for respectable people.
+?2 How did she celebrate the author's return from abroad? | She sang songs of the homecoming of warriors to an old drum | She cooked a large meal | She went to the temple | She gave him the rosary | For the first time in her life she forgot to pray.
+?2 What did the sparrows do after her death? | They sat silent and did not eat the bread | They flew away at once | They ate more than usual | They made a loud noise | They flew off quietly when her body was carried away.
+=== 11-eng-2
+@ Gordon Cook | The narrator, a businessman who wanted to sail round the world
+@ Mary | The narrator's wife, who steered the boat through the storm
+@ Jonathan | The six-year-old son of the family
+@ Suzanne | The daughter whose head was badly injured
+@ Larry Vigil | The American crew member taken on board for the southern Indian Ocean
+@ Herb Seigler | The Swiss crew member who helped to pump out the water
+@ Wavewalker | The wooden sailing boat of the family
+% How old was this child: {}? | Jonathan = Six ; Suzanne = Seven | Nine ; Twelve
+? Whose voyage did the family want to repeat? | Captain James Cook's round the world | Vasco da Gama's to India | Columbus's to America | Magellan's to the Philippines | It was made 200 years earlier.
+? From which port did they set sail in July 1976? | Plymouth | London | Cape Town | Sydney | The boat had been built for years for this journey.
+?2 Which island saved the family? | Île Amsterdam | Île Saint-Paul | Madagascar | Mauritius | A French scientific base with 28 people stood on it.
+?2 Why did Suzanne hide the seriousness of her injury? | She did not want to worry her father while he tried to save them | She was afraid of doctors | She did not feel it | She wanted to surprise her brother | She needed several operations later.
+?2 What gave the narrator new strength? | The courage of the children | A radio message | The sight of a ship | The end of the storm | The boy said that he was not afraid to die if they could all be together.
+=== 11-eng-3
+@ Tutankhamun | The young king of Egypt who died as a teenager
+@ Howard Carter | The British archaeologist who found the tomb in 1922
+@ Zahi Hawass | The head of Egypt's antiquities council who led the scan
+@ Akhenaten | The king who promoted the worship of the sun disc and changed the capital
+@ Amenhotep III | A powerful ruler of the dynasty who reigned for almost four decades
+@ Amun | The chief god whose worship was restored under the boy king
+@ A. R. Williams | The writer of the lesson
+? What was done with the mummy on 5 January 2005? | It was scanned by a CT machine | It was buried again | It was sent to London | It was opened with a knife | About 1,700 images of the body were taken.
+? Why did the first scientists cut the body into pieces? | The resins had stuck it to the coffin | They looked for a treasure in it | The king had wished it | It was too large for the box | The removal by chisel saved the gold, but hurt the mummy.
+?2 What did an X-ray of 1968 show? | The breastbone and front ribs were missing | The mummy was a woman | The skull was gone | There were two bodies in the coffin | An anatomy professor from Liverpool made it.
+?2 What does the name of the boy king mean after he changed it? | Living image of Amun | Servant of the sun disc | Lord of the Nile | Son of Ra | Before that his name praised Aten.
+?2 Which thought stands behind the title? | The search for the truth about the king goes on | The tomb was never found | The king travelled much | A film about him was made | Modern science adds a new chapter to an old story.
+=== 11-eng-4
+@ Nani Palkhivala | The author of the article, a well known lawyer
+@ Lester R. Brown | The writer who named four biological systems as the base of the economy
+@ Zoo at Lusaka | The place where a mirror shows visitors the most dangerous animal
+@ L. K. Jha | The Indian member of the first Brandt Commission
+@ New Zealand | The country in which the first Green party of the whole nation was founded in 1972
+@ Article 48A | The part of the Indian Constitution that asks the state to protect the environment
+% Which of the four biological systems gives this: {}? | Fish as food = Fisheries ; Timber and firewood = Forests ; Meat, milk and hides from grazing animals = Grasslands ; Grain and vegetables = Croplands
+? How does the article describe the change in our view of the Earth? | From a machine to a living organism | From a disc to a ball | From a star to a planet | From a garden to a desert | The Earth has needs of its own that must be respected.
+? What is sustainable development? | Development that meets present needs without harming future generations | Fast growth at any price | Development without industry | Growth paid by foreign loans | A world commission made the term popular in 1987.
+?2 Which problem does the author call the strongest factor that distorts the future? | The growth of population | The lack of machines | The change of seasons | The fall of prices | Poverty and unemployment grow with it.
+?2 What happens to the four systems when people demand too much? | They are used up faster than they can recover | They grow faster | They move to other countries | They remain the same | Overfishing and vanishing forests are signs of this.
+=== 11-eng-5
+@ Gangadharpant Gaitonde | The history professor who finds himself in another world
+@ Jayant Narlikar | The scientist who wrote the story
+@ Rajendra Deshpande | The friend who explains the event with science
+@ Khan Sahib | The fellow passenger who was travelling to Peshawar
+@ Vishwasrao | The Maratha leader whose escape from a bullet changed history
+@ Azad Maidan | The place in Bombay where the professor interrupted a lecture
+% Which battle or place is meant: {}? | The battle of 1761 on which history turned = Panipat ; The place from which the professor started his journey = Pune ; The town where he looked for his son in an office = Bombay | Plassey ; Calcutta
+? In which library did the professor look for the change of history? | The library of the Asiatic Society | The National Library | The library of his college | The Sarasvati Mahal Library | He read his own books there and found the last volume different.
+? Who still ruled Bombay in the other world? | The East India Company | The Peshwas | The Mughals | The Portuguese | The company was allowed to stay there for commercial reasons.
+?2 What was the proof that the professor brought back? | A torn page of a history book | A coin of the Peshwas | A photograph | A railway ticket | It told that the bullet had only brushed past the leader.
+?2 Which theory does the friend use to explain the turning point? | Catastrophe theory | The theory of gravity | The theory of evolution | The theory of numbers | A small change can lead to a completely different result.
+?2 Which second idea explains several possible worlds? | The lack of certainty in quantum theory | The law of floating bodies | The rotation of the Earth | The speed of sound | An electron can be found in different places, each with some chance.
+=== 11-eng-6
+@ Nick Middleton | The author and traveller who wanted to walk round the holy mountain
+@ Tsetan | The Tibetan driver who took the author through the mountains
+@ Daniel | The interpreter who travelled with the author as far as Hor
+@ Lhamo | The woman who gave the author a long sheepskin coat
+@ Norbu | The Tibetan academic from Beijing who became the author's companion
+@ Hor | A dirty little town on the shore of Lake Manasarovar
+@ Mount Kailash | The holy mountain that is the goal of the journey
+% Which Tibetan word has this meaning: {}? | Wild ass = Kyang ; Wild yak = Drong ; Walk round a holy place = Kora | Lama ; Gompa
+? From which place did the author start in the morning? | Ravu | Lhasa | Darchen | Kathmandu | He was given a coat before he left.
+? How did the Tibetan mastiffs behave? | They raced fearlessly after the car | They ran away at once | They slept by the road | They played with the children | They are huge black dogs that guard the tents.
+?2 What illness did the author have at Darchen? | A blocked nose and a chest trouble because of the height | A broken leg | Snow blindness | Food poisoning | A doctor of Tibetan medicine gave him a five-day course.
+?2 Why did the quiet of Darchen trouble the author? | There were no pilgrims with whom he could walk | All the shops were closed for the winter | He had lost his money on the way | His driver refused to leave the town | He had come too early in the season.
+?2 Which rivers does the text connect with Lake Manasarovar and its region? | Indus, Ganga, Sutlej and Brahmaputra | Krishna, Godavari and Kaveri | Narmada and Tapi | Yangtze and Mekong only | Old geography and cosmology saw their source there.

@@ -9,6 +9,9 @@ import { fileURLToPath } from 'node:url';
 import { serve } from '../tools/serve.mjs';
 import hi from '../src/i18n/hi.js';
 import en from '../src/i18n/en.js';
+import { BOOKS } from '../src/content/syllabus.js';
+/* names of the Hindi books and their lessons stay Hindi in the English interface too */
+const OWN = BOOKS.filter((b) => b.one === 'hi').flatMap((b) => [...b.ch.map((c) => c.hi), b.t.hi]).filter(Boolean).sort((a, b) => b.length - a.length);
 const ROOT = join(fileURLToPath(new URL('..', import.meta.url)));
 let pw; try { pw = await import('playwright'); } catch (e) { pw = createRequire('/opt/node22/lib/node_modules/x.js')('playwright'); }
 const { chromium } = pw, argv = process.argv.slice(2), si = argv.indexOf('--shots'), SHOTS = si >= 0 ? argv.splice(si, 2)[1] : '', only = argv[0] ? new RegExp(argv[0], 'i') : null; if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -39,7 +42,7 @@ test('a Class 9 student does not reach Class 10 material without deciding to cha
   await s.go('c10-his-1'); await page.getByRole('button', { name: T('gateGo', { c: 10 }) }).click(); await page.waitForTimeout(300); ok(await page.locator('.six').count(), 'the chapter opens after the decision'); return s;
 });
 test('the bank never hands out a question of another class or language', async () => {
-  const s = await open({ cls: 10, lang: 'en' }), { page } = s; await s.go('daily'); await page.waitForSelector('.opt'); const d = (await s.store(USER)).daily; const ids = Object.values(d)[0]; ok(ids.length === 10, 'ten questions'); ok(ids.every((x) => x.startsWith('10-') && x.split(':')[1] === 'en'), 'foreign question in the daily quiz'); return s;
+  const s = await open({ cls: 10, lang: 'en' }), { page } = s; await s.go('daily'); await page.waitForSelector('.opt'); const d = (await s.store(USER)).daily; const ids = Object.values(d)[0]; ok(ids.length === 10, 'ten questions'); ok(ids.every((x) => x.startsWith('10-') && x.split(':')[1] === ({ hin: 'hi' }[x.split('-')[1]] || 'en')), 'foreign question in the daily quiz'); return s;
 });
 /* ---------- 2. subjects show their own chapters ---------- */
 test('a subject shows exactly its configured chapters', async () => {
@@ -56,7 +59,7 @@ test('the first visit is in Hindi, offers four classes and a working question', 
 test('changing the language keeps the place and the progress, and every text changes', async () => {
   const s = await open({ cls: 10 }), { page } = s; await s.go('c10-his-1-read-s5'); await page.locator('.rfoot .tick input').check(); const a = await page.locator('.rh').innerText(); await page.locator('.langs button[lang=en]').click(); await page.waitForTimeout(300); const b = await page.locator('.rh').innerText();
   ok(/[\u0900-\u097f]/.test(a) && !/[\u0900-\u097f]/.test(b), 'heading in the other language'); ok(page.url().endsWith('c10-his-1-read-s5'), 'same section'); ok(await page.locator('.rfoot .tick input').isChecked(), 'progress kept');
-  for (const r of ['home', 'c10', 'c10-his-1', 'c10-his-1-explore', 'c10-his-1-revise', 'c10-his-1-practise', 'tests', 'progress', 'planner', 'saved', 'prefs', 'help', 'about', 'privacy', 'terms', 'contact', 'practice', 'explore', 'start-ch-10-his-1']) { await s.go(r); const left = (await s.text()).replace(/हिंदी/g, '').match(/[\u0900-\u097f]+/g); ok(!left || r === 'help', `Hindi words in the English interface at ${r}: ${(left || []).slice(0, 5).join(' ')}`); } return s;
+  for (const r of ['home', 'c10', 'c10-his-1', 'c10-his-1-explore', 'c10-his-1-revise', 'c10-his-1-practise', 'tests', 'progress', 'planner', 'saved', 'prefs', 'help', 'about', 'privacy', 'terms', 'contact', 'practice', 'explore', 'start-ch-10-his-1']) { await s.go(r); const left = OWN.reduce((t, x) => t.split(x).join(''), (await s.text()).replace(/हिंदी/g, '')).match(/[\u0900-\u097f]+/g); ok(!left || r === 'help', `Hindi words in the English interface at ${r}: ${(left || []).slice(0, 5).join(' ')}`); } return s;
 });
 /* ---------- 4. reading ---------- */
 test('a chapter can be read in two layers, marked, saved and found again', async () => {

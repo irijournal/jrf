@@ -1,0 +1,137 @@
+=== 11-bst-1
+@ business | An economic activity of producing or buying and selling goods and services regularly for profit
+@ profession | An occupation that needs special knowledge and is ruled by a code of conduct
+@ employment | Work done for others under an agreement in return for wages or salary
+@ hundi | An instrument of exchange used in India from early times
+@ industry | Economic activities that turn resources into useful goods
+@ commerce | All activities that remove hindrances in the exchange of goods
+@ entrepot trade | Import of goods in order to export them to other countries
+@ business risk | The possibility of too little profit or of loss because of uncertain events
+% Which kind of industry is this: {}? | Mining = Extractive ; Poultry farming = Genetic ; Oil refinery = Analytical ; Cement making = Synthetical ; Building of dams and roads = Construction
+% Which auxiliary to trade removes this hindrance: {}? | Place = Transport ; Time = Warehousing ; Risk = Insurance ; Finance = Banking ; Information = Advertising
+? Which of these is not a feature of business? | Work without pay for a friend | Production or purchase of goods for sale | Regular dealings | Uncertainty of return | Business is an economic activity aimed at profit.
+?2 Which term was used for the early bills by which Indian traders sent money safely? | Hundi | Cheque | Debenture | Invoice | Indigenous bankers accepted them across the subcontinent.
+?2 What is the reward for bearing risk? | Profit | Salary | Interest | Rent | The greater the risk, the higher the possible gain.
+=== 11-bst-2
+@ sole proprietorship | A business that is owned, managed and controlled by one person
+@ karta | The eldest member who manages a joint Hindu family business
+@ coparceners | The members of a joint Hindu family who own its ancestral property
+@ partnership deed | The written agreement that contains the terms of a partnership
+@ cooperative society | A voluntary association of persons for the welfare of its members
+@ perpetual succession | The life of a company goes on whatever happens to its members
+@ common seal | The former official signature of a company
+% Which type of partner is this: {}? | Takes part in management and shares profit = Active partner ; Shares profit and loss, but does not manage = Sleeping partner ; Is not known to the public as a partner = Secret partner ; Lends the name, but shares no profit = Nominal partner
+? What is the smallest number of members of a public company? | 7 | 2 | 10 | 50 | A private company needs at least two members.
+? What is the largest number of members of a private company? | 200 | 50 | 7 | No limit | Present and past employees who are members are not counted.
+?2 What is the liability of a sole trader? | Unlimited | Limited to the capital | Limited by a guarantee | None | Personal property can be used to pay the debts.
+?2 Which principle is followed in the voting of a cooperative society? | One man, one vote | One share, one vote | The chairman alone decides | The largest investor decides | It makes the society democratic.
+=== 11-bst-3
+@ departmental undertaking | A public enterprise run as a part of a ministry
+@ statutory corporation | A public enterprise created by a special Act of Parliament
+@ government company | A company in which the government holds at least 51 per cent of the paid-up capital
+@ multinational company | A company that operates in several countries from its headquarters
+@ joint venture | Two or more businesses that pool resources for a common purpose
+@ public private partnership | A project shared between the government and private firms
+% Which kind of enterprise is this: {}? | Indian Railways = Departmental undertaking ; Life Insurance Corporation as created in 1956 = Statutory corporation ; Steel Authority of India Limited = Government company ; Tata Steel = Private sector enterprise
+? What is the main advantage of a departmental undertaking for Parliament? | Effective control over its working | Quick decisions | Freedom from political influence | Large profits | It is financed through the budget and is subject to audit.
+?2 What was the aim of the New Industrial Policy of 1991 for the public sector? | Fewer reserved industries and disinvestment in selected enterprises | More industries only for the state | Closing of all banks | Taking over all private firms | Loss-making units were referred for revival or closure.
+?2 Which model lets a private partner build, run and then hand over a road? | Build, operate and transfer | Franchise | Licence raj | Cooperative | It is a common form of public private partnership.
+=== 11-bst-4
+@ savings account | An account that encourages people to put aside money and gives interest
+@ current account | An account for businesses with any number of withdrawals and usually no interest
+@ insurance | A contract by which one party agrees to make good a loss in return for a premium
+@ premium | The payment for which an insurer takes the risk
+@ warehousing | The storage of goods and the services linked with it
+@ bonded warehouse | A warehouse for imported goods on which duty has not been paid
+@ RTGS | The immediate settlement of large transfers one by one
+% Which principle of insurance is this: {}? | All important facts must be told truthfully = Utmost good faith ; The insured must suffer by the loss of the object = Insurable interest ; The insured is only restored to the earlier position = Indemnity ; The insured must try to keep the loss small = Mitigation ; Rights pass to the insurer after payment of the claim = Subrogation
+? To which insurance does the principle of indemnity not apply? | Life insurance | Fire insurance | Marine insurance | Theft insurance | The value of a human life cannot be compensated.
+? What does e-banking make possible? | Banking at any time and place | Loans without interest | Life insurance for all | Free transport of goods | ATM, credit cards and transfers by internet are examples.
+?2 Which nature do services have? | They cannot be touched, stored or separated from the provider | They can be kept in stock | They are always the same | They can be returned like goods | They are intangible, inconsistent, inseparable and perishable.
+?2 When must insurable interest exist in marine insurance? | At the time of the loss | Only when the policy is bought | Ten years later | Never | In life insurance it must exist when the policy is taken.
+=== 11-bst-5
+@ e-business | The conduct of industry, trade and commerce by computer networks
+@ e-commerce | The dealings of a firm with customers and suppliers over the internet
+@ cryptography | The conversion of information into a form that only a key can open
+@ digital cash | Money that exists only in electronic form
+@ outsourcing | Giving activities that are not the core of the business to other agencies
+@ BPO | The contracting of whole business processes to an outside provider
+@ virus | A program that copies itself and damages the data of other computers
+% Which kind of e-commerce is this: {}? | A maker orders parts from a supplier = B2B ; A reader buys a book from an online shop = B2C ; A person sells a used phone to another person = C2C ; Departments of one firm share data = Intra-B
+? Which of these is a benefit of e-business? | Worldwide reach at any hour | Personal touch with every buyer | No need for technology | No risk of fraud | Lack of personal touch and misuse of data are among its limits.
+? What is a call centre? | A place that handles customer contacts by telephone and internet | A shop for telephones | A warehouse for computers | A government office for complaints | It can work around the clock.
+?2 What is the main difference between BPO and KPO? | KPO needs expert knowledge and judgement | KPO is always cheaper | BPO deals only with goods | KPO is done by machines only | Research, analysis and legal work are examples of KPO.
+=== 11-bst-6
+@ social responsibility | The duty of business to act in ways that are good for society
+@ business ethics | Moral principles that should guide the conduct of business
+@ code of ethics | A written statement of the values and standards of a company
+@ whistle blowing | The reporting of wrong conduct inside an organisation
+@ pollution | The introduction of harmful substances into the environment
+% Which kind of responsibility is this: {}? | To produce goods and sell them at a profit = Economic ; To obey the laws of the land = Legal ; To respect religious feelings in advertising = Ethical ; To help flood victims by free choice = Discretionary
+% To which group does the business owe this: {}? | Fair return on investment = Owners ; Fair wages and safe working conditions = Workers ; Right quality and quantity at a fair price = Consumers ; Honest payment of taxes = Government
+? Which argument is used in favour of social responsibility? | It creates a good image and helps long-term survival | It burdens the consumers | Business lacks social skills | It breaks the rule of maximum profit | The other three are arguments against it.
+?2 Which element of business ethics comes from the highest level of the firm? | Commitment of the top management | Measurement of results | Work of the suppliers | Advertising | The chief executive must openly support ethical conduct.
+?2 Which of these is a step of business against pollution? | Treatment and recycling of waste | Dumping of waste in a river | Hiding of data | Shift of the factory to a village | Clear rules and audits also help.
+=== 11-bst-7
+@ promoter | A person who takes the first steps to form a company
+@ memorandum of association | The document that defines the objects and powers of a company
+@ articles of association | The rules for the internal management of a company
+@ prospectus | A document that invites the public to buy shares or debentures
+@ certificate of incorporation | The document that proves the birth of a company
+@ minimum subscription | The least amount that must be received before shares can be allotted
+@ preliminary contracts | Contracts signed by promoters before the company exists
+% What does this clause of the memorandum contain: {}? | Name clause = The name of the company ; Registered office clause = The state in which the office lies ; Objects clause = The purpose of the company ; Capital clause = The largest amount that may be raised by shares
+? Which stage of formation comes first? | Promotion | Incorporation | Capital subscription | Allotment of shares | A business opportunity is found and studied first.
+? Which number is given to a person who is to become a director? | Director identification number | Goods and services tax number | Voter number | Import export code | An application is made for it before the incorporation.
+?2 What is the minimum subscription as a part of the issue? | 90 per cent | 25 per cent | 50 per cent | 100 per cent | If it is not reached, the money must be returned.
+?2 Which company need not issue a prospectus? | A private company | A public company inviting the public | Every bank | Every listed company | It cannot invite the public to buy its shares.
+=== 11-bst-8
+@ business finance | The money needed for starting and running a business
+@ owner's funds | Money provided by the owners, such as equity shares and retained earnings
+@ borrowed funds | Money raised as loans that must be repaid with interest
+@ retained earnings | The part of profit that is not distributed, but kept for the business
+@ trade credit | Goods supplied by one trader to another without immediate payment
+@ factoring | Collection and management of a firm's debts by a specialised agency
+@ debentures | Written acknowledgement of a long-term debt of a company
+@ commercial paper | An unsecured promissory note of a sound firm for a period of up to one year
+% Which source of funds is this: {}? | Holders vote and bear the highest risk = Equity shares ; Fixed rate of dividend and first claim to it = Preference shares ; Holders receive fixed interest as creditors = Debentures ; An asset is used in return for periodic payments = Lease financing
+? Who are called the residual owners of a company? | Equity shareholders | Debenture holders | Creditors | Banks | They receive what is left after all other claims.
+? For how long is short-term finance needed? | Up to one year | One to five years | More than five years | More than ten years | Trade credit and commercial paper are examples.
+?2 What is a global depository receipt? | A certificate for shares of a company that is traded abroad in a foreign currency | A receipt for exported goods | A loan of the World Bank | An insurance of foreign trade | The shares themselves are kept by a depository bank.
+=== 11-bst-9
+@ entrepreneur | A person who sets up a business and bears its risk
+@ entrepreneurship | The process of setting up one's own business
+@ start-up | A young firm that works with innovation and new ideas
+@ intellectual property | Creations of the mind such as inventions, books and symbols
+@ patent | The exclusive right to an invention for a limited time
+@ trademark | A sign that distinguishes the goods of one firm from those of others
+@ copyright | The right of authors and artists over their works
+% Which upper limits did the definition of 2020 set for this enterprise: {}? | Micro = Investment of 1 crore, turnover of 5 crore ; Small = Investment of 10 crore, turnover of 50 crore ; Medium = Investment of 50 crore, turnover of 250 crore | Investment of 100 crore, turnover of 500 crore
+? Why are small enterprises important for India? | They give much employment with little capital | They need no workers | They produce only for export | They work without risk | They also help the balanced growth of regions.
+? Which of these is a typical problem of small enterprises? | Lack of finance at reasonable cost | Too much capital | Too many skilled managers | A worldwide sales network | Raw material, marketing and quality are further problems.
+?2 Which step comes first in setting up a business? | Scanning for an opportunity | Launch of the product | Recruiting of workers | Payment of dividends | After it come the idea, the feasibility study and the business plan.
+=== 11-bst-10
+@ internal trade | Buying and selling of goods within the boundaries of a country
+@ wholesaler | A trader who buys in bulk from makers and sells to retailers
+@ retailer | A trader who sells small quantities to the final consumers
+@ itinerant retailers | Traders without a fixed place of business who move from place to place
+@ chain stores | A network of similar shops owned by one firm in different places
+@ vending machine | A machine that gives goods when money is inserted
+@ GST | A single tax on goods and services from the maker to the consumer
+% Which kind of trader is this: {}? | Carries goods on a bicycle, a cart or on the head = Hawker ; Opens a shop on fixed days at different places = Market trader ; Sells from the pavement of a busy street = Street trader ; Hires a shop for a short time and moves on = Cheap jack
+? Which shop offers many kinds of goods in separate sections under one roof? | Departmental store | Chain store | Mail order house | Street stall | It is usually found in the centre of a city.
+? What is a service of wholesalers to manufacturers? | They make large-scale production possible | They sell single pieces to users | They design the products | They pay the wages | They also bear risk and give market information.
+?2 Which federations help trade and industry in India? | ASSOCHAM, CII and FICCI | NABARD and SEBI | WHO and ILO | ISRO and DRDO | Chambers of commerce represent business before the government.
+=== 11-bst-11
+@ international business | Business activities that take place across national frontiers
+@ exporting | Selling of goods or services to a foreign country
+@ licensing | Permission to a foreign firm to use patents or trademarks for a fee
+@ wholly owned subsidiary | A company abroad whose whole capital is held by the parent company
+@ letter of credit | A guarantee by the importer's bank that the exporter will be paid
+@ bill of lading | The document by which a ship's company acknowledges goods for transport
+@ certificate of origin | The document that states in which country the goods were made
+@ IEC number | The code that every importer and exporter in India must have
+% Which way into foreign markets is this: {}? | Goods are made at home and sold abroad = Exporting ; A local firm makes goods to the design of the foreign firm = Contract manufacturing ; A service business uses the name and system of another = Franchising ; Two firms own a new company together = Joint venture
+? Why does international business exist? | Countries differ in resources, technology and costs | All countries make the same goods | Transport costs nothing | Every state uses one currency | Each country gains from producing what it can make best.
+?2 On which date did the World Trade Organization begin its work? | 1 January 1995 | 1 July 1944 | 26 January 1950 | 1 July 2017 | It took the place of the General Agreement on Tariffs and Trade.
+?2 What is an advantage of exporting as an entry mode? | Low investment and low risk | Full control of foreign sales | No transport costs | No customs duty | It is the easiest way to enter foreign markets.
