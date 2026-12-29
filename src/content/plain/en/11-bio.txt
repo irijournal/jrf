@@ -173,7 +173,7 @@
 @ plasma | The straw-coloured fluid that makes up nearly 55 per cent of the blood
 @ erythrocytes | Red cells without a nucleus in humans, with a life span of 120 days
 @ thrombocytes | Cell fragments that help in the clotting of blood
-@ lymph | The colourless tissue fluid with lymphocytes that is drained back into the veins
+@ lymph | The colourless tissue fluid with white blood cells that is drained back into the veins
 @ stroke volume | The blood pumped by each ventricle in one beat, about 70 mL
 @ angina | Acute chest pain when not enough oxygen reaches the heart muscle
 % What is the job of {}? | the sino-atrial node = It starts the heartbeat as the pacemaker ; the tricuspid valve = It guards the opening between right atrium and right ventricle ; the pulmonary artery = It carries deoxygenated blood to the lungs ; neutrophils and monocytes = They destroy foreign organisms ; fibrinogens = They are needed for coagulation

@@ -57,7 +57,7 @@
 ?2 What is the area enclosed by the circle $x² + y² = a²$? | $πa²$ | $2πa$ | $πa²/4$ | $4a²$ | It is four times the area in the first quadrant.
 ?2 What is the area under one arch of $y = sin x$ from 0 to $π$? | 2 | 1 | $π$ | 0 | $−cos π + cos 0 = 1 + 1 = 2$.
 === 12-mat-9
-@ order | The order of the highest derivative in a differential equation
+@ order | The number of differentiations in the highest derivative of a differential equation
 @ degree | The power of the highest derivative when the equation is a polynomial in the derivatives
 @ general solution | The solution with as many arbitrary constants as the order of the equation
 @ particular solution | A solution free from arbitrary constants

@@ -28,7 +28,7 @@
 @ development | A qualitative change that is always positive in value
 @ equity | Making equal access to opportunities available to everybody
 @ sustainability | Continuity in the availability of opportunities for every generation
-@ productivity | Human labour productivity, enriched by building up the capabilities of people
+@ productivity | The output of human labour, which grows when the capabilities of people are built up
 @ empowerment | To have the power to make choices
 % To which approach to human development does this belong: {}? | linked to income: more income means more freedom = Income approach ; people as beneficiaries of government spending = Welfare approach ; proposed by the International Labour Organisation: six basic needs = Basic needs approach ; associated with Amartya Sen: building capabilities = Capability approach
 ? Who introduced the concept of human development? | Mahbub-ul-Haq | Ratzel | Malthus | Griffith Taylor | He created the Human Development Index in 1990 and worked with Amartya Sen.

@@ -1,7 +1,7 @@
 === 12-bio-1
 @ megasporogenesis | The formation of megaspores from the megaspore mother cell
 @ double fertilisation | Syngamy and triple fusion in the same embryo sac
-@ endosperm | The nutritive tissue that develops from the primary endosperm cell
+@ endosperm | The nutritive tissue of the seed that develops from the triploid cell after double fertilisation
 @ geitonogamy | Transfer of pollen to the stigma of another flower of the same plant
 @ xenogamy | Transfer of pollen to the stigma of a different plant
 @ apomixis | The production of seeds without fertilisation
