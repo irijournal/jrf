@@ -155,6 +155,14 @@ begin
   perform t.is(r #>> '{0,1}', 'ok', 'a second attempt from the right version'); perform t.is((r #>> '{0,2}')::int, 3, 'is version three');
   -- the same content twice, as after a lost answer
   r2 := t.push('asha', t.c('notes', 'note', 'h1-src', 2, '"Changed on the laptop"')); perform t.is(r2 #>> '{0,1}', 'ok', 'a repeated change is recognised'); perform t.is(r2 #>> '{0,3}', r #>> '{0,3}', 'and has no effect');
+  -- a numbered parcel whose answer was lost, sent again after another device has already changed the same record
+  perform t.be('asha'); r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 0, '"first"')), '00000000-0000-4000-8000-0000000000aa');
+  perform t.push('asha-phone', t.c('notes', 'note', 'parcel', 1, '"second"')); perform t.be('asha');
+  r2 := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 0, '"first"')), '00000000-0000-4000-8000-0000000000aa');
+  perform t.is(r2 -> 'results', r -> 'results', 'the same parcel gets the same answer'); perform t.is(public.sync_pull(t.dev('asha'), (r ->> 'rev')::bigint) #>> '{rows,0,5}', 'second', 'and changes nothing');
+  r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 1, '"late"')), '00000000-0000-4000-8000-0000000000ab'); perform t.is(r #>> '{results,0,4}', 'second', 'a conflict names the stored content');
+  r := public.sync_push(t.dev('asha'), jsonb_build_array(t.c('notes', 'note', 'parcel', 1, '"late"')), '00000000-0000-4000-8000-0000000000ab'); perform t.is(jsonb_array_length(r #> '{results,0}'), 2, 'and is remembered without it');
+  perform t.push('asha', t.c('notes', 'note', 'parcel', 2, null));
   r := public.sync_pull(t.dev('asha'), 0); perform t.is((r ->> 'conflicts')::int, 1, 'one pair of versions is open');
   -- refused records do not stop the others
   r := t.push('asha', t.c('secrets', 'x', 'y', 0, '1'), t.c('notes', 'Bad Kind', 'y', 0, '1'), t.c('notes', 'dump', 'd1', 0, '{"t": "Idea"}'), t.c('notes', 'dump', 'none', 0, null));

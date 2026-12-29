@@ -209,6 +209,7 @@ begin
   get diagnostics v_versions = row_count;
   delete from public.migration_records r using public.migration_batches b where b.id = r.batch_id and b.state in ('verified', 'undone') and b.finished_at < now() - interval '90 days';
   delete from app.closed_sessions where closed_at < now() - interval '8 days';
+  delete from app.pushes where at < now() - interval '30 days';
   delete from public.sync_conflicts where resolved_at < now() - interval '180 days';
   delete from public.audit_log where at < now() - interval '3 years';
   for v_id in select user_id from public.profiles where status = 'leaving' and leave_at < now() and app.role_of(user_id) <> 'owner' loop

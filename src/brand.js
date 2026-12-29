@@ -37,6 +37,10 @@
       legacy: ['jrf-sadhana-v1'],           // read once so that earlier progress is carried over; never written to again
       registry: 'jrf-accounts-v1'
     },
+    /* The project that holds the accounts (docs/CLOUD-SETUP.md). Both values are meant to be public: the publishable key
+       only opens the sign-in and the functions that check the account themselves. The secret and service-role keys must
+       never be written into this repository. While the two are empty, records stay in the browser and no sign-in is offered. */
+    cloud: { url: '', key: '' },
     mark: mark
   };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -1,4 +1,5 @@
-/* State, persistence, scheduling and the study log. All data stays in this browser unless the reader exports it. */
+/* State, persistence, scheduling and the study log. The record is kept in this browser. It leaves the browser only when
+   the reader exports it or connects it with an account (src/cloud), and even then this copy stays the working one. */
 (function (J) {
   'use strict';
   var STORE = J.BRAND.storage, BASEKEY = STORE.key, REG = STORE.registry;
@@ -99,19 +100,22 @@
     } catch (e) { /* storage blocked: run in memory */ }
     S = fresh();
   }
-  var saveTimer = null;
+  var saveTimer = null, kept = true, closed = false;
+  function put() { if (closed) return; try { localStorage.setItem(KEY, JSON.stringify(S)); kept = true; } catch (e) { kept = false; } J.emit('saved'); }
   function save(now) {
     S.savedAt = Date.now();
     try { if (sessionStorage.getItem('jrf-in')) sessionStorage.setItem('jrf-in-at', String(S.savedAt)); } catch (e) {}
-    if (now) { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} J.emit('saved'); return; }
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} J.emit('saved'); }, 250);
+    if (now) put(); else saveTimer = setTimeout(put, 250);
   }
+  /* Whether the last attempt to write the record into this browser succeeded */
+  J.kept = function () { return kept; };
   load();
   J.bootActiveAt = S.activeAt || 0;
 
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
+  function wipe(id) { [keyFor(id), keyFor(id) + '~copies', 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
   function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
   var COLORS = ['#2F62A8', '#4E6413', '#0B1E3A', '#742F35', '#1C6E72', '#6A4A9C', '#7A5B00'];
   J.accounts = {
@@ -123,7 +127,7 @@
       if (!storageOK) return '';
       if (!reg) return 'create';
       var a = findAcc(reg.active);
-      if (!a) return 'pick';
+      if (!a || a.out) return 'pick';
       if (sess('jrf-in') === a.id) {
         var at = +(sess('jrf-in-at') || 0);
         if (!a.pin || Date.now() - at < 30 * 60000) { sess('jrf-in-at', String(Date.now())); return ''; }
@@ -146,7 +150,11 @@
     },
     checkPin: function (id, pin) { var a = findAcc(id); return !!a && (!a.pin || a.pin === pinHash(id, pin)); },
     login: function (id, pin) {
-      var a = findAcc(id); if (!a || !J.accounts.checkPin(id, pin)) return false;
+      var a = findAcc(id); if (!a || a.out || !J.accounts.checkPin(id, pin)) return false;
+      return J.accounts.open(id);
+    },
+    /* opens an account whose owner has already been recognised, by the PIN or by a sign-in */
+    open: function (id) {
       var same = reg.active === id && KEY === keyFor(id);
       if (!same) save(true);
       reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now()));
@@ -158,8 +166,15 @@
     remove: function (id) {
       if (!reg || id === reg.active) return false;
       reg.list = reg.list.filter(function (a) { return a.id !== id; }); writeReg(reg);
-      try { localStorage.removeItem(keyFor(id)); } catch (e) {}
-      return true;
+      wipe(id); return true;
+    },
+    /* The connection with an account in the cloud is noted in the entry: cloud (its id), mail, role, out (signed out) */
+    note: function (id, fields) { var a = findAcc(id); if (!a) return null; for (var k in fields) { if (fields[k] === null) delete a[k]; else a[k] = fields[k]; } writeReg(reg); return a; },
+    connected: function (uid) { return reg ? reg.list.filter(function (a) { return a.cloud === uid; })[0] || null : null; },
+    /* removes the open account from this browser; nothing is written afterwards, so the page has to be loaded again */
+    forget: function (id) {
+      closed = closed || !!reg && reg.active === id; if (!reg) return; reg.list = reg.list.filter(function (a) { return a.id !== id; }); wipe(id);
+      if (!reg.list.length) { try { localStorage.removeItem(REG); } catch (e) {} } else { if (reg.active === id) reg.active = ''; reg.remember = false; writeReg(reg); } sess('jrf-in', null);
     },
     peek: function (id) { try { var o = JSON.parse(localStorage.getItem(keyFor(id)) || 'null'); return o ? { xp: o.xp || 0, streak: (o.streak || {}).cur || 0, learned: Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length } : null; } catch (e) { return null; } },
     cloudPrefix: function () { return !reg || reg.active === 'main' ? 'jrf_' : 'jrf-' + reg.active + '_'; },
@@ -175,13 +190,15 @@
   J.S = function () { return S; };
   J.save = save;
   J.normalize = normalize;
-  J.resetAll = function () { S = fresh(); save(true); };
-  J.exportData = function () { return JSON.stringify(S); };
+  /* `ws` ties the record to the account it is synchronised with; it belongs to this browser and is not exported */
+  function replace(o, why) { var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
+  J.resetAll = function () { replace(fresh(), 'reset'); };
+  J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws') o[k] = S[k]; return JSON.stringify(o); };
   /* The last three automatic copies: one a week, and one before anything that replaces the record */
   var COPIES = KEY + '~copies';
   J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
   J.keepCopy = function (why) {
-    var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: JSON.stringify(S) }); l = l.slice(0, 3);
+    var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: J.exportData() }); l = l.slice(0, 3);
     while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { l.pop(); } }
     return false;
   };
@@ -190,7 +207,7 @@
   J.importData = function (txt) {
     var o = JSON.parse(txt);
     if (!o || o.v !== 1 || !o.profile) throw new Error('This file is not a ' + J.BRAND.name + ' backup.');
-    S = normalize(o); save(true);
+    replace(normalize(o), 'import');
   };
 
   /* ---------- daily log ---------- */

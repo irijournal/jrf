@@ -94,6 +94,15 @@ create table app.closed_sessions (                       -- sessions ended from 
   closed_at timestamptz not null default now()
 );
 
+-- Answers to parcels of changes. A device that did not hear the answer sends the same parcel again and receives the same answer.
+create table app.pushes (
+  user_id uuid not null references auth.users (id) on delete cascade,
+  id uuid not null,                                      -- made by the browser for each parcel
+  results jsonb not null,
+  at timestamptz not null default now(),
+  primary key (user_id, id)
+);
+
 create table public.sync_metadata (
   user_id uuid primary key references auth.users (id) on delete cascade,
   rev bigint not null default 0,                         -- number of the last change in this workspace

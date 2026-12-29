@@ -127,7 +127,7 @@ end $$;
 
 -- p_changes: [{ c collection, k kind, i key, b version it was made from (0 for a new record), d data or null, x a second version to keep }]
 -- answer per change: [position, 'ok', version, rev] | [position, 'conflict', version, rev, data, time, device] | [position, 'refused', reason]
-create function public.sync_push(p_device uuid, p_changes jsonb) returns jsonb
+create function public.sync_push(p_device uuid, p_changes jsonb, p_push uuid default null) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare
   v_uid uuid := app.enter(p_device); m public.sync_metadata; x record; cur public.records; v_out jsonb := '[]'; v_rev bigint; v_count bigint; v_max integer; v_data jsonb; v_version integer;
@@ -137,6 +137,13 @@ begin
   perform app.snapshot_of_the_day(v_uid, p_device);
   select * into m from public.sync_metadata where user_id = v_uid for update;
   v_rev := m.rev;
+  if p_push is not null then                             -- the same parcel again, because its answer was lost
+    select results into v_out from app.pushes where user_id = v_uid and id = p_push;
+    if found then
+      return jsonb_build_object('results', v_out, 'rev', m.rev, 'epoch', m.epoch, 'conflicts', (select count(*) from public.sync_conflicts where user_id = v_uid and resolved_at is null));
+    end if;
+    v_out := '[]';
+  end if;
   for x in select (n - 1)::integer as n, e ->> 'c' as c, e ->> 'k' as k, e ->> 'i' as i, coalesce((e ->> 'b')::integer, 0) as b, e -> 'd' as d, e -> 'x' as other
            from jsonb_array_elements(p_changes) with ordinality t (e, n) order by n loop
     v_data := nullif(x.d, 'null');
@@ -174,6 +181,10 @@ begin
   end loop;
   if v_rev > m.rev then update public.sync_metadata set rev = v_rev, changed_at = now(), changed_by = p_device where user_id = v_uid; end if;
   update public.devices set last_sync_at = now(), last_seen_at = now() where user_id = v_uid and id = p_device;
+  if p_push is not null then
+    insert into app.pushes (user_id, id, results) values (v_uid, p_push,
+      (select coalesce(jsonb_agg(case when e ->> 1 = 'conflict' then jsonb_build_array(e -> 0, e -> 1) else e end order by n), '[]') from jsonb_array_elements(v_out) with ordinality t (e, n)));
+  end if;
   return jsonb_build_object('results', v_out, 'rev', v_rev, 'epoch', m.epoch,
     'conflicts', (select count(*) from public.sync_conflicts where user_id = v_uid and resolved_at is null));
 end $$;

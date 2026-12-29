@@ -171,14 +171,15 @@
   /* one single record made of several fields */
   function single(k, c, get, set, merge, more) { kind(k, c, Object.assign({ merge: merge, one: true, get: function (S, put) { var d = get(S); if (!empty(d)) put('all', d); }, set: function (S, i, d) { set(S, d); } }, more)); }
 
-  /* preferences */
-  function into(field) { return function (S, d) { if (d) { S[field] = S[field] || {}; Object.assign(S[field], d); } }; }
+  /* preferences: a field that is missing in the record returns to its first value */
+  var first = null; function initial() { return copy(first || (first = J.normalize({ v: 1, profile: {}, prefs: {}, marks: {} }))); }
+  function into(field) { return function (S, d) { S[field] = S[field] || {}; refill(S[field], Object.assign(initial()[field], d || {})); }; }
   single('prefs', 'user_preferences', function (S) { return S.prefs; }, into('prefs'), settings);
   single('profile', 'user_preferences', function (S) { return S.profile; }, into('profile'), settings);
-  single('studio', 'user_preferences', function (S) { return S.vis; }, function (S, d) { if (d) { S.vis = S.vis || {}; refill(S.vis, d); if (!S.vis.lv) S.vis.lv = {}; } }, function (b, m, t, x) { var o = settings(b, m, t, x); if (m.cols && t.cols) o.cols = setOf(b && b.cols, m.cols, t.cols); return o; }, { lazy: true });
+  single('studio', 'user_preferences', function (S) { return S.vis; }, function (S, d) { S.vis = S.vis || {}; refill(S.vis, d || initial().vis); if (!S.vis.lv) S.vis.lv = {}; }, function (b, m, t, x) { var o = settings(b, m, t, x); if (m.cols && t.cols) o.cols = setOf(b && b.cols, m.cols, t.cols); return o; }, { lazy: true });
   var VIEW = C.VIEW = ['repTo', 'repTab', 'histoHide', 'histoTab', 'histoReg', 'histoQ', 'histoSch', 'tlC', 'tlMode2', 'tlF', 'tlR', 'tlPos', 'diagUnit', 'diagHide', 'dynMode', 'dynEra', 'dynView', 'graphAt', 'gTab', 'learnMode', 'sylPaper', 'vidPaper',
     'mapLayers', 'mapPol', 'mapTrk', 'mapRivers', 'mapLabels', 'labCh', 'labMath', 'studioTab', 'mxF', 'colTab', 'cardPos', 'libF', 'recent', 'now', 'pf', 'dayMin', 'onboarded', 'told', 'seenKeys'];
-  single('view', 'user_preferences', function (S) { var o = {}; VIEW.forEach(function (k) { if (S[k] !== undefined && S[k] !== null) o[k] = S[k]; }); return o; }, function (S, d) { VIEW.forEach(function (k) { if (d && d[k] !== undefined) S[k] = d[k]; }); }, settings, { lazy: true });
+  single('view', 'user_preferences', function (S) { var o = {}; VIEW.forEach(function (k) { if (S[k] !== undefined && S[k] !== null) o[k] = S[k]; }); return o; }, function (S, d) { var f = initial(); VIEW.forEach(function (k) { if (d && d[k] !== undefined) S[k] = d[k]; else if (f[k] !== undefined) S[k] = f[k]; else delete S[k]; }); }, settings, { lazy: true });
 
   /* study progress */
   mapped('topic', 'study_progress', 'topics', topic, { skip: function (t) { return !t.st && !t.revs; } });
@@ -188,14 +189,14 @@
   mapped('day', 'study_progress', 'log', tally, { skip: function (l) { return !l.q && !l.xp && !l.min && !l.revised && !l.cards && empty(l.learned) && empty(l.act); } });
   mapped('reading', 'study_progress', 'read', function (b, m, t, x) { return Object.assign({}, t, m, { p: most(m.p, t.p), at: (m.at || '') > (t.at || '') ? m.at : t.at }); }, { skip: function (r) { return !r.p; } });
   mapped('lecture', 'study_progress', 'vid.it', function (b, m, t, x) { return deep(b, m, t, x); });
-  single('lectures', 'study_progress', function (S) { return S.vid && (S.vid.goal !== 3 || !empty(S.vid.cnt)) ? { goal: S.vid.goal, cnt: S.vid.cnt || {} } : null; }, function (S, d) { if (d) { S.vid = S.vid || { it: {} }; S.vid.goal = d.goal; S.vid.cnt = d.cnt || {}; } }, function (b, m, t, x) { return { goal: deep(b && b.goal, m.goal, t.goal, x), cnt: tally(b ? b.cnt || {} : undefined, m.cnt || {}, t.cnt || {}, x) }; });
+  single('lectures', 'study_progress', function (S) { return S.vid && (S.vid.goal !== 3 || !empty(S.vid.cnt)) ? { goal: S.vid.goal, cnt: S.vid.cnt || {} } : null; }, function (S, d) { S.vid = S.vid || { it: {} }; S.vid.goal = d ? d.goal : 3; S.vid.cnt = d ? d.cnt || {} : {}; }, function (b, m, t, x) { return { goal: deep(b && b.goal, m.goal, t.goal, x), cnt: tally(b ? b.cnt || {} : undefined, m.cnt || {}, t.cnt || {}, x) }; });
   mapped('exercise', 'study_progress', 'lab', function (b, m, t, x) { return { n: b ? num(b.n, m.n, t.n) : most(m.n, t.n), s: b ? num(b.s, m.s, t.s) : most(m.s, t.s), t: b ? num(b.t, m.t, t.t) : most(m.t, t.t), at: (m.at || '') > (t.at || '') ? m.at : t.at }; });
   mapped('retest', 'study_progress', 'retest', function (b, m, t, x) { var lead = (m.at || '') >= (t.at || '') ? m : t; return Object.assign({}, lead, { h: bag(b && b.h, m.h, t.h).sort(function (p, q) { return p[0] - q[0]; }) }); });
   mapped('tick', 'study_progress', 'planTicks', settings);
   single('plan', 'study_progress', function (S) { return S.plan; }, function (S, d) { S.plan = d; }, newer);
   single('milestones', 'study_progress', function (S) { return S.badges; }, function (S, d) { S.badges = d || {}; }, function (b, m, t) { var o = {}; Object.keys(Object.assign({}, m, t)).forEach(function (k) { o[k] = [m[k], t[k]].filter(Boolean).sort()[0]; }); return o; });
   single('totals', 'study_progress', function (S) { return { xp: S.xp || 0, bestCombo: S.bestCombo || 0, combo: S.combo || 0, chrono: S.chrono || 0, mapHits: S.mapHits || 0, freeze: S.freeze || 0, streak: S.streak, created: S.created, dynasties: (S.seen || {}).dyn || {}, did: S.did || {} }; },
-    function (S, d) { if (!d) return; ['xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created'].forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); S.seen = S.seen || {}; S.seen.dyn = d.dynasties || {}; if (!empty(d.did)) S.did = d.did; }, totals, { lazy: true });
+    function (S, d) { if (!d) return; ['xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created'].forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); S.seen = S.seen || {}; S.seen.dyn = d.dynasties || {}; if (!empty(d.did)) S.did = d.did; else delete S.did; }, totals, { lazy: true });
   single('diagnostic', 'study_progress', function (S) { return S.diag; }, function (S, d) { S.diag = d; }, later(function (d) { return d.at || ''; }));
 
   /* notes */
@@ -203,7 +204,7 @@
   mapped('question-note', 'notes', 'marks.note', note);
   listed('quick', 'notes', 'dump', 'day', entries, { seed: function (o) { return [o.t, o.day]; } });
   listed('mnemonic', 'notes', 'mnem', 'at', entries);
-  mapped('lesson', 'notes', 'teach', function (b, m, t) { return bag(b, m, t).sort(function (p, q) { return (p.at || '') < (q.at || '') ? -1 : (p.at || '') > (q.at || '') ? 1 : 0; }).slice(-5); });
+  mapped('lesson', 'notes', 'teach', function (b, m, t) { function on(x) { return x.at || x.d || ''; } return bag(b, m, t).sort(function (p, q) { return on(p) < on(q) ? -1 : on(p) > on(q) ? 1 : 0; }).slice(-5); });
   single('lesson-draft', 'notes', function (S) { return S.teachDraft && S.teachDraft[1] ? S.teachDraft : null; }, function (S, d) { S.teachDraft = d; }, function (b, m, t, x) { if (m[0] !== t[0]) { x.clash = true; return pick(m, t, x); } return [m[0], note(b && b[0] === m[0] ? b[1] : undefined, m[1], t[1], x)]; });
   mapped('debate', 'notes', 'debates', entries);
   mapped('own-card', 'notes', 'own', entries);
@@ -226,7 +227,7 @@
   mapped('collection', 'saved_questions', 'marks.col', setOf);
   mapped('error', 'saved_questions', 'err', mistake);
   var GONE = function () { return { gone: 1, y: '', yr: 0, q: '', o: [], a: null, u: '' }; };
-  kind('imported', 'saved_questions', { merge: wholeLists, get: function (S, put) { (S.pyq || []).forEach(function (p, i) { put(String(i), p); }); }, set: function (S, i, d) { var l = S.pyq || (S.pyq = []); while (l.length <= +i) l.push(GONE()); l[+i] = d === null ? GONE() : d; } });
+  kind('imported', 'saved_questions', { merge: wholeLists, get: function (S, put) { (S.pyq || []).forEach(function (p, i) { if (p && !p.gone) put(String(i), p); }); }, set: function (S, i, d) { var l = S.pyq || (S.pyq = []); while (l.length <= +i) l.push(GONE()); l[+i] = d === null ? GONE() : d; } });
 
   /* tests */
   listed('mock', 'test_attempts', 'mocks', 'day', settings, { seed: function (o) { return [o.day, o.kind, o.paper, o.score, o.total, o.tried, o.marks, o.min, o.sec, o.units]; }, same: function (b, m) { return b && b.d && !m.d ? Object.assign({}, m, { d: b.d }) : m; } });
@@ -244,10 +245,14 @@
   kind('other', 'user_preferences', { merge: settings, get: function (S, put) { for (var k in S) if (KNOWN.indexOf(k) < 0 && C.LOCAL.indexOf(k) < 0 && !empty(S[k])) put(k, S[k]); }, set: function (S, i, d) { if (d === null) delete S[i]; else S[i] = d; } });
 
   /* ---------- both directions ---------- */
-  /* { 'topic|h1-src': { k, i, d, s } } for the whole record */
-  C.records = function (S) {
+  /* { 'topic|h1-src': { k, i, d, s } } for the whole record. `memo` keeps the texts of the last reading, so that only what
+     has changed since is sorted and written again. */
+  C.records = function (S, memo) {
     var out = {}; C.named = false;
-    ORDER.forEach(function (k) { KINDS[k].get(S, function (i, d) { i = String(i); if (!i || i.length > 300) return; out[k + '|' + i] = { k: k, i: i, d: d, s: text(d) }; }); });
+    ORDER.forEach(function (k) { KINDS[k].get(S, function (i, d) {
+      i = String(i); if (!i || i.length > 300) return; var id = k + '|' + i, raw, old, s; if (memo) { raw = JSON.stringify(d); old = memo[id]; if (old && old[0] === raw) s = old[1]; else memo[id] = [raw, s = text(d)]; }
+      out[id] = { k: k, i: i, d: d, s: s === undefined ? text(d) : s };
+    }); });
     return out;
   };
   C.split = function (id) { var n = id.indexOf('|'); return { k: id.slice(0, n), i: id.slice(n + 1) }; };
@@ -276,8 +281,8 @@
     var n = Object.keys(moves).length; if (!n) return 0;
     var name = function (s) { var m = /^(.*[|:])?y\|(\d+)$/.exec(s); return m && moves[m[2]] !== undefined ? (m[1] || '') + 'y|' + moves[m[2]] : s; };
     var old = S.pyq; S.pyq = null;
-    (function walk(o) { if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) { if (typeof o[i] === 'string') o[i] = name(o[i]); else if (o[i] && typeof o[i] === 'object') walk(o[i]); } return; } Object.keys(o).forEach(function (k) { var v = o[k], to = name(k); if (typeof v === 'string') v = name(v); else if (v && typeof v === 'object') walk(v); if (to !== k) delete o[k]; o[to] = v; }); })(S);
-    S.pyq = old; Object.keys(moves).forEach(function (i) { while (S.pyq.length <= moves[i]) S.pyq.push(GONE()); S.pyq[moves[i]] = S.pyq[+i]; S.pyq[+i] = GONE(); });
+    (function walk(o) { if (Array.isArray(o)) { for (var i = 0; i < o.length; i++) { if (typeof o[i] === 'string') o[i] = name(o[i]); else if (o[i] && typeof o[i] === 'object') walk(o[i]); } return; } var put = []; Object.keys(o).forEach(function (k) { var v = o[k], to = name(k); if (typeof v === 'string') v = name(v); else if (v && typeof v === 'object') walk(v); if (to !== k) { delete o[k]; put.push([to, v]); } else o[k] = v; }); put.forEach(function (p) { o[p[0]] = p[1]; }); })(S);
+    S.pyq = old; var was = old.slice(); Object.keys(moves).forEach(function (i) { S.pyq[+i] = GONE(); }); Object.keys(moves).forEach(function (i) { while (S.pyq.length <= moves[i]) S.pyq.push(GONE()); S.pyq[moves[i]] = was[+i]; });
     return n;
   };
 
