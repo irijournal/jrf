@@ -8,6 +8,7 @@
 ? Which of these is a set? | The rivers of India | The three best teachers of a city | The interesting books of a library | The difficult sums of a book | Whether an object belongs to a set must be clear for everybody.
 ?2 What is $(A ∪ B)′$ according to De Morgan? | $A′ ∩ B′$ | $A′ ∪ B′$ | $A ∩ B$ | $A − B$ | The complement of a union is the intersection of the complements.
 ?2 When are two sets called disjoint? | When $A ∩ B = φ$ | When $A ∪ B = φ$ | When $A = B$ | When $A ⊂ B$ | They have no element in common.
+? What is A ∩ φ for every set A? | φ | A | The universal set | The complement of A | The empty set has no element in common with A.
 === 11-mat-2
 @ ordered pair | A pair of elements in which the order matters
 @ Cartesian product | The set of all ordered pairs with the first element from A and the second from B
@@ -16,6 +17,9 @@
 @ identity function | The function that assigns every number to itself
 ? Which set of pairs is a function? | {(1, 2), (2, 3), (3, 3)} | {(1, 2), (1, 3), (2, 4)} | {(2, 1), (2, 2), (2, 3)} | {(5, 1), (5, 6)} | No first element may have two different images.
 ?2 What is the range of the signum function? | {−1, 0, 1} | {0, 1} | All real numbers | {−1, 1} | It is −1 for negative numbers, 0 for zero and 1 for positive numbers.
+? What is the domain of $f(x) = {{1//x − 3}}$? | All real numbers except 3 | All real numbers | All real numbers except 0 | Only the number 3 | For 3 the denominator would become zero.
+? What is the range of the modulus function? | All real numbers from 0 upwards | All real numbers | Only positive whole numbers | Only negative numbers | $|x|$ is never negative.
+? When are the ordered pairs $(a, b)$ and $(c, d)$ equal? | If $a = c$ and $b = d$ | If $a = d$ and $b = c$ | If $a + b = c + d$ | If $ab = cd$ | The order of the two elements matters.
 === 11-mat-3
 @ radian | The angle that an arc of length 1 unit subtends at the centre of a unit circle
 @ initial side | The original ray before the rotation of an angle
@@ -33,6 +37,8 @@
 ? What is $i²$? | −1 | 1 | $i$ | 0 | This is the definition of the number $i$.
 ? When are two complex numbers equal? | When their real parts and their imaginary parts are equal | When their moduli are equal | When their sum is zero | When both are real | Both conditions must hold at the same time.
 ?2 What is the product of a complex number and its conjugate? | The square of its modulus | Zero | Twice its real part | Its modulus | $(a + ib)(a − ib) = a² + b²$.
+? In which quadrant of the Argand plane does $−2 + 3i$ lie? | Second | First | Third | Fourth | The real part is negative, the imaginary part positive.
+? What is $√{−25}$? | $5i$ | $−5$ | $5$ | $25i$ | $(5i)^{2} = 25 × (−1) = −25$
 === 11-mat-5
 @ inequality | Two real numbers or expressions related by <, >, ≤ or ≥
 @ strict inequality | An inequality with the sign < or >
@@ -40,6 +46,8 @@
 @ solution set | The set of all values that make the inequality a true statement
 ? What happens when both sides are multiplied by a negative number? | The sign of inequality is reversed | Nothing changes | The inequality becomes an equation | Both sides become zero | From 2 < 3 follows −2 > −3.
 ?2 How is a solution $x > 3$ shown on the number line? | With an open circle at 3 and a dark line to the right | With a filled circle at 3 and a line to the right | With an open circle at 3 and a line to the left | With a single point | The open circle says that 3 itself does not belong to the solution.
+% How is this solution drawn on the number line: {}? | $x ≥ 2$ = To the right from a filled circle ; $x > 2$ = To the right from an open circle ; $x ≤ 2$ = To the left from a filled circle ; $x < 2$ = To the left from an open circle
+% Which inequality describes this rule: {}? | At least 40 marks are needed to pass = $x ≥ 40$ ; The bag may weigh 40 kg at most = $x ≤ 40$ ; Only persons older than 40 may apply = $x > 40$ ; The speed must stay below 40 km/h = $x < 40$
 === 11-mat-6
 @ fundamental principle of counting | If one event can occur in m ways and another in n ways, both occur in m × n ways
 @ permutation | An arrangement of objects in a definite order
@@ -55,6 +63,11 @@
 @ binomial coefficients | The numbers $^{n}C~{r}$ in the expansion of a power of a sum
 ? What is the sum of the exponents of a and b in every term of $(a + b)^{n}$? | $n$ | $n + 1$ | $2n$ | $1$ | The power of a falls by one while that of b rises by one.
 ?2 Which row of Pascal's triangle belongs to the power 4? | 1, 4, 6, 4, 1 | 1, 3, 3, 1 | 1, 5, 10, 10, 5, 1 | 1, 2, 1 | The coefficients are $^{4}C~{0}$ to $^{4}C~{4}$.
+? What is the value of $^{n}C~{0}$ for every natural number n? | 1 | 0 | n | 2 | There is exactly one way to choose nothing.
+? What is the sum of all binomial coefficients of $(a + b)^{5}$? | 32 | 16 | 25 | 64 | Put a = 1 and b = 1: $2^{5} = 32$
+? What is the last term of $(x + 2)^{4}$? | 16 | 8 | 2 | 32 | The last term is $2^{4}$.
+? Which sign does the fourth term of $(a − b)^{7}$ have? | Minus | Plus | It has no sign | Both signs are possible | It contains $(−b)^{3}$, an odd power.
+? Which form helps to calculate $98^{5}$ with the binomial theorem? | $(100 − 2)^{5}$ | $(49 + 2)^{5}$ | $(90 × 8)^{5}$ | $(98 + 5)^{2}$ | Powers of 100 and of 2 are easy to find.
 === 11-mat-8
 @ sequence | An arrangement of numbers in a definite order according to some rule
 @ series | The indicated sum of the terms of a sequence
@@ -62,6 +75,8 @@
 @ common ratio | The constant factor between consecutive terms
 ? Which sequence starts 1, 1, 2, 3, 5, 8? | The Fibonacci sequence | An arithmetic progression | A geometric progression | The sequence of primes | Each term is the sum of the two terms before it.
 ?2 What is always true for two different positive numbers? | The arithmetic mean is greater than the geometric mean | The geometric mean is greater | Both means are equal | The geometric mean is negative | The difference is ${{(√{a} − √{b})²//2}}$.
+? What is the common ratio of the geometric progression 5, −10, 20, −40? | −2 | 2 | −15 | 5 | Each term is the one before multiplied by −2.
+?2 What is $1 + {{1//2}} + {{1//4}} + {{1//8}}$? | $1{{7//8}}$ | $2$ | $1{{3//4}}$ | $1{{1//8}}$ | With eighths: 8 + 4 + 2 + 1 = 15 eighths.
 === 11-mat-9
 @ inclination | The angle that a line makes with the positive direction of the x-axis
 @ slope | The tangent of the inclination of a line
@@ -80,6 +95,8 @@
 @ eccentricity | The ratio of the distances of focus and vertex from the centre
 ? How do we get a circle from a double cone? | By a plane at right angles to the axis | By a plane through the vertex | By a plane parallel to the axis | By a plane along a generator | Other angles give ellipse, parabola and hyperbola.
 ?2 What is the eccentricity of a circle? | 0 | 1 | Greater than 1 | Not defined | For an ellipse it is less than 1 and for a hyperbola greater than 1.
+? In which direction does the parabola $y^{2} = 8x$ open? | To the right | To the left | Upwards | Downwards | Only for x ≥ 0 can the square of y have this value.
+?2 Where are the foci of ${{x^{2}//25}} + {{y^{2}//9}} = 1$? | $(±4, 0)$ | $(±5, 0)$ | $(0, ±4)$ | $(±3, 0)$ | $c^{2} = 25 − 9 = 16$, so c = 4.
 === 11-mat-11
 @ coordinate planes | The three planes XY, YZ and ZX that divide the space
 @ octants | The eight parts into which the coordinate planes divide the space
@@ -87,6 +104,10 @@
 @ ordered triple | The three coordinates (x, y, z) of a point in space
 ? What are the coordinates of a point on the x-axis? | (x, 0, 0) | (0, y, z) | (x, y, 0) | (0, 0, z) | Both other coordinates are zero.
 ?2 What is true of every point in the YZ-plane? | Its x-coordinate is zero | Its y-coordinate is zero | All coordinates are equal | Its z-coordinate is zero | The equation of the plane is x = 0.
+? In which octant does the point (−3, 1, 2) lie? | Second | First | Third | Fourth | Only the x-coordinate is negative.
+? Which plane has the equation $z = 0$? | XY-plane | YZ-plane | ZX-plane | None of the three | All points of this plane have height zero.
+? What is the image of (2, 5, −1) in the XY-plane? | (2, 5, 1) | (−2, −5, −1) | (−2, 5, −1) | (2, −5, −1) | Only the sign of the z-coordinate changes.
+? What is the distance of the point (3, 4, 12) from the origin? | 13 | 19 | 12 | 5 | $√{9 + 16 + 144} = √{169} = 13$
 === 11-mat-12
 @ limit | The value that a function approaches as x comes near a point
 @ derivative | The rate at which a function changes at a point
@@ -102,6 +123,10 @@
 @ mean deviation | The mean of the absolute values of the deviations from a central value
 ? Why are absolute values used in the mean deviation? | The sum of the deviations from the mean is always zero | They are easier to write | Data are always positive | The median demands it | Positive and negative deviations would cancel.
 ?2 Two sets have the same mean, but different standard deviations. Which set is more consistent? | The one with the smaller standard deviation | The one with the larger standard deviation | Both equally | The one with more data | Its values lie closer to the mean.
+% How does this change the standard deviation: {}? | 5 is added to every value = It stays the same ; Every value is multiplied by 3 = It becomes three times as large ; Every value is divided by 2 = It becomes half as large ; Every value is replaced by the mean = It becomes zero
+? The variance of some data is 49. How large is the standard deviation? | 7 | 49 | 24.5 | 98 | It is the positive square root of the variance.
+? Which measure uses only the largest and the smallest value? | Range | Variance | Mean deviation | Standard deviation | It tells nothing about the values in between.
+? In which unit is the variance of heights in cm given? | Square centimetres | Centimetres | Metres | It has no unit | The deviations are squared, therefore the standard deviation is easier to read.
 === 11-mat-14
 @ sample space | The set of all possible outcomes of a random experiment
 @ event | A subset of the sample space
@@ -111,3 +136,5 @@
 @ impossible event | The empty set as an event
 ? What is $P(A)$ and $P(not A)$ together? | 1 | 0 | $P(A)²$ | 2 | One of the two events always occurs.
 ?2 What is $P(A ∪ B)$ for mutually exclusive events? | $P(A) + P(B)$ | $P(A) × P(B)$ | $P(A) − P(B)$ | 1 | The probability of the intersection is zero.
+? How many outcomes are there when three coins are tossed? | 8 | 6 | 9 | 3 | Each coin has two outcomes: $2 × 2 × 2 = 8$
+? A card is drawn from a pack of 52. What is the probability of a king? | ${{1//13}}$ | ${{1//4}}$ | ${{1//52}}$ | ${{4//13}}$ | There are 4 kings: 4 out of 52.

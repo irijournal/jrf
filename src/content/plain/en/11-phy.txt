@@ -7,6 +7,8 @@
 % What is the SI unit of {}? | electric current = ampere ; thermodynamic temperature = kelvin ; amount of substance = mole ; luminous intensity = candela
 ? How many base units does the SI have? | 7 | 5 | 9 | 3 | They are metre, kilogram, second, ampere, kelvin, mole and candela.
 ?2 What can dimensional analysis not find? | Dimensionless constants in a formula | Wrong equations | The relation between units | The form of a formula with three quantities | The factor $2π$ in the formula of a pendulum, for example, stays unknown.
+? How many significant figures does 0.00250 have? | 3 | 2 | 5 | 6 | Zeros at the beginning do not count, the zero at the end does.
+? What are the dimensions of force? | $[MLT^{−2}]$ | $[ML^{2}T^{−2}]$ | $[MLT^{−1}]$ | $[ML^{−1}T^{−2}]$ | Force is mass multiplied by acceleration.
 === 11-phy-2
 @ instantaneous velocity | The limit of the average velocity as the time interval becomes very small
 @ acceleration | The rate of change of velocity with time
@@ -27,6 +29,8 @@
 ? Which of these is a vector? | Displacement | Distance | Mass | Temperature | Velocity, acceleration and force are vectors too.
 ?2 Two balls are projected at the same speed at 30° and 60°. What is the same for both? | The horizontal range | The maximum height | The time of flight | The path | Angles that add up to 90° give equal ranges.
 ?2 Is the velocity constant in uniform circular motion? | No, its direction changes at every point | Yes, because the speed is constant | Yes, because there is no force | No, its magnitude increases | A change of direction is also an acceleration.
+? Two forces of 3 N and 4 N act at right angles. How large is the resultant? | 5 N | 7 N | 1 N | 12 N | By the theorem of Pythagoras: $√{3^{2} + 4^{2}} = 5$
+?2 A boat steers straight across a river at 8 m/s, while the water flows at 6 m/s. How fast does the boat move over the ground? | 10 m/s | 14 m/s | 2 m/s | 7 m/s | The two velocities are at right angles: $√{8^{2} + 6^{2}} = 10$
 === 11-phy-4
 @ inertia | The resistance of a body to a change of its state of rest or motion
 @ momentum | The product of the mass and the velocity of a body
@@ -71,6 +75,9 @@
 ? In which orbit do planets move according to the first law of Kepler? | In an ellipse with the sun at one focus | In a circle with the earth in the centre | In a parabola | In a spiral | The orbits were found from the data of Tycho Brahe.
 ?2 What is the total energy of a satellite in a circular orbit? | Negative | Positive | Zero | Equal to its mass | A positive energy would mean that it escapes.
 ?2 If the distance between two masses is doubled, what happens to the force? | It becomes one fourth | It becomes half | It doubles | It stays the same | The force follows an inverse square law.
+? Who measured the gravitational constant in the laboratory in 1798? | Henry Cavendish | Isaac Newton | Galileo Galilei | Johannes Kepler | He used two large and two small lead spheres.
+? How does the speed of a satellite in its orbit depend on its own mass? | It does not depend on it | It doubles with the mass | It falls with the mass | It grows with the square of the mass | Only the mass of the earth and the radius of the orbit matter.
+? What is special about a geostationary satellite? | It stays above one place on the equator | It passes over both poles each day | It moves without the pull of gravity | It turns round the sun in a day | Its period is 24 hours, just like the rotation of the earth.
 === 11-phy-8
 @ elasticity | The property by which a body regains its original size and shape
 @ stress | The restoring force per unit area
@@ -82,6 +89,9 @@
 ? What does Hooke's law say? | For small deformations stress is proportional to strain | Stress is always constant | Strain has the unit newton | Every body is rigid | It holds for most materials within the elastic limit.
 ? What is the SI unit of stress? | Pascal | Newton | Joule | It has no unit | Strain is a pure number.
 ?2 Which is more elastic in the sense of physics, steel or rubber? | Steel, because it needs a greater stress for the same strain | Rubber, because it stretches more | Both the same | Neither | The Young's modulus of steel is much larger.
+? What happens when a wire is stretched beyond its elastic limit? | A part of the deformation remains | It returns to its old length at once | The stress falls to zero | It becomes harder than steel | This is called plastic deformation.
+? Why do beams of buildings and bridges have the section of the letter I? | They bend little and save material | They look better than others | They become heavier in this way | They conduct heat well | The material is placed where the stress is greatest.
+? Which of these has the smallest bulk modulus? | Air | Water | Steel | Glass | Gases are the easiest to compress.
 === 11-phy-9
 @ Pascal's law | Pressure applied to an enclosed fluid is transmitted equally in all directions
 @ streamline flow | A flow in which each particle passing a point follows the same path
@@ -94,6 +104,8 @@
 ? How does the viscosity of liquids change when they are heated? | It decreases | It increases | It stays the same | It becomes zero at once | In gases it increases with the temperature.
 ?2 Why are small raindrops spherical? | Surface tension makes the surface as small as possible | Air presses them | Gravity acts only on one side | They rotate | For a given volume the sphere has the least surface.
 ?2 What does Bernoulli's equation express? | The conservation of energy for the flow of an ideal fluid | The conservation of mass | The law of gravity | The third law of motion | Pressure is lower where the speed is higher.
+? Which instrument measures the pressure of the atmosphere? | Barometer | Hygrometer | Ammeter | Thermometer | Torricelli built the first one with mercury.
+? When does the flow of a liquid become turbulent? | Above a critical speed | At very low speed | Only in a vacuum | Only when it is at rest | Eddies and whirlpools then appear.
 === 11-phy-10
 @ temperature | A relative measure of the hotness or coldness of a body
 @ specific heat capacity | The heat needed per unit mass for a rise of temperature by one unit
@@ -118,6 +130,7 @@
 ? Can a heat engine convert all heat into work? | No, this is forbidden by the second law | Yes, with good oil | Yes, at high pressure | Only in winter | Some heat must be given to a colder reservoir.
 ?2 On what does the efficiency of a Carnot engine depend? | Only on the temperatures of the two reservoirs | On the working substance | On the size of the engine | On the speed | With the temperatures in kelvin: $η = 1 − {{T~{2}//T~{1}}}$.
 ?2 For one mole of an ideal gas, what is $C~{P} − C~{V}$? | $R$ | $2R$ | ${{R//2}}$ | Zero | At constant pressure the gas also does work.
+? What do we call a process in which the pressure stays constant? | Isobaric | Isothermal | Isochoric | Adiabatic | The work done is then the pressure times the change in volume.
 === 11-phy-12
 @ ideal gas | A gas that satisfies $PV = nRT$ exactly at all pressures and temperatures
 @ mean free path | The average distance a molecule travels between two collisions

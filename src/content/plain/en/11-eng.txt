@@ -11,6 +11,15 @@
 ?2 What displeased the grandmother about the English school? | There was no teaching about God, and music was taught | The fees were too high | The bus was always late | The teacher was too strict | She thought that music was not meant for respectable people.
 ?2 How did she celebrate the author's return from abroad? | She sang songs of the homecoming of warriors to an old drum | She cooked a large meal | She went to the temple | She gave him the rosary | For the first time in her life she forgot to pray.
 ?2 What did the sparrows do after her death? | They sat silent and did not eat the bread | They flew away at once | They ate more than usual | They made a loud noise | They flew off quietly when her body was carried away.
+% To which part of the story does this belong: {}? | She walks to school with the boy every morning = The years in the village ; The boy goes to an English school by motor bus = The first years in the city ; The boy is given a room of his own = The time at the university ; She kisses his forehead without a word = The farewell at the railway station ; She thumps an old drum for hours = The evening of his return
+? To what does the author compare the grandmother in her white clothes? | A winter landscape in the mountains | A garden in the spring | A ship in a storm | A lamp in a dark street | The picture stands for peace and contentment.
+? What was the boy's breakfast in the village? | A stale chapatti with butter and sugar | Rice with fish and lemon | Bread with jam and milk | Only a cup of tea | She carried more chapattis for the village dogs.
+? What did the grandmother tie into a bundle for school? | A wooden slate, an ink-pot and a pen | A blanket, a lamp and a book | Two shirts and a turban | A drum and a flute | She had washed the slate and covered it with yellow chalk.
+? What did the grandmother do while the children learnt at the temple? | She read the scriptures | She cooked for the priest | She slept on the veranda | She sold bread at the gate | They walked home together afterwards.
+? Which half-hour of the day was the happiest for her in the city? | Feeding the sparrows | Listening to the radio | Teaching the servants | Talking to the priest | The birds even sat on her legs and shoulders.
+? How did she spend her last hours? | Praying and telling her beads | Talking with the neighbours | Singing to the sparrows | Working at the spinning wheel | She did not want to waste time talking.
+? What does the portrait of the grandfather show? | A turban and a long white beard | A soldier with a sword | A young man on a horse | A king on his throne | He looked as if he could only have lots of grandchildren.
+? What happened to the bread crumbs the next morning? | The sweeper swept them away | The sparrows ate them all | The dogs carried them off | The author kept them in a box | The birds had flown away quietly without touching them.
 === 11-eng-2
 @ Gordon Cook | The narrator, a businessman who wanted to sail round the world
 @ Mary | The narrator's wife, who steered the boat through the storm
@@ -25,6 +34,11 @@
 ?2 Which island saved the family? | Île Amsterdam | Île Saint-Paul | Madagascar | Mauritius | A French scientific base with 28 people stood on it.
 ?2 Why did Suzanne hide the seriousness of her injury? | She did not want to worry her father while he tried to save them | She was afraid of doctors | She did not feel it | She wanted to surprise her brother | She needed several operations later.
 ?2 What gave the narrator new strength? | The courage of the children | A radio message | The sight of a ship | The end of the storm | The boy said that he was not afraid to die if they could all be together.
+% What does this person do on the voyage: {}? | Mary = She steers while the men pump ; Larry and Herb = They pump out water for hours ; Suzanne = She makes a card with funny pictures ; Jonathan = He says that he is not afraid if all are together
+% Which figure is right: {}? | Length of the boat = 23 metres ; Length of the planned voyage = 105,000 kilometres ; Years of practice before the voyage = 16 ; People who cheered them on the island = 28
+? How did they try to slow the boat down in the storm? | They let ropes trail behind it | They threw the anchor on a rock | They turned the engine to full speed | They cut down the mast | They also took down the storm jib.
+? What followed the sudden silence on 2 January? | A gigantic wave | A calm night | A rescue ship | A heavy fog | The wave was almost vertical and struck the boat hard.
+? Who joined the family at Cape Town? | An American and a Swiss | Two French scientists | Two Indian sailors | An English doctor | They helped to cross one of the roughest seas of the world.
 === 11-eng-3
 @ Tutankhamun | The young king of Egypt who died as a teenager
 @ Howard Carter | The British archaeologist who found the tomb in 1922
@@ -38,6 +52,12 @@
 ?2 What did an X-ray of 1968 show? | The breastbone and front ribs were missing | The mummy was a woman | The skull was gone | There were two bodies in the coffin | An anatomy professor from Liverpool made it.
 ?2 What does the name of the boy king mean after he changed it? | Living image of Amun | Servant of the sun disc | Lord of the Nile | Son of Ra | Before that his name praised Aten.
 ?2 Which thought stands behind the title? | The search for the truth about the king goes on | The tomb was never found | The king travelled much | A film about him was made | Modern science adds a new chapter to an old story.
+% Who is meant in the report: {}? | He worshipped only the Aten and built a new capital = Akhenaten ; He found the tomb in 1922 = Howard Carter ; He led the examination as head of the antiquities council = Zahi Hawass ; He brought back the old gods and died young = Tutankhamun ; He ruled for almost forty years in a golden age = Amenhotep III
+% Which number is right in the report: {}? | Years since the death of the king = About 3,300 ; Images made by the scanner = 1,700 ; Years that the king ruled = About 9 ; Mummies on the list of the Egyptian project = Almost 600
+? Which things for daily use lay in the tomb? | Board games and a bronze razor | Clocks and iron ploughs | Paper books and lamps | Glass windows and coins | He should have everything he needed in the afterlife.
+? With which group of stars did the Egyptians link the god Osiris? | Orion | Great Bear | Scorpion | Southern Cross | It stood in the sky above the tomb that night.
+? What stopped the scanner for a while? | Sand in a cooling fan | A flood in the valley | A strike of the guards | A broken window | The problem was soon solved and the scan went on.
+? How did Carter first try to loosen the hard resins? | He put the coffin into the hot sun | He poured cold water on them | He burnt them with a torch | He waited for the winter | Several hours of heat did not help, so chisels were used.
 === 11-eng-4
 @ Nani Palkhivala | The author of the article, a well known lawyer
 @ Lester R. Brown | The writer who named four biological systems as the base of the economy
@@ -50,6 +70,11 @@
 ? What is sustainable development? | Development that meets present needs without harming future generations | Fast growth at any price | Development without industry | Growth paid by foreign loans | A world commission made the term popular in 1987.
 ?2 Which problem does the author call the strongest factor that distorts the future? | The growth of population | The lack of machines | The change of seasons | The fall of prices | Poverty and unemployment grow with it.
 ?2 What happens to the four systems when people demand too much? | They are used up faster than they can recover | They grow faster | They move to other countries | They remain the same | Overfishing and vanishing forests are signs of this.
+% Whose thought is this: {}? | We have borrowed the earth from our children = Lester R. Brown ; We have a life tenancy with a full repairing lease = Margaret Thatcher ; Shall we leave a scorched planet to those who follow = Brandt Commission ; Tropical forests are the powerhouse of evolution = Dr Myers
+% Which year fits: {}? | The first nationwide Green party is founded = 1972 ; The idea of sustainable development becomes well known = 1987 ; The world has one billion people = 1800 ; A second billion has been added = 1900
+? What do visitors find in the cage of the most dangerous animal? | A mirror | A lion | A snake | A stuffed wolf | They see themselves in it.
+? What lowers the number of births best, according to the article? | Rising income, education and health | Higher prices for food | Longer hours of work | More dams and roads | Development is the best contraceptive.
+? Which word describes the new relation of people to nature? | Partnership | Dominance | Conquest | Indifference | People no longer see themselves as rulers of the planet.
 === 11-eng-5
 @ Gangadharpant Gaitonde | The history professor who finds himself in another world
 @ Jayant Narlikar | The scientist who wrote the story
@@ -63,6 +88,11 @@
 ?2 What was the proof that the professor brought back? | A torn page of a history book | A coin of the Peshwas | A photograph | A railway ticket | It told that the bullet had only brushed past the leader.
 ?2 Which theory does the friend use to explain the turning point? | Catastrophe theory | The theory of gravity | The theory of evolution | The theory of numbers | A small change can lead to a completely different result.
 ?2 Which second idea explains several possible worlds? | The lack of certainty in quantum theory | The law of floating bodies | The rotation of the Earth | The speed of sound | An electron can be found in different places, each with some chance.
+% What is different in the other world: {}? | The battle of Panipat = The Marathas win it ; The East India Company = It keeps only small areas on the coast ; The local trains of Bombay = They carry the British flag ; Most of India = It becomes a democracy without foreign rule
+% What is this in the story: {}? | The train on which the professor travels = Jijamata Express ; The station where permits are checked = Sarhad ; The building with the library = Town Hall ; The old account in which the prince escapes death = Bakhar
+? Why did the audience at the Azad Maidan become angry? | He sat down on a chair that had to stay empty | He praised the East India Company too much | He came one hour too late | He refused to make a speech | People there were tired of chairmen and long speeches.
+? What did the people do with the professor on the platform? | They threw eggs and tomatoes | They gave him flowers | They carried him home | They asked for his book | He disappeared in the crowd.
+? What had happened to the professor just before the adventure? | A collision with a truck | A fall from a train | A quarrel with a friend | A long illness at home | At that moment he was thinking about the battle.
 === 11-eng-6
 @ Nick Middleton | The author and traveller who wanted to walk round the holy mountain
 @ Tsetan | The Tibetan driver who took the author through the mountains
@@ -77,3 +107,7 @@
 ?2 What illness did the author have at Darchen? | A blocked nose and a chest trouble because of the height | A broken leg | Snow blindness | Food poisoning | A doctor of Tibetan medicine gave him a five-day course.
 ?2 Why did the quiet of Darchen trouble the author? | There were no pilgrims with whom he could walk | All the shops were closed for the winter | He had lost his money on the way | His driver refused to leave the town | He had come too early in the season.
 ?2 Which rivers does the text connect with Lake Manasarovar and its region? | Indus, Ganga, Sutlej and Brahmaputra | Krishna, Godavari and Kaveri | Narmada and Tapi | Yangtze and Mekong only | Old geography and cosmology saw their source there.
+% Who or what is meant: {}? | The Japanese monk who wept at the sacred lake = Ekai Kawaguchi ; The Swede who was deeply moved by the lake = Sven Hedin ; The nomads who tend sheep on the plains = Drokbas ; A heap of stones with flags at the top of the pass = Cairn
+% What is used or given here: {}? | A present that keeps the author warm = A long sheepskin coat ; Help against the icy snow on the track = Soil thrown on the surface ; The cure from the doctor at Darchen = Brown powder and pellets ; Help for the luggage on the walk = Yaks
+? Why did Daniel leave the group at Hor? | He wanted to go back to Lhasa | He was afraid of the dogs | He had no more money | He wished to climb the mountain | He found a ride in a truck.
+? What had Norbu done about Kailash before this journey? | Written papers, but never made the walk | Made the walk ten times | Painted pictures of the peak | Built the guest house | He worked at an academy in Beijing.
