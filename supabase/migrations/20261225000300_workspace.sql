@@ -164,7 +164,7 @@ begin
       insert into public.records (collection, user_id, kind, key, data, version, rev, device_id) values (x.c, v_uid, x.k, x.i, v_data, 1, v_rev, p_device);
     elsif cur.data is not distinct from v_data then
       v_version := cur.version;                          -- the same content has already arrived, for example after a lost answer
-      if x.other is null then v_out := v_out || jsonb_build_array(jsonb_build_array(x.n, 'ok', cur.version, cur.rev)); continue; end if;
+      if x.other is null then v_out := v_out || jsonb_build_array(jsonb_build_array(x.n, 'ok', cur.version, cur.rev, cur.device_id)); continue; end if;
     elsif cur.version <> x.b then
       v_out := v_out || jsonb_build_array(jsonb_build_array(x.n, 'conflict', cur.version, cur.rev, cur.data, round(extract(epoch from cur.updated_at) * 1000), cur.device_id)); continue;
     else

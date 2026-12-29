@@ -63,20 +63,7 @@
     return m === undefined ? t : m;
   }
   function zero(v) { return typeof v === 'number' ? 0 : Array.isArray(v) ? [] : plain(v) ? {} : undefined; }
-  /* Two texts that grew from the same one. Changes in different lines are both kept, and so are two additions at the
-     same place; null means that the same lines were changed in different ways. */
-  function joinText(b, m, t, later) {
-    if (m === t) return m;
-    if (b === undefined || b === null) { if (t.indexOf(m) >= 0) return t; if (m.indexOf(t) >= 0) return m; return null; }
-    if (m === b) return t; if (t === b) return m;
-    var B = b.split('\n');
-    function change(txt) { var X = txt.split('\n'), s = 0, e = 0; while (s < B.length && s < X.length && B[s] === X[s]) s++; while (e < B.length - s && e < X.length - s && B[B.length - 1 - e] === X[X.length - 1 - e]) e++; return { s: s, e: B.length - e, put: X.slice(s, X.length - e) }; }
-    var p = change(m), q = change(t), one, two;
-    if (p.s === q.s && p.e === q.e && p.s === p.e) { one = later === 't' ? p : q; two = one === p ? q : p; return B.slice(0, p.s).concat(one.put, two.put, B.slice(p.e)).join('\n'); }
-    if (p.s <= q.s) { one = p; two = q; } else { one = q; two = p; }
-    if (one.e > two.s || (one.s === two.s)) return null;
-    return B.slice(0, one.s).concat(one.put, B.slice(one.e, two.s), two.put, B.slice(two.e)).join('\n');
-  }
+  var joinText = J.joinText;       // the store joins the texts of two windows by the same rule
   C.joinText = joinText; C.bag = bag;
   /* Objects field by field, lists of the same length place by place. When x.texts is set, two different versions of one
      text or list raise x.clash, and the whole other version is then kept beside the joined one; everywhere else the
@@ -138,7 +125,8 @@
      kind(name, collection, { get(S, put), set(S, key, data), merge(base, mine, theirs, x), ... })
        lazy  a change of this kind alone does not start a transfer at once
        grow  the device keeps only the newest entries, so a missing one does not mean a deletion
-       same(base, mine) may complete the version on this device from the common one before the two are compared */
+       same(base, mine) may complete the version on this device from the common one before the two are compared
+       sums  holds counts: two devices that have counted the same amount have counted it twice */
   function kind(k, c, o) { o.k = k; o.c = c; KINDS[k] = o; ORDER.push(k); }
   function at(S, path) { return path.reduce(function (o, p) { return o[p] || (o[p] = {}); }, S); }
   /* a map in the record, such as S.topics */
@@ -182,21 +170,21 @@
   single('view', 'user_preferences', function (S) { var o = {}; VIEW.forEach(function (k) { if (S[k] !== undefined && S[k] !== null) o[k] = S[k]; }); return o; }, function (S, d) { var f = initial(); VIEW.forEach(function (k) { if (d && d[k] !== undefined) S[k] = d[k]; else if (f[k] !== undefined) S[k] = f[k]; else delete S[k]; }); }, settings, { lazy: true });
 
   /* study progress */
-  mapped('topic', 'study_progress', 'topics', topic, { skip: function (t) { return !t.st && !t.revs; } });
-  mapped('answer', 'study_progress', 'q', answer);
-  mapped('card', 'study_progress', 'cards', counted([2, 3], 5));
-  mapped('memory', 'study_progress', 'mem', counted([0, 1, 2, 3], 4));
-  mapped('day', 'study_progress', 'log', tally, { skip: function (l) { return !l.q && !l.xp && !l.min && !l.revised && !l.cards && empty(l.learned) && empty(l.act); } });
+  mapped('topic', 'study_progress', 'topics', topic, { sums: true, skip: function (t) { return !t.st && !t.revs; } });
+  mapped('answer', 'study_progress', 'q', answer, { sums: true });
+  mapped('card', 'study_progress', 'cards', counted([2, 3], 5), { sums: true });
+  mapped('memory', 'study_progress', 'mem', counted([0, 1, 2, 3], 4), { sums: true });
+  mapped('day', 'study_progress', 'log', tally, { sums: true, skip: function (l) { return !l.q && !l.xp && !l.min && !l.revised && !l.cards && empty(l.learned) && empty(l.act); } });
   mapped('reading', 'study_progress', 'read', function (b, m, t, x) { return Object.assign({}, t, m, { p: most(m.p, t.p), at: (m.at || '') > (t.at || '') ? m.at : t.at }); }, { skip: function (r) { return !r.p; } });
   mapped('lecture', 'study_progress', 'vid.it', function (b, m, t, x) { return deep(b, m, t, x); });
-  single('lectures', 'study_progress', function (S) { return S.vid && (S.vid.goal !== 3 || !empty(S.vid.cnt)) ? { goal: S.vid.goal, cnt: S.vid.cnt || {} } : null; }, function (S, d) { S.vid = S.vid || { it: {} }; S.vid.goal = d ? d.goal : 3; S.vid.cnt = d ? d.cnt || {} : {}; }, function (b, m, t, x) { return { goal: deep(b && b.goal, m.goal, t.goal, x), cnt: tally(b ? b.cnt || {} : undefined, m.cnt || {}, t.cnt || {}, x) }; });
-  mapped('exercise', 'study_progress', 'lab', function (b, m, t, x) { return { n: b ? num(b.n, m.n, t.n) : most(m.n, t.n), s: b ? num(b.s, m.s, t.s) : most(m.s, t.s), t: b ? num(b.t, m.t, t.t) : most(m.t, t.t), at: (m.at || '') > (t.at || '') ? m.at : t.at }; });
+  single('lectures', 'study_progress', function (S) { return S.vid && (S.vid.goal !== 3 || !empty(S.vid.cnt)) ? { goal: S.vid.goal, cnt: S.vid.cnt || {} } : null; }, function (S, d) { S.vid = S.vid || { it: {} }; S.vid.goal = d ? d.goal : 3; S.vid.cnt = d ? d.cnt || {} : {}; }, function (b, m, t, x) { return { goal: deep(b && b.goal, m.goal, t.goal, x), cnt: tally(b ? b.cnt || {} : undefined, m.cnt || {}, t.cnt || {}, x) }; }, { sums: true });
+  mapped('exercise', 'study_progress', 'lab', function (b, m, t, x) { return { n: b ? num(b.n, m.n, t.n) : most(m.n, t.n), s: b ? num(b.s, m.s, t.s) : most(m.s, t.s), t: b ? num(b.t, m.t, t.t) : most(m.t, t.t), at: (m.at || '') > (t.at || '') ? m.at : t.at }; }, { sums: true });
   mapped('retest', 'study_progress', 'retest', function (b, m, t, x) { var lead = (m.at || '') >= (t.at || '') ? m : t; return Object.assign({}, lead, { h: bag(b && b.h, m.h, t.h).sort(function (p, q) { return p[0] - q[0]; }) }); });
   mapped('tick', 'study_progress', 'planTicks', settings);
   single('plan', 'study_progress', function (S) { return S.plan; }, function (S, d) { S.plan = d; }, newer);
   single('milestones', 'study_progress', function (S) { return S.badges; }, function (S, d) { S.badges = d || {}; }, function (b, m, t) { var o = {}; Object.keys(Object.assign({}, m, t)).forEach(function (k) { o[k] = [m[k], t[k]].filter(Boolean).sort()[0]; }); return o; });
   single('totals', 'study_progress', function (S) { return { xp: S.xp || 0, bestCombo: S.bestCombo || 0, combo: S.combo || 0, chrono: S.chrono || 0, mapHits: S.mapHits || 0, freeze: S.freeze || 0, streak: S.streak, created: S.created, dynasties: (S.seen || {}).dyn || {}, did: S.did || {} }; },
-    function (S, d) { if (!d) return; ['xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created'].forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); S.seen = S.seen || {}; S.seen.dyn = d.dynasties || {}; if (!empty(d.did)) S.did = d.did; else delete S.did; }, totals, { lazy: true });
+    function (S, d) { if (!d) return; ['xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created'].forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); S.seen = S.seen || {}; S.seen.dyn = d.dynasties || {}; if (!empty(d.did)) S.did = d.did; else delete S.did; }, totals, { lazy: true, sums: true });
   single('diagnostic', 'study_progress', function (S) { return S.diag; }, function (S, d) { S.diag = d; }, later(function (d) { return d.at || ''; }));
 
   /* notes */
@@ -225,7 +213,7 @@
   var MARKS = ['fav', 'rev', 'amb', 'later'];
   kind('mark', 'saved_questions', { merge: settings, get: function (S, put) { var o = {}; MARKS.forEach(function (f) { var l = (S.marks || {})[f] || {}; for (var i in l) if (l[i]) (o[i] = o[i] || {})[f] = l[i]; }); for (var i in o) put(i, o[i]); }, set: function (S, i, d) { S.marks = S.marks || {}; MARKS.forEach(function (f) { var l = S.marks[f] || (S.marks[f] = {}); if (d && d[f]) l[i] = d[f]; else delete l[i]; }); } });
   mapped('collection', 'saved_questions', 'marks.col', setOf);
-  mapped('error', 'saved_questions', 'err', mistake);
+  mapped('error', 'saved_questions', 'err', mistake, { sums: true });
   var GONE = function () { return { gone: 1, y: '', yr: 0, q: '', o: [], a: null, u: '' }; };
   kind('imported', 'saved_questions', { merge: wholeLists, get: function (S, put) { (S.pyq || []).forEach(function (p, i) { if (p && !p.gone) put(String(i), p); }); }, set: function (S, i, d) { var l = S.pyq || (S.pyq = []); while (l.length <= +i) l.push(GONE()); l[+i] = d === null ? GONE() : d; } });
 

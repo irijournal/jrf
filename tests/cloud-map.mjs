@@ -84,4 +84,11 @@ check('joining in either order gives the same content', () => {
   const kinds = ['day', 'answer', 'card', 'memory', 'topic', 'milestones', 'collection', 'exercise', 'mark', 'reading', 'highlight', 'answers'], A = rec(rich()), sorted = (x) => (Array.isArray(x) ? x.map(sorted).map((v) => C.canon(v)).sort() : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, sorted(x[k])])) : x);
   for (const id in A) { const p = C.split(id); if (!kinds.includes(p.k)) continue; const bump = (n) => JSON.parse(A[id].s, (k, v) => (typeof v === 'number' && p.k !== 'answers' ? v + n : v)), m = bump(1), t = bump(2), a = C.join(p.k, p.i, inside(A[id].d), inside(m), inside(t), { later: 'm' }), b = C.join(p.k, p.i, inside(A[id].d), inside(t), inside(m), { later: 't' }); eq(sorted(clone(a.d)), sorted(clone(b.d)), id); }
 });
+check('a file adds what is missing and changes nothing that is there', () => {
+  const S = inside(rich({ days: 3 })), T = inside(rich({ days: 5, variant: 'b' })), was = C.records(S), before = Object.fromEntries(Object.keys(was).map((id) => [id, was[id].s])), all = C.records(T), n = C.addMissing(S, T), now = C.records(S); ok(n > 0, 'nothing was added');
+  for (const id in before) if (!['day', 'answers', 'mock'].includes(id.split('|')[0])) eq(JSON.parse(now[id].s), JSON.parse(before[id]), id); for (const id in all) if (!['prefs', 'profile', 'view', 'studio'].includes(all[id].k) && !now[id]) throw new Error('missing after the file was added: ' + id); eq(C.addMissing(S, T), 0, 'the same file once more');
+});
+check('the data inventory names every kind of record and every field', () => {
+  const doc = readFileSync(join(root, 'docs/DATA-INVENTORY.md'), 'utf8'), miss = [...C.ORDER.filter((k) => !doc.includes('| `' + k + '` |')), ...C.LOCAL.filter((f) => f !== 'v' && !doc.includes('`' + f + '`')), ...C.KNOWN.filter((f) => !C.VIEW.includes(f) && !doc.includes('`' + f + '`') && !doc.includes('`' + f + '.'))]; eq(miss, [], 'missing in docs/DATA-INVENTORY.md');
+});
 console.log(failed ? `${failed} of ${passed + failed} failed` : `all ${passed} passed`); process.exit(failed ? 1 : 0);

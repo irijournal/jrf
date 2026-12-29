@@ -11,7 +11,7 @@ const H = ['h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'h7', 'h8', 'h9', 'h10'];
 export const INDEX = '@topic-index';            // written by the build from the topic files
 export const CATALOGUE = '@paper-catalogue';     // written by the build from src/papers
 export const bundles = {
-  core: { files: ['src/brand.js', 'src/core/namespace.js', 'src/core/loader.js', ...c('units'), INDEX, 'src/core/store.js', 'src/core/learner.js', 'src/core/sync.js', 'src/core/plan.js', 'src/core/routes.js', 'src/ui/kit.js', 'src/ui/shell.js', 'src/core/gate.js', ...f('account', 'dashboard'), 'src/core/offline.js', 'src/boot.js'], needs: [] },
+  core: { files: ['src/brand.js', 'src/core/namespace.js', 'src/core/loader.js', ...c('units'), INDEX, 'src/core/store.js', 'src/core/learner.js', 'src/core/sync.js', 'src/core/plan.js', 'src/core/routes.js', 'src/ui/kit.js', 'src/ui/shell.js', 'src/core/windows.js', 'src/core/gate.js', ...f('account', 'dashboard'), 'src/core/offline.js', 'src/boot.js'], needs: [] },
   topics: { files: [...H.map((x) => `src/content/topics/${x}.js`), 'src/content/topics/p1.js', 'src/content/topics/w1.js', ...c('passages', 'outline')], needs: [] },
   bank: { files: [...c('historians', 'bookfacts', 'extraq', 'dynasties', 'events', 'pairs', 'pairs2', 'places', 'classify', 'qmask'), 'src/bank/generators.js', 'src/bank/historiography.js', 'src/bank/explain.js'], needs: ['topics'] },
   practice: { files: ['src/ui/marks.js', 'src/ui/charts.js', ...f('quiz', 'exam', 'pyq', 'errors')], needs: ['bank'] },

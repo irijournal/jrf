@@ -153,7 +153,7 @@
     return watch(el, function () {
       var s = J.cloudState, E = X.engine, n = s.state === 'waiting' && E && E.linked() ? E.waiting() : 0; el.innerHTML = '';
       U.add(el, [J.cloudDot(), h('div', { class: 'ws-sync-t', role: 'status' }, h('b', null, 'Last cloud sync: ' + (s.at ? when(s.at) : 'not yet')), h('span', { class: 'small muted' }, J.cloudWords() + (n ? '. ' + cap(U.n(n, 'entry waits', 'entries wait')) : '') + '.')),
-        E && E.linked() ? h('button', { class: 'btn small', type: 'button', disabled: s.state === 'working' ? true : null, onclick: function () { E.now().then(function () { if (E.state === 'synced') U.toast('Everything is stored in the account'); }); } }, 'Synchronise now') : null]);
+        (E ? E.linked() : s.state === 'waiting') ? h('button', { class: 'btn small', type: 'button', disabled: /working|opening/.test(s.state) ? true : null, onclick: function () { X.now().then(function (E) { U.toast(E.state === 'synced' ? 'Everything is stored in the account' : J.cloudWords()); }, function (e) { U.toast(X.say(e)); }); } }, 'Synchronise now') : null]);
     });
   }
   var WHY = { 'too-large': 'is too large', full: 'does not fit, because the account has reached its limit', 'bad-record': 'could not be read by the account' };
@@ -296,7 +296,7 @@
       }
       draw(); if (i.role === 'owner') files(root);
       root.appendChild(h('section', { class: 'card' }, h('h2', null, 'A file of your own'), h('p', { class: 'muted' }, 'The file holds the whole record and can be restored without the account, on this website or in a copy of it. The second one adds what the account knows apart from the record: devices, backups and activity.'),
-        h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), button('Download everything', function () { return X.engine.now().then(function () { return X.rpc('export_account'); }).then(function (x) { x.record = JSON.parse(J.exportData()); J.download(J.BRAND.slug + '-account-' + J.date.today() + '.json', JSON.stringify(x), 'application/json'); }); }), h('a', { class: 'btn ghost', href: '#account' }, 'Restore from a file'))));
+        h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), button('Download everything', function () { return X.now().then(function () { return X.rpc('export_account'); }).then(function (x) { x.record = JSON.parse(J.exportData()); J.download(J.BRAND.slug + '-account-' + J.date.today() + '.json', JSON.stringify(x), 'application/json'); }); }), h('a', { class: 'btn ghost', href: '#account' }, 'Restore from a file'))));
       root.appendChild(h('p', null, h('a', { href: '#workspace-versions' }, 'Earlier and deleted versions of single notes'))); root.appendChild(back());
     });
   };

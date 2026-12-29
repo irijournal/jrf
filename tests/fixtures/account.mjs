@@ -22,7 +22,7 @@ export function account(canon) {
         const s = canon(x.d === undefined ? null : x.d), id = [x.c, x.k, x.i].join('|'), cur = A.recs.get(id); let v, rev = A.rev;
         if (!/^[a-z][a-z0-9-]{0,39}$/.test(x.k) || !x.i || x.i.length > 300) return out.push([n, 'refused', 'bad-record']); if (Buffer.byteLength(s) > A.max) return out.push([n, 'refused', 'too-large']);
         if (!cur) { if (s === 'null') return out.push([n, 'ok', 0, A.rev]); const r = write(x.c, x.k, x.i, s, dev); v = r.v; rev = r.rev; }
-        else if (cur.s === s) { v = cur.v; if (!x.x) return out.push([n, 'ok', cur.v, cur.rev]); }
+        else if (cur.s === s) { v = cur.v; if (!x.x) return out.push([n, 'ok', cur.v, cur.rev, cur.dev]); }
         else if (cur.v !== (x.b || 0)) return out.push([n, 'conflict', cur.v, cur.rev, JSON.parse(cur.s), cur.ms, cur.dev]);
         else { const r = write(x.c, x.k, x.i, s, dev); v = r.v; rev = r.rev; }
         if (x.x && x.x.d !== null) { const o = canon(x.x.d); if (!A.conflicts.some((c) => c.id === id && c.other === o && !c.done)) A.conflicts.push({ id, other: o, dev: x.x.v }); }

@@ -16,7 +16,8 @@
 
    This file contains no screen and no network code of its own; both are handed over in `o`, so the tests run it alone:
      record() the present record     store() writes it, answers whether it was stored     rpc(name, args) a promise
-     base { load, save, drop }       device, now(), busy(), lock(g)                       applied(list), changed(engine) */
+     base { load, save, drop }       device, now(), busy(), again() reads what another window has written
+     lock(g, lost) for one window at a time; answers a function that lets go      applied(list), changed(engine) */
 (function (J) {
   'use strict';
   var C = J.cloud = J.cloud || {}, PAGE = 1000, BATCH = 300, BYTES = 500000, ROUNDS = 6, LAZY = 60000;
@@ -37,7 +38,7 @@
   C.engine = function (o) {
     var E = { state: 'off', why: '', uid: '', at: 0, conflicts: 0, refused: {}, open: 0, gone: 0 };
     var B = {}, rows = {}, whole = false, inbox = {}, pending = {}, touched = {}, seen = null, flight = null, memo = {}, since = 0, safe = 0, epoch = null, skew = 0, n = 0;
-    var stopped = true, running = null, again = false, needPull = true, joining = false, timer = null, due = 0, wait = 0, lazyAt = 0, flush = false, allowed = false, copied = false, gives = false, release = null;
+    var stopped = true, running = null, again = false, needPull = true, joining = false, timer = null, due = 0, wait = 0, lazyAt = 0, flush = false, allowed = false, copied = false, gives = false, release = null, dead = false;
 
     function set(state, why) { E.state = state; E.why = why || ''; if (o.changed) o.changed(E); }
     function ws() { return o.record().ws || {}; }
@@ -67,7 +68,7 @@
     /* ---------- storing: the record first, the base afterwards ---------- */
     function meta() { return { u: E.uid, n: n, since: safe, epoch: epoch, touched: touched, pending: pending, flight: flight, at: o.now() }; }
     function commit() {
-      var S = o.record(), out = {}, all = whole, id; if (!S.ws) return Promise.resolve(false);
+      var S = o.record(), out = {}, all = whole, id; if (dead) return Promise.reject({ code: 'resting' }); if (!S.ws) return Promise.resolve(false);
       S.ws.n = ++n; if (!o.store()) { E.full = true; return Promise.resolve(false); }
       E.full = false; for (id in all ? B : rows) out[id] = B[id] ? [B[id].v, B[id].s, B[id].l] : null; rows = {}; whole = false;
       return o.base.save(S.ws.g, meta(), out, all).then(function () { return true; }, function () {
@@ -100,7 +101,7 @@
         if (!C.KINDS[t.k]) { base(id, t.v, t.s); return; }
         c = change(id, R);
         if (!c) { if (!b || b.s !== t.s) { if (R[id] ? R[id].s !== t.s : t.d !== null) { put(S, out, id, was, t.d); out[out.length - 1].taken = 1; } } base(id, t.v, t.s, b && b.s === t.s ? b.l : undefined); return; }
-        if (c.s === t.s) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
+        if (c.s === t.s && !(b && C.KINDS[t.k].sums && t.dev !== o.device && !strict())) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
         if (b && b.s === t.s) { base(id, t.v, t.s); return; }
         r = C.join(t.k, t.i, b ? JSON.parse(b.s) : undefined, c.d, t.d, { later: later(id, t) });
         if (r.other !== undefined) pending[id] = { d: r.other, v: r.from === 'm' ? o.device : t.dev || null };
@@ -149,6 +150,7 @@
       });
     }
     function send(list) {
+      if (dead) return Promise.reject({ code: 'resting' });
       flight = { no: C.newId(), list: list.map(function (x) { return { id: x.id, b: B[x.id] ? B[x.id].v : 0, s: x.s, l: x.l !== x.s ? x.l : undefined, x: x.x }; }) };
       return o.base.save(ws().g, meta(), {}, false).catch(function () {}).then(fly);
     }
@@ -158,7 +160,8 @@
         var mine = {}, own = 0; flight = null;
         r.results.forEach(function (a) {
           var x = list[a[0]], p = C.split(x.id);
-          if (a[1] === 'ok') {
+          if (a[1] === 'ok' && a[4] && a[4] !== o.device && x.b && C.KINDS[p.k].sums) receive(p.k, p.i, a[2], JSON.parse(x.s), o.now() + skew, a[4]);      // another device has counted the same, and both count
+          else if (a[1] === 'ok') {
             if (a[3] > since && !mine[a[3]] && !x.x && a[2] === x.b + 1) { mine[a[3]] = 1; own++; }
             if (x.x && pending[x.id] && C.text(pending[x.id]) === C.text(x.x)) delete pending[x.id]; delete E.refused[x.id];
             if (a[2]) base(x.id, a[2], x.s, x.l); else { delete B[x.id]; rows[x.id] = 1; }
@@ -211,6 +214,9 @@
     /* Sends and receives everything now; resolves when both sides are the same or the attempt has failed */
     E.now = function () { needPull = true; flush = true; wait = 0; var p = cycle(); return p.then(function (x) { return !stopped && (again || needPull) && E.state !== 'waiting' ? cycle() : x; }); };
     E.stop = function (why) { stopped = true; clearTimeout(timer); timer = null; if (release) { release(); release = null; } set('stopped', why); };
+    /* Another window takes over. What is under way is finished first. */
+    E.rest = function () { if (stopped) return Promise.resolve(); stopped = true; clearTimeout(timer); timer = null; return (running || Promise.resolve()).then(function () { E.stop('resting'); }); };
+    function lost() { dead = true; release = null; if (!stopped) E.stop('resting'); }
     /* How many records are still to be sent */
     E.waiting = function () { var R = scan(), c = 0, id, all = {}; for (id in R) all[id] = 1; for (id in B) all[id] = 1; for (id in all) if (change(id, R) || pending[id]) c++; return c; };
     /* The answer to the question whether so much was meant to be deleted */
@@ -225,14 +231,17 @@
     E.start = function (uid, account) {
       var S = o.record(), w = S.ws; E.uid = uid; stopped = false; needPull = true; if (account && account.now) skew = Date.parse(account.now) - o.now(); if (account) E.conflicts = account.conflicts || 0;
       if (!w || w.u !== uid) { set('new'); stopped = true; return Promise.resolve('new'); }
-      n = w.n || 0;
-      return Promise.all([o.base.load(w.g).catch(function () { return null; }), o.lock ? o.lock(w.g) : null]).then(function (r) {
-        var x = r[0], id, ok = x && x.meta && x.meta.u === uid && (w.n || 0) >= (x.meta.n || 0);
+      return (o.lock ? o.lock(w.g, lost) : Promise.resolve(null)).then(function (free) {
+        var g = w.g; release = free; if (stopped) { if (free) free(); release = null; return 'resting'; } if (o.again) o.again(); w = o.record().ws;
+        if (!w || w.g !== g) { if (free) free(); release = null; if (!w) { set('new'); stopped = true; return 'new'; } return E.start(uid, account); }      // connected anew while this window waited
+        return o.base.load(g).catch(function () { return null; }).then(begin);
+      });
+      function begin(x) {
+        var id, ok = x && x.meta && x.meta.u === uid && (w.n || 0) >= (x.meta.n || 0); if (stopped) return 'resting'; n = w.n || 0;
         if (ok) { for (id in x.rows) B[id] = { v: x.rows[id][0], s: x.rows[id][1], l: x.rows[id][2] }; since = safe = x.meta.since || 0; epoch = x.meta.epoch; touched = x.meta.touched || {}; pending = x.meta.pending || {}; flight = x.meta.flight || null; n = Math.max(n, x.meta.n || 0); }
         else { forgetBase(); if (x && x.meta) n = Math.max(n, x.meta.n || 0); }
-        if (o.lock && !r[1]) { w.g = C.newId(); whole = true; return o.lock(w.g).then(function (f) { release = f; }); }     // another window works with that base; this one gets its own
-        release = r[1];
-      }).then(function () { return cycle(); }).then(function () { return w.move && E.state === 'synced' ? E.verify().then(function () { return 'open'; }, function () { return 'open'; }) : 'open'; });
+        return cycle().then(function () { return w.move && E.state === 'synced' ? E.verify().then(function () { return 'open'; }, function () { return 'open'; }) : 'open'; });
+      }
     };
 
     /* ---------- the first connection ---------- */
@@ -258,7 +267,7 @@
         var S = o.record(), m = C.moves(C.records(S), inbox), out; if (size(m)) C.renumber(S, m);
         S.ws = { u: E.uid, g: C.newId(), n: 0 }; if (batch) S.ws.move = batch; else S.ws.ok = 1; n = 0; whole = true; seen = null; gives = !used; out = joinWhole(); gives = false; safe = since;   // an unused record gives way to the account
         return commit().then(function (kept) { if (!kept) { delete S.ws; throw { code: 'no-space' }; } if (o.applied) o.applied(out); });
-      }).then(function () { return o.lock ? o.lock(o.record().ws.g).then(function (f) { release = f; }) : null; }).then(function () {
+      }).then(function () { return o.lock ? o.lock(o.record().ws.g, lost).then(function (f) { release = f; }) : null; }).then(function () {
         tell('send'); stopped = false; needPull = false; return E.now();
       }).then(function () {
         if (E.state !== 'synced' && E.state !== 'held') throw { code: E.why || E.state }; tell('test'); return batch ? E.verify() : { state: 'verified', counts: {} };

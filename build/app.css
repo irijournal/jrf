@@ -329,6 +329,7 @@ table.tbl { border-collapse: collapse; width: 100%; font-size: max(13px, .92rem)
 table.tbl th, table.tbl td { border-bottom: 1px solid var(--line); padding: 9px 12px 9px 0; text-align: left; vertical-align: top; }
 table.tbl th { color: var(--muted); font-weight: 650; font-size: max(13px, .86rem); }
 table.tbl td.num, table.tbl th.num { font-variant-numeric: tabular-nums; text-align: right; padding-right: 0; padding-left: 12px; white-space: nowrap; }
+@media (max-width: 640px) { table.tbl thead th.num { white-space: normal; vertical-align: bottom; padding-left: 9px; } }
 table.tbl tbody th { color: var(--ink); }
 table.tbl td.num + td:not(.num), table.tbl th.num + th:not(.num) { padding-left: 20px; }
 .check { display: flex; gap: 12px; align-items: flex-start; padding: 11px 12px; border-radius: var(--r-ctl); border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-align: left; width: 100%; min-height: 46px; }

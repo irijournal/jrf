@@ -2,7 +2,7 @@
 // registration, moving a record, two devices, work without a connection, lost passwords, backups, students.
 //   JRF_STAND=/path node tests/cloud/journeys.mjs            all journeys
 //   JRF_STAND=/path node tests/cloud/journeys.mjs 'phone'    only those whose name matches
-//   SHOTS=/path keeps pictures of the screens, KEEP=1 uses the database as it is
+//   SHOTS=/path keeps pictures of the screens, SKIN=dark takes them in that theme, KEEP=1 uses the database as it is
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { AsyncLocalStorage } from 'node:async_hooks';
@@ -54,7 +54,8 @@ async function settle(...ps) { for (let i = 0; i < 2; i++) for (const p of ps) {
 const clean = (...ps) => ps.forEach((p) => eq(p.faults, [], 'errors in the page'));
 /* What no screen may show: raw values, prohibited punctuation, a page wider than the device */
 async function sound(p) { const f = await p.evaluate((w) => { const t = document.body.innerText, o = []; if (/undefined|NaN|\[object /.test(t)) o.push('raw value'); if (/[\u2013\u2014\u2192]/.test(t)) o.push('prohibited punctuation'); if (/could not be displayed|did not load/.test(t)) o.push('fault'); if (document.documentElement.scrollWidth > w + 1) o.push('sideways scrolling, ' + document.documentElement.scrollWidth); return o.map((x) => location.hash + ' ' + x); }, p.viewportSize().width); eq(f, [], 'a screen with findings'); }
-const shot = async (p, name, full = true) => { await sound(p); if (SHOTS) await p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: full }); };
+const skin = (p, v) => p.evaluate((v) => { const r = document.documentElement, was = r.getAttribute('data-skin') || ''; if (v) r.setAttribute('data-skin', v); else r.removeAttribute('data-skin'); return was; }, v);
+const shot = async (p, name, full = true) => { await sound(p); if (!SHOTS) return; const was = process.env.SKIN ? await skin(p, process.env.SKIN) : null; if (was !== null) await p.waitForTimeout(250); await p.screenshot({ path: `${SHOTS}/${name}.png`, fullPage: full }); if (was !== null) await skin(p, was); };
 const says = (p, t, ms = 8000) => p.waitForSelector(`text=${t}`, { timeout: ms }).catch(() => { throw new Error('Not on the screen: ' + t); });
 const token = (p) => p.evaluate(() => { const k = Object.keys(localStorage).find((x) => /^ctrl-jrf-auth:/.test(x) && !/verifier|user/.test(x)); return JSON.parse(localStorage.getItem(k)).access_token; });
 const call = (t, path, method = 'GET', data) => fetch(S.api + path, { method, headers: { apikey: S.key, authorization: 'Bearer ' + (t || S.key), 'content-type': 'application/json' }, body: data ? JSON.stringify(data) : undefined }).then(async (r) => ({ status: r.status, body: await r.json().catch(() => null) }));
@@ -150,6 +151,40 @@ const journeys = {
     await lap.reload().catch(() => {}); await lap.context().setOffline(false); await lap.goto(S.site); await until(lap); await ph.context().setOffline(false); await until(ph); await settle(lap, ph, lap); await same(lap, ph, 'both devices'); const r = await record(ph); eq([r.notes['h2-ind'], r.notes['h4-del'], r.marks.fav['h|h2-ind|1']], ['New, without a connection', 'Stays', '2026-12-29'], 'the work of both devices');
     await go(lap, 'workspace-versions'); await lap.waitForSelector('.ws-two'); const t = await lap.textContent('.ws-two'); ok(/continued on the laptop/.test(t) && /continued on the phone/.test(t), 'both versions are shown'); await lap.click('.ws-two >> text=Use this version'); await says(lap, 'Settled'); await settle(lap, ph); await same(lap, ph, 'after the choice'); eq(await lap.evaluate(() => JRF.cloudState.conflicts), 0, 'nothing is open');
     await go(lap, 'workspace-versions'); await says(lap, 'Earlier and deleted notes'); await lap.locator('.shelf button', { hasText: 'earlier version' }).first().click(); await lap.waitForSelector('.ws-one'); await shot(lap, 'versions-history'); clean(lap, ph);
+  },
+
+  async 'two windows of one browser share the account, and one of them synchronises'() {
+    const mail = await person('Uma Pillai', 'uma@example.org'), a = await enter(mail, { name: 'first window' }), b = await a.context().newPage(); b.faults = []; b.on('pageerror', (e) => b.faults.push('second window: ' + e.message)); await b.goto(S.site); await until(b); await until(a, 'resting', 'the first window');
+    await b.evaluate(() => { const S = JRF.S(); S.xp += 10; S.notes['h1-src'] = 'Second window'; JRF.dayLog().q += 1; JRF.save(true); }); await a.waitForFunction(() => JRF.S().notes['h1-src'] === 'Second window', null, { timeout: 8000 }).catch(() => { throw new Error('the first window did not take over the note'); });
+    const use = (p) => p.evaluate(() => { window.dispatchEvent(new Event('focus')); }); await use(a); await a.evaluate(() => { const S = JRF.S(); S.xp += 5; S.notes['h2-ind'] = 'First window'; JRF.dayLog().q += 1; JRF.save(true); }); await until(a); await until(b, 'resting', 'the second window'); await a.evaluate(() => JRF.cloudAuth.engine.now()); await until(a);
+    const u = await uid(mail), at = async () => (await S.db(`select (select data #>> '{}' from public.records where user_id = $1 and kind = 'totals' limit 1) as t, (select count(*)::int from public.notes where user_id = $1) as n, (select (data ->> 'q')::int from public.records where user_id = $1 and kind = 'day' limit 1) as q`, [u]))[0]; let r = await at(); eq([r.n, r.q], [2, 2], 'notes and questions of the day in the account');
+    /* without a connection, and one window is closed */
+    await a.context().setOffline(true); await a.evaluate(() => { const S = JRF.S(); S.notes['h4-del'] = 'Written offline in the first'; JRF.dayLog().q += 1; JRF.save(true); }); await b.evaluate(() => { const S = JRF.S(); S.notes['h9-gan'] = 'Written offline in the second'; JRF.dayLog().q += 1; JRF.save(true); }); await a.close(); await b.context().setOffline(false); await use(b); await until(b); await b.evaluate(() => JRF.cloudAuth.engine.now()); await until(b); r = await at(); eq([r.n, r.q], [4, 4], 'after both windows had worked without a connection');
+    const c = await enter(mail, { name: 'another device' }); await same(b, c, 'the second window and another device'); clean(b, c);
+  },
+
+  async 'the site opens without a connection, and a service that is down or slow stops nobody'() {
+    const mail = await person('Farida Khan', 'farida@example.org'), p = await enter(mail, { sw: 'allow', name: 'laptop' }), ctx = p.context(); await p.evaluate(() => navigator.serviceWorker.ready); await p.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 8000 }); await p.reload(); await until(p); await go(p, 'workspace'); await go(p, 'today');
+    const opens = async (what, limit) => { const t = Date.now(); await p.reload(); await p.waitForSelector('.shell main h1'); const ms = Date.now() - t; ok(ms < limit, `${what}: the first screen took ${ms} ms`); };
+    const write = (id, t) => p.evaluate(([id, t]) => { JRF.S().notes[id] = t; JRF.save(true); }, [id, t]), there = async (id) => (await S.db(`select data #>> '{}' as t from public.notes where user_id = $1 and key = $2`, [await uid(mail), id]))[0];
+    await ctx.setOffline(true); await opens('without a connection', 4000); await until(p, 'waiting', 'without a connection the device'); eq((await record(p)).profile.name, 'Farida Khan', 'the record without a connection'); await write('h1-src', 'Written without a connection'); await go(p, 'workspace'); await says(p, 'No connection; changes are kept here'); await shot(p, 'offline'); await p.reload(); await p.waitForSelector('.shell main h1'); eq((await record(p)).notes['h1-src'], 'Written without a connection', 'after loading the page again');
+    await ctx.setOffline(false); await p.evaluate(() => window.dispatchEvent(new Event('online'))); await until(p); eq(await there('h1-src'), { t: 'Written without a connection' }, 'sent when the connection was back');
+    /* the service refuses every connection, then answers after three seconds */
+    const at = S.api + '/**'; await ctx.route(at, (r) => r.abort()); await opens('service down', 4000); await until(p, 'waiting', 'without the service the device'); await write('h2-ind', 'Written while the service was down'); await go(p, 'plan'); await ctx.unroute(at); await go(p, 'workspace'); await p.click('text=Synchronise now'); await until(p); eq(await there('h2-ind'), { t: 'Written while the service was down' }, 'sent when the service was back');
+    await ctx.route(at, async (r) => { await wait(1200); await r.continue().catch(() => {}); }); await opens('slow service', 4000); ok(/opening|working/.test(await state(p)), 'the first screen waits for the service: ' + await state(p)); await write('h4-del', 'Written while the service was slow'); await p.waitForFunction(() => JRF.cloudState.state === 'synced', null, { timeout: 20000 }); await ctx.unroute(at); await settle(p); eq(await there('h4-del'), { t: 'Written while the service was slow' }, 'sent through a slow line'); clean(p);
+  },
+
+  async 'a browser that was never used for study gives way to the account without a question'() {
+    const mail = await person('Ila Sen', 'ila@example.org'), a = await enter(mail, { name: 'laptop' }); await a.evaluate(() => { const S = JRF.S(); S.notes['h1-src'] = 'From the account'; S.prefs.skin = 'meadow'; S.prefs.size = 19; JRF.save(true); }); await settle(a);
+    const b = await device({ store: holding('Guest', { v: 1, profile: { name: 'Guest' }, prefs: { size: 15 }, onboarded: 1 }), name: 'other browser' }); await b.waitForSelector('.shell'); await sign(b, mail); await until(b); ok(!(await b.$('.sign-card')), 'a question was asked'); const r = await record(b); eq([r.notes['h1-src'], r.prefs.skin, r.prefs.size, r.profile.name], ['From the account', 'meadow', 19, 'Ila Sen'], 'the account decides'); await settle(a, b); await same(a, b, 'both browsers'); clean(a, b);
+  },
+
+  async 'a long record is joined, sent, tested and read by another device in reasonable time'() {
+    const mail = await person('Zoya Mir', 'zoya@example.org'), big = rich({ days: 150, perDay: 40 }), a = await device({ store: holding('Zoya', big), name: 'laptop' }); await a.waitForSelector('.shell'); const n = big.att.length, kb = Math.round(JSON.stringify(big).length / 1024);
+    await sign(a, mail); await says(a, 'A record is already here'); await a.click('text=Bring it into my account'); let t = Date.now(); await says(a, 'What was found', 20000); const look = Date.now() - t; t = Date.now(); await a.click('text=Join and store'); await says(a, 'The record is in your account', 30000); const move = Date.now() - t;
+    t = Date.now(); const b = await enter(mail, { name: 'phone', phone: true }); const read = Date.now() - t; await settle(a, b); await same(a, b, 'both devices'); eq((await record(b)).att.length, (await record(a)).att.length, 'answers'); await go(b, 'progress').catch(() => {});
+    t = Date.now(); await a.evaluate(() => { JRF.S().notes['h1-src'] = 'One small change'; JRF.save(true); return JRF.cloudAuth.engine.now(); }); const small = Date.now() - t, longest = await a.evaluate(() => { const t = performance.now(); JRF.cloudAuth.engine.waiting(); return Math.round(performance.now() - t); });
+    console.log(`      ${n} answers, ${kb} KB: looked through in ${look} ms, joined, sent and tested in ${move} ms, read by another device in ${read} ms, a small change ${small} ms, comparing ${longest} ms`); ok(look < 6000 && move < 15000 && read < 12000 && small < 2500 && longest < 400, 'too slow'); clean(a, b);
   },
 
   async 'a device signed out from another one is locked at once'() {

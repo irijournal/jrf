@@ -215,9 +215,12 @@ begin
   delete from public.sync_conflicts where resolved_at < now() - interval '180 days';
   delete from public.audit_log where at < now() - interval '3 years';
   for v_id in select user_id from public.profiles where status = 'leaving' and leave_at < now() and app.role_of(user_id) <> 'owner' loop
-    perform app.log(null, v_id, 'account-deleted');
-    delete from auth.users where id = v_id;
-    v_gone := v_gone + 1;
+    begin                                                 -- one account that cannot be deleted does not stop the work of the night
+      perform app.log(null, v_id, 'account-deleted');
+      delete from auth.users where id = v_id;
+      v_gone := v_gone + 1;
+    exception when others then raise warning 'An account could not be deleted (%).', sqlerrm;
+    end;
   end loop;
   return jsonb_build_object('snapshots', v_made, 'snapshots_removed', v_snapshots, 'versions_removed', v_versions, 'accounts_deleted', v_gone);
 end $$;

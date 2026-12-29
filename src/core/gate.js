@@ -10,10 +10,10 @@
 
   /* ---------- the state, and its mark beside the account ---------- */
   var ST = J.cloudState = { state: 'off', why: '', at: 0 };
-  var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' };
+  var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', resting: 'Another window of this browser is synchronising', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' };
   J.cloudSet = function (state, why, more) { ST.state = state; ST.why = why || ''; for (var k in more || {}) ST[k] = more[k]; J.emit('cloud', ST); mark(); };
   J.cloudWords = function () { return WORDS[ST.state] || ''; };
-  function kind() { return { synced: 'good', working: 'busy', opening: 'busy', held: 'busy', waiting: 'wait' }[ST.state] || 'bad'; }
+  function kind() { return { synced: 'good', resting: 'good', working: 'busy', opening: 'busy', held: 'busy', waiting: 'wait' }[ST.state] || 'bad'; }
   J.cloudDot = function () { return h('span', { class: 'cloud-dot ' + kind(), 'aria-hidden': 'true' }); };
   var host = null;
   function mark(el) {

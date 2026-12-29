@@ -72,6 +72,11 @@ await check('deleting, and deleting against changing', async () => {
   const { A, a, b } = await pair(); a.do((S) => { S.notes.x1 = 'to delete'; S.notes.x2 = 'to delete too'; }); await a.sync(); await b.sync(); a.do((S) => { delete S.notes.x1; delete S.notes.x2; }); b.do((S) => { S.notes.x2 = 'changed meanwhile'; }); await a.sync(); await same(A, a, b); eq([a.S().notes.x1, b.S().notes.x1], [undefined, undefined].map((x) => x ?? null).map(() => undefined), 'deleted on both'); eq(a.S().notes.x2, 'changed meanwhile', 'the change is kept');
   a.do((S) => { S.notes.x1 = 'written again'; }); await same(A, a, b); eq(b.S().notes.x1, 'written again', 'a deleted note written again');
 });
+await check('two devices that count the same amount have counted it twice', async () => {
+  const { A, a, b } = await pair(), more = (S) => { const l = S.log[day(11)] = S.log[day(11)] || { q: 0, c: 0, xp: 0, min: 0, learned: [], revised: 0, cards: 0, u: {}, types: {} }; l.cards += 1; l.xp += 2; S.xp += 2; }, was = clone(a.S().log[day(11)] || { cards: 0, xp: 0 }), xp = a.S().xp;
+  a.net.down = b.net.down = true; a.do(more); b.do(more); a.net.down = b.net.down = false; await same(A, a, b); eq([a.S().log[day(11)].cards, a.S().log[day(11)].xp, a.S().xp], [was.cards + 2, was.xp + 4, xp + 4], 'the second device receives before it sends');
+  a.do(more); b.do(more); const pull = A.line; ok(pull, 'a line to the account'); b.E.saved(); await a.sync(); await b.E.leave(); await same(A, a, b); eq([b.S().log[day(11)].cards, b.S().xp], [was.cards + 4, xp + 8], 'the second device sends without having received');
+});
 await check('an answer lost on the way does not count anything twice', async () => {
   const { A, a, b } = await pair(); const xp = a.S().xp; a.do((S) => { S.xp += 10; S.notes.lost = 'once'; }); a.net.lose = (n) => n === 'sync_push'; eq((await a.sync()).state, 'waiting', 'lost'); a.net.lose = null; a.do((S) => { S.xp += 5; }); b.do((S) => { S.xp += 100; }); await same(A, a, b); eq([a.S().xp, b.S().xp], [xp + 115, xp + 115], 'points'); eq(A.conflicts.length, 0, 'no second versions');
   a.do((S) => { S.xp += 1; }); a.net.lose = (n) => n === 'sync_push'; await a.sync(); a.net.lose = null; await a.reload(); await same(A, a, b); eq(b.S().xp, xp + 116, 'after a reload as well');

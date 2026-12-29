@@ -7,6 +7,7 @@ import http from 'node:http';
 import { readFileSync, existsSync, statSync } from 'node:fs';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rich } from './fixtures/rich-record.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || '/opt/node22/lib/node_modules/x.js')('playwright');
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..'), only = process.argv[2] ? new RegExp(process.argv[2]) : null;
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json' };
@@ -32,6 +33,15 @@ const clean = (p) => eq(p.faults, [], 'errors in the page');
 const signed = { 'jrf-accounts-v1': JSON.stringify({ active: 'main', remember: true, list: [{ id: 'main', name: 'Reader One', pin: '', created: '2026-12-01', color: '#2F62A8' }] }) };
 
 const checks = {
+  async 'two windows of one browser keep the work of both'() {
+    const a = await open({ store: { ...signed, 'ctrl-jrf-v1': JSON.stringify(rich({ days: 4, perDay: 5 })) } }), b = await a.context().newPage(); b.faults = []; b.on('pageerror', (e) => b.faults.push(e.message)); await b.goto(url + '#today'); await b.waitForSelector('main h1'); const start = await a.evaluate(() => { const S = JRF.S(); return { xp: S.xp, att: S.att.length, note: S.notes['h1-src'] }; }), stored = () => a.evaluate(() => JSON.parse(localStorage.getItem('ctrl-jrf-v1')));
+    await b.evaluate(() => { const S = JRF.S(); S.notes['h9-gan'] = 'From the second window'; S.notes['h1-src'] += '\nSecond window'; S.xp += 10; S.att.push(['h|h9-gan|1', 20700, 1, 0, 9, 0, 0, 'p', 'H9', 0, '', 1]); S.marks.fav['h|h9-gan|1'] = '2026-12-29'; delete S.notes['h2-ind']; JRF.dayLog('2026-11-02').q += 3; JRF.save(true); });
+    await a.evaluate(() => { const S = JRF.S(); S.notes['h8-urb'] = 'From the first window'; S.xp += 5; S.att.push(['h|h8-urb|1', 20700, 0, 0, 9, 0, 0, 'p', 'H8', 0, '', 1]); JRF.dayLog('2026-11-02').q += 2; S.prefs.size = 19; JRF.save(true); });
+    let r = await stored(); eq([r.notes['h9-gan'], r.notes['h8-urb'], r.notes['h2-ind'], r.xp, r.att.length, r.prefs.size, r.marks.fav['h|h9-gan|1'], r.log['2026-11-02'].q], ['From the second window', 'From the first window', undefined, start.xp + 15, start.att + 2, 19, '2026-12-29', 10], 'the record after both windows have saved');
+    await b.evaluate(() => { JRF.S().notes['h1-src'] = 'Rewritten in the second'; JRF.save(true); }); await a.evaluate(() => { JRF.S().notes['h1-src'] = 'Rewritten in the first'; JRF.save(true); }); r = await stored(); ok(/in the first/.test(r.notes['h1-src']) && /in the second|Second window/.test(r.notes['h1-src']), 'two versions of a note: ' + r.notes['h1-src']);
+    await a.waitForTimeout(300); await b.evaluate(() => { window.dispatchEvent(new Event('focus')); }); const sorted = (o) => Object.entries(o).sort(); eq(sorted(await b.evaluate(() => JRF.S().notes)), sorted(r.notes), 'the other window after returning to it'); await b.evaluate(() => JRF.save(true)); eq(sorted((await stored()).notes), sorted(r.notes), 'and after it has saved again');
+    await b.evaluate(() => { JRF.accounts.forget('main'); }); await a.evaluate(() => { JRF.S().xp += 1; JRF.save(true); }).catch(() => {}); eq(await b.evaluate(() => localStorage.getItem('ctrl-jrf-v1')), null, 'a record removed in one window stays removed'); await a.context().close();
+  },
   async 'earlier progress is carried over to the new name'() {
     const p = await open({ store: earlier }), old = JSON.parse(earlier['jrf-sadhana-v1']);
     const now = await p.evaluate(() => { const S = JRF.S(); return { q: S.q, topics: Object.keys(S.topics), cards: Object.keys(S.cards).length, notes: S.notes, mocks: S.mocks.length, skin: S.prefs.skin, name: S.profile.name, xp: S.xp, badges: Object.keys(S.badges), left: localStorage.getItem('jrf-sadhana-v1'), here: !!localStorage.getItem('ctrl-jrf-v1') }; });
@@ -84,7 +94,7 @@ const checks = {
     const right = await p.evaluate(() => JRF.G.get(JRF.session.ids[0]).a); await p.keyboard.press(String(((right + 1) % 4) + 1)); await p.keyboard.press('c'); await p.waitForSelector('.explain'); eq(await p.evaluate(() => Object.keys(JRF.S().err).length), n + 1, 'entries'); clean(p);
   },
   async 'booklets carry the name, the edition and page numbers when printed'() {
-    const p = await open({ store: earlier, hash: 'exports-topic-h4-ds1' }); await p.emulateMedia({ media: 'print' }); const t = await p.evaluate(() => document.body.innerText), pdf = await p.pdf({ format: 'A4' }); ok(/ctrl \+ JRF/.test(t) && /2027\.4/.test(t), 'the heading of the booklet is missing'); ok(pdf.length > 20000, 'the PDF is empty'); eq(await p.evaluate(() => getComputedStyle(document.querySelector('.rail')).display), 'none', 'navigation in print'); clean(p);
+    const p = await open({ store: earlier, hash: 'exports-topic-h4-ds1' }); await p.emulateMedia({ media: 'print' }); const t = await p.evaluate(() => document.body.innerText), pdf = await p.pdf({ format: 'A4' }); ok(/ctrl \+ JRF/.test(t) && t.includes(await p.evaluate(() => JRF.BRAND.edition)), 'the heading of the booklet is missing'); ok(pdf.length > 20000, 'the PDF is empty'); eq(await p.evaluate(() => getComputedStyle(document.querySelector('.rail')).display), 'none', 'navigation in print'); clean(p);
   },
   async 'where printing is not allowed, the booklet is saved as a page that prints itself'() {
     const p = await open({ file: 'dist/index.html', store: earlier, hash: 'today' }); await p.evaluate(() => { window.saved = []; window.claude = { use: (n) => Promise.resolve(n === 'downloads' ? { save: (f) => { window.saved.push(f); return Promise.resolve(); } } : null) }; }); await go(p, 'exports-topic-h4-ds1'); await p.click('text=Print or save as PDF'); await p.waitForFunction(() => window.saved.length);

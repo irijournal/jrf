@@ -7,7 +7,7 @@
 (function (J) {
   'use strict';
   var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, CFG = J.cloudConfig, X = J.cloudAuth = { info: null, engine: null }, NEW = 'ctrl-jrf-auth:new', FLOW = 'ctrl-jrf-auth-flow', INVITE = 'ctrl-jrf-invite', DEVICE = 'ctrl-jrf-device';
-  var sb = null, own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null;
+  var sb = null, sbKey = '', own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null, resting = false;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function keyOf(id) { return 'ctrl-jrf-auth:' + id; }
   function here() { return location.origin + location.pathname; }
@@ -42,7 +42,7 @@
   }
   /* Links in messages may be opened in another browser than the one that asked for them */
   function byLink() { return client(NEW + '-link', true); }
-  function use(key) { if (sb) { try { sb.auth.stopAutoRefresh(); sb.removeAllChannels(); } catch (e) {} } channel = null; live = false; sb = client(key); return sb; }
+  function use(key) { if (sb) { try { sb.auth.stopAutoRefresh(); sb.removeAllChannels(); } catch (e) {} } channel = null; live = false; sb = client(key); sbKey = key; return sb; }
   function deviceId() { var d = ls(DEVICE); if (!d) { d = C.newId(); ls(DEVICE, d); } return d; }
   X.deviceId = deviceId;
   function platform() { var a = navigator.userAgent || ''; return /iPhone/.test(a) ? 'iPhone' : /iPad|Macintosh.*Mobile/.test(a) || (/Macintosh/.test(a) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(a) ? (/Mobile/.test(a) ? 'Android phone' : 'Android tablet') : /Windows/.test(a) ? 'Windows' : /CrOS/.test(a) ? 'Chromebook' : /Mac/.test(a) ? 'Mac' : /Linux/.test(a) ? 'Linux' : 'Unknown system'; }
@@ -62,12 +62,20 @@
   X.platform = function () { if (!sb) use(NEW); return raw('platform_info', {}); };
 
   /* ---------- the engine and the running app ---------- */
-  function lock(g) {
+  /* One window of this browser synchronises, the one that was used last. It asks the others to let go, and takes over after
+     a while when no answer comes, because a window in the background may be asleep. */
+  function lock(g, lost) {
     if (!navigator.locks) return Promise.resolve(function () {});
     return new Promise(function (ok) {
-      navigator.locks.request('ctrl-jrf-ws-' + g, { ifAvailable: true }, function (l) { if (!l) { ok(null); return; } return new Promise(function (free) { ok(free); }); }).catch(function () { ok(function () {}); });
+      var name = 'ctrl-jrf-ws-' + g, mine = false, over = false, late;
+      function hold() { if (mine) return; mine = true; clearTimeout(late); return new Promise(function (free) { ok(function () { over = true; free(); }); }); }
+      function gone() { if (mine && !over) { over = true; lost(); } }
+      if (post) post.postMessage({ mine: g }); navigator.locks.request(name, hold).then(null, gone);
+      late = setTimeout(function () { if (!mine) navigator.locks.request(name, { steal: true }, hold).then(null, gone); }, 4000);
     });
   }
+  function rest() { if (resting || !X.engine) return; resting = true; X.engine.rest(); }
+  function wake() { if (resting && document.visibilityState !== 'hidden') X.start(); }
   function screen() { return (location.hash || '#today').slice(1).split('-')[0]; }
   /* The screen is not touched while the reader writes, answers a dialog, or works through a paper or a set. A cursor that
      has stood in a field for a while without a letter does not hold anything back. */
@@ -91,11 +99,11 @@
     if (prefs) U.applyPrefs(); if (name && a && S.profile.name && S.profile.name !== a.name) A.note(a.id, { name: S.profile.name }); refill(list); U.refreshChips();
     if (used <= drawn || /^#?(|today|workspace|analytics|mastery|insights|badges)$/.test(location.hash)) U.route();
   }
-  function changed(E) { var s = E.state; if (s === 'new') s = 'fresh'; if (s === 'off') return; if (s === 'stopped') { ended(E.why); return; } J.cloudSet(s, E.why, { at: E.at || J.cloudState.at, conflicts: E.conflicts }); if (s === 'synced' && post) post.postMessage('changed'); }
+  function changed(E) { var s = E.state; if (s === 'new') s = 'fresh'; if (s === 'off') return; if (s === 'stopped') { ended(E.why); return; } J.cloudSet(s, E.why, { at: E.at || J.cloudState.at, conflicts: E.conflicts }); }
   /* The account does not accept this device any more, or the session is over. A session that has only run out leaves the
      record open here; a device that was signed out from another one is locked until somebody signs in again. */
   function ended(why) {
-    if (why === 'parted' || why === 'moved') return; if (why === 'device-unknown') { reopen(0); return; }
+    if (why === 'parted' || why === 'moved') return; if (why === 'resting') { resting = true; J.cloudSet('resting'); return; } if (why === 'device-unknown') { reopen(0); return; }
     if (why === 'device-revoked') { shut(); return; }
     var a = A.active(); if (why === 'signed-out' && a && a.cloud) raw('device_revoked', { p_user: a.cloud, p_device: deviceId() }).then(function (yes) { if (yes) shut(); }, function () {});
     J.cloudSet(why === 'signed-out' ? 'signed-out' : 'stopped', why); if (why !== 'account-leaving') U.toast(X.say({ code: why }), 8000);
@@ -103,15 +111,17 @@
   function shut() { var a = A.active(); if (!a) return; A.note(a.id, { out: 1 }); ls(keyOf(a.id), null); A.logout(); location.reload(); }
   function engine() {
     if (X.engine) X.engine.stop('moved');
-    X.engine = C.engine({ device: deviceId(), record: J.S, store: function () { own = true; J.save(true); own = false; return J.kept(); }, base: X.base = X.base || C.baseStore(), rpc: rpc, now: Date.now, busy: busy, lock: lock, applied: applied, changed: changed }); return X.engine;
+    X.engine = C.engine({ device: deviceId(), record: J.S, again: J.refresh, store: function () { own = true; J.save(true); own = false; return J.kept(); }, base: X.base = X.base || C.baseStore(), rpc: rpc, now: Date.now, busy: busy, lock: lock, applied: applied, changed: changed }); return X.engine;
   }
-  function look() { looked = Date.now(); if (X.engine && X.engine.linked() && !/^(signed-out|stopped|fresh|off)$/.test(J.cloudState.state)) X.engine.look(); else if (J.cloudState.state === 'waiting') reopen(0); }
+  function look() { if (resting) { wake(); return; } looked = Date.now(); if (X.engine && X.engine.linked() && !/^(signed-out|stopped|fresh|off)$/.test(J.cloudState.state)) X.engine.look(); else if (J.cloudState.state === 'waiting') reopen(0); }
   function reopen(ms) { clearTimeout(retry); retry = setTimeout(function () { X.start(); }, ms); }
-  J.on('saved', function () { if (!own && X.engine) X.engine.saved(); });
-  window.addEventListener('online', look); window.addEventListener('focus', function () { if (Date.now() - looked > 15000) look(); });
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (X.engine) X.engine.leave(); } else if (Date.now() - looked > 5000) look(); });
-  setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - looked > (live ? 600000 : 120000)) look(); }, 30000);
-  try { post = new BroadcastChannel('ctrl-jrf-account'); post.onmessage = function (m) { if (m.data === 'changed' && X.engine) X.engine.look(); else if (m.data === 'signed-out') location.reload(); }; } catch (e) {}
+  J.on('saved', function () { if (own || !X.engine) return; if (!resting) X.engine.saved(); else if (document.hasFocus()) wake(); });
+  J.on('joined', function () { if (X.engine && !resting) X.engine.saved(); });
+  window.addEventListener('online', look); window.addEventListener('focus', function () { if (resting) wake(); else if (Date.now() - looked > 15000) look(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (X.engine) X.engine.leave(); } else if (resting || Date.now() - looked > 5000) look(); });
+  document.addEventListener('pointerdown', wake, true);
+  setInterval(function () { if (!resting && document.visibilityState === 'visible' && Date.now() - looked > (live ? 600000 : 120000)) look(); }, 30000);
+  try { post = new BroadcastChannel('ctrl-jrf-account'); post.onmessage = function (m) { if (m.data === 'signed-out') location.reload(); else if (m.data && m.data.mine && m.data.mine === (J.S().ws || {}).g) rest(); }; } catch (e) {}
   /* The account tells the other devices at once when something has changed */
   function listen(uid) {
     if (channel || !sb.channel) return;
@@ -122,8 +132,9 @@
   function open(invite) { return rpc('open_session', { p_name: browser() + ' on ' + platform(), p_platform: platform(), p_invite: invite || null }).then(function (i) { X.info = i; return i; }); }
   X.start = function () {
     var a = A.active(); if (starting) return starting; if (!a || !a.cloud) return Promise.resolve(null);
-    if (!X.engine) { use(keyOf(a.id)); }
-    J.cloudSet('opening');
+    if (document.visibilityState === 'hidden') { resting = true; J.cloudSet('resting'); return Promise.resolve(null); }       // opened in the background: it begins when it is looked at
+    if (sbKey !== keyOf(a.id)) use(keyOf(a.id));
+    resting = false; J.cloudSet(X.info ? 'working' : 'opening');
     starting = sb.auth.getSession().then(function (r) {
       if (!r.data || !r.data.session) throw r.error ? read(r.error) : fault('signed-out'); return open();
     }).then(function (i) {
@@ -131,9 +142,9 @@
       A.note(a.id, { mail: i.email, role: i.role, out: null }); if (a.name !== i.name && i.name && !J.S().ws) A.note(a.id, { name: i.name });
       listen(i.user); looked = Date.now(); return engine().start(i.user, i);
     }).then(function (how) {
-      starting = null; if (how === 'new') begin(); else if (how) { X.base.tidy(Date.now(), (J.S().ws || {}).g); weekly(); } return how;
+      starting = null; if (how === 'resting') return how; if (how === 'new') begin(); else if (how) { X.base.tidy(Date.now(), (J.S().ws || {}).g); weekly(); } return how;
     }, function (e) {
-      starting = null; e = read(e); if (e.code === 'signed-out' || e.code === 'device-revoked') ended(e.code); else { J.cloudSet('waiting', e.code); reopen(60000); } return null;
+      starting = null; e = read(e); if (X.engine && X.engine.state === 'stopped') X.engine = null; if (e.code === 'signed-out' || e.code === 'device-revoked') ended(e.code); else { J.cloudSet('waiting', e.code); reopen(60000); } return null;
     });
     return starting;
   };
@@ -142,6 +153,8 @@
     J.cloudSet('fresh'); var E = X.engine;
     return E.compare().then(function (x) { X.look = x; if (x.blank) return X.connect().then(function () { if (x.used) U.toast('Your record has been loaded from the account'); }); if (screen() === 'workspace') { if (location.hash === '#workspace-move') U.route(); else U.go('workspace-move'); } else U.toast(h('span', null, 'The record in this browser is not in your account yet. ', h('a', { href: '#workspace-move', style: { color: 'inherit', pointerEvents: 'auto' } }, 'Look at it')), 9000); }).catch(function (e) { e = read(e); J.cloudSet('waiting', e.code); reopen(60000); });
   }
+  /* Sends and receives everything now. A window that rests takes over first. */
+  X.now = function () { return (resting || !X.engine ? X.start() : Promise.resolve()).then(function () { if (!X.engine) throw fault(J.cloudState.why || 'network'); return X.engine.now(); }); };
   X.connect = function (step) {
     var E = X.engine; J.keepCopy('before it was connected with the account'); J.cloudSet('working');
     return E.connect(step).then(function (r) { var a = A.active(), n = J.S().profile.name; if (n && a && a.name !== n) A.note(a.id, { name: n }); X.moved = r; J.cloudSet(E.state, E.why, { at: E.at }); weekly(); return r; }, function (e) { e = read(e); J.cloudSet(E.linked() ? E.state : 'fresh', e.code); throw e; });
@@ -207,7 +220,7 @@
   /* The account returns to the state before this browser was connected, and the browser to its own record of that time */
   X.undoMove = function (batch) {
     var a = A.active(), n = -1; J.copies().forEach(function (c, i) { if (n < 0 && /^before it was connected/.test(c.why)) n = i; });
-    return X.engine.now().then(function () { return rpc('undo_move', { p_batch: batch }); }).then(function () { return X.engine.part(); }).then(function () {
+    return X.now().then(function () { return rpc('undo_move', { p_batch: batch }); }).then(function () { return X.engine.part(); }).then(function () {
       if (n >= 0) J.restoreCopy(n); return rpc('close_session').catch(function () {}).then(function () { return sb.auth.signOut({ scope: 'local' }); }).catch(function () {});
     }).then(function () { ls(keyOf(a.id), null); A.note(a.id, { cloud: null, mail: null, role: null, out: null }); history.replaceState(null, '', location.pathname + '#account'); location.reload(); });
   };
@@ -227,7 +240,7 @@
   X.canRemove = function () { var w = J.S().ws; return !!(w && w.ok && !w.move && X.engine && X.engine.state === 'synced' && !X.engine.waiting() && !Object.keys(X.engine.refused).length); };
   X.signOut = function (remove) {
     var a = A.active(), g = (J.S().ws || {}).g, on = X.engine && !/^(signed-out|stopped)$/.test(J.cloudState.state);
-    return (on ? X.engine.now() : Promise.resolve()).then(function () {
+    return (on ? X.now() : Promise.resolve()).then(function () {
       if (remove && !X.canRemove()) throw fault('not-stored'); if (X.engine) X.engine.stop('moved');
       return on ? rpc('close_session').catch(function () {}).then(function () { return sb.auth.signOut({ scope: 'local' }); }).catch(function () {}) : null;
     }).then(function () {
@@ -236,5 +249,5 @@
   };
   SAY['not-stored'] = 'Something in this browser has not reached the account yet, so the copy here was not removed.';
   /* Runs an order in the account between two complete synchronisations, so that nothing of this device is left out */
-  X.between = function (fn) { return X.engine.now().then(function (E) { if (E.state !== 'synced') throw fault(E.why || E.state); return fn(); }).then(function (r) { return X.engine.now().then(function () { return r; }); }); };
+  X.between = function (fn) { return X.now().then(function (E) { if (E.state !== 'synced') throw fault(E.why || E.state); return fn(); }).then(function (r) { return X.engine.now().then(function () { return r; }); }); };
 })(window.JRF);

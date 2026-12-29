@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"5e396404b2","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"supabase":[],"cloud":["supabase"],"owner":["cloud","analytics"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"ec3ceae3a6","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"supabase":[],"cloud":["supabase"],"owner":["cloud","analytics"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -25,7 +25,7 @@ repo: 'https://github.com/irijournal/jrf',
 issues: 'https://github.com/irijournal/jrf/issues',
 nta: 'https://ugcnet.nta.nic.in/'
 },
-edition: '2027.4',
+edition: '2027.5',
 theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
 storage: {
 key: 'ctrl-jrf-v1',
@@ -470,7 +470,7 @@ mem: {},
 vis: { lv: {}, f: '', cues: true }, vault: [], mmaps: {}
 };
 }
-var S;
+var S, known = null;
 function normalize(o) {
 var f = fresh();
 for (var k in f) if (!(k in o)) o[k] = f[k];
@@ -485,12 +485,67 @@ return o;
 function load() {
 try {
 var raw = localStorage.getItem(KEY);
-if (raw) { S = normalize(JSON.parse(raw)); return; }
+if (raw) { S = normalize(JSON.parse(raw)); known = raw; return; }
 } catch (e) { /* storage blocked: run in memory */ }
 S = fresh();
 }
+var WHOLE = { plan: 1, exam: 1, sess: 1, now: 1, streak: 1, diag: 1, dayMin: 1, teachDraft: 1, pf: 1 };
+function plain(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+function same(a, b) { return a === b || JSON.stringify(a) === JSON.stringify(b); }
+var PLACES = { q: [0, 1], cards: [2, 3], mem: [0, 1, 2, 3] };
+function counts(p) { var f = p[0], n = p.length; return n === 1 ? /^(xp|chrono|mapHits)$/.test(f) : f === 'log' ? n > 2 : f === 'vid' ? p[1] === 'cnt' : f === 'lab' ? n === 3 : f === 'err' ? p[2] === 'n' : f === 'topics' && p[2] === 'revs'; }
+function sum(x, y, z) { return Math.max(0, Math.round((y + z - (+x || 0)) * 100) / 100); }
+function figures(a) { return a.length && a.every(function (x) { return typeof x === 'number' || x === null; }); }
+function union(b, a, c) {
+var t = function (l) { var o = {}; l.forEach(function (x) { o[JSON.stringify(x)] = 1; }); return o; }, B = t(b), A = t(a), O = t(c);
+return a.filter(function (x) { x = JSON.stringify(x); return !B[x] || O[x]; }).concat(c.filter(function (x) { x = JSON.stringify(x); return !B[x] && !A[x]; }));
+}
+J.joinText = function (b, m, t, later) {
+if (m === t) return m;
+if (b === undefined || b === null) { if (t.indexOf(m) >= 0) return t; if (m.indexOf(t) >= 0) return m; return null; }
+if (m === b) return t; if (t === b) return m;
+var B = b.split('\n');
+function change(txt) { var X = txt.split('\n'), s = 0, e = 0; while (s < B.length && s < X.length && B[s] === X[s]) s++; while (e < B.length - s && e < X.length - s && B[B.length - 1 - e] === X[X.length - 1 - e]) e++; return { s: s, e: B.length - e, put: X.slice(s, X.length - e) }; }
+var p = change(m), q = change(t), one, two;
+if (p.s === q.s && p.e === q.e && p.s === p.e) { one = later === 't' ? p : q; two = one === p ? q : p; return B.slice(0, p.s).concat(one.put, two.put, B.slice(p.e)).join('\n'); }
+if (p.s <= q.s) { one = p; two = q; } else { one = q; two = p; }
+if (one.e > two.s || (one.s === two.s)) return null;
+return B.slice(0, one.s).concat(one.put, B.slice(one.e, two.s), two.put, B.slice(two.e)).join('\n');
+};
+function both(b, a, c, path) {
+var keys = {}, n = 0; [b, a, c].forEach(function (o) { Object.keys(o).forEach(function (k) { keys[k] = 1; }); });
+Object.keys(keys).forEach(function (k) {
+var x = b[k], y = a[k], z = c[k], p = path.concat(k), t;
+if (!path.length && (k === 'savedAt' || k === 'activeAt')) { a[k] = Math.max(+y || 0, +z || 0); return; }
+if (same(x, z)) return;
+if (same(x, y)) { n++; if (z === undefined) delete a[k]; else if (plain(y) && plain(z)) both(plain(x) ? x : {}, y, z, p); else a[k] = z; return; }
+if (!path.length && k === 'ws' && y && z) { if ((z.n || 0) > (y.n || 0)) a.ws = z; return; }
+if (!path.length && WHOLE[k]) return;
+if (plain(y) && plain(z)) { n += both(plain(x) ? x : {}, y, z, p); return; }
+if (typeof y === 'number' && typeof z === 'number' && counts(p)) { n++; a[k] = sum(x, y, z); return; }
+if (Array.isArray(y) && Array.isArray(z)) {
+x = Array.isArray(x) ? x : [];
+if (figures(y) && figures(z)) { t = path[0] === 'log' ? y.map(function (v, i) { return i; }) : PLACES[path[0]] || []; n++; t.forEach(function (i) { if (i < y.length) y[i] = sum(x[i], +y[i] || 0, +z[i] || 0); }); return; }
+if (!same(y, z)) { n++; a[k] = union(x, y, z); } return;
+}
+if (y === z || typeof y !== 'string' || typeof z !== 'string' || (path[0] !== 'notes' && path[1] !== 'note' && Math.max(y.length, z.length) < 60)) return;
+t = J.joinText(typeof x === 'string' ? x : undefined, y, z, 'm'); n++; a[k] = t !== null ? t : y.indexOf(z) >= 0 ? y : z.indexOf(y) >= 0 ? z : y + '\n\n' + z;
+});
+return n;
+}
+function refresh() {
+var raw, b, c, n; if (closed || !storageOK) return false; try { raw = localStorage.getItem(KEY); } catch (e) { return false; }
+if (raw === known) return false;
+if (!raw) { if (reg && !(readReg() || { list: [] }).list.some(function (a) { return a.id === reg.active; })) closed = true; return false; }
+try { c = normalize(JSON.parse(raw)); b = known ? normalize(JSON.parse(known)) : fresh(); } catch (e) { return false; }
+known = raw; n = both(b, S, c, []); if (n) J.emit('joined', n); return n > 0;
+}
 var saveTimer = null, kept = true, closed = false;
-function put() { if (closed) return; try { localStorage.setItem(KEY, JSON.stringify(S)); kept = true; } catch (e) { kept = false; } J.emit('saved'); }
+function put() {
+if (closed) return; refresh(); if (closed) return;
+try { var t = JSON.stringify(S); localStorage.setItem(KEY, t); known = t; kept = true; } catch (e) { kept = false; }
+J.emit('saved');
+}
 function save(now) {
 S.savedAt = Date.now();
 try { if (sessionStorage.getItem('jrf-in')) sessionStorage.setItem('jrf-in-at', String(S.savedAt)); } catch (e) {}
@@ -503,6 +558,7 @@ J.bootActiveAt = S.activeAt || 0;
 function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
 function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
 function wipe(id) { [keyFor(id), keyFor(id) + '~copies', 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
+function relist() { var r = readReg(); if (r) { if (reg) reg.list = r.list; else reg = r; } }
 function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
 var COLORS = ['#2F62A8', '#4E6413', '#0B1E3A', '#742F35', '#1C6E72', '#6A4A9C', '#7A5B00'];
 J.accounts = {
@@ -522,7 +578,9 @@ sess('jrf-in', null); return 'pick';
 if (!a.pin && reg.remember !== false) { sess('jrf-in', a.id); sess('jrf-in-at', String(Date.now())); return ''; }
 return 'pick';
 },
+relist: relist,
 create: function (name, pin) {
+relist();
 name = String(name || '').trim().slice(0, 40) || 'Me';
 var first = !reg, id = first ? 'main' : 'a' + Date.now().toString(36);
 if (first) reg = { active: 'main', remember: true, list: [] };
@@ -546,17 +604,17 @@ reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('j
 return { reload: !same };
 },
 logout: function () { save(true); if (reg) { reg.remember = false; writeReg(reg); } sess('jrf-in', null); },
-rename: function (id, name) { var a = findAcc(id); if (!a) return; a.name = String(name).trim().slice(0, 40) || a.name; writeReg(reg); if (id === reg.active) { S.profile.name = a.name; save(); } },
-setPin: function (id, pin) { var a = findAcc(id); if (!a) return; a.pin = pin ? pinHash(id, pin) : ''; writeReg(reg); },
+rename: function (id, name) { relist(); var a = findAcc(id); if (!a) return; a.name = String(name).trim().slice(0, 40) || a.name; writeReg(reg); if (id === reg.active) { S.profile.name = a.name; save(); } },
+setPin: function (id, pin) { relist(); var a = findAcc(id); if (!a) return; a.pin = pin ? pinHash(id, pin) : ''; writeReg(reg); },
 remove: function (id) {
-if (!reg || id === reg.active) return false;
+relist(); if (!reg || id === reg.active) return false;
 reg.list = reg.list.filter(function (a) { return a.id !== id; }); writeReg(reg);
 wipe(id); return true;
 },
-note: function (id, fields) { var a = findAcc(id); if (!a) return null; for (var k in fields) { if (fields[k] === null) delete a[k]; else a[k] = fields[k]; } writeReg(reg); return a; },
+note: function (id, fields) { relist(); var a = findAcc(id); if (!a) return null; for (var k in fields) { if (fields[k] === null) delete a[k]; else a[k] = fields[k]; } writeReg(reg); return a; },
 connected: function (uid) { return reg ? reg.list.filter(function (a) { return a.cloud === uid; })[0] || null : null; },
 forget: function (id) {
-closed = closed || !!reg && reg.active === id; if (!reg) return; reg.list = reg.list.filter(function (a) { return a.id !== id; }); wipe(id);
+relist(); closed = closed || !!reg && reg.active === id; if (!reg) return; reg.list = reg.list.filter(function (a) { return a.id !== id; }); wipe(id);
 if (!reg.list.length) { try { localStorage.removeItem(REG); } catch (e) {} } else { if (reg.active === id) reg.active = ''; reg.remember = false; writeReg(reg); } sess('jrf-in', null);
 },
 peek: function (id) { try { var o = JSON.parse(localStorage.getItem(keyFor(id)) || 'null'); return o ? { xp: o.xp || 0, streak: (o.streak || {}).cur || 0, learned: Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length } : null; } catch (e) { return null; } },
@@ -571,8 +629,10 @@ color: function (a) { return (a && a.color) || COLORS[0]; }
 };
 J.S = function () { return S; };
 J.save = save;
+J.refresh = refresh;
+J.recordKey = KEY;
 J.normalize = normalize;
-function replace(o, why) { var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
+function replace(o, why) { refresh(); var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
 J.resetAll = function () { replace(fresh(), 'reset'); };
 J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws') o[k] = S[k]; return JSON.stringify(o); };
 var COPIES = KEY + '~copies';
@@ -1894,15 +1954,38 @@ U.routeLabel = label;
 
 (function (J) {
 'use strict';
+var U = J.UI, A = J.accounts, REG = J.BRAND.storage.registry, typed = 0, due = false, timer = null, gone = false;
+function seen() { return document.visibilityState !== 'hidden'; }
+function engaged() { var s = J.session; return !!document.querySelector('.scrim') || !!(s && s.ids && !s.done && /^#quiz/.test(location.hash)); }
+function look() {
+clearTimeout(timer); if (!due || !seen()) return;
+if (engaged() || Date.now() - typed < 10000) { timer = setTimeout(look, 2000); return; }
+due = false; if (!document.querySelector('.shell')) return; U.applyPrefs(); U.route();
+}
+J.on('joined', function () { due = true; clearTimeout(timer); timer = setTimeout(look, 60); });
+function back() { if (!seen()) return; if (gone) { location.reload(); return; } if (J.refresh()) typed = 0; look(); }
+function link(a) { return a ? (a.cloud || '') + '|' + (a.out || '') : 'none'; }
+window.addEventListener('storage', function (e) {
+if (e.key === J.recordKey && seen()) setTimeout(J.refresh, 60);
+if (e.key !== REG || !A.ok) return; var was = link(A.active()); A.relist();
+if (was !== link(A.active()) && was !== 'none') { gone = true; if (!seen() || !document.hasFocus()) location.reload(); }
+});
+document.addEventListener('input', function () { typed = Date.now(); }, true);
+document.addEventListener('visibilitychange', back); window.addEventListener('focus', back); window.addEventListener('pageshow', back);
+})(window.JRF);
+
+
+(function (J) {
+'use strict';
 var U = J.UI, h = U.h, A = J.accounts, CFG = window.JRF_CLOUD || J.BRAND.cloud || {}, G = (J.gate = {});
 var SCREENS = ['sign-in', 'register', 'reset', 'workspace', 'workspace-profile', 'workspace-move', 'workspace-backup', 'workspace-versions', 'workspace-devices', 'workspace-activity', 'workspace-students', 'workspace-student'];
 J.cloudConfig = { url: String(CFG.url || '').replace(/\/+$/, ''), key: String(CFG.key || '') };
 J.cloudOn = function () { return !!(J.cloudConfig.url && J.cloudConfig.key && A && A.ok && J.BUNDLE.base && /^https?:$/.test(location.protocol) && !(window.claude && typeof window.claude.use === 'function')); };
 var ST = J.cloudState = { state: 'off', why: '', at: 0 };
-var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' };
+var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', resting: 'Another window of this browser is synchronising', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' };
 J.cloudSet = function (state, why, more) { ST.state = state; ST.why = why || ''; for (var k in more || {}) ST[k] = more[k]; J.emit('cloud', ST); mark(); };
 J.cloudWords = function () { return WORDS[ST.state] || ''; };
-function kind() { return { synced: 'good', working: 'busy', opening: 'busy', held: 'busy', waiting: 'wait' }[ST.state] || 'bad'; }
+function kind() { return { synced: 'good', resting: 'good', working: 'busy', opening: 'busy', held: 'busy', waiting: 'wait' }[ST.state] || 'bad'; }
 J.cloudDot = function () { return h('span', { class: 'cloud-dot ' + kind(), 'aria-hidden': 'true' }); };
 var host = null;
 function mark(el) {

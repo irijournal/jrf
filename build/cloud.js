@@ -46,18 +46,7 @@ if (plain(m) || plain(t)) { var o = {}; Object.keys(Object.assign({}, m, t)).for
 return m === undefined ? t : m;
 }
 function zero(v) { return typeof v === 'number' ? 0 : Array.isArray(v) ? [] : plain(v) ? {} : undefined; }
-function joinText(b, m, t, later) {
-if (m === t) return m;
-if (b === undefined || b === null) { if (t.indexOf(m) >= 0) return t; if (m.indexOf(t) >= 0) return m; return null; }
-if (m === b) return t; if (t === b) return m;
-var B = b.split('\n');
-function change(txt) { var X = txt.split('\n'), s = 0, e = 0; while (s < B.length && s < X.length && B[s] === X[s]) s++; while (e < B.length - s && e < X.length - s && B[B.length - 1 - e] === X[X.length - 1 - e]) e++; return { s: s, e: B.length - e, put: X.slice(s, X.length - e) }; }
-var p = change(m), q = change(t), one, two;
-if (p.s === q.s && p.e === q.e && p.s === p.e) { one = later === 't' ? p : q; two = one === p ? q : p; return B.slice(0, p.s).concat(one.put, two.put, B.slice(p.e)).join('\n'); }
-if (p.s <= q.s) { one = p; two = q; } else { one = q; two = p; }
-if (one.e > two.s || (one.s === two.s)) return null;
-return B.slice(0, one.s).concat(one.put, B.slice(one.e, two.s), two.put, B.slice(two.e)).join('\n');
-}
+var joinText = J.joinText;
 C.joinText = joinText; C.bag = bag;
 function deep(b, m, t, x) {
 if (eq(m, t)) return m;
@@ -144,21 +133,21 @@ single('studio', 'user_preferences', function (S) { return S.vis; }, function (S
 var VIEW = C.VIEW = ['repTo', 'repTab', 'histoHide', 'histoTab', 'histoReg', 'histoQ', 'histoSch', 'tlC', 'tlMode2', 'tlF', 'tlR', 'tlPos', 'diagUnit', 'diagHide', 'dynMode', 'dynEra', 'dynView', 'graphAt', 'gTab', 'learnMode', 'sylPaper', 'vidPaper',
 'mapLayers', 'mapPol', 'mapTrk', 'mapRivers', 'mapLabels', 'labCh', 'labMath', 'studioTab', 'mxF', 'colTab', 'cardPos', 'libF', 'recent', 'now', 'pf', 'dayMin', 'onboarded', 'told', 'seenKeys'];
 single('view', 'user_preferences', function (S) { var o = {}; VIEW.forEach(function (k) { if (S[k] !== undefined && S[k] !== null) o[k] = S[k]; }); return o; }, function (S, d) { var f = initial(); VIEW.forEach(function (k) { if (d && d[k] !== undefined) S[k] = d[k]; else if (f[k] !== undefined) S[k] = f[k]; else delete S[k]; }); }, settings, { lazy: true });
-mapped('topic', 'study_progress', 'topics', topic, { skip: function (t) { return !t.st && !t.revs; } });
-mapped('answer', 'study_progress', 'q', answer);
-mapped('card', 'study_progress', 'cards', counted([2, 3], 5));
-mapped('memory', 'study_progress', 'mem', counted([0, 1, 2, 3], 4));
-mapped('day', 'study_progress', 'log', tally, { skip: function (l) { return !l.q && !l.xp && !l.min && !l.revised && !l.cards && empty(l.learned) && empty(l.act); } });
+mapped('topic', 'study_progress', 'topics', topic, { sums: true, skip: function (t) { return !t.st && !t.revs; } });
+mapped('answer', 'study_progress', 'q', answer, { sums: true });
+mapped('card', 'study_progress', 'cards', counted([2, 3], 5), { sums: true });
+mapped('memory', 'study_progress', 'mem', counted([0, 1, 2, 3], 4), { sums: true });
+mapped('day', 'study_progress', 'log', tally, { sums: true, skip: function (l) { return !l.q && !l.xp && !l.min && !l.revised && !l.cards && empty(l.learned) && empty(l.act); } });
 mapped('reading', 'study_progress', 'read', function (b, m, t, x) { return Object.assign({}, t, m, { p: most(m.p, t.p), at: (m.at || '') > (t.at || '') ? m.at : t.at }); }, { skip: function (r) { return !r.p; } });
 mapped('lecture', 'study_progress', 'vid.it', function (b, m, t, x) { return deep(b, m, t, x); });
-single('lectures', 'study_progress', function (S) { return S.vid && (S.vid.goal !== 3 || !empty(S.vid.cnt)) ? { goal: S.vid.goal, cnt: S.vid.cnt || {} } : null; }, function (S, d) { S.vid = S.vid || { it: {} }; S.vid.goal = d ? d.goal : 3; S.vid.cnt = d ? d.cnt || {} : {}; }, function (b, m, t, x) { return { goal: deep(b && b.goal, m.goal, t.goal, x), cnt: tally(b ? b.cnt || {} : undefined, m.cnt || {}, t.cnt || {}, x) }; });
-mapped('exercise', 'study_progress', 'lab', function (b, m, t, x) { return { n: b ? num(b.n, m.n, t.n) : most(m.n, t.n), s: b ? num(b.s, m.s, t.s) : most(m.s, t.s), t: b ? num(b.t, m.t, t.t) : most(m.t, t.t), at: (m.at || '') > (t.at || '') ? m.at : t.at }; });
+single('lectures', 'study_progress', function (S) { return S.vid && (S.vid.goal !== 3 || !empty(S.vid.cnt)) ? { goal: S.vid.goal, cnt: S.vid.cnt || {} } : null; }, function (S, d) { S.vid = S.vid || { it: {} }; S.vid.goal = d ? d.goal : 3; S.vid.cnt = d ? d.cnt || {} : {}; }, function (b, m, t, x) { return { goal: deep(b && b.goal, m.goal, t.goal, x), cnt: tally(b ? b.cnt || {} : undefined, m.cnt || {}, t.cnt || {}, x) }; }, { sums: true });
+mapped('exercise', 'study_progress', 'lab', function (b, m, t, x) { return { n: b ? num(b.n, m.n, t.n) : most(m.n, t.n), s: b ? num(b.s, m.s, t.s) : most(m.s, t.s), t: b ? num(b.t, m.t, t.t) : most(m.t, t.t), at: (m.at || '') > (t.at || '') ? m.at : t.at }; }, { sums: true });
 mapped('retest', 'study_progress', 'retest', function (b, m, t, x) { var lead = (m.at || '') >= (t.at || '') ? m : t; return Object.assign({}, lead, { h: bag(b && b.h, m.h, t.h).sort(function (p, q) { return p[0] - q[0]; }) }); });
 mapped('tick', 'study_progress', 'planTicks', settings);
 single('plan', 'study_progress', function (S) { return S.plan; }, function (S, d) { S.plan = d; }, newer);
 single('milestones', 'study_progress', function (S) { return S.badges; }, function (S, d) { S.badges = d || {}; }, function (b, m, t) { var o = {}; Object.keys(Object.assign({}, m, t)).forEach(function (k) { o[k] = [m[k], t[k]].filter(Boolean).sort()[0]; }); return o; });
 single('totals', 'study_progress', function (S) { return { xp: S.xp || 0, bestCombo: S.bestCombo || 0, combo: S.combo || 0, chrono: S.chrono || 0, mapHits: S.mapHits || 0, freeze: S.freeze || 0, streak: S.streak, created: S.created, dynasties: (S.seen || {}).dyn || {}, did: S.did || {} }; },
-function (S, d) { if (!d) return; ['xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created'].forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); S.seen = S.seen || {}; S.seen.dyn = d.dynasties || {}; if (!empty(d.did)) S.did = d.did; else delete S.did; }, totals, { lazy: true });
+function (S, d) { if (!d) return; ['xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created'].forEach(function (k) { if (d[k] !== undefined) S[k] = d[k]; }); S.seen = S.seen || {}; S.seen.dyn = d.dynasties || {}; if (!empty(d.did)) S.did = d.did; else delete S.did; }, totals, { lazy: true, sums: true });
 single('diagnostic', 'study_progress', function (S) { return S.diag; }, function (S, d) { S.diag = d; }, later(function (d) { return d.at || ''; }));
 mapped('note', 'notes', 'notes', note);
 mapped('question-note', 'notes', 'marks.note', note);
@@ -181,7 +170,7 @@ kind('vault', 'bookmarks', { merge: entries, get: function (S, put) { (S.vault |
 var MARKS = ['fav', 'rev', 'amb', 'later'];
 kind('mark', 'saved_questions', { merge: settings, get: function (S, put) { var o = {}; MARKS.forEach(function (f) { var l = (S.marks || {})[f] || {}; for (var i in l) if (l[i]) (o[i] = o[i] || {})[f] = l[i]; }); for (var i in o) put(i, o[i]); }, set: function (S, i, d) { S.marks = S.marks || {}; MARKS.forEach(function (f) { var l = S.marks[f] || (S.marks[f] = {}); if (d && d[f]) l[i] = d[f]; else delete l[i]; }); } });
 mapped('collection', 'saved_questions', 'marks.col', setOf);
-mapped('error', 'saved_questions', 'err', mistake);
+mapped('error', 'saved_questions', 'err', mistake, { sums: true });
 var GONE = function () { return { gone: 1, y: '', yr: 0, q: '', o: [], a: null, u: '' }; };
 kind('imported', 'saved_questions', { merge: wholeLists, get: function (S, put) { (S.pyq || []).forEach(function (p, i) { if (p && !p.gone) put(String(i), p); }); }, set: function (S, i, d) { var l = S.pyq || (S.pyq = []); while (l.length <= +i) l.push(GONE()); l[+i] = d === null ? GONE() : d; } });
 listed('mock', 'test_attempts', 'mocks', 'day', settings, { seed: function (o) { return [o.day, o.kind, o.paper, o.score, o.total, o.tried, o.marks, o.min, o.sec, o.units]; }, same: function (b, m) { return b && b.d && !m.d ? Object.assign({}, m, { d: b.d }) : m; } });
@@ -287,7 +276,7 @@ return Array.prototype.map.call(b, function (x, i) { return (i === 4 || i === 6 
 C.engine = function (o) {
 var E = { state: 'off', why: '', uid: '', at: 0, conflicts: 0, refused: {}, open: 0, gone: 0 };
 var B = {}, rows = {}, whole = false, inbox = {}, pending = {}, touched = {}, seen = null, flight = null, memo = {}, since = 0, safe = 0, epoch = null, skew = 0, n = 0;
-var stopped = true, running = null, again = false, needPull = true, joining = false, timer = null, due = 0, wait = 0, lazyAt = 0, flush = false, allowed = false, copied = false, gives = false, release = null;
+var stopped = true, running = null, again = false, needPull = true, joining = false, timer = null, due = 0, wait = 0, lazyAt = 0, flush = false, allowed = false, copied = false, gives = false, release = null, dead = false;
 function set(state, why) { E.state = state; E.why = why || ''; if (o.changed) o.changed(E); }
 function ws() { return o.record().ws || {}; }
 function strict() { return !!ws().all; }
@@ -309,7 +298,7 @@ seen = now; return R;
 function later(id, t) { return gives ? 't' : (touched[id] || o.record().savedAt || 0) + skew >= (t.ms || 0) ? 'm' : 't'; }
 function meta() { return { u: E.uid, n: n, since: safe, epoch: epoch, touched: touched, pending: pending, flight: flight, at: o.now() }; }
 function commit() {
-var S = o.record(), out = {}, all = whole, id; if (!S.ws) return Promise.resolve(false);
+var S = o.record(), out = {}, all = whole, id; if (dead) return Promise.reject({ code: 'resting' }); if (!S.ws) return Promise.resolve(false);
 S.ws.n = ++n; if (!o.store()) { E.full = true; return Promise.resolve(false); }
 E.full = false; for (id in all ? B : rows) out[id] = B[id] ? [B[id].v, B[id].s, B[id].l] : null; rows = {}; whole = false;
 return o.base.save(S.ws.g, meta(), out, all).then(function () { return true; }, function () {
@@ -337,7 +326,7 @@ var t = inbox[id], b = B[id], was = R[id] ? R[id].d : null, c, r; delete inbox[i
 if (!C.KINDS[t.k]) { base(id, t.v, t.s); return; }
 c = change(id, R);
 if (!c) { if (!b || b.s !== t.s) { if (R[id] ? R[id].s !== t.s : t.d !== null) { put(S, out, id, was, t.d); out[out.length - 1].taken = 1; } } base(id, t.v, t.s, b && b.s === t.s ? b.l : undefined); return; }
-if (c.s === t.s) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
+if (c.s === t.s && !(b && C.KINDS[t.k].sums && t.dev !== o.device && !strict())) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
 if (b && b.s === t.s) { base(id, t.v, t.s); return; }
 r = C.join(t.k, t.i, b ? JSON.parse(b.s) : undefined, c.d, t.d, { later: later(id, t) });
 if (r.other !== undefined) pending[id] = { d: r.other, v: r.from === 'm' ? o.device : t.dev || null };
@@ -383,6 +372,7 @@ return commit();
 });
 }
 function send(list) {
+if (dead) return Promise.reject({ code: 'resting' });
 flight = { no: C.newId(), list: list.map(function (x) { return { id: x.id, b: B[x.id] ? B[x.id].v : 0, s: x.s, l: x.l !== x.s ? x.l : undefined, x: x.x }; }) };
 return o.base.save(ws().g, meta(), {}, false).catch(function () {}).then(fly);
 }
@@ -392,7 +382,8 @@ return o.rpc('sync_push', { p_push: flight.no, p_changes: list.map(function (x) 
 var mine = {}, own = 0; flight = null;
 r.results.forEach(function (a) {
 var x = list[a[0]], p = C.split(x.id);
-if (a[1] === 'ok') {
+if (a[1] === 'ok' && a[4] && a[4] !== o.device && x.b && C.KINDS[p.k].sums) receive(p.k, p.i, a[2], JSON.parse(x.s), o.now() + skew, a[4]);
+else if (a[1] === 'ok') {
 if (a[3] > since && !mine[a[3]] && !x.x && a[2] === x.b + 1) { mine[a[3]] = 1; own++; }
 if (x.x && pending[x.id] && C.text(pending[x.id]) === C.text(x.x)) delete pending[x.id]; delete E.refused[x.id];
 if (a[2]) base(x.id, a[2], x.s, x.l); else { delete B[x.id]; rows[x.id] = 1; }
@@ -437,6 +428,8 @@ E.leave = function () { if (stopped || E.state === 'ask') return; flush = true; 
 E.look = function () { needPull = true; if (!stopped) { wait = 0; E.kick(0); } };
 E.now = function () { needPull = true; flush = true; wait = 0; var p = cycle(); return p.then(function (x) { return !stopped && (again || needPull) && E.state !== 'waiting' ? cycle() : x; }); };
 E.stop = function (why) { stopped = true; clearTimeout(timer); timer = null; if (release) { release(); release = null; } set('stopped', why); };
+E.rest = function () { if (stopped) return Promise.resolve(); stopped = true; clearTimeout(timer); timer = null; return (running || Promise.resolve()).then(function () { E.stop('resting'); }); };
+function lost() { dead = true; release = null; if (!stopped) E.stop('resting'); }
 E.waiting = function () { var R = scan(), c = 0, id, all = {}; for (id in R) all[id] = 1; for (id in B) all[id] = 1; for (id in all) if (change(id, R) || pending[id]) c++; return c; };
 E.answer = function (meant) {
 var S, list = [], R, id, p; E.gone = 0;
@@ -447,14 +440,17 @@ reread(list); return commit().then(function () { if (o.applied) o.applied(list);
 E.start = function (uid, account) {
 var S = o.record(), w = S.ws; E.uid = uid; stopped = false; needPull = true; if (account && account.now) skew = Date.parse(account.now) - o.now(); if (account) E.conflicts = account.conflicts || 0;
 if (!w || w.u !== uid) { set('new'); stopped = true; return Promise.resolve('new'); }
-n = w.n || 0;
-return Promise.all([o.base.load(w.g).catch(function () { return null; }), o.lock ? o.lock(w.g) : null]).then(function (r) {
-var x = r[0], id, ok = x && x.meta && x.meta.u === uid && (w.n || 0) >= (x.meta.n || 0);
+return (o.lock ? o.lock(w.g, lost) : Promise.resolve(null)).then(function (free) {
+var g = w.g; release = free; if (stopped) { if (free) free(); release = null; return 'resting'; } if (o.again) o.again(); w = o.record().ws;
+if (!w || w.g !== g) { if (free) free(); release = null; if (!w) { set('new'); stopped = true; return 'new'; } return E.start(uid, account); }
+return o.base.load(g).catch(function () { return null; }).then(begin);
+});
+function begin(x) {
+var id, ok = x && x.meta && x.meta.u === uid && (w.n || 0) >= (x.meta.n || 0); if (stopped) return 'resting'; n = w.n || 0;
 if (ok) { for (id in x.rows) B[id] = { v: x.rows[id][0], s: x.rows[id][1], l: x.rows[id][2] }; since = safe = x.meta.since || 0; epoch = x.meta.epoch; touched = x.meta.touched || {}; pending = x.meta.pending || {}; flight = x.meta.flight || null; n = Math.max(n, x.meta.n || 0); }
 else { forgetBase(); if (x && x.meta) n = Math.max(n, x.meta.n || 0); }
-if (o.lock && !r[1]) { w.g = C.newId(); whole = true; return o.lock(w.g).then(function (f) { release = f; }); }
-release = r[1];
-}).then(function () { return cycle(); }).then(function () { return w.move && E.state === 'synced' ? E.verify().then(function () { return 'open'; }, function () { return 'open'; }) : 'open'; });
+return cycle().then(function () { return w.move && E.state === 'synced' ? E.verify().then(function () { return 'open'; }, function () { return 'open'; }) : 'open'; });
+}
 };
 E.compare = function () {
 B = {}; inbox = {}; since = safe = 0; epoch = null; pending = {}; touched = {}; seen = null; flight = null;
@@ -476,7 +472,7 @@ return parts.reduce(function (w, p) { return w.then(function () { return o.rpc('
 var S = o.record(), m = C.moves(C.records(S), inbox), out; if (size(m)) C.renumber(S, m);
 S.ws = { u: E.uid, g: C.newId(), n: 0 }; if (batch) S.ws.move = batch; else S.ws.ok = 1; n = 0; whole = true; seen = null; gives = !used; out = joinWhole(); gives = false; safe = since;
 return commit().then(function (kept) { if (!kept) { delete S.ws; throw { code: 'no-space' }; } if (o.applied) o.applied(out); });
-}).then(function () { return o.lock ? o.lock(o.record().ws.g).then(function (f) { release = f; }) : null; }).then(function () {
+}).then(function () { return o.lock ? o.lock(o.record().ws.g, lost).then(function (f) { release = f; }) : null; }).then(function () {
 tell('send'); stopped = false; needPull = false; return E.now();
 }).then(function () {
 if (E.state !== 'synced' && E.state !== 'held') throw { code: E.why || E.state }; tell('test'); return batch ? E.verify() : { state: 'verified', counts: {} };
@@ -530,7 +526,7 @@ tidy: function (now, keep) { return work('readonly', function (R, M, out) { var 
 (function (J) {
 'use strict';
 var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, CFG = J.cloudConfig, X = J.cloudAuth = { info: null, engine: null }, NEW = 'ctrl-jrf-auth:new', FLOW = 'ctrl-jrf-auth-flow', INVITE = 'ctrl-jrf-invite', DEVICE = 'ctrl-jrf-device';
-var sb = null, own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null;
+var sb = null, sbKey = '', own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null, resting = false;
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
 function keyOf(id) { return 'ctrl-jrf-auth:' + id; }
 function here() { return location.origin + location.pathname; }
@@ -559,7 +555,7 @@ global: { fetch: function (u, o) { o = Object.assign({}, o); if (document.visibi
 });
 }
 function byLink() { return client(NEW + '-link', true); }
-function use(key) { if (sb) { try { sb.auth.stopAutoRefresh(); sb.removeAllChannels(); } catch (e) {} } channel = null; live = false; sb = client(key); return sb; }
+function use(key) { if (sb) { try { sb.auth.stopAutoRefresh(); sb.removeAllChannels(); } catch (e) {} } channel = null; live = false; sb = client(key); sbKey = key; return sb; }
 function deviceId() { var d = ls(DEVICE); if (!d) { d = C.newId(); ls(DEVICE, d); } return d; }
 X.deviceId = deviceId;
 function platform() { var a = navigator.userAgent || ''; return /iPhone/.test(a) ? 'iPhone' : /iPad|Macintosh.*Mobile/.test(a) || (/Macintosh/.test(a) && navigator.maxTouchPoints > 1) ? 'iPad' : /Android/.test(a) ? (/Mobile/.test(a) ? 'Android phone' : 'Android tablet') : /Windows/.test(a) ? 'Windows' : /CrOS/.test(a) ? 'Chromebook' : /Mac/.test(a) ? 'Mac' : /Linux/.test(a) ? 'Linux' : 'Unknown system'; }
@@ -576,12 +572,18 @@ return again.then(function () { return raw(name, args); });
 }
 X.rpc = rpc;
 X.platform = function () { if (!sb) use(NEW); return raw('platform_info', {}); };
-function lock(g) {
+function lock(g, lost) {
 if (!navigator.locks) return Promise.resolve(function () {});
 return new Promise(function (ok) {
-navigator.locks.request('ctrl-jrf-ws-' + g, { ifAvailable: true }, function (l) { if (!l) { ok(null); return; } return new Promise(function (free) { ok(free); }); }).catch(function () { ok(function () {}); });
+var name = 'ctrl-jrf-ws-' + g, mine = false, over = false, late;
+function hold() { if (mine) return; mine = true; clearTimeout(late); return new Promise(function (free) { ok(function () { over = true; free(); }); }); }
+function gone() { if (mine && !over) { over = true; lost(); } }
+if (post) post.postMessage({ mine: g }); navigator.locks.request(name, hold).then(null, gone);
+late = setTimeout(function () { if (!mine) navigator.locks.request(name, { steal: true }, hold).then(null, gone); }, 4000);
 });
 }
+function rest() { if (resting || !X.engine) return; resting = true; X.engine.rest(); }
+function wake() { if (resting && document.visibilityState !== 'hidden') X.start(); }
 function screen() { return (location.hash || '#today').slice(1).split('-')[0]; }
 function busy() { var s = J.session; return !!document.querySelector('.scrim') || !!(typed && document.contains(typed) && document.activeElement === typed && Date.now() - typedAt < 10000) || !!(s && s.ids && !s.done && screen() === 'quiz'); }
 document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('textarea, input') && !/^(checkbox|radio|range|button)$/.test(e.target.type)) { typed = e.target; typedAt = Date.now(); } }, true);
@@ -602,9 +604,9 @@ var prefs = list.some(function (x) { return x.k === 'prefs'; }), name = list.som
 if (prefs) U.applyPrefs(); if (name && a && S.profile.name && S.profile.name !== a.name) A.note(a.id, { name: S.profile.name }); refill(list); U.refreshChips();
 if (used <= drawn || /^#?(|today|workspace|analytics|mastery|insights|badges)$/.test(location.hash)) U.route();
 }
-function changed(E) { var s = E.state; if (s === 'new') s = 'fresh'; if (s === 'off') return; if (s === 'stopped') { ended(E.why); return; } J.cloudSet(s, E.why, { at: E.at || J.cloudState.at, conflicts: E.conflicts }); if (s === 'synced' && post) post.postMessage('changed'); }
+function changed(E) { var s = E.state; if (s === 'new') s = 'fresh'; if (s === 'off') return; if (s === 'stopped') { ended(E.why); return; } J.cloudSet(s, E.why, { at: E.at || J.cloudState.at, conflicts: E.conflicts }); }
 function ended(why) {
-if (why === 'parted' || why === 'moved') return; if (why === 'device-unknown') { reopen(0); return; }
+if (why === 'parted' || why === 'moved') return; if (why === 'resting') { resting = true; J.cloudSet('resting'); return; } if (why === 'device-unknown') { reopen(0); return; }
 if (why === 'device-revoked') { shut(); return; }
 var a = A.active(); if (why === 'signed-out' && a && a.cloud) raw('device_revoked', { p_user: a.cloud, p_device: deviceId() }).then(function (yes) { if (yes) shut(); }, function () {});
 J.cloudSet(why === 'signed-out' ? 'signed-out' : 'stopped', why); if (why !== 'account-leaving') U.toast(X.say({ code: why }), 8000);
@@ -612,15 +614,17 @@ J.cloudSet(why === 'signed-out' ? 'signed-out' : 'stopped', why); if (why !== 'a
 function shut() { var a = A.active(); if (!a) return; A.note(a.id, { out: 1 }); ls(keyOf(a.id), null); A.logout(); location.reload(); }
 function engine() {
 if (X.engine) X.engine.stop('moved');
-X.engine = C.engine({ device: deviceId(), record: J.S, store: function () { own = true; J.save(true); own = false; return J.kept(); }, base: X.base = X.base || C.baseStore(), rpc: rpc, now: Date.now, busy: busy, lock: lock, applied: applied, changed: changed }); return X.engine;
+X.engine = C.engine({ device: deviceId(), record: J.S, again: J.refresh, store: function () { own = true; J.save(true); own = false; return J.kept(); }, base: X.base = X.base || C.baseStore(), rpc: rpc, now: Date.now, busy: busy, lock: lock, applied: applied, changed: changed }); return X.engine;
 }
-function look() { looked = Date.now(); if (X.engine && X.engine.linked() && !/^(signed-out|stopped|fresh|off)$/.test(J.cloudState.state)) X.engine.look(); else if (J.cloudState.state === 'waiting') reopen(0); }
+function look() { if (resting) { wake(); return; } looked = Date.now(); if (X.engine && X.engine.linked() && !/^(signed-out|stopped|fresh|off)$/.test(J.cloudState.state)) X.engine.look(); else if (J.cloudState.state === 'waiting') reopen(0); }
 function reopen(ms) { clearTimeout(retry); retry = setTimeout(function () { X.start(); }, ms); }
-J.on('saved', function () { if (!own && X.engine) X.engine.saved(); });
-window.addEventListener('online', look); window.addEventListener('focus', function () { if (Date.now() - looked > 15000) look(); });
-document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (X.engine) X.engine.leave(); } else if (Date.now() - looked > 5000) look(); });
-setInterval(function () { if (document.visibilityState === 'visible' && Date.now() - looked > (live ? 600000 : 120000)) look(); }, 30000);
-try { post = new BroadcastChannel('ctrl-jrf-account'); post.onmessage = function (m) { if (m.data === 'changed' && X.engine) X.engine.look(); else if (m.data === 'signed-out') location.reload(); }; } catch (e) {}
+J.on('saved', function () { if (own || !X.engine) return; if (!resting) X.engine.saved(); else if (document.hasFocus()) wake(); });
+J.on('joined', function () { if (X.engine && !resting) X.engine.saved(); });
+window.addEventListener('online', look); window.addEventListener('focus', function () { if (resting) wake(); else if (Date.now() - looked > 15000) look(); });
+document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (X.engine) X.engine.leave(); } else if (resting || Date.now() - looked > 5000) look(); });
+document.addEventListener('pointerdown', wake, true);
+setInterval(function () { if (!resting && document.visibilityState === 'visible' && Date.now() - looked > (live ? 600000 : 120000)) look(); }, 30000);
+try { post = new BroadcastChannel('ctrl-jrf-account'); post.onmessage = function (m) { if (m.data === 'signed-out') location.reload(); else if (m.data && m.data.mine && m.data.mine === (J.S().ws || {}).g) rest(); }; } catch (e) {}
 function listen(uid) {
 if (channel || !sb.channel) return;
 channel = sb.channel('account-' + uid).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'sync_metadata', filter: 'user_id=eq.' + uid }, function (m) { if (!m.new || m.new.changed_by !== deviceId()) look(); }).subscribe(function (s) { live = s === 'SUBSCRIBED'; });
@@ -628,8 +632,9 @@ channel = sb.channel('account-' + uid).on('postgres_changes', { event: 'UPDATE',
 function open(invite) { return rpc('open_session', { p_name: browser() + ' on ' + platform(), p_platform: platform(), p_invite: invite || null }).then(function (i) { X.info = i; return i; }); }
 X.start = function () {
 var a = A.active(); if (starting) return starting; if (!a || !a.cloud) return Promise.resolve(null);
-if (!X.engine) { use(keyOf(a.id)); }
-J.cloudSet('opening');
+if (document.visibilityState === 'hidden') { resting = true; J.cloudSet('resting'); return Promise.resolve(null); }
+if (sbKey !== keyOf(a.id)) use(keyOf(a.id));
+resting = false; J.cloudSet(X.info ? 'working' : 'opening');
 starting = sb.auth.getSession().then(function (r) {
 if (!r.data || !r.data.session) throw r.error ? read(r.error) : fault('signed-out'); return open();
 }).then(function (i) {
@@ -637,9 +642,9 @@ if (i.status !== 'active') { J.cloudSet('stopped', 'account-' + i.status); retur
 A.note(a.id, { mail: i.email, role: i.role, out: null }); if (a.name !== i.name && i.name && !J.S().ws) A.note(a.id, { name: i.name });
 listen(i.user); looked = Date.now(); return engine().start(i.user, i);
 }).then(function (how) {
-starting = null; if (how === 'new') begin(); else if (how) { X.base.tidy(Date.now(), (J.S().ws || {}).g); weekly(); } return how;
+starting = null; if (how === 'resting') return how; if (how === 'new') begin(); else if (how) { X.base.tidy(Date.now(), (J.S().ws || {}).g); weekly(); } return how;
 }, function (e) {
-starting = null; e = read(e); if (e.code === 'signed-out' || e.code === 'device-revoked') ended(e.code); else { J.cloudSet('waiting', e.code); reopen(60000); } return null;
+starting = null; e = read(e); if (X.engine && X.engine.state === 'stopped') X.engine = null; if (e.code === 'signed-out' || e.code === 'device-revoked') ended(e.code); else { J.cloudSet('waiting', e.code); reopen(60000); } return null;
 });
 return starting;
 };
@@ -647,6 +652,7 @@ function begin() {
 J.cloudSet('fresh'); var E = X.engine;
 return E.compare().then(function (x) { X.look = x; if (x.blank) return X.connect().then(function () { if (x.used) U.toast('Your record has been loaded from the account'); }); if (screen() === 'workspace') { if (location.hash === '#workspace-move') U.route(); else U.go('workspace-move'); } else U.toast(h('span', null, 'The record in this browser is not in your account yet. ', h('a', { href: '#workspace-move', style: { color: 'inherit', pointerEvents: 'auto' } }, 'Look at it')), 9000); }).catch(function (e) { e = read(e); J.cloudSet('waiting', e.code); reopen(60000); });
 }
+X.now = function () { return (resting || !X.engine ? X.start() : Promise.resolve()).then(function () { if (!X.engine) throw fault(J.cloudState.why || 'network'); return X.engine.now(); }); };
 X.connect = function (step) {
 var E = X.engine; J.keepCopy('before it was connected with the account'); J.cloudSet('working');
 return E.connect(step).then(function (r) { var a = A.active(), n = J.S().profile.name; if (n && a && a.name !== n) A.note(a.id, { name: n }); X.moved = r; J.cloudSet(E.state, E.why, { at: E.at }); weekly(); return r; }, function (e) { e = read(e); J.cloudSet(E.linked() ? E.state : 'fresh', e.code); throw e; });
@@ -701,7 +707,7 @@ ls(NEW, s); ls(keyOf(a.id), null); A.note(a.id, { cloud: null, mail: null, role:
 };
 X.undoMove = function (batch) {
 var a = A.active(), n = -1; J.copies().forEach(function (c, i) { if (n < 0 && /^before it was connected/.test(c.why)) n = i; });
-return X.engine.now().then(function () { return rpc('undo_move', { p_batch: batch }); }).then(function () { return X.engine.part(); }).then(function () {
+return X.now().then(function () { return rpc('undo_move', { p_batch: batch }); }).then(function () { return X.engine.part(); }).then(function () {
 if (n >= 0) J.restoreCopy(n); return rpc('close_session').catch(function () {}).then(function () { return sb.auth.signOut({ scope: 'local' }); }).catch(function () {});
 }).then(function () { ls(keyOf(a.id), null); A.note(a.id, { cloud: null, mail: null, role: null, out: null }); history.replaceState(null, '', location.pathname + '#account'); location.reload(); });
 };
@@ -717,7 +723,7 @@ X.after = function (box, on) { return X.enter().then(function (r) { if (r.state 
 X.canRemove = function () { var w = J.S().ws; return !!(w && w.ok && !w.move && X.engine && X.engine.state === 'synced' && !X.engine.waiting() && !Object.keys(X.engine.refused).length); };
 X.signOut = function (remove) {
 var a = A.active(), g = (J.S().ws || {}).g, on = X.engine && !/^(signed-out|stopped)$/.test(J.cloudState.state);
-return (on ? X.engine.now() : Promise.resolve()).then(function () {
+return (on ? X.now() : Promise.resolve()).then(function () {
 if (remove && !X.canRemove()) throw fault('not-stored'); if (X.engine) X.engine.stop('moved');
 return on ? rpc('close_session').catch(function () {}).then(function () { return sb.auth.signOut({ scope: 'local' }); }).catch(function () {}) : null;
 }).then(function () {
@@ -725,7 +731,7 @@ if (remove) { return (g ? X.base.drop(g) : Promise.resolve()).then(function () {
 }).then(function () { if (post) post.postMessage('signed-out'); history.replaceState(null, '', location.pathname + '#today'); location.reload(); });
 };
 SAY['not-stored'] = 'Something in this browser has not reached the account yet, so the copy here was not removed.';
-X.between = function (fn) { return X.engine.now().then(function (E) { if (E.state !== 'synced') throw fault(E.why || E.state); return fn(); }).then(function (r) { return X.engine.now().then(function () { return r; }); }); };
+X.between = function (fn) { return X.now().then(function (E) { if (E.state !== 'synced') throw fault(E.why || E.state); return fn(); }).then(function (r) { return X.engine.now().then(function () { return r; }); }); };
 })(window.JRF);
 
 
@@ -863,7 +869,7 @@ var el = h('section', { class: 'ws-sync', 'aria-label': 'Cloud sync' });
 return watch(el, function () {
 var s = J.cloudState, E = X.engine, n = s.state === 'waiting' && E && E.linked() ? E.waiting() : 0; el.innerHTML = '';
 U.add(el, [J.cloudDot(), h('div', { class: 'ws-sync-t', role: 'status' }, h('b', null, 'Last cloud sync: ' + (s.at ? when(s.at) : 'not yet')), h('span', { class: 'small muted' }, J.cloudWords() + (n ? '. ' + cap(U.n(n, 'entry waits', 'entries wait')) : '') + '.')),
-E && E.linked() ? h('button', { class: 'btn small', type: 'button', disabled: s.state === 'working' ? true : null, onclick: function () { E.now().then(function () { if (E.state === 'synced') U.toast('Everything is stored in the account'); }); } }, 'Synchronise now') : null]);
+(E ? E.linked() : s.state === 'waiting') ? h('button', { class: 'btn small', type: 'button', disabled: /working|opening/.test(s.state) ? true : null, onclick: function () { X.now().then(function (E) { U.toast(E.state === 'synced' ? 'Everything is stored in the account' : J.cloudWords()); }, function (e) { U.toast(X.say(e)); }); } }, 'Synchronise now') : null]);
 });
 }
 var WHY = { 'too-large': 'is too large', full: 'does not fit, because the account has reached its limit', 'bad-record': 'could not be read by the account' };
@@ -995,7 +1001,7 @@ fill(); if (!all) { var m = h('button', { class: 'btn small', type: 'button', on
 }
 draw(); if (i.role === 'owner') files(root);
 root.appendChild(h('section', { class: 'card' }, h('h2', null, 'A file of your own'), h('p', { class: 'muted' }, 'The file holds the whole record and can be restored without the account, on this website or in a copy of it. The second one adds what the account knows apart from the record: devices, backups and activity.'),
-h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), button('Download everything', function () { return X.engine.now().then(function () { return X.rpc('export_account'); }).then(function (x) { x.record = JSON.parse(J.exportData()); J.download(J.BRAND.slug + '-account-' + J.date.today() + '.json', JSON.stringify(x), 'application/json'); }); }), h('a', { class: 'btn ghost', href: '#account' }, 'Restore from a file'))));
+h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), button('Download everything', function () { return X.now().then(function () { return X.rpc('export_account'); }).then(function (x) { x.record = JSON.parse(J.exportData()); J.download(J.BRAND.slug + '-account-' + J.date.today() + '.json', JSON.stringify(x), 'application/json'); }); }), h('a', { class: 'btn ghost', href: '#account' }, 'Restore from a file'))));
 root.appendChild(h('p', null, h('a', { href: '#workspace-versions' }, 'Earlier and deleted versions of single notes'))); root.appendChild(back());
 });
 };
