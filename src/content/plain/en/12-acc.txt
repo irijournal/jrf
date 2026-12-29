@@ -1,0 +1,93 @@
+=== 12-acc-1
+@ partnership deed | The document that contains the terms of the agreement among partners
+@ fixed capital method | Two accounts, capital and current, are kept for each partner
+@ fluctuating capital method | All adjustments are recorded directly in one capital account of each partner
+@ Profit and Loss Appropriation Account | Shows how the net profit is distributed among the partners
+@ guarantee of profit | A partner is promised a certain minimum amount of profit
+% What does the Partnership Act say about {} if there is no deed? | the sharing of profit = Equal shares ; interest on the capital = Not allowed ; interest on a loan given by a partner = 6 per cent a year ; admission of a new partner = Consent of all partners
+? In which year was the Indian Partnership Act passed? | 1932 | 1956 | 2013 | 1881 | It defines partnership as a relation between persons who agree to share the profits of a business.
+?2 Under the fixed capital method, where is the interest on capital recorded? | In the partner's current account | In the partner's capital account | In the cash book only | In the balance sheet | The capital account changes only when capital is introduced or withdrawn.
+=== 12-acc-2
+@ goodwill | The value of the reputation of a firm that brings higher profits than normal
+@ sacrificing ratio | The ratio in which old partners give up their share in favour of a new partner
+@ super profit | The excess of the actual average profit over the normal profit
+@ revaluation account | Records changes in the value of assets and liabilities on a reconstitution
+@ hidden goodwill | Goodwill that is inferred from the capital brought in by the new partner
+? How is the sacrificing ratio calculated? | Old share minus new share | New share minus old share | Old share plus new share | Old share divided by capital | On the retirement of a partner the opposite difference gives the gaining ratio.
+? In which ratio is the profit on revaluation credited to the old partners? | In the old ratio | In the new ratio | In the sacrificing ratio | Equally | The change in value arose before the new partner came in.
+?2 In which ratio do old partners share the premium for goodwill brought by a new partner? | In the sacrificing ratio | In the old ratio | In the new ratio | In the capital ratio | They are paid for the share of profit that they give up.
+=== 12-acc-3
+@ gaining ratio | The ratio in which the remaining partners take over the share of the outgoing partner
+@ reconstitution of a firm | A change in the agreement among the partners while the business goes on
+@ executor | The person who receives the amount due to a deceased partner
+@ profit and loss suspense account | Used to record the share of profit of a deceased partner up to the date of death
+? How is the gaining ratio calculated? | New share minus old share | Old share minus new share | Old share divided by new share | New share plus old share | It is used to compensate the outgoing partner for goodwill.
+? In which ratio do the partners share the accumulated reserves on a retirement? | In the old ratio | In the new ratio | In the gaining ratio | Equally | The reserves were built up while all partners shared in the old ratio.
+?2 What rate of interest is payable on the unpaid balance of a retired partner if the deed is silent? | 6 per cent a year | 10 per cent a year | 12 per cent a year | No interest | Section 37 also allows a share of the profit earned with that amount.
+?2 To which account is the amount due to a retiring partner transferred if it is not paid at once? | To the partner's loan account | To the general reserve | To the goodwill account | To the revaluation account | It is paid later in instalments with interest.
+=== 12-acc-4
+@ dissolution of the firm | The end of the business relation among all partners of a firm
+@ dissolution of partnership | A change in the relation of partners while the firm continues
+@ dissolution by notice | The end of a partnership at will through a written notice of one partner
+@ realisation account | Records the sale of assets and the payment of liabilities when a firm is closed
+? Which debts are paid first out of the assets when a firm is dissolved? | Debts of the firm to third parties | Loans given by partners | Capital of the partners | Private debts of the partners | Then follow the loans of partners and after that the capital.
+? To which account is an unrecorded asset credited when it is sold on dissolution? | Realisation Account | Revaluation Account | Profit and Loss Account | Goodwill Account | The cash account is debited with the amount received.
+? In which section of the Partnership Act is the dissolution by agreement placed? | Section 40 | Section 4 | Section 13 | Section 80 | A firm may be dissolved with the consent of all partners or according to a contract.
+?2 Which of these is not transferred to the Realisation Account? | Bank balance | Machinery | Stock | Creditors | Cash and bank balances and fictitious assets are not transferred.
+?2 A partner takes over an asset at the time of dissolution. Which account is debited? | The partner's capital account | The cash account | The realisation account | The asset account | The realisation account is credited with the agreed value.
+=== 12-acc-b1
+@ authorised capital | The highest amount of share capital that a company may issue according to its memorandum
+@ issued capital | The part of the authorised capital that is offered to the public
+@ calls in arrears | The amount called up on shares but not paid by the shareholders
+@ forfeiture of shares | The cancellation of shares because the calls were not paid
+@ over subscription | Applications are received for more shares than were offered
+@ pro rata allotment | Every applicant receives shares in a fixed proportion
+@ preference shares | Shares with a prior right to the dividend and to the repayment of capital
+@ minimum subscription | The amount that must be raised before shares can be allotted
+? For which of these can the securities premium not be used? | Payment of a dividend | Issue of fully paid bonus shares | Writing off preliminary expenses | Buy-back of own shares | Section 52 of the Companies Act, 2013 lists the permitted uses.
+?2 What part of the issue is fixed by SEBI as minimum subscription? | 90 per cent | 25 per cent | 50 per cent | 75 per cent | If it is not received, the application money is returned.
+=== 12-acc-b2
+@ debenture | A written acknowledgement of a debt by a company under its seal
+@ bearer debentures | Debentures that are transferred by mere delivery
+@ convertible debentures | Debentures that can be changed into shares after some time
+@ collateral security | An additional security given to a lender besides the main security
+@ redemption of debentures | The repayment of the amount of debentures to their holders
+? What does a debenture holder receive every year? | Interest at a fixed rate | A dividend out of profits | A share of the reserves | Voting rights | The interest must be paid even if the company makes a loss.
+? What is the position of a debenture holder in a company? | A creditor of the company | An owner of the company | A director of the company | A partner of the company | A shareholder is an owner.
+?2 Under which heading are debentures that mature after five years shown in the balance sheet? | Long-term borrowings | Share capital | Short-term provisions | Trade payables | They belong to the non-current liabilities.
+=== 12-acc-b3
+@ balance sheet | A statement of assets, equity and liabilities of a company on a certain date
+@ statement of profit and loss | Shows the revenue and the expenses of an accounting period
+@ notes to accounts | Give details of the items shown in the financial statements
+@ contingent liability | A possible obligation that depends on an uncertain future event
+% Under which main heading of the balance sheet does {} appear? | securities premium = Shareholders' funds ; a long-term loan from a bank = Non-current liabilities ; trade payables = Current liabilities ; land and building = Non-current assets ; inventories = Current assets
+? Which schedule of the Companies Act, 2013 gives the form of the balance sheet? | Schedule III | Schedule I | Schedule V | Schedule II | It also gives the form of the statement of profit and loss.
+?2 Which of these is a current asset? | Cash equivalents | Patents | Goodwill | Capital work in progress | Current assets are expected to be realised within twelve months or the operating cycle.
+=== 12-acc-b4
+@ horizontal analysis | The comparison of items of several years to see their change
+@ vertical analysis | The analysis of items of one year as percentages of a common base
+@ common size statement | A statement in which every item is shown as a percentage of a common base
+@ comparative statement | A statement that shows two years side by side with absolute and percentage changes
+@ trend analysis | The study of the direction of figures over several years with a base year of 100
+? Which figure is the base of 100 in a common size statement of profit and loss? | Revenue from operations | Net profit | Total assets | Share capital | In a common size balance sheet the total of the balance sheet is the base.
+? Who is most interested in the ability of a company to pay its short-term debts? | Suppliers of goods | The tax office | The employees' union | Customers of the shop | They look at the liquidity of the company.
+?2 Which of these is a limitation of the analysis of financial statements? | It ignores changes in the price level | It helps to compare firms | It shows the earning capacity | It supports decisions on loans | It also uses only figures in money.
+=== 12-acc-b5
+@ current ratio | The proportion of current assets to current liabilities
+@ quick ratio | The proportion of liquid assets to current liabilities
+@ debt equity ratio | The proportion of long-term debt to shareholders' funds
+@ inventory turnover ratio | Shows how many times the stock is converted into sales during a period
+@ operating ratio | The cost of operations as a percentage of revenue from operations
+@ solvency ratios | Ratios that judge the ability to meet long-term obligations
+? Which current ratio is generally regarded as ideal? | 2 : 1 | 1 : 1 | 1 : 2 | 5 : 1 | For the quick ratio 1 : 1 is regarded as satisfactory.
+? Which item is left out when the quick ratio is calculated? | Inventories | Trade receivables | Cash | Current investments | Prepaid expenses are left out as well.
+?2 What happens to a current ratio of 2 : 1 when creditors are paid in cash? | It rises | It falls | It stays the same | It becomes zero | Equal amounts are taken from both sides of a ratio greater than one.
+=== 12-acc-b6
+@ cash equivalents | Short-term, highly liquid investments that can be changed into known amounts of cash
+@ operating activities | The main revenue-producing activities of an enterprise
+@ investing activities | The purchase and sale of long-term assets and investments
+@ financing activities | Activities that change the size of the capital and the borrowings
+% To which activity of a company that makes furniture does this belong: {}? | cash sales of chairs = Operating activity ; purchase of a machine = Investing activity ; issue of equity shares = Financing activity ; exchange of a car for shares without cash = No cash flow activity ; change of bank balance into treasury bills of two months = Movement within cash and cash equivalents
+? Which accounting standard deals with the cash flow statement? | AS 3 | AS 1 | AS 10 | AS 26 | It divides the cash flows into three kinds of activities.
+? Why is depreciation added back to the net profit when the cash from operations is calculated? | It is an expense without an outflow of cash | It is a receipt of cash | It is paid in the next year | It is a tax | It reduced the profit, but no cash left the business.
+?2 What happens to the cash from operations when trade receivables increase? | It decreases | It increases | It does not change | It becomes zero | More sales were made on credit, so less cash came in.

@@ -1,6 +1,6 @@
 /* How far a student has come in a chapter, a subject and a class */
 import { U, prog } from './store.js';
-import { meta, chapters, ready, mySubjects } from './content.js';
+import { meta, chapters, ready, mySubjects, langOf } from './content.js';
 import { dayNum, pct } from './util.js';
 import { lang } from './i18n.js';
 
@@ -18,7 +18,7 @@ export function parts(cid, l = lang()) {
   out.forEach((o) => { o.f = of(o.a, o.b); }); return out;
 }
 export function chapterProgress(cid, l) { const p = parts(cid, l); return { f: p.length ? p.reduce((s, x) => s + x.f, 0) / p.length : 0, done: p.filter((x) => x.f >= 1).length, all: p.length, parts: p }; }
-export const seenCards = (cid, l) => Object.keys(U.cards).filter((k) => k.startsWith(cid + ':' + l + ':')).length;
+export const seenCards = (cid, l) => Object.keys(U.cards).filter((k) => k.startsWith(cid + ':' + langOf(cid, l) + ':')).length;
 export function answered(cid) { let n = 0, ok = 0, t = 0; for (const k in U.q) if (k.startsWith(cid + ':')) { n++; t += U.q[k][0]; ok += U.q[k][1]; } return { n, t, ok, acc: pct(ok, t) }; }
 /* The last answer to each question says more about today than the average of all attempts */
 export function recent(cid) { let n = 0, ok = 0; for (const k in U.q) if (k.startsWith(cid + ':')) { n++; ok += U.q[k][3]; } return { n, acc: pct(ok, n) }; }
@@ -29,14 +29,16 @@ export function classProgress(cls, l) { const s = mySubjects(cls).map((x) => sub
 export const BOX = [0, 1, 3, 7, 16, 35];
 export function rate(key, good) { const c = U.cards[key] || { b: 0 }; c.b = good ? Math.min(5, c.b + 1) : 1; c.d = dayNum() + (good ? BOX[c.b] : 0); U.cards[key] = c; }
 export const dueCards = (cls) => Object.keys(U.cards).filter((k) => k.startsWith(cls + '-') && U.cards[k].d <= dayNum());
-export const openMistakes = (cls, l) => Object.keys(U.mis).filter((k) => !U.mis[k].done && k.startsWith(cls + '-') && (!l || k.split(':')[1] === l));
+export const openMistakes = (cls, l) => Object.keys(U.mis).filter((k) => !U.mis[k].done && k.startsWith(cls + '-') && (!l || inLang(k, l)));
+/* does a card or question belong to the edition that is open */
+export const inLang = (k, l) => { const [c, x] = k.split(':'); return x === langOf(c, l); };
 
 /* ---------- what to do next ---------- */
 const ORDER = ['read', 'explore', 'revise', 'practise', 'test', 'watch'];
 export function weakChapters(cls) { return Object.keys(U.q).map((k) => k.split(':')[0]).filter((c, i, a) => a.indexOf(c) === i && c.startsWith(cls + '-')).map((c) => ({ cid: c, ...recent(c) })).filter((x) => x.n >= 8 && x.acc < 60).sort((a, b) => a.acc - b.acc); }
 export function nextStep(cls, l = lang()) {
   const last = U.last && U.last.cid && U.last.cid.startsWith(cls + '-') && ready(U.last.cid, l) ? U.last : null;
-  const due = dueCards(cls).filter((k) => k.split(':')[1] === l).length, weak = weakChapters(cls)[0], mis = openMistakes(cls, l).length, out = [];
+  const due = dueCards(cls).filter((k) => inLang(k, l)).length, weak = weakChapters(cls)[0], mis = openMistakes(cls, l).length, out = [];
   if (last) { const p = chapterProgress(last.cid, l), open = ORDER.map((id) => p.parts.find((x) => x.id === id)).find((x) => x && x.f < 1); if (open) out.push({ kind: 'go', cid: last.cid, mode: open.id, f: p.f }); }
   if (due >= 5) out.push({ kind: 'cards', n: due });
   if (weak) out.push({ kind: 'weak', cid: weak.cid, acc: weak.acc });

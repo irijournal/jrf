@@ -35,11 +35,14 @@ export const titleOf = (c, l = lang()) => (c ? c.t[l] || '' : '');
 /* The title in the chosen language, or in the other edition when the first is not confirmed */
 export const anyTitle = (c, l = lang()) => (c ? c.t[l] || c.t[l === 'hi' ? 'en' : 'hi'] || c.id : '');
 export const oneLang = (c) => { const b = c && book(c.book); return b ? b.one || null : null; };
+/* The language of a chapter: a language book has one text for both editions of the page */
+export const langOf = (cid, l = lang()) => oneLang(chapter(cid)) || l;
 
 /* ---------- what a chapter offers in one language ---------- */
 const PUB = (st) => st !== 'draft' && st !== 'off';
 export const isPublic = PUB;
 export function meta(cid, l = lang()) {
+  l = langOf(cid, l);
   const m = (META[cid] || {})[l], o = (O.ch[l] || {})[cid]; if (!m && !o) return null;
   const extra = Object.values(O.q[l] || {}).filter((q) => q.ch === cid);
   const r = m ? { ...m } : { q: 0, s: [], m: [], c: 0, w: 0, tp: {}, min: 45, line: '', st: 'draft' };
@@ -52,6 +55,7 @@ export const readyChapters = (cls, sub, l = lang()) => (sub ? chapters(cls, sub)
 
 const cache = new Map();
 export async function load(cid, l = lang(), admin) {
+  l = langOf(cid, l);
   const key = cid + '|' + l; let base = cache.get(key);
   if (base === undefined) { const f = (LOAD[cid] || {})[l]; base = f ? (await f()).default : null; cache.set(key, base); }
   const o = (O.ch[l] || {})[cid], mineQ = Object.values(O.q[l] || {}).filter((q) => q.ch === cid);
@@ -62,13 +66,13 @@ export async function load(cid, l = lang(), admin) {
   if (!admin) { r.q = r.q.filter((q) => PUB(q.st)); if (o && o.hideMods) r.explore = r.explore.filter((x) => !o.hideMods.includes(x.id)); }
   return r;
 }
-export function cachedChapter(cid, l) { return cache.get(cid + '|' + l) || null; }
+export function cachedChapter(cid, l) { return cache.get(cid + '|' + langOf(cid, l)) || null; }
 
 /* Questions of the given chapters, always of one class and one language */
 export async function pool(cls, cids, l = lang()) {
   const own = cids.filter((c) => { const r = chapter(c); return r && r.cls === Number(cls) && !r.off; });
   const got = await Promise.all(own.map((c) => load(c, l)));
-  return got.filter(Boolean).filter((r) => PUB(r.st || 'checked')).flatMap((r) => r.q).filter((q) => chapter(q.ch).cls === Number(cls) && (q.lang || l) === l);
+  return got.filter(Boolean).filter((r) => PUB(r.st || 'checked')).flatMap((r) => r.q).filter((q) => chapter(q.ch).cls === Number(cls) && (!q.lang || q.lang === langOf(q.ch, l)));
 }
 export async function questionById(id, l) { const cid = id.split(':')[0], r = await load(cid, l); return r ? r.q.find((q) => q.id === id) || null : null; }
 export const qLang = (id) => id.split(':')[1];

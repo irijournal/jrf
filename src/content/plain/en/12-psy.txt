@@ -1,0 +1,77 @@
+=== 12-psy-1
+@ intelligence | The global capacity to think rationally, act purposefully and deal effectively with the environment
+@ aptitude | An individual's underlying potential for acquiring skills in a certain field
+@ interest | A preference for engaging in certain activities
+@ creativity | The ability to produce ideas or objects that are new and appropriate
+@ emotional intelligence | The ability to monitor one's own and others' feelings and to use this for thinking and action
+@ psychometric approach | Views intelligence as an aggregate of abilities that can be measured
+% Whose theory of intelligence is this: {}? | a general factor and specific factors = Charles Spearman ; seven primary mental abilities = Louis Thurstone ; eight independent types of intelligence = Howard Gardner ; componential, experiential and contextual intelligence = Robert Sternberg ; the structure of intellect with operations, contents and products = J.P. Guilford ; abilities at Level I and Level II = Arthur Jensen
+? How is the intelligence quotient calculated? | Mental age divided by chronological age, times 100 | Chronological age divided by mental age, times 100 | Mental age minus chronological age | Mental age plus chronological age | If both ages are equal, the IQ is 100.
+? Who made the first successful intelligence test in 1905? | Alfred Binet and Theodore Simon | David Wechsler | William Stern | J.P. Das | William Stern devised the concept of the IQ in 1912.
+=== 12-psy-2
+@ self-concept | The way we perceive ourselves and the ideas we hold about our attributes
+@ self-esteem | The value judgement of a person about their own worth
+@ self-efficacy | The belief of a person that they can control the outcomes of their life
+@ self-regulation | The ability to organise and monitor one's own behaviour
+@ defence mechanisms | Ways of reducing anxiety by distorting reality
+@ projection | People attribute their own traits to others
+@ rationalisation | Unreasonable behaviour is made to look reasonable
+@ projective techniques | Methods that use unstructured material to assess the unconscious
+% Whose idea about personality is this: {}? | cardinal, central and secondary traits = Gordon Allport ; sixteen source traits = Raymond Cattell ; id, ego and superego = Sigmund Freud ; endomorphic, mesomorphic and ectomorphic body types = William Sheldon ; striving to become a fully functioning person = Carl Rogers ; introverts and extraverts = Carl Jung
+? How many inkblots does the Rorschach test have? | 10 | 5 | 16 | 30 | Five are black and white, two have some red ink and three are in pastel colours.
+=== 12-psy-3
+@ stress | The pattern of responses to an event that disturbs balance and exceeds the ability to cope
+@ eustress | The level of stress that is good and leads to peak performance
+@ strain | The reaction to external stressors
+@ frustration | Results from the blocking of needs and motives by something
+@ burnout | A state of physical, emotional and psychological exhaustion
+@ coping | A dynamic reaction to stress that is specific to the situation
+@ resilience | A dynamic process that keeps up positive adjustment under challenging conditions
+@ hardiness | A set of beliefs with commitment, control and challenge
+% To which kind of stress does this belong: {}? | lack of sleep or an injury = Physical stress ; noise and air pollution = Environmental stress ; conflicts and worries in the mind = Psychological stress ; the death of a family member = Social stress
+? What is the right order of the stages of the General Adaptation Syndrome? | Alarm, resistance, exhaustion | Resistance, alarm, exhaustion | Exhaustion, resistance, alarm | Alarm, exhaustion, resistance | Hans Selye described the syndrome.
+=== 12-psy-4
+@ phobia | An irrational fear of specific objects, people or situations
+@ panic disorder | Recurrent attacks of intense terror
+@ delusion | A false belief that is firmly held on inadequate grounds
+@ hallucination | A perception that occurs in the absence of an external stimulus
+@ bulimia nervosa | Eating excessive amounts of food and then purging the body
+@ anorexia nervosa | A distorted body image leads the person to see themselves as overweight and to starve
+@ dissociative amnesia | Extensive but selective loss of memory without a known organic cause
+@ catatonia | Extreme psychomotor symptoms of schizophrenia such as remaining motionless
+% Which kind of disorder is this: {}? | repeated washing of hands that cannot be stopped = Obsessive-compulsive disorder ; flashbacks after an earthquake = Post-traumatic stress disorder ; mania alternating with depression = Bipolar disorder ; deficits in social interaction from early childhood = Autism spectrum disorder ; inability to keep attention and overactivity = ADHD
+? What are the four Ds of abnormal behaviour? | Deviance, distress, dysfunction and danger | Desire, duty, dream and doubt | Drive, delay, denial and doubt | Death, disease, drugs and diet | They are common features of most definitions.
+=== 12-psy-5
+@ transference | The client begins to identify the therapist with an authority figure of the past
+@ systematic desensitisation | A technique by Wolpe for treating phobias step by step with relaxation
+@ token economy | Persons receive a token as a reward every time a wanted behaviour occurs
+@ empathy | Understanding a person from their own perspective
+@ unconditional positive regard | Warmth of the therapist that does not depend on what the client reveals
+@ therapeutic alliance | The special contractual and trusting relationship between client and therapist
+% Who developed {}? | logotherapy = Victor Frankl ; Gestalt therapy = Fritz Perls ; client-centred therapy = Carl Rogers ; rational emotive therapy = Albert Ellis ; psychodynamic therapy = Sigmund Freud ; the cognitive therapy of dysfunctional schemas = Aaron Beck
+? What is the aim of logotherapy? | To find meaning and responsibility in life | To punish wrong behaviour | To change the diet | To measure intelligence | The Greek word logos stands for meaning or soul.
+?2 Which therapy uses the ideas that an antecedent leads through a belief to a consequence? | Rational emotive therapy | Biomedical therapy | Free association | Gestalt therapy | The irrational beliefs are refuted by gentle questioning.
+? Which methods are the main tools of psychodynamic therapy? | Free association and dream interpretation | Token economy and punishment | Exercise and diet | Medicines and shocks | They bring the unconscious conflicts to the surface.
+=== 12-psy-6
+@ attitude | A state of mind about an issue with affective, behavioural and cognitive components
+@ beliefs | The cognitive component of attitudes, the ground on which they stand
+@ valence | Tells whether an attitude is positive or negative
+@ cognitive dissonance | Leon Festinger's term for the discomfort of two cognitions that do not fit together
+@ discrimination | The behavioural expression of a prejudice
+@ impression formation | The process of getting to know a person and drawing conclusions about them
+@ halo effect | A person with one good quality is thought to have other good qualities too
+@ self-fulfilling prophecy | A group behaves in the way that a prejudice expects from it
+? Which are the three components of an attitude? | Affective, behavioural and cognitive | Active, basic and critical | Positive, negative and neutral | Oral, written and visual | They are called the A-B-C components.
+? Who proposed the balance theory with the P-O-X triangle? | Fritz Heider | Leon Festinger | S.M. Mohsin | Bernard Weiner | Attitudes change when the triangle is not balanced.
+?2 What did the study of LaPiere with a Chinese couple show? | Attitudes do not always predict behaviour | Attitudes never change | Behaviour is inherited | Stereotypes are always true | Hotels served the couple but later wrote that they would not serve Chinese guests.
+=== 12-psy-7
+@ group | An organised system of two or more individuals who interact and depend on each other
+@ in-group | The group to which a person belongs, one's own group
+@ cohesiveness | The togetherness and mutual attraction among the members of a group
+@ social loafing | The reduction of effort when a person works in a group on an additive task
+@ group polarisation | The strengthening of the initial position of a group through discussion
+@ groupthink | The desire for unity in a very cohesive group overrides rational decisions
+@ norms | Expected standards of behaviour that members of a group share
+% Which stage in the development of a group is this by Tuckman: {}? | members meet and get to know the task = Forming ; conflict arises about how to reach the target = Storming ; members develop rules of behaviour = Norming ; the group moves towards its goal = Performing ; the group is dissolved = Adjourning
+? Who warned of groupthink in decision making? | Irving Janis | Muzafer Sherif | Solomon Asch | Bibb Latané | Members ignore doubts because they want to agree.
+?2 Which of these is a secondary group? | A political party | A family | A caste | A religion | The individual joins it by choice, relations are more impersonal.

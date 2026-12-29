@@ -35,7 +35,7 @@ test('an attempt is handed in once, and time that ran out hands it in', () => {
 });
 test('statuses of the palette', () => { const a = attempt(5); a.vis = { 0: 1, 1: 1, 2: 1, 3: 1 }; a.ans = { 1: 2, 3: 0 }; a.mk = { 2: 1, 3: 1 }; assert.deepEqual([0, 1, 2, 3, 4].map((i) => exam.status(a, i)), ['n', 'a', 'm', 'am', 'v']); assert.deepEqual(exam.tally(a), { a: 1, n: 1, m: 1, am: 1, v: 1 }); });
 test('every published chapter gives a test in its own class and language only', async () => {
-  for (const l of ['hi', 'en']) for (const c of [9, 10, 11, 12]) { const chs = content.readyChapters(c, null, l).map((x) => x.id), p = await content.pool(c, chs, l); assert.ok(p.every((q) => q.id.startsWith(c + '-') && q.id.split(':')[1] === l)); const wrong = await content.pool(c === 9 ? 10 : 9, chs, l); assert.equal(wrong.length, 0, 'questions reached another class'); }
+  for (const l of ['hi', 'en']) for (const c of [9, 10, 11, 12]) { const chs = content.readyChapters(c, null, l).map((x) => x.id), p = await content.pool(c, chs, l); assert.ok(p.every((q) => q.id.startsWith(c + '-') && q.id.split(':')[1] === content.langOf(q.id.split(':')[0], l))); const wrong = await content.pool(c === 9 ? 10 : 9, chs, l); assert.equal(wrong.length, 0, 'questions reached another class'); }
 });
 test('rows of a question file are checked before they are taken', () => {
   const h = ['class', 'chapter', 'language', 'type', 'question', 'option1', 'option2', 'option3', 'option4', 'answer', 'explanation'], good = ['10', '10-his-1', 'hi', 'std', 'प्रश्न?', 'क', 'ख', 'ग', 'घ', '3', 'व्याख्या']; const g = fromRow(h, good, '10-his-1', 'hi'); assert.equal(g.er.length, 0); assert.equal(g.q.a, 2); assert.equal(g.q.st, 'draft');

@@ -1,0 +1,193 @@
+=== 11-eco-1
+@ colonial economy | An economy that serves the interests of the ruling foreign country
+@ commercialisation of agriculture | The growing of crops for sale instead of for one's own use
+@ zamindari system | The land settlement in which landlords collected fixed revenue for the British
+@ occupational structure | The distribution of working persons over industries and sectors
+@ infant mortality rate | The number of children per 1,000 births who die before the age of one
+% What do we learn about {} in the Indian economy before 1947? | Dadabhai Naoroji and V.K.R.V. Rao = They made estimates of the national income ; the Tata Iron and Steel Company = It was incorporated in 1907 ; the Suez Canal = It opened in 1869 and tightened British control over trade ; the year 1921 = It is called the year of the great divide
+? What share of the population lived in villages on the eve of independence? | About 85 per cent | About 50 per cent | About 30 per cent | About 10 per cent | Agriculture was the main source of livelihood.
+? What was exported under colonial rule? | Raw materials such as cotton, jute, indigo and wool | Finished machines | Cars and railway engines | Ships | Finished consumer goods and light machinery were imported from Britain.
+? When was the first official census taken? | 1881 | 1921 | 1947 | 1757 | It revealed the unevenness of population growth.
+?2 What was the twofold motive behind the decline of Indian handicrafts? | India should supply raw materials and become a market for British goods | The artisans were to become soldiers and farmers | The villages were to grow and the ports to be closed | Wages were to rise and prices to fall | No modern industrial base came up in their place.
+?2 For whose benefit were the railways mainly built? | For British trade and the movement of troops | For pilgrims | For Indian craftsmen | For schools | They also led to the commercialisation of agriculture.
+=== 11-eco-2
+@ planning | The use of resources according to priorities fixed for a certain period
+@ marketed surplus | The part of the produce that farmers sell in the market
+@ import substitution | The policy of making at home what was bought from abroad
+@ tariff | A tax on imported goods
+@ quota | A limit on the quantity of goods that can be imported
+@ land ceiling | The maximum size of land that an individual can own
+% What does this goal of the five year plans mean: {}? | growth = A larger capacity to produce goods and services ; modernisation = New technology and a change in social outlook ; self-reliance = Avoiding imports of goods that can be made in India ; equity = Food, housing, education and health for every Indian
+? Who is seen as the architect of Indian planning? | P.C. Mahalanobis | Amartya Sen | Karl Marx | Adam Smith | The Second Plan was based on his ideas.
+? What were the key elements of the Green Revolution? | High yielding seeds, fertilisers, irrigation and pesticides | Larger families | Fewer farms | More imports of grain | Wheat and rice gained most.
+? Which resolution divided industries into three categories? | Industrial Policy Resolution of 1956 | Objectives Resolution of 1946 | Karachi Resolution of 1931 | New Economic Policy of 1991 | The first category was reserved for the state.
+?2 What did the Karve Committee of 1955 recommend? | Small-scale industries for rural development | The closing of handicrafts | Free imports | Private banks | Small units use more labour and create more jobs.
+?2 What is a criticism of the licence policy? | Big houses used licences to keep out competitors | It was too cheap | It was used only in villages | It helped foreign firms | Time was spent on getting licences and not on better products.
+=== 11-eco-3
+@ liberalisation | The removal of restrictions so that the economy opens up
+@ privatisation | The shedding of the ownership or management of a government enterprise
+@ globalisation | The integration of the economy of a country with the world economy
+@ disinvestment | The sale of part of the equity of public enterprises to the public
+@ outsourcing | A company hires regular services from external sources, often from other countries
+@ devaluation | The reduction of the value of the rupee against foreign currencies
+% What changed in {} after 1991? | industry = Licences were abolished for almost all products ; the financial sector = The central bank became a facilitator instead of a regulator ; taxes = Rates on incomes and companies were reduced step by step ; foreign trade = Quotas were removed and tariffs lowered ; exchange = Markets began to determine the rate of the rupee
+? What caused the crisis of 1991? | India could not repay its borrowings from abroad and reserves were low | A bad harvest | A war | A strike of teachers | Foreign exchange reserves did not last for more than two weeks of imports.
+? From whom did India get a loan of 7 billion dollars? | World Bank and IMF | WTO and WHO | UNESCO | Asian Games Committee | They expected India to open its economy.
+? Which organisation followed GATT in 1995? | World Trade Organisation | World Health Organisation | International Court | European Union | It sets rules for trade and removes barriers.
+?2 Which criticism of the reforms is made with regard to agriculture? | Public investment fell and subsidies were cut | Farmers got too many loans | Too many canals were built | Land ceilings were raised to double | The growth of farming slowed down in the reform period.
+?2 What does GST stand for since July 2017? | A single tax on goods and services | A tax on land | A foreign loan | A bank for farmers | It replaced many indirect taxes of the centre and the states.
+=== 11-eco-4
+@ human capital | The stock of skill and expertise embodied in people
+@ human development | The view that education and health are valuable in themselves
+@ on-the-job training | Workers learn at the place of work, often under a skilled worker
+@ education cess | An extra charge of tax used for elementary education
+@ Right of Children to Free and Compulsory Education | The act of 2009 for all children from 6 to 14 years
+% Which source of human capital is this: {}? | spending on schools and colleges = Investment in education ; vaccination, clean water and sanitation = Investment in health ; moving to a place with higher wages = Migration ; finding out about salaries in the labour market = Investment in information
+? Which share of the GDP did the Education Commission of 1964 to 1966 recommend for education? | 6 per cent | 1 per cent | 15 per cent | 30 per cent | India has stayed below this share for a long time.
+? How does human capital differ from physical capital? | It cannot be separated from its owner | It can be sold in the market | It does not need investment | It can be built in a day | A machine can be sold, a skill can only be hired out with the person.
+?2 Why does human capital formation benefit more than the person concerned? | Educated and healthy people help the whole society | It lowers every price | It ends all taxes | It keeps people in villages | Economists call this an external benefit.
+?2 What does brain drain mean? | Educated people leave the country for better jobs | Schools lose pupils | Books become dear | Students fail in exams | The country loses the investment made in them.
+=== 11-eco-5
+@ rural development | Action for the parts of the village economy that lag behind
+@ self-help group | A small group whose members save together and give loans to each other
+@ NABARD | The apex body for rural finance set up in 1982
+@ minimum support price | The price that the government guarantees to farmers
+@ diversification | The shift to other crops and to jobs outside farming
+@ organic farming | Farming that restores the ecological balance and avoids chemical inputs
+% With what is this connected: {}? | Operation Flood = Milk cooperatives ; the Golden Revolution = Horticulture ; Kudumbashree = Women's savings groups in Kerala ; Apni Mandi and Rythu Bazar = Direct sale by farmers ; blue water bodies = Fisheries
+? Which are institutional sources of rural credit? | Commercial banks, regional rural banks and cooperatives | Moneylenders and traders | Relatives and friends | Landlords | Before, moneylenders exploited small farmers with high interest.
+? What is the aim of buffer stocks and the public distribution system? | Food for the poor at subsidised prices | Higher exports | More cash crops | Lower wages | The Food Corporation of India purchases and stores the grain.
+?2 Why is it risky to depend only on farming? | Employment is concentrated in one season | Farms never need workers | Crops cannot be sold | The soil is always poor | Allied activities give income in the rest of the year.
+?2 What is a drawback of organic farming in the first years? | Lower yields than in modern farming | Higher cost of chemicals | Loss of all soil | A ban on exports | Its products also have a shorter shelf life.
+=== 11-eco-6
+@ worker-population ratio | The share of people who actively contribute to the production of a country
+@ self-employed | A person who owns and runs an enterprise to earn a living
+@ casual wage labourer | A person who is hired and paid only when there is work
+@ disguised unemployment | More people work in a job than are really needed
+@ jobless growth | The economy grows without a matching rise in employment
+@ casualisation | More and more workers move from regular jobs to occasional work
+% What type of worker is this: {}? | the owner of a cement shop = Self-employed ; a civil engineer in a cement company = Regular salaried employee ; a construction worker hired by the day = Casual wage labourer ; a worker in a public hospital with pension = Formal sector worker
+? Which kind of employment is the largest in India? | Self-employment | Regular salaried work | Government service | Work abroad | More than half of the workforce belongs to it.
+? Which sector still gives work to most people in rural India? | Primary sector | Secondary sector | Tertiary sector | Information technology | In towns the service sector is the main source.
+?2 Why are many women not counted as workers? | Household work without pay is not counted as productive work | They do not live in India | They are too young | They work abroad | Cooking, fetching water and care are left out of the figures.
+?2 What does MGNREGA guarantee? | 100 days of wage work a year to rural households | A government job for life | Free land | A pension for everyone | The act was passed in 2005.
+=== 11-eco-7
+@ environment | The total of all resources and living and non-living factors that surround us
+@ carrying capacity | The limit up to which resources are used no faster than they are regenerated
+@ absorptive capacity | The ability of the environment to take in degradation
+@ sustainable development | Development that meets present needs without harming the future generations
+@ global warming | The gradual increase in the average temperature of the lower atmosphere
+@ ozone depletion | The reduction of the protective gas in the stratosphere
+% Which strategy or movement is this: {}? | hugging trees in the Himalayas = Chipko movement ; saving the forests of Karnataka in 1983 = Appiko movement ; making manure from organic waste = Bio-composting ; small plants on mountain streams = Mini-hydel plants ; controlling pests with neem and snakes = Bio-pest control
+? Which report used the words sustainable development in the well-known sense? | Our Common Future | Hind Swaraj | The Wealth of Nations | Silent Spring | The Brundtland Commission wrote it.
+? What are the functions of the environment? | It supplies resources, absorbs waste, sustains life and gives beauty | It fixes prices and wages | It makes laws | It pays taxes | A crisis comes when the first two functions are overused.
+? Which protocol bans the use of CFCs? | Montreal Protocol | Kyoto Protocol | Lahore Declaration | Rome Statute | CFCs were used in cooling and as aerosol propellants.
+?2 Which rule of Herman Daly is right for renewable resources? | They should not be used faster than they regenerate | They should be used up first | They should be exported | They should be left untouched | For exhaustible resources, renewable substitutes must be created.
+?2 What is the opportunity cost of environmental damage? | Higher spending on health and on the search for new resources | Lower prices of medicines | More forests | Cheaper water | Bad air and water also cause disease.
+=== 11-eco-8
+@ Great Leap Forward | The Chinese campaign of 1958 for industrialisation on a massive scale
+@ commune system | People in China cultivated land collectively
+@ Special Economic Zones | Areas set up to attract foreign investors
+@ dual pricing | Farmers and industry buy and sell fixed quantities at state prices and the rest at market prices
+@ one-child norm | The measure that slowed the growth of population in China
+~ 1951 | India announces its first five year plan
+~ 1953 | China announces its first five year plan
+~ 1966 | The Cultural Revolution begins in China
+~ 1978 | China introduces economic reforms
+~ 1988 | Pakistan introduces reforms
+% What describes the economy of {}? | China = The largest share of its GDP came from industry for a long time ; India = Growth is led mainly by the service sector ; Pakistan = Growth depended on remittances and foreign loans ; all three countries around 1950 = Similar development strategies based on planning
+? Which country among the three has the largest population? | India and China are close, Pakistan is far smaller | Pakistan | All are equal | India is the smallest | The population of Pakistan is only about one tenth of that of China.
+? What did all three countries do in planning at first? | They created a large public sector | They closed all schools | They gave up planning | They joined one state | Spending on social development also rose.
+?2 Why did reforms in China succeed better than elsewhere, according to the text? | The base of education, health and land reform was laid before | They were copied from Pakistan | They were forced by the World Bank | They started with free prices everywhere | Every reform was first tried on a small scale.
+?2 What does a liberty indicator add to the comparison of countries? | The extent of democratic participation in decisions | The size of the army | The length of roads | The number of farms | Without it the human development index is said to be incomplete.
+=== 11-eco-b1
+@ scarcity | The root of all economic problems, since resources are limited
+@ statistics | The collection, analysis, interpretation and presentation of numerical data
+@ consumer | A person who buys goods for personal use or for the family
+@ producer | A person who makes or sells goods to earn profit
+@ quantitative data | Facts that are expressed in numbers
+@ qualitative data | Facts that describe attributes and cannot be measured in numbers
+% To which activity does this belong: {}? | buying food and clothes = Consumption ; making cloth in a factory = Production ; sharing national income as wages, profit, rent and interest = Distribution ; teaching for a salary = Service for payment
+? Who described economics as the study of man in the ordinary business of life? | Alfred Marshall | Adam Smith | Karl Marx | Karl Pearson | He was one of the founders of modern economics.
+? Which of these is qualitative information? | Beauty of a person | Price of rice | Rainfall in centimetres | Number of pupils | Attributes can only be ranked or graded.
+?2 How does statistics help an economist? | It turns a mass of facts into exact and brief statements | It replaces all theory | It fixes prices | It removes scarcity | An average is a short form of a large set of numbers.
+?2 What can statistics help to find out about two economic factors? | How they are related | Which is more beautiful | Who invented them | Whether they are moral | Policies can then be planned with their likely effects in mind.
+=== 11-eco-b2
+@ primary data | Data collected by the investigator first hand
+@ secondary data | Data already collected and processed by another agency
+@ pilot survey | A try-out of the questionnaire with a small group
+@ population | All items or persons under study
+@ sample | A smaller group from which information about the whole is obtained
+@ random sampling | Every individual has an equal chance of being selected
+% Which error is this: {}? | the difference between the estimate from the sample and the true value = Sampling error ; a wrong measurement or a wrong entry = Error in data acquisition ; a person on the list who refuses to answer = Non-response error ; some members of the target group had no chance to be chosen = Sampling bias
+? In which method is every element of the population covered? | Census | Sample survey | Pilot survey | Interview by telephone | The Census of India is carried out every ten years.
+? Which method of collecting data is best for illiterate people? | Personal interview | Mailed questionnaire | Online form | Newspaper notice | The interviewer can explain the questions.
+? How should questions in a questionnaire be arranged? | From general to specific | From hard to easy | At random | From specific to general | The person should feel comfortable at the start.
+?2 Which kind of question should be avoided? | A leading question that suggests the answer | A short question | A question with fixed alternatives | A question that is easy to understand | Double negatives should be avoided too.
+?2 Can a census have non-sampling errors? | Yes, for example wrong answers and mistakes in recording | No, never | Only in villages | Only when it is taken by computer | They are more serious and hard to reduce even with a larger sample.
+=== 11-eco-b3
+@ classification | The arrangement of data in groups according to common features
+@ variable | A quantity whose value can change
+@ class mark | The middle value of a class
+@ frequency | The number of values in a particular class
+@ tally marks | Small strokes used to count observations
+@ exclusive method | The upper class limit is not counted in that class
+% Which kind of classification is this: {}? | population of India in different census years = Chronological classification ; yield of wheat in different countries = Spatial classification ; persons sorted by gender and marital status = Qualitative classification ; heights of pupils in classes = Quantitative classification
+? Which of these is a discrete variable? | Number of pupils in a class | Height | Weight | Time | It changes only by finite jumps.
+? What is the range of data? | The largest value minus the smallest value | The sum of all values | The middle value | The most frequent value | It is used to decide on the class intervals.
+?2 What is lost when raw data are grouped in classes? | The details of single observations | The number of observations | The unit | The title | Calculations are then based on the class marks.
+?2 What is a frequency distribution of two variables called? | Bivariate | Univariate | Cumulative | Inclusive | It shows, for example, sales and spending on advertisement together.
+=== 11-eco-b4
+@ stub | The heading of a row in a table
+@ caption | The heading of a column in a table
+@ histogram | A set of rectangles with class intervals as bases and areas in proportion to frequencies
+@ ogive | The curve of cumulative frequencies
+@ pie diagram | A circle whose sectors show the shares of the components
+@ frequency polygon | A plane bounded by lines that join the midpoints of the tops of a histogram
+% Which form of presentation suits {}? | values of one variable in different years, drawn as bars = Simple bar diagram ; imports and exports of several years side by side = Multiple bar diagram ; boys and girls as parts of the total enrolment = Component bar diagram ; the trend of a value over a long time = Arithmetic line graph
+? How many degrees stand for one per cent in a pie diagram? | 3.6 | 1 | 10 | 36 | The full circle has 360 degrees.
+? What can be read from the point where two ogives meet? | The median | The mean | The mode | The range | They are the less than and the more than curves.
+? How does a bar diagram differ from a histogram? | Its bars have spaces between them | It has no axes | It shows only percentages | Its bars are always horizontal | The histogram is drawn for a continuous variable.
+?2 When is textual presentation suitable? | When there are only few data | When there are many tables | When the data are secret | When the reader is a computer | The reader has to go through the whole text to understand it.
+=== 11-eco-b5
+@ arithmetic mean | The sum of all observations divided by their number
+@ median | The value that divides the ordered data into two equal parts
+@ mode | The value that occurs most often
+@ quartiles | The values that divide the ordered data into four equal parts
+@ weighted mean | An average in which some items count more than others
+@ percentiles | The values that divide the data into hundred equal parts
+? Which average is affected most by extreme values? | Arithmetic mean | Median | Mode | None of them | One very high income raises the mean strongly.
+? Which average should a shoe manufacturer use to find the most wanted size? | Mode | Mean | Median | Quartile | The size with the highest demand is needed.
+?2 What is always true about the deviations from the arithmetic mean? | Their sum is zero | Their sum is one | They are all positive | They are equal | This property makes the mean a centre of gravity.
+=== 11-eco-b6
+@ correlation | The study of the direction and intensity of the relation between variables
+@ positive correlation | Both variables move together in the same direction
+@ negative correlation | The variables move in opposite directions
+@ scatter diagram | Points on graph paper that show the form of association
+@ rank correlation | The coefficient developed by the British psychologist C.E. Spearman
+% What does this value of the coefficient mean: {}? | plus 1 = Perfect positive correlation ; minus 1 = Perfect negative correlation ; zero = No linear relation ; plus 0.9 = Strong positive linear relation
+? Between which limits does the coefficient of correlation lie? | Minus 1 and plus 1 | 0 and 100 | 0 and 1 | Minus 10 and plus 10 | If the value lies outside, there is a mistake in the calculation.
+? What is an example of negative correlation? | Price and demand | Height and weight | Income and consumption | Rain and use of umbrellas | When the price falls, the demand rises.
+?2 Does correlation prove that one variable is the cause of the other? | No, it only measures how they vary together | Yes, always | Only when it is negative | Only when it is 1 | Sales of ice-cream and deaths by drowning both depend on the temperature.
+?2 When is the rank method preferred? | When attributes such as beauty or honesty can only be ranked | When there are no pairs | When all values are equal | When data are in kilograms | It also helps when there are extreme values.
+=== 11-eco-b7
+@ index number | A statistical device that measures changes in a group of related variables
+@ base period | The period with which the comparison is made
+@ consumer price index | It measures the average change in retail prices
+@ wholesale price index | It shows the change in the general price level without the prices of services
+@ Sensex | The index of the Bombay Stock Exchange with 30 stocks
+@ inflation | A general and continuing increase in prices
+% Which weights or purpose does {} have? | the index of Laspeyres = Quantities of the base period as weights ; the index of Paasche = Quantities of the current period as weights ; the index of industrial production = Changes in the output of industries ; the human development index = The development of a country
+? What value has the index in the base period? | 100 | 0 | 1 | 1000 | All other values are related to it.
+? For what is the consumer price index used? | For wage negotiations and pension adjustments | For weather forecasts | For election results | For measuring land | It is also called the cost of living index.
+?2 Which period is suitable as a base? | A normal period that is not too far in the past | A year of war | The very first year of the calendar | A year with extreme prices | Unusual years distort the comparison.
+=== 11-eco-b8
+@ project | A planned study in which statistical tools are used for a real problem
+@ target group | The people to whom the questions are addressed
+@ bibliography | The list of all sources used
+@ interpretation | Drawing conclusions from the analysed data
+% Which step of a project is this: {}? | decide what you want to study = Identifying the problem ; choose between primary and secondary data = Collection of data ; draw tables and diagrams = Presentation of data ; calculate averages, dispersion and correlation = Analysis of data
+? What comes first in a project? | A clearly identified problem or area of study | The bibliography | The conclusion | The diagrams | All later steps depend on it.
+? For a study on toothpaste, who could be the target group? | Consumers of different ages and incomes | Only shopkeepers in one lane | Only dentists | Foreign tourists | The questions must be framed for this group.
+? What belongs in the conclusion of a project? | Suggestions drawn from the results | New unrelated data | The questionnaire only | The names of all respondents | They should follow from the analysis.
+?2 Why must a project mention its secondary sources? | So that readers can check them and see whose work was used | To make it longer | Because it looks nicer | To avoid tables | Honest work names its sources.

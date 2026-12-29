@@ -1,0 +1,214 @@
+=== 11-pol-1
+@ constitution | A set of basic rules according to which a state is formed and governed
+@ Constituent Assembly | The body that made the Constitution of India
+@ Objectives Resolution | The resolution of 1946 that gave the aims behind the Constitution
+@ Drafting Committee | The committee under B.R. Ambedkar that prepared the text
+@ balanced institutional design | The spreading of power so that no single institution can take over the whole system
+~ 9 December 1946 | The Constituent Assembly meets for the first time
+~ 26 November 1949 | The Constitution is adopted
+~ 26 January 1950 | The Constitution comes into force
+~ 14 August 1947 | The Assembly meets again as the assembly of divided India
+% From the constitution of which country was this idea taken: {}? | parliamentary form of government and rule of law = Britain ; Directive Principles of State Policy = Ireland ; charter of fundamental rights and judicial review = United States of America ; liberty, equality and fraternity = France ; a strong centre with residual powers = Canada
+? Who moved the Objectives Resolution? | Jawaharlal Nehru | B.R. Ambedkar | Rajendra Prasad | Sardar Patel | It was moved in December 1946.
+? How were the members of the Assembly chosen? | By the elected members of the provincial assemblies | By direct vote of all adults | By the British king | By lottery | The election was indirect, under the plan of the Cabinet Mission.
+?2 Which function of a constitution protects citizens from unfair laws? | It sets limits on what a government can do | It fixes the prices | It chooses the prime minister | It names the capital | Fundamental rights are the most common way of limiting power.
+?2 How long did the Assembly work on the Constitution? | Two years and eleven months | Six months | Ten years | Five years | Its sessions were spread over 166 days.
+=== 11-pol-2
+@ Bill of Rights | A list of rights mentioned and protected by the constitution
+@ Fundamental Rights | Rights that are protected by the Constitution and that the government cannot violate
+@ Directive Principles | Guidelines for the state that cannot be enforced by a court
+@ preventive detention | Arrest of a person on the fear that they may commit an offence
+@ National Human Rights Commission | A body that looks into complaints about violations of human rights
+@ reasonable restrictions | Limits that the state may put on freedoms, for example for public order
+% Which writ does a court issue {}? | to have an arrested person brought before it = Habeas corpus ; to order an officer to perform a legal duty = Mandamus ; to stop a lower court from going beyond its powers = Prohibition ; to ask by what right a person holds an office = Quo warranto ; to transfer a matter from a lower court to a higher one = Certiorari
+? Which right did Ambedkar call the heart and soul of the Constitution? | Right to constitutional remedies | Right to property | Right to freedom of religion | Right to education | It lets a citizen go to a High Court or the Supreme Court when a right is violated.
+? Which right was removed from the list of Fundamental Rights in 1978? | Right to property | Right to equality | Right to freedom | Right against exploitation | The 44th Amendment turned it into a simple legal right.
+? Which amendment added the Fundamental Duties? | 42nd Amendment | 44th Amendment | 61st Amendment | 73rd Amendment | It was passed in 1976 and listed ten duties.
+?2 Which committee demanded a bill of rights for India as early as 1928? | Motilal Nehru committee | Sarkaria Commission | Cabinet Mission | Thungon committee | The leaders of the freedom movement knew the value of rights.
+=== 11-pol-3
+@ First Past the Post | The system in which the candidate with the most votes in a constituency wins
+@ proportional representation | The system in which a party gets seats in the same share as its votes
+@ reserved constituency | A seat in which only candidates of a certain community may stand
+@ universal adult franchise | The right to vote for all adult citizens
+@ Delimitation Commission | The body that draws the boundaries of constituencies
+@ separate electorates | A system in which only voters of a community elect the representative of that community
+% What is the rule in India about {}? | the minimum age for voting = 18 years ; the minimum age for a member of the Lok Sabha = 25 years ; the election of the Lok Sabha = First Past the Post ; the election of the Rajya Sabha = Single transferable vote
+? Which article of the Constitution deals with the Election Commission? | Article 324 | Article 14 | Article 356 | Article 368 | It gives the superintendence, direction and control of elections to the Commission.
+? In which country is the whole country treated as one constituency? | Israel | India | United Kingdom | Canada | Seats go to parties according to their share of votes.
+? How many members does the Election Commission of India have now? | Three | One | Five | Twelve | The Chief Election Commissioner and two Election Commissioners.
+?2 Why did the makers of the Constitution choose the FPTP system? | It is simple and gives stable governments | It helps small parties | It needs no constituencies | It was used in Israel | Voters can choose between persons as well as parties.
+?2 By which amendment was the voting age lowered from 21 to 18? | 61st Amendment | 42nd Amendment | 52nd Amendment | 86th Amendment | It was passed in 1989.
+=== 11-pol-4
+@ executive | The branch of government that implements laws and policies
+@ political executive | The heads of government and ministers who are elected for a term
+@ permanent executive | The civil servants who stay when governments change
+@ collective responsibility | The rule that a vote against one minister leads to the resignation of the whole council
+@ pocket veto | Keeping a bill pending without a time limit
+@ council of ministers | The Prime Minister and the other ministers who advise the President
+% Which type of executive do we find in {}? | India = Parliamentary system ; United States = Presidential system with a powerful elected head ; France = Semi-presidential system with President and Prime Minister ; United Kingdom = Constitutional monarchy with a parliamentary government
+? Who elects the President of India? | Elected members of Parliament and of the State Assemblies | All adult citizens | Members of the Rajya Sabha only | The Supreme Court | The election is indirect, by proportional representation with the single transferable vote.
+? How large may the Council of Ministers be since the 91st Amendment? | 15 per cent of the strength of the House | 5 per cent of the House | Half of the House | Without a limit | The amendment of 2003 stopped very large councils.
+? Which services belong to the All India Services? | IAS and IPS | Indian Foreign Service and Revenue Service | State police and sales tax | Army and Navy | Their officers serve in the states but are chosen by the Union.
+?2 In which situation has the President real discretion? | When no leader has a clear majority | When a budget is passed | When a judge retires | When a state holds elections | Then the President must decide whom to appoint as Prime Minister.
+?2 Who is the ex officio Chairman of the Rajya Sabha? | The Vice President | The Prime Minister | The President | The Speaker | They act as President when that office falls vacant.
+=== 11-pol-5
+@ bicameral | A legislature with two houses
+@ money bill | A bill on taxes and spending, introduced only in the Lok Sabha
+@ question hour | The time in which ministers have to answer the questions of members
+@ zero hour | The time in which members can raise matters of importance without earlier notice
+@ defection | Leaving the party on whose ticket a member was elected
+@ no-confidence motion | A motion by which the Lok Sabha can remove the government
+% Which house has the power {}? | to pass a no-confidence motion = Only the Lok Sabha ; to allow Parliament to make laws on a subject of the State List = Only the Rajya Sabha ; to amend the Constitution = Both houses with a special majority ; to be dissolved before its term ends = Lok Sabha, as a rule on the advice of the Prime Minister
+? How many members does the President nominate to the Rajya Sabha? | 12 | 2 | 20 | 50 | They are persons with special knowledge in literature, science, art and social service.
+? How long is the term of a member of the Rajya Sabha? | Six years | Five years | Two years | For life | One third of the members retire every two years.
+? What happens when the two houses disagree on an ordinary bill? | A joint session is called | The bill is lost at once | The Supreme Court decides | The states vote | The Lok Sabha has the advantage there because of its larger number.
+?2 Which law acts against defection? | Tenth Schedule of the Constitution | Eleventh Schedule | Article 370 | Article 32 | It was added by the 52nd Amendment in 1985.
+?2 Why are parliamentary committees called little legislatures? | They discuss bills in detail before the House does | They pass laws alone | They elect ministers | They meet in the states | The system of departmental committees started in 1983 and grew to over twenty.
+=== 11-pol-6
+@ judicial review | The power of a court to examine whether a law is constitutional
+@ public interest litigation | A case filed by someone on behalf of the affected people
+@ rule of law | All persons are subject to the same law
+@ original jurisdiction | The power to hear a case directly without going to a lower court first
+@ appellate jurisdiction | The power to hear appeals against judgments of lower courts
+@ advisory jurisdiction | The power to give an opinion to the President on a legal question
+% What does this case or event stand for: {}? | Hussainara Khatoon and the prisoners of Bihar in 1979 = The start of public interest litigation ; Kesavananda Bharati in 1973 = The theory of the basic structure ; A.N. Ray as Chief Justice in 1973 = Three senior judges were passed over ; the motion against Justice Ramaswami = An attempt to remove a judge that failed in Parliament
+? Which court settles disputes between the states? | Supreme Court | High Court | District Court | Lok Adalat | It has original jurisdiction in federal matters.
+? How can a judge of the Supreme Court be removed? | By a special majority in both houses of Parliament | By an order of the Prime Minister | By a vote of the lawyers | By the Chief Minister | Proven misbehaviour or incapacity must be the reason.
+? What shape does the Indian judiciary have? | A pyramid with the Supreme Court at the top | Two separate systems for centre and states | A circle of equal courts | A single court | India has a single integrated judicial system.
+?2 What is the collegium in the appointment of judges? | The Chief Justice together with senior judges | A group of ministers | The bar council | A committee of the Lok Sabha | The Supreme Court developed this principle in the 1990s.
+?2 What does an independent judiciary need? | Security of tenure and freedom from criticism of its decisions | Elections every five years | Daily reports to the government | Pay fixed for each case | Judges must be able to decide without fear or favour.
+=== 11-pol-7
+@ federalism | An arrangement with two sets of governments, one for the nation and one for the regions
+@ residuary powers | Powers over subjects that are in none of the three lists
+@ autonomy | More independence and powers for the states
+@ President's Rule | The state government is dismissed and the union takes over its work
+@ secession | The demand of a region to leave the country
+@ asymmetrical federalism | Different powers for different states
+% In which list or place do we find this power: {}? | defence, currency and foreign affairs = Union List ; police, agriculture and local government = State List ; education, forests and marriage = Concurrent List ; cyber laws and other new subjects = Residuary powers
+? Which commission of 1983 examined the relations between the centre and the states? | Sarkaria Commission | Mandal Commission | Shah Commission | Kothari Commission | It recommended that the appointment of governors should be strictly non-partisan.
+? Whose law prevails when a union law and a state law on a concurrent subject conflict? | That of the union | That of the state | That of the older one | None of them | Both levels may make laws on subjects of this list.
+? Which article allows the takeover of a state by the centre? | Article 356 | Article 324 | Article 21 | Article 51 | It can be used when the government of a state cannot be carried on according to the Constitution.
+?2 What was the demand of the Anandpur Sahib Resolution of 1973? | More regional autonomy | Abolition of the states | A new national language | A monarchy | It was passed by the Akali Dal in Punjab.
+?2 Between which states was the dispute about the water of the Cauvery? | Tamil Nadu and Karnataka | Punjab and Haryana | Gujarat and Goa | Bihar and Odisha | Both depend on the river for their agriculture.
+=== 11-pol-8
+@ local government | Government at the level of village and district
+@ Gram Sabha | All adult voters of the Panchayat area
+@ State Finance Commission | The body that examines the finances of local governments every five years
+@ State Election Commissioner | The officer who conducts the elections to local bodies
+@ Zilla Panchayat | The district level of the Panchayati Raj system
+% What do we connect with {}? | the 73rd Amendment = Rural local governments ; the 74th Amendment = Urban local governments ; the Eleventh Schedule = 29 subjects for the Panchayats ; the Twelfth Schedule = 18 subjects for the municipal bodies ; the PESA Act of 1996 = Local self-government in tribal areas
+? Who created elected local boards in India after 1882? | Lord Ripon | Lord Curzon | Lord Dalhousie | Lord Canning | He is known for his support of local self-government.
+? What share of the positions is reserved for women in all Panchayat institutions? | One third | One tenth | One half in every state | None | The reservation also covers the posts of chairperson.
+? What is the term of a Panchayat? | Five years | Three years | Seven years | One year | If it is dissolved early, new elections are held within six months.
+?2 Why did Gandhi support strong village Panchayats? | Independence should begin at the bottom | They were cheaper than courts | He wanted a strong centre | The British asked for them | He saw decentralisation as a way of real democracy.
+?2 Which committee recommended constitutional recognition for local bodies in 1989? | Thungon Committee | Sarkaria Commission | Balwant Rai Mehta Committee | Rajamannar Committee | Its advice led to the two amendments of 1992.
+=== 11-pol-9
+@ living document | A constitution that responds to changing needs and situations
+@ amendment | A change in the text of the constitution
+@ basic structure | The part of the Constitution that Parliament cannot change
+@ special majority | More than half of the total members and two thirds of those present and voting
+@ flexible constitution | A constitution that can be changed easily
+% What did the {} do? | 42nd Amendment = It changed large parts of the Constitution during the Emergency ; 52nd Amendment = It dealt with defections ; 61st Amendment = It lowered the voting age to 18 ; 73rd Amendment = It strengthened the Panchayats ; 44th Amendment = It undid many changes of the Emergency
+? Which article describes the way of amending the Constitution? | Article 368 | Article 352 | Article 19 | Article 1 | Parliament alone can start an amendment.
+? In which case did the Supreme Court develop the theory of the basic structure? | Kesavananda Bharati | Minerva Mills | Olga Tellis | Golaknath | The judgment was given in 1973.
+? What is needed for a change in the federal structure? | A special majority and the consent of half of the states | A simple majority | A referendum | The order of a court | Subjects such as the election of the President belong to this group.
+?2 Can the President send back a constitutional amendment bill? | No, the President has to sign it | Yes, once | Yes, three times | Only in an emergency | The elected representatives alone have the power to amend.
+?2 Which body reviewed the working of the Constitution in the year 2000? | A commission under Justice Venkatachaliah | A committee of the Rajya Sabha | The Election Commission | The Law Minister | The review was limited so that the basic structure was not touched.
+=== 11-pol-10
+@ political philosophy approach | A way of looking at the moral vision behind the constitution
+@ principled distance | The state may keep away from religion or intervene, whatever serves freedom and equality
+@ social justice | Liberal rights together with special measures for the weaker sections
+@ communitarian values | Respect for communities and not only for individuals
+% Which feature of the Constitution does this show: {}? | freedom of speech and protection from arbitrary arrest = Individual freedom ; reserved seats for Scheduled Castes and Scheduled Tribes = Social justice ; schools run by religious minorities = Respect for diversity and minority rights ; a vote for every adult since 1950 = Universal franchise ; Article 371A for Nagaland = Asymmetric federalism
+? Who protested against the curbs of the British on the freedom of the press? | Raja Rammohan Roy | Lord Ripon | A.N. Ray | Lord Macaulay | He argued that a state must let people express their needs.
+? What is a limitation of the Constitution according to the text? | It has a centralised idea of national unity | It gives no right to vote | It forbids amendments | It has no preamble | It also passed over some questions of gender justice within the family.
+?2 Why is the Constitution of Japan of 1947 called the peace constitution? | It renounces war for ever | It was written by monks in a temple | It has no army of police | It was signed in Geneva | The memory of the Second World War shaped it.
+?2 Which criticism says that the Constitution is a borrowed document? | It is alien to Indian conditions | It is too short | It is too old | It is too rigid | The answer is that Western ideas were adapted, not blindly copied.
+=== 11-pol-b1
+@ political theory | The study of the ideas and principles that shape constitutions, governments and social life
+@ politics | More than the work of politicians, it covers every joint decision about society
+@ Republic | The book of Plato in which Socrates discusses justice
+@ Hind Swaraj | The book in which Gandhi explained the meaning of genuine freedom
+% Which idea is connected with {}? | Rousseau = Freedom as a fundamental right of mankind ; Karl Marx = Equality as crucial as freedom ; Ambedkar = Scheduled Castes as a minority that needs special protection ; Gandhi = Genuine freedom or swaraj
+? How do we differ from other creatures according to the text? | We have reason and can reflect on it in our actions | We live in groups and look after our young ones | We need food | We can move | We also use language and can communicate our deepest thoughts.
+? Why does the word equality need a careful definition? | It means different things in different contexts | It is a foreign word | It is used only in mathematics | It is a term that only judges are allowed to explain | Equal treatment does not always mean the same treatment.
+? What new question about freedom has the internet raised? | How far it should be regulated by governments | How to print books | How to build roads | How to count votes | Unwanted mails and the free exchange of ideas are both at stake.
+?2 What do political theorists do like mathematicians? | They define their terms clearly | They use only numbers | They avoid examples | They repeat experiments | They clarify the meaning of concepts such as freedom and justice.
+?2 What should we do with our ideas about justice and equality? | Examine them critically and refine them | Keep them secret | Never change them | Leave them to politicians and officials | Political theory trains us to think and argue rationally.
+=== 11-pol-b2
+@ freedom | The absence of external constraints and the chance to develop oneself
+@ negative liberty | An area in which no external authority can interfere
+@ positive liberty | Conditions in society that let a person develop their abilities
+@ harm principle | The idea of Mill that power may be used against a person only to prevent harm to others
+@ swaraj | Rule of the self and rule over the self
+% With what do we connect {}? | Nelson Mandela = The book Long Walk to Freedom ; Aung San Suu Kyi = Freedom from fear ; John Stuart Mill = The essay On Liberty ; Mahatma Gandhi = Swaraj as liberation from everything that robs people of self-respect
+? What does "freedom from" stand for? | Negative liberty | Positive liberty | Swaraj | Equality | "Freedom to" stands for positive liberty.
+? Why do we need some constraints in society? | To avoid chaos and conflict | To please the police | To make everybody the same | To stop all change | Disagreements must be settled without violence.
+?2 What does Mill call actions that affect only the person who acts? | Self-regarding | Other-regarding | Harmful | Social | The state has no business to interfere with them.
+?2 Why should even ideas that seem false not be banned, according to Mill? | They may contain some truth and keep the truth alive | They are always right | They are useful for trade | They amuse people | Truth emerges through the conflict of opposing views.
+=== 11-pol-b3
+@ equality | The idea that all human beings have equal worth because of their common humanity
+@ natural inequalities | Differences that come from capabilities and talents with which people are born
+@ social inequalities | Differences created by society through unequal chances or exploitation
+@ patriarchy | A system in which men are valued more and have power over women
+@ affirmative action | Special measures that remove the effects of past inequality
+@ feminism | A doctrine that demands equal rights for women and men
+% To which dimension of equality does this belong: {}? | equal right to vote = Political equality ; equal chances in education and jobs = Social equality ; no large gap between rich and poor = Economic equality ; the ending of a male-dominated order = Gender equality
+? Which thinker spoke of seven revolutions against inequalities? | Rammanohar Lohia | Adam Smith | Plato | Confucius | He saw five kinds of inequality that must be fought at the same time.
+? Which school of thought sees private ownership of important resources as the root of inequality? | Marxism | Liberalism | Fascism | Monarchism | It demands public control of essential resources.
+? What do liberals see as the best way to share rewards in society? | Fair competition | Birth | Lottery | Orders of the king | The state should guarantee a minimum standard of living and equal opportunities.
+?2 Is different treatment always against equality? | No, sometimes it is needed for real equality | Yes, in every case | Only in sport | Only in families | Ramps for wheelchair users are an example.
+=== 11-pol-b4
+@ justice | Giving each person his or her due
+@ proportionate justice | Rewarding people according to the scale and quality of their effort
+@ special needs | Conditions such as disability that justify different treatment
+@ veil of ignorance | We choose the rules without knowing our own place in society
+@ minimum conditions of life | Basic needs such as food, housing, clean water, education and a minimum wage
+% Who held this view of justice: {}? | a king should punish wrongdoers and reward the virtuous = Confucius ; justice means that everybody does well, as a doctor cares for the patient = Socrates in the Republic of Plato ; every human being has dignity = Immanuel Kant ; fair rules come from an imagined original position = John Rawls
+? What does the principle "equal treatment for equals" forbid? | Discrimination by class, caste, race or gender | Rewards for work | Help for the disabled | Competition | People are judged by their work and actions, not by the group they belong to.
+? Who supports free competition without the interference of the state? | Defenders of the free market | Followers of Marx | Village assemblies | Monarchs | They believe that merit is then rewarded.
+?2 Why would people behind the veil think of the worst-off? | They might be in that position themselves | They are ordered to do so | They know their future | They are saints | Rational thinking, not morality, leads to fair rules here.
+?2 Why is a fair start needed in life? | Birth in a poor family should not decide the future | All must earn the same | Work should be avoided | Rich children are lazy | Resources have to be redistributed for a life project of equal chances.
+=== 11-pol-b5
+@ right | A justified claim that society recognises
+@ natural rights | Rights that human beings have by birth and not from the state
+@ human rights | Rights that belong to all persons simply because they are human
+@ duty | An obligation that comes with rights, for example to respect the rights of others
+% What kind of right is this: {}? | the right to vote and to form parties = Political right ; the right to a basic wage and to housing = Economic right ; the right to primary education in the mother tongue = Cultural right ; the right to a fair trial and to protest = Civil liberty
+? On which day did the United Nations adopt the Universal Declaration of Human Rights? | 10 December 1948 | 24 October 1945 | 26 January 1950 | 15 August 1947 | The day is celebrated as Human Rights Day.
+? Which three natural rights did the thinkers of the seventeenth and eighteenth centuries name? | Life, liberty and property | Food, dress and housing | Vote, office and party | School, job and pension | All other rights were said to follow from them.
+? Whose idea was that persons should be treated as ends and never as means? | Immanuel Kant | Karl Marx | Aristotle | Machiavelli | Everything has either a price or a dignity, he said.
+?2 Why are rights not only limits on the state? | They also oblige the state to act in certain ways | They abolish taxes | They give the state the right to end all freedoms | They belong only to rulers | The right to life, for example, calls for a clean environment and medical care.
+?2 May the right to free speech be used to insult or to incite hatred? | No, my rights are limited by the equal rights of others | Yes, without any limit | Only in newspapers | Only at night | Rights must be balanced when they conflict.
+=== 11-pol-b6
+@ citizenship | Full and equal membership of a political community
+@ refugee | A person who has to leave the home country because of war, persecution or famine
+@ stateless people | Persons whom no state accepts as members
+@ naturalisation | A way in which a foreigner can become a citizen
+@ global citizenship | The idea that people have links and duties beyond national borders
+% Which kind of right does T.H. Marshall mean by this: {}? | protection of life, liberty and property = Civil rights ; taking part in the process of government = Political rights ; access to education and employment = Social rights | Cultural rights ; Customary rights
+% What do we connect with {}? | Olga Tellis and the pavement dwellers of Mumbai = The right to livelihood as part of the right to life ; Martin Luther King = The struggle against segregation in the United States ; the national policy of 2004 for street vendors = Freedom from harassment for people who sell on the streets ; the Dalai Lama and his followers = Refugees from Tibet in India
+? In how many ways can one become an Indian citizen under the Constitution? | Birth, descent, registration, naturalisation or inclusion of territory | Birth only | Purchase of land only | Marriage only | The provisions stand in Part Two and in later laws.
+? Which slogan expressed the wish for equality in the French Revolution? | Liberty, Equality and Fraternity | Bread and Peace | One Nation, One Culture | Rich Country, Strong Army | France still asks its citizens to assimilate into a national culture.
+?2 Why does equal citizenship need more than equal laws? | Groups have different needs and start from unequal positions | Laws are always unjust | Citizens dislike laws | Courts are closed | Policies must take the needs of the weaker into account.
+=== 11-pol-b7
+@ nation | A community held together by common beliefs, history, territory and political ideals
+@ nationalism | A strong feeling of belonging to a nation, which can unite or divide
+@ self-determination | The claim of a nation to govern itself
+@ imagined community | A nation whose members never know most of the others and yet feel united
+% Which example fits this: {}? | a movement for a separate nation in Spain = The Basques ; unification of small states in Europe in the nineteenth century = Germany and Italy ; break-up of empires after the First World War = Austria-Hungary and Russia ; a French-speaking group that asks for more rights in Canada = The Quebecois
+? Who warned against intolerant patriotism although they opposed colonial rule? | Rabindranath Tagore | Bismarck | Napoleon | Mussolini | Humanity was for the poet higher than patriotism.
+? What do members of a nation share, according to the text? | A vision of the state they want to build | One and the same religion | The same colour of skin | The same profession | Democracy, secularism and liberalism can be such shared ideals.
+?2 What is the danger of the idea one culture, one state? | Migration, border changes and suffering of minorities | Too many holidays | Lower prices | Weak armies | It could not be realised after the First World War without great violence.
+?2 How should a democracy treat its cultural minorities? | It should recognise their identity and rights within the state | It should expel them | It should ignore them | It should give each a new state | The right to self-determination does not always mean a separate state.
+=== 11-pol-b8
+@ secularism | A doctrine that opposes domination between and within religions
+@ theocratic state | A state that is run directly by priests
+@ inter-religious domination | One religious community harms or rules over another
+@ intra-religious domination | Some members of a religion dominate others of the same religion
+@ principled distance | The state stays away from religion or steps in according to the values of the constitution
+% Which model or person does this describe: {}? | strict separation of state and religion in both directions = Western model ; equal respect together with state-supported reform = Indian model ; banning the fez and introducing Western dress by force = Mustafa Kemal Ataturk ; no hostility to religion, but equal protection by the state = Jawaharlal Nehru
+? Which social reform shows that the Indian state intervenes in religion? | The ban on untouchability | The building of dams | The green revolution | The printing of money | The state may act against practices that deny equality.
+? What does the word minoritism mean as a criticism? | The state is said to favour minorities | The state forbids religions | There are too few voters | Small parties rule | The text answers that special rights protect the basic interests of minorities.
+?2 Why is separation of state and religion necessary but not enough? | A state can be separate and yet be close to one religion | Religions are always poor | Priests want to vote | States have no money | It must also be committed to peace, freedom and equality.
+?2 Which criticism says that secularism has Christian roots and is unsuitable for India? | It is a Western import | It is vote bank politics | It is anti-religious | It is an impossible project | India developed its own form through its diversity.

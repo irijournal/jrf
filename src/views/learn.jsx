@@ -1,8 +1,8 @@
 /* Reading, listening, revising */
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { Head, H2, Crumb, Go, Btn, IBtn, Icon, Line, Empty, Note, Rich, Tabs, Wait, useLoad, t, lang, cls, toast } from '../ui/kit.jsx';
 import { crumbs, NotReady } from './course.jsx';
-import { chapter, load, ready, anyTitle } from '../lib/content.js';
+import { chapter, load, ready, anyTitle, langOf } from '../lib/content.js';
 import { U, D, prog, saveUser, log, touch } from '../lib/store.js';
 import { rate, markPart } from '../lib/progress.js';
 import { chPath, go } from '../lib/router.js';
@@ -17,7 +17,7 @@ import { Draw } from '../explore/draw.jsx';
 /* Loads the chapter of the address and shows the page only when it is ready */
 export function withChapter(View, mode) {
   return function Page({ route }) {
-    const c = chapter(route.cid), l = lang(), r = useLoad(() => (c ? load(route.cid, l) : null), [route.cid, l]);
+    const c = chapter(route.cid), l = langOf(route.cid), r = useLoad(() => (c ? load(route.cid, l) : null), [route.cid, l]);
     useEffect(() => { if (c && ready(c.id, l)) touch(c.id, route.path); }, [route.path]);
     if (!c || c.off) return <Empty h={t('notFound')} act={<Go to="home">{t('navHome')}</Go>}>{t('notFoundText')}</Empty>;
     if (!ready(c.id, l)) return <NotReady c={c} />; if (r.wait) return <Wait />; if (!r.d) return <NotReady c={c} />;
@@ -78,7 +78,7 @@ export const ReadPage = withChapter(({ c, d, route, l }) => {
       </article></div>
     {term ? <TermCard x={terms[term]} on={() => setTerm(null)} l={l} cid={c.id} /> : null}</div>;
 });
-function TermCard({ x, on, l, cid }) { useEffect(() => { const f = (e) => { if (e.key === 'Escape' || (e.type === 'pointerdown' && !e.target.closest('.tcard,.term'))) on(); }; document.addEventListener('keydown', f); document.addEventListener('pointerdown', f); return () => { document.removeEventListener('keydown', f); document.removeEventListener('pointerdown', f); }; }, []); return <div class="tcard" role="dialog" aria-label={x[0]} lang={l}><div class="row"><b>{x[0]}</b><span class="grow" /><SaveBtn k={'t:' + cid + ':' + l + ':' + x[0]} label={x[0] + ': ' + x[1]} data={{ to: chPath(cid, 'revise', 'terms') }} /><IBtn icon="cross" label={t('close')} onClick={on} /></div><p><Rich s={x[1]} /></p>{x[2] ? <p class="soft"><Rich s={x[2]} /></p> : null}</div>; }
+function TermCard({ x, on, l, cid }) { useLayoutEffect(() => { const f = (e) => { if (e.key === 'Escape' || (e.type === 'pointerdown' && !e.target.closest('.tcard,.term'))) on(); }; document.addEventListener('keydown', f); document.addEventListener('pointerdown', f); return () => { document.removeEventListener('keydown', f); document.removeEventListener('pointerdown', f); }; }, []); return <div class="tcard" role="dialog" aria-label={x[0]} lang={l}><div class="row"><b>{x[0]}</b><span class="grow" /><SaveBtn k={'t:' + cid + ':' + l + ':' + x[0]} label={x[0] + ': ' + x[1]} data={{ to: chPath(cid, 'revise', 'terms') }} /><IBtn icon="cross" label={t('close')} onClick={on} /></div><p><Rich s={x[1]} /></p>{x[2] ? <p class="soft"><Rich s={x[2]} /></p> : null}</div>; }
 
 /* ---------- watch and listen ---------- */
 export const yt = (u) => { const m = /(?:youtu\.be\/|v=|embed\/)([\w-]{11})/.exec(u || ''); return m ? m[1] : null; };

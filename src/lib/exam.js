@@ -1,7 +1,7 @@
 /* The examination engine: choosing questions, keeping an attempt safe, marking it, reading the result.
    The view only shows what this file holds. Every action is written at once, so a refresh loses nothing. */
 import { U, live, saveLive, saveUser, answer, log } from './store.js';
-import { pool, chapter, marking, defaults, meta, readyChapters, SUBJECTS, anyTitle, mySubjects, ready } from './content.js';
+import { pool, chapter, marking, defaults, meta, readyChapters, SUBJECTS, anyTitle, mySubjects, ready, langOf } from './content.js';
 import { rng, shuffle, uid, pct, hash } from './util.js';
 import { optionOrder } from '../ui/ask.jsx';
 import { O } from './store.js';
@@ -34,7 +34,7 @@ export const tabId = () => TAB;
 export async function begin(s, l, minutes) {
   const all = await pool(s.cls, s.chs, l), list = s.diff ? all.filter((q) => (q.d || 1) === s.diff) : all, seed = Math.floor(Math.random() * 4294967296), r = rng(seed ^ 77);
   const qs = s.ids && s.ids.length ? s.ids.map((id) => all.find((q) => q.id === id)).filter(Boolean) : choose(list.length ? list : all, s.n, seed); if (!qs.length) return null;
-  const bad = qs.find((q) => chapter(q.ch).cls !== s.cls || q.id.split(':')[1] !== l); if (bad) throw new Error('question of another class or language: ' + bad.id);
+  const bad = qs.find((q) => chapter(q.ch).cls !== s.cls || q.id.split(':')[1] !== langOf(q.ch, l)); if (bad) throw new Error('question of another class or language: ' + bad.id);
   const min = minutes || s.min, now = Date.now(), a = { id: uid('a'), from: s.id, kind: s.kind, title: s.title, cls: s.cls, subs: s.subs, chs: s.chs, lang: l, pos: s.pos, neg: s.neg, min, t0: now, endsAt: now + min * 60000, left: min * 60, qs: qs.map((q) => ({ q, o: optionOrder(q, r) })), ans: {}, mk: {}, vis: { 0: 1 }, sec: qs.map(() => 0), cur: 0, tab: TAB, since: now };
   saveLive(a); return a;
 }

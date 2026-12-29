@@ -1,0 +1,147 @@
+=== 12-soc-1
+@ sociological imagination | The ability to see how personal troubles are linked with public issues
+@ self-reflexivity | The ability to look at oneself critically from the outside
+@ social map | A picture that shows our place in society in relation to others
+@ common sense knowledge | Ideas about society that we take for granted because we grew up with them
+@ community identity | An identity based on birth and belonging, not on acquired skills
+? Which sociologist wrote about the sociological imagination? | C. Wright Mills | M.N. Srinivas | Emile Durkheim | Max Weber | He helps us to see the relation between biography and history.
+? Why is it difficult to start learning sociology? | We already have ideas about society that must be unlearnt | It has no concepts | It needs advanced mathematics | Society cannot be observed | In other subjects students begin with less prior knowledge.
+? How did colonial rule unify India politically and economically? | Through administration, market and communication under one state | Through one common religion | Through the abolition of castes | Through the same language for all | At the same time it was exploitative and created nationalism against itself.
+?2 Which class carried the ideas of nationalism in the colonial period? | The urban middle class | The landlords of the villages | The princes | The British officers | Western education helped them to use liberal ideas against colonial rule.
+?2 The three axes of social position in sociology are often called class, gender and what? | Caste | Climate | Costume | Cuisine | Other positions are those of region, religion, age and occupation.
+=== 12-soc-2
+@ demography | The systematic study of population
+@ crude birth rate | The number of live births in a year for every 1,000 people
+@ total fertility rate | The average number of children a woman would have during her reproductive years
+@ infant mortality rate | The number of deaths of babies under one year for every 1,000 live births
+@ sex ratio | The number of females for every 1,000 males
+@ dependency ratio | Compares the dependent age groups with the working age group from 15 to 64 years
+@ replacement level | The fertility at which a generation just replaces itself, about 2.1 children for each woman
+? Who argued that population grows faster than the means of subsistence? | Thomas Malthus | Karl Marx | Adam Smith | Alfred Gell | His essay on population appeared in 1798.
+? What is the phase of high birth rate and low death rate in the demographic transition called? | Population explosion | Population decline | Replacement | Demographic dividend | Medicine and food reduce deaths first, birth rates fall later.
+?2 In which year did India start its National Family Planning Programme? | 1952 | 1975 | 1991 | 1921 | India was probably the first country with such an official policy.
+?2 Which event caused a negative growth of the population of India between 1911 and 1921? | The influenza epidemic of 1918 and 1919 | The Bengal famine of 1943 | The partition | The Second World War | It killed about five per cent of the population of the country.
+?2 What does the term demographic dividend describe? | The advantage of a large share of people of working age | A tax on large families | The income of old people | A bonus for the birth of a child | It arises when the dependency ratio falls.
+=== 12-soc-3
+@ varna | The fourfold division of society into Brahmin, Kshatriya, Vaishya and Shudra
+@ jati | A regional or local group determined by birth, one of thousands in India
+@ endogamy | Marriage only within one's own group
+@ sanskritisation | A lower caste adopts the customs and rituals of a higher caste to raise its status
+@ dominant caste | A caste with a large population, land rights and political power in a region
+@ nuclear family | One set of parents and their children
+@ extended family | More than one couple and often more than two generations living together
+% What kind of rule is this: {}? | a couple lives with the parents of the wife = Matrilocal residence ; a couple lives with the parents of the husband = Patrilocal residence ; property passes from father to son = Patrilineal descent ; property passes from mother to daughter = Matrilineal descent
+? Who wrote about the idea "One caste, one religion, one God for all human beings"? | Sri Narayana Guru | Ayyankali | Jotiba Phule | Periyar | He came from the Ezhava community of Kerala.
+? Which community of Meghalaya is known for its matrilineal descent? | Khasi | Gond | Santhal | Bhil | Power still lies mostly with the men, for example the mother's brother.
+?2 Who gave the concepts of sanskritisation and dominant caste? | M.N. Srinivas | G.S. Ghurye | B.R. Ambedkar | A.R. Desai | He studied the village of Rampura in Karnataka.
+?2 What share of the population of India belonged to the tribes in 2011? | About 8.6 per cent | About 25 per cent | About 1 per cent | About 16.6 per cent | 16.6 per cent is the share of the Scheduled Castes.
+=== 12-soc-4
+@ invisible hand | Adam Smith's idea that the market turns self-interest into the good of society
+@ commodification | Something that was not bought and sold before becomes a commodity
+@ hundi | A bill of exchange used by merchants to trade over long distances
+@ status symbol | Goods that people buy and use to show their social position
+@ liberalisation | The opening of the economy by removing rules and government controls
+? Which weekly market in Bastar was studied by the anthropologist Alfred Gell? | Dhorai | Pushkar | Sonepur | Haat Gamharia | He described the market as a mirror of social relations in the tribal area.
+? Which trading community of Tamil Nadu organised its banking through kinship? | Nakarattars | Marwaris | Parsis | Bohras | They are also known as Nattukottai Chettiars.
+? Where is the annual fair with its camel market held that became an attraction for tourists? | Pushkar in Rajasthan | Hampi in Karnataka | Puri in Odisha | Gaya in Bihar | It links local traders with the global market.
+?2 Which book of Adam Smith explained the market economy? | The Wealth of Nations | Das Kapital | The Protestant Ethic | Imagined Communities | It was published in 1776.
+?2 How did Karl Marx understand the economy of capitalism? | As a system of relations between classes in the production of goods | As a natural order without conflict | As a gift of the state | As a system without markets | Workers have to sell their labour as a commodity.
+=== 12-soc-5
+@ social inequality | Unequal access to resources that are valued in society
+@ social stratification | A system by which categories of people are ranked in a hierarchy
+@ prejudice | A preconceived opinion about a group that is held without evidence
+@ stereotype | A fixed idea that treats a whole group as if all members were the same
+@ discrimination | Behaviour that denies members of a group the chances open to others
+@ social exclusion | Ways in which people are cut off from full involvement in the wider society
+@ untouchability | The extreme practice of the caste system that marked castes as polluting
+% Which form of capital is this: {}? | income and property = Economic capital ; education and status = Cultural capital ; networks of contacts = Social capital ; votes in an assembly = Not one of the three forms named by Bourdieu
+? Who wrote "Stree Purush Tulana" in 1882? | Tarabai Shinde | Pandita Ramabai | Savitribai Phule | Begum Rokeya | She protested against the double standards of a male-dominated society.
+? Who wrote "Sultana's Dream"? | Begum Rokeya Sakhawat Hossain | Tarabai Shinde | Sarojini Naidu | Anita Ghosh | In this story of 1905 men and women exchange their roles.
+?2 Which commission of 1979 dealt with the Other Backward Classes? | Mandal Commission | Kothari Commission | Sarkaria Commission | Hunter Commission | Its recommendations were put into practice in 1990.
+=== 12-soc-6
+@ assimilation | Minorities give up their own culture and take over that of the dominant group
+@ integration | Different cultures keep their own ways, but share a common public culture
+@ communalism | Aggressive chauvinism based on religious identity
+@ secular state | A state that does not favour one religion over another
+@ civil society | The public sphere beyond the family and outside the state and the market
+@ minority | A group that is smaller in numbers and suffers some disadvantage
+? In which year were the states of India reorganised on the basis of language? | 1956 | 1947 | 1971 | 2000 | The report of the States Reorganisation Commission prepared the way.
+? In which year was the Right to Information Act passed? | 2005 | 1950 | 1975 | 1992 | It began with the movement of the Mazdoor Kisan Shakti Sangathan in Rajasthan.
+?2 What is a nation, according to the sociological view? | A community that wants to have its own state | A group with one race | A region with one language | An army and its territory | Its members believe that they belong together, although most of them never meet.
+?2 What distinguishes the Indian meaning of secularism from the Western one? | Equal respect for all religions | Support of one state religion | Ban on all religions | Strict distance from all festivals | The Western idea is mainly the separation of church and state.
+?2 When did the people of India live under the Emergency? | From June 1975 to January 1977 | From 1962 to 1965 | From 1984 to 1986 | From 1991 to 1992 | Parliament was suspended and the freedoms of citizens were cut.
+=== 12-soc-7
+@ questionnaire | A fixed list of questions put to all respondents
+@ interview | A conversation in which the researcher asks questions in depth
+@ observation | The researcher watches what happens in the chosen setting and notes it
+@ survey method | Collecting information from a large number of people with fixed questions
+@ historical method | Studying the past with the help of archives, old newspapers and other records
+? What is the great advantage of a survey? | A large number of people can be covered | It goes deep into the life of one person | It needs no preparation | It needs no questions | The results can represent a large population.
+? What is a weakness of the survey? | It can remain superficial | It reaches only one person | It cannot use questions | It always takes ten years | Fixed questions do not follow up interesting answers.
+?2 Which method suits the question how passengers behave on a crowded railway platform? | Observation | Study of old records | Census | Laboratory test | The behaviour can be watched directly on the spot.
+?2 Why should a researcher combine several methods? | One method can balance the weakness of the other | It saves all work | The law demands it | It makes the topic smaller | Different methods look at the same matter from different sides.
+?2 What is the first step of a research project? | Choosing a question that can be researched | Writing the report | Printing the questionnaire | Counting the answers | The method depends on the question.
+=== 12-soc-b1
+@ colonialism | The establishment of rule by one country over another
+@ industrialisation | Machine production based on steam and electricity takes the place of handicrafts
+@ urbanisation | The growth of cities and of the share of people who live in them
+@ social structure | A lasting pattern of relations between social groups
+@ de-industrialisation | The decline of traditional industries through competition from factories
+? Which old towns lost their importance with the decline of their courts and crafts? | Surat and Masulipatnam | Bombay and Madras | Kolkata and Chennai | Bhilai and Bokaro | New port cities grew at the same time.
+? How were workers brought to the tea gardens of Assam? | As indentured labour under harsh laws | As free settlers with land | As members of cooperatives | As skilled engineers | Penal laws punished labourers who broke the contract.
+?2 What was the effect of the British industrial revolution on Indian weavers? | They lost their market to Manchester cloth | They became factory owners | They moved to Britain | They doubled their exports | Many had to go back to agriculture.
+?2 Which of these towns grew around a steel plant after independence? | Rourkela | Agra | Banaras | Surat | Bhilai, Bokaro and Durgapur are further examples.
+?2 How does colonialism of the capitalist age differ from earlier conquests? | It changed the whole economy of the ruled country | It took only gifts and tribute | It left the land laws as they were | It had no army | Land laws, crops and industries were changed for the needs of the coloniser.
+=== 12-soc-b2
+@ westernisation | The changes in Indian society as a result of 150 years of British rule
+@ modernisation | The change to universal, rational and scientific ways of thinking
+@ secularisation | The declining influence of religion on public life
+@ de-sanskritisation | Lower castes take pride in their own culture instead of copying higher castes
+% Which kind of cultural change is this: {}? | a lower caste takes over the customs and rituals of a higher caste = Sanskritisation ; people take over Western dress, food and manners = Westernisation ; attitudes become less local and more universal and scientific = Modernisation ; festivals keep their colour but lose their religious meaning = Secularisation
+? Who founded the Brahmo Samaj? | Raja Ram Mohan Roy | Dayanand Saraswati | Jotiba Phule | Syed Ahmad Khan | He fought against the practice of sati with arguments from reason and from the scriptures.
+? Who opened the first school for girls of lower castes in Pune in 1848? | Jotiba Phule | Mahadev Govind Ranade | Kandukuri Viresalingam | Periyar | His wife Savitribai taught there.
+? Which three aspects made up the framework of modern social reform? | Communication, organisations and ideas | War, tax and trade | Caste, land and marriage | Music, dance and dress | Print, telegraph and new associations spread the ideas.
+?2 What is a common criticism of the idea of sanskritisation? | It accepts the ways of the upper castes as superior | It ignores all rituals | It is found only in towns | It abolishes the caste system | The structure of inequality stays the same, only positions change.
+?2 Which reformer wrote about the remarriage of widows on the basis of the scientific method of Bishop Butler? | M.G. Ranade | B.R. Ambedkar | Sri Narayana Guru | Birsa Munda | He used the writings of an English bishop for his arguments.
+=== 12-soc-b3
+@ direct democracy | The citizens take part in public decisions themselves without elected officials
+@ representative democracy | Decisions are taken by officials whom the citizens have elected
+@ pressure group | An organisation that tries to influence decisions without contesting elections
+@ Gram Sabha | The body of all adult citizens of a village
+@ Nyaya Panchayat | A village body with powers in petty civil and criminal cases
+? Which amendment gave the Panchayati Raj institutions constitutional status? | 73rd Amendment | 42nd Amendment | 44th Amendment | 86th Amendment | It provides elections every five years.
+? What share of the seats in the Panchayats does the Constitution reserve for women? | At least one third | One tenth | One fourth | None | Many states have raised the share to one half.
+? Who was the chairman of the drafting committee of the Constitution? | B.R. Ambedkar | Jawaharlal Nehru | Rajendra Prasad | Sardar Patel | The debates of the assembly show the ideas of justice of that time.
+?2 Which document of 1931 already set out a vision of democracy for free India? | Karachi Resolution | Lucknow Pact | Poona Pact | Cripps Proposal | It included political and economic rights for the masses.
+?2 How is a political party defined in the text? | An organisation that wants to gain power and to use it for a programme | A group that only collects donations | A club for sports | A court of law | Interest groups only press for the wishes of their members.
+=== 12-soc-b4
+@ zamindari system | A system in which landlords collected rent from the peasants for the state
+@ land ceiling | An upper limit for the land that one family may own
+@ benami transfer | Land is put in the name of relatives or servants, but stays under the control of the landlord
+@ contract farming | A company provides seeds and buys the harvest at a price fixed in advance
+@ footloose labour | Jan Breman's term for workers who move from place to place in search of work
+@ feminisation of agricultural labour | The growing share of women among farm workers because men leave for other jobs
+? In which decades did the Green Revolution take place? | 1960s and 1970s | 1920s and 1930s | 1940s and 1950s | 1990s and 2000s | It started in areas with assured irrigation such as Punjab and Haryana.
+? Which farmers gained most from the first phase of the Green Revolution? | Medium and large farmers | Landless labourers | Marginal farmers | Tenants-at-will | Seeds, fertilisers and pumps were costly.
+?2 What do sociologists call the change from bonded work to wage work with cash payment? | The spread of capitalist agriculture | Sanskritisation | The jajmani system | The land ceiling | Relations between owners and workers became more like contracts.
+?2 Which factor stands behind many suicides of farmers? | Debts after high investment in risky crops | Free electricity | Land reforms | Low prices of seeds | Pests, drought and the fall of support prices add to the burden.
+=== 12-soc-b5
+@ organised sector | Units with ten or more workers and rules for pay, pension and hours
+@ scientific management | Taylor's method of splitting work into small parts and timing it with a stopwatch
+@ disinvestment | The government sells its shares in public companies
+@ outsourcing | A company gives part of its work to outside firms, often in other countries
+@ alienation | The feeling of workers that they have no control over their work and its product
+? Who led the Bombay textile strike of 1982? | Datta Samant | George Fernandes | Medha Patkar | A.K. Gopalan | Nearly a quarter of a million workers struck for almost two years.
+? What is an example of home-based work? | Rolling beedis | Driving a train | Working in a steel plant | Coal mining | A contractor brings the raw material and collects the finished goods.
+?2 What do IT workers with flexi-time often experience? | Long hours before a deadline | Shorter days with full pay | Work without computers | Work only on Sundays | The project work leads to what is called time slavery.
+?2 Who is hurt most when workers are employed through contractors? | The workers without job security | The owners of the factory | The shareholders | The customers | Contract workers get lower pay and can easily be sent away.
+?2 In which sector do more than 90 per cent of Indian workers find their work? | Unorganised sector | Organised sector | Public sector | Software industry | Only a small part has regular pay with social security.
+=== 12-soc-b6
+@ reformist movement | A movement that tries to change the existing order step by step
+@ redemptive movement | A movement that wants to change the personal habits of its members
+@ revolutionary movement | A movement that wants to transform social relations radically, often by taking state power
+@ counter movement | A movement that arises to protect the existing order
+@ relative deprivation | A group feels that it is worse off than others around it
+@ resource mobilisation | The view that a movement succeeds if it can gather funds, people and communication
+% Which movement is described: {}? | villagers of Uttarakhand hugged the trees = Chipko movement ; sharecroppers of Bengal demanded two thirds of the harvest = Tebhaga movement ; peasants fought the rulers and landlords of Hyderabad from 1946 to 1951 = Telangana movement ; an armed peasant revolt in Darjeeling district in 1967 = Naxalbari uprising ; a struggle against indigo planters with Gandhi in 1917 = Champaran satyagraha
+? Who is the great hero of the movement for Jharkhand? | Birsa Munda | Ayyankali | Datta Samant | Baba Ramchandra | He led a major uprising against the British at the end of the nineteenth century.

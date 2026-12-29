@@ -1,0 +1,103 @@
+=== 12-bst-1
+@ management | The process of getting things done with the aim of achieving goals effectively and efficiently
+@ effectiveness | Completing the right task and achieving the goals on time
+@ efficiency | Doing the task correctly and at the lowest cost
+@ coordination | The force that binds all other functions of management
+@ profession | An occupation with specialised knowledge, restricted entry and an ethical code of conduct
+@ cost benefit analysis | The comparison of what an action costs with what it brings
+% To which level of management does {} belong? | the managing director = Top management ; the production manager = Middle management ; the foreman = Supervisory management ; the worker at the machine = No level of management
+% To which function of management does this belong: {}? | setting goals in advance = Planning ; grouping activities and assigning duties = Organising ; finding the right people for the right job = Staffing ; leading and motivating people = Directing ; comparing results with standards = Controlling
+? Which of these is a social objective of management? | Providing environment-friendly methods of production | Earning profit | Increasing the market share | Growth in the number of products | Survival, profit and growth are organisational objectives.
+? Management is a goal-oriented, pervasive and continuous process. What does pervasive mean? | It is needed in every type of organisation | It never ends | It cannot be seen | It is done by one person | Profit-seeking firms, schools and hospitals all need it.
+?2 Is management a full profession today? | No, entry is not restricted and no code of conduct is binding | Yes, only MBA holders can become managers | Yes, every manager must hold a licence | No, there is no knowledge to be learnt | It has a body of knowledge, but anyone may be called a manager.
+=== 12-bst-2
+@ unity of command | Each employee should have one and only one boss
+@ unity of direction | Each group of activities with the same objective needs one head and one plan
+@ scalar chain | The formal line of authority from the highest to the lowest rank
+@ gang plank | A shorter route for direct communication between employees of the same level in an emergency
+@ esprit de corps | Team spirit and harmony among the employees
+@ equity | Kindness and justice in the behaviour of managers towards workers
+@ time study | Finds the standard time for a well-defined job
+@ motion study | Finds and removes unnecessary movements in a job
+@ fatigue study | Finds the amount and frequency of rest intervals for a job
+@ differential piece wage system | Pays efficient workers a higher rate per piece than inefficient ones
+? Who is known as the father of scientific management? | F.W. Taylor | Henri Fayol | Peter Drucker | Elton Mayo | He worked at the Midvale and Bethlehem steel companies in the USA.
+? How many principles of management did Henri Fayol give? | 14 | 5 | 10 | 8 | They are based on his experience as the head of a mining company in France.
+?2 How many foremen are there in Taylor's functional foremanship? | 8 | 4 | 6 | 2 | Four are under the planning incharge and four under the production incharge.
+?2 What is Taylor's method study for? | To find the one best way of doing a job | To fix the holidays | To find the cost of raw material | To choose the workers | It covers everything from the purchase of raw material to the delivery of the product.
+=== 12-bst-3
+@ business environment | All individuals, institutions and forces outside a business that affect its performance
+@ specific forces | Forces that affect an enterprise directly, such as customers, suppliers and competitors
+@ general forces | Forces that affect all enterprises indirectly, such as social or political conditions
+@ demonetisation | The withdrawal of the status of legal tender from currency notes
+@ liberalisation | The removal of unnecessary controls and licences from industry
+@ privatisation | A greater role for the private sector and a smaller one for the public sector
+@ globalisation | The integration of the economies of the world into one
+% To which dimension of the business environment does this belong: {}? | a change of the interest rate = Economic ; more demand for health food = Social ; digital payments instead of cash = Technological ; stability of the government = Political ; the ban on advertising alcohol = Legal
+? On which day were ₹ 500 and ₹ 1,000 notes demonetised? | 8 November 2016 | 1 July 2017 | 24 July 1991 | 1 April 2005 | About 86 per cent of the currency in circulation lost its legal tender status.
+?2 Why should a firm scan its environment? | To find opportunities early and get the first mover advantage | To avoid paying taxes | To end all competition | To stop every change | Maruti Udyog was the first to see the need for small cars.
+?2 What is the most suitable word for a business environment that changes all the time? | Dynamic | Static | Certain | Closed | Technology, tastes and rules keep changing.
+=== 12-bst-4
+@ planning | Deciding in advance what to do and how to do it
+@ objectives | The desired future positions that the management wants to reach
+@ strategy | A comprehensive plan for reaching the objectives of an organisation
+@ policy | A general statement that guides thinking in a certain direction
+@ procedure | A chronological order of steps to carry out an activity
+@ method | The prescribed way in which a task has to be performed
+@ rule | A specific statement that tells what is to be done or not done
+@ programme | A detailed statement about a project with its objectives, policies, tasks and resources
+@ budget | A statement of expected results in numbers
+? What are planning premises? | Assumptions about the future | Buildings of the planning office | Written orders | Mistakes of the past | They are the base on which plans are drawn up, for example forecasts of demand.
+? Which is the first step in the planning process? | Setting objectives | Developing premises | Selecting an alternative | Follow-up action | Then the premises are developed and alternatives are identified.
+?2 Why is planning called a primary function of management? | It provides the base for all other functions | It is done only by workers | It is the cheapest function | It is done only once a year | This is also called the primacy of planning.
+?2 "No smoking" is an example of which type of plan? | Rule | Policy | Strategy | Budget | A rule leaves no room for discretion.
+=== 12-bst-5
+@ departmentalisation | The grouping of similar activities into larger units
+@ span of management | The number of subordinates that one superior can manage effectively
+@ delegation | The transfer of authority from a superior to a subordinate
+@ decentralisation | The spread of decision-making power through the levels of the organisation
+@ authority | The right of a person to command subordinates
+@ responsibility | The obligation of a subordinate to perform the assigned duty
+@ accountability | Being answerable for the final outcome
+@ informal organisation | The network of social relations that arises spontaneously at work
+% Which organisation structure fits this case: {}? | a small firm with one product and departments for production, sales and finance = Functional structure ; a large firm with textiles, soaps and shoes as separate units = Divisional structure ; friends of different departments who eat together = Informal organisation ; a planned line of authority with rules = Formal organisation
+? Which of these can never be delegated? | Accountability | Authority | A task | The work of a day | Even after delegation the superior remains answerable.
+? What is the first step in the process of organising? | Identification and division of work | Assignment of duties | Reporting relationships | Departmentalisation | The last step is to establish the reporting relationships.
+?2 In which direction does responsibility flow? | Upwards | Downwards | Sideways | In no direction | Authority flows downwards from superior to subordinate.
+=== 12-bst-6
+@ recruitment | Searching for candidates and encouraging them to apply for jobs
+@ selection | Choosing the most suitable person from the pool of applicants
+@ placement | The employee takes the position for which they have been selected
+@ orientation | Introducing the new employee to colleagues, rules and policies
+@ training | A process that improves the skills and abilities for a specific job
+@ development | A process of learning and growth that is suited for managers
+@ job rotation | Shifting a trainee from one department to another
+@ vestibule training | Training on equipment outside the actual work place
+@ apprenticeship | Working under a master worker for a certain time to learn a trade
+% Which test measures this: {}? | the capacity to learn new skills = Aptitude test ; the pattern of interests of a person = Interest test ; the emotions, maturity and values = Personality test ; the knowledge that a person already has = Trade test ; the ability to decide and judge = Intelligence test
+? Which of these is an internal source of recruitment? | Promotion | Campus recruitment | Advertisement | Placement agencies | Transfer is the second internal source.
+?2 Which step of the selection process comes directly before the medical examination? | Selection decision | Preliminary screening | Selection tests | Contract of employment | After the medical examination follow the job offer and the contract.
+=== 12-bst-7
+@ supervision | Overseeing what subordinates do and giving instructions
+@ motivation | The process of stimulating people to act so that desired goals are reached
+@ leadership | The ability to influence others so that they work willingly for group goals
+@ communication | The exchange of ideas and facts to create common understanding
+@ grapevine | The informal network of communication in an organisation
+@ autocratic leader | A leader who gives orders and expects that they are obeyed
+@ democratic leader | A leader who makes decisions together with the subordinates
+@ laissez faire leader | A leader who gives the subordinates a high degree of freedom
+% Which need in Maslow's hierarchy is this: {}? | hunger, thirst and shelter = Physiological needs ; security of the job and pension = Safety needs ; friendship and acceptance = Belonging needs ; status and recognition = Esteem needs ; becoming what one is capable of = Self-actualisation needs
+% Which type of barrier to communication is this: {}? | words with different meanings = Semantic barrier ; lack of attention or distrust = Psychological barrier ; many levels in the scalar chain = Organisational barrier ; fear of losing authority = Personal barrier
+? Which of these is a financial incentive? | Profit sharing | Status | Job security | Career advancement | Bonus, co-partnership and perquisites are financial as well.
+=== 12-bst-8
+@ controlling | Ensuring that activities are performed as planned
+@ standards | The criteria against which actual performance is measured
+@ critical point control | Concentrating on key result areas instead of checking everything
+@ management by exception | Only deviations beyond the permissible limit are brought to the notice of the management
+@ corrective action | The last step of control, taken when deviations go beyond the acceptable range
+? What is the first step in the controlling process? | Setting performance standards | Measuring performance | Taking corrective action | Analysing deviations | Then actual performance is measured and compared with the standards.
+? Between which two functions is there an inseparable relation? | Planning and controlling | Staffing and selling | Motivation and salary | Purchase and transport | Planning without controlling is meaningless, controlling without planning is blind.
+? "Controlling is both a backward and a forward looking function." What does the forward view mean? | It aims at improving future performance | It ignores the past | It only sets the budget | It is done before planning | The review of past deviations is the backward look.
+?2 A cost rises by 2 per cent where up to 3 per cent is allowed. What does management by exception say? | No action is needed | The plant must be closed | The manager must be dismissed | The standard must be doubled | Only significant deviations beyond the limit need attention.
+?2 Which of these is a limitation of controlling? | External factors cannot be controlled | It helps to judge the standards | It improves employee motivation | It ensures order and discipline | Government policy, competition and technology lie outside the control of a firm.
+?2 Which quantitative standard could be used for a sales department? | Number of units sold | Friendliness | Loyalty | Creativity | Standards should be set in exact and measurable terms wherever possible.

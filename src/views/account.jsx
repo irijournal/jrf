@@ -4,7 +4,7 @@ import { BRAND } from '../brand.js';
 import { Head, H2, Go, Btn, IBtn, Icon, Empty, Field, Choice, Note, Tabs, Wait, useLoad, useAsk, t, pick, lang, Rich, toast } from '../ui/kit.jsx';
 import { LangSwitch } from '../ui/shell.jsx';
 import { D, U, O, account, register, signIn, signOut, saveDevice, saveUser, changePass, removeUser, exportAll, importAll, freshUser } from '../lib/store.js';
-import { CLASSES, STREAMS, subjects, curClass, anyTitle, readyChapters, mySubjects, pool } from '../lib/content.js';
+import { CLASSES, STREAMS, subjects, curClass, anyTitle, readyChapters, mySubjects, pool, langOf } from '../lib/content.js';
 import { chapterProgress, parts } from '../lib/progress.js';
 import { setLang, fmtDate } from '../lib/i18n.js';
 import { chPath, go } from '../lib/router.js';
@@ -30,7 +30,7 @@ export function RegisterPage() {
 
 export function SavedPage() {
   const c = curClass(), l = lang(), [tab, setT] = useState('q'), [run, setRun] = useState(null), ent = Object.entries(U.saved).filter(([k]) => { const m = /^[qst]:(\d+)-/.exec(k); return !c || !m || +m[1] === c; }).sort((a, b) => b[1].at - a[1].at), of = (p) => ent.filter(([k]) => k.startsWith(p + ':')), notes = Object.entries(U.notes).filter(([, v]) => v && v.trim()), doubts = (U.doubts || []).slice().reverse();
-  const qids = of('q').map(([k]) => k.slice(2)), ld = useLoad(() => pool(c, [...new Set(qids.filter((x) => x.split(':')[1] === l).map((x) => x.split(':')[0]))], l), [qids.join(), l]);
+  const qids = of('q').map(([k]) => k.slice(2)), ld = useLoad(() => pool(c, [...new Set(qids.filter((x) => x.split(':')[1] === langOf(x.split(':')[0], l)).map((x) => x.split(':')[0]))], l), [qids.join(), l]);
   if (run) return <Run list={run} title={t('saved')} back={() => setRun(null)} />;
   const qs = (ld.d || []).filter((q) => qids.includes(q.id)), del = (k) => { delete U.saved[k]; saveUser(); };
   const Row = ({ k, v }) => <li><Icon n={k[0] === 't' ? 'blank' : 'read'} /><span>{v.t}<small>{v.sub || chapterName(k.split(':')[1])}</small></span>{v.to ? <a href={'#' + v.to}>{t('open')}</a> : null}<IBtn icon="cross" s={17} label={t('unsave')} onClick={() => del(k)} /></li>;
