@@ -24,7 +24,7 @@
     /* The account: sign-in, registration or a new password, drawn before the application starts */
     function sign(card, o) {
       wrap.innerHTML = ''; var box = h('div', { class: 'login-mid' }), back = h('button', { class: 'btn ghost', type: 'button', style: { justifySelf: 'center' }, onclick: function () { history.replaceState(null, '', location.pathname + '#today'); entrance(); } }, mode === 'create' ? 'Return to the introduction' : 'Choose a record on this device');
-      U.add(wrap, [top(), box, h('div', { class: 'login-back' }, back)]); wrap.scrollTop = 0; U.later(box, ['cloud'], function (b) { J.VC.enter(b, card, o || {}); });
+      U.add(wrap, [box, h('div', { class: 'login-back' }, back)]); wrap.scrollTop = 0; U.later(box, ['cloud'], function (b) { J.VC.enter(b, card, o || {}); });
     }
     function entrance() { wrap.innerHTML = ''; if (mode === 'create') landing(); else pick(); }
 

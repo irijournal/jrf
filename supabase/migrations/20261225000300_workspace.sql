@@ -105,6 +105,7 @@ begin
       count(*) filter (where t.data <> c.data) as changed, count(*) filter (where t.data is null) as newer
     from app.state_at(p_uid, v_rev) t
     full join (select * from public.records r where r.user_id = p_uid and r.data is not null) c on c.collection = t.collection and c.kind = t.kind and c.key = t.key
+    where coalesce(t.kind, c.kind) <> 'view'   -- the pages opened last change all the time and are nothing to decide about
     group by 1) x), '{}');
 end $$;
 

@@ -30,6 +30,8 @@
     });
     return box;
   }
+  /* A table without the columns in which there is nothing but noughts */
+  function filled(head, rows) { var use = head.map(function (_, i) { return !i || i === head.length - 1 || rows.some(function (r) { return r[i]; }); }), only = function (r) { return r.filter(function (_, i) { return use[i]; }); }; return [only(head), rows.map(only)]; }
   function counts(c) { return KEYS.filter(function (k) { return (c || {})[k]; }).map(function (k) { return AREA[k] + ' ' + U.num(c[k]); }).join(', ') || 'Empty'; }
   function size(b) { return b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB'; }
   function field(label, input, hint) { input.id = input.id || 'fd-' + (++count); return h('div', { class: 'field' }, h('label', { for: input.id }, label, hint ? h('span', { class: 'hint' }, ' ' + hint) : null), input.wrap || input); }
@@ -42,7 +44,7 @@
   }
   /* o: rows, verb, doing, check() answers [field, sentence] when something is missing, run() */
   function form(o) {
-    var err = h('p', { class: 'small bad-text', role: 'alert' }), b = h('button', { class: 'btn primary ' + (o.big === false ? '' : 'big'), type: 'submit' }, o.verb);
+    var err = h('p', { class: 'small bad-text', role: 'alert' }), b = h('button', { class: 'btn primary ' + (o.big === false ? '' : 'big'), type: 'submit', style: o.big === false ? { justifySelf: 'start' } : null }, o.verb);
     return h('form', { class: 'stack', novalidate: true, onsubmit: function (e) {
       e.preventDefault(); if (b.disabled) return; err.textContent = ''; var bad = o.check && o.check(); if (bad) { err.textContent = bad[1]; bad[0].focus(); return; }
       b.disabled = true; b.textContent = o.doing || o.verb; function free() { b.disabled = false; b.textContent = o.verb; }
@@ -117,13 +119,15 @@
         h('div', null, link('Cancel and sign out', function () { X.giveUp(); go('sign-in'); }))];
     }
   };
+  /* Outside the shell every card shows whose page it is */
+  function topline(card) { if (!card.closest('.shell') && !card.querySelector('.sign-name')) card.insertBefore(h('div', { class: 'sign-top' }, U.brand()), card.firstChild); }
   /* Draws one of these cards into a box. o: mail, note, go(mode) to move on, back() */
   V.enter = function (box, mode, o, r) {
     o = o || {}; box.innerHTML = '';
     function go(m, r2) { if (o.go && CARD[m] && /^(sign-in|register|reset)$/.test(m)) { V.mail = o.mail; o.go(m); } else V.enter(box, m, o, r2); }
     function after(x) { if (!x || x.state === 'go') return 'leaving'; V.enter(box, x.state, o, x); return 'leaving'; }
-    var card = h('div', { class: 'login-card sign-card' }); U.add(card, CARD[mode](o, go, after, r)); box.appendChild(card);
-    var f = card.querySelector('input'); if (f && !('ontouchstart' in window)) { if (f.value) f = card.querySelector('input[type=password]') || f; setTimeout(function () { if (document.contains(f)) f.focus(); }, 30); }
+    var card = h('div', { class: 'login-card sign-card' }); U.add(card, CARD[mode](o, go, after, r)); box.appendChild(card); topline(card);
+    var f = card.querySelector('input'); if (f && !('ontouchstart' in window)) { if (f.value) f = card.querySelector('input[type=password]') || f; setTimeout(function () { if (document.contains(f) && !card.contains(document.activeElement)) f.focus(); }, 0); }
   };
   ['sign-in', 'register', 'reset'].forEach(function (mode) {
     V[mode] = function (root) {
@@ -140,7 +144,7 @@
     var o = { back: leave }; if (r) { V.enter(mid, r.state, o, r); mid.appendChild(h('button', { type: 'button', class: 'btn ghost', onclick: leave }, 'Continue without the account')); return; } o.note = X.say(e); V.enter(mid, 'sign-in', o);
   };
   V.newPassword = function (box, next) {
-    box.innerHTML = ''; var p = passField('new-password'), mid = h('div', { class: 'login-mid' }, h('div', { class: 'login-card sign-card' }, h('h1', null, 'Choose a new password'), form({ rows: [field('New password', p, 'at least eight characters')], verb: 'Save the password', doing: 'Saving', check: function () { return p.value.length < 8 ? [p, 'Choose a password with at least eight characters.'] : null; }, run: function () { return X.password(p.value).then(function () { U.toast('The new password is saved'); next(); return 'leaving'; }); } }))); box.appendChild(mid); p.focus();
+    box.innerHTML = ''; var p = passField('new-password'), mid = h('div', { class: 'login-mid' }, h('div', { class: 'login-card sign-card' }, h('h1', null, 'Choose a new password'), form({ rows: [field('New password', p, 'at least eight characters')], verb: 'Save the password', doing: 'Saving', check: function () { return p.value.length < 8 ? [p, 'Choose a password with at least eight characters.'] : null; }, run: function () { return X.password(p.value).then(function () { U.toast('The new password is saved'); next(); return 'leaving'; }); } }))); box.appendChild(mid); topline(mid.firstChild); p.focus();
   };
 
   /* ---------- the frame of the workspace screens ---------- */
@@ -155,7 +159,7 @@
   var WHY = { 'too-large': 'is too large', full: 'does not fit, because the account has reached its limit', 'bad-record': 'could not be read by the account' };
   /* What needs an answer or an action of the reader */
   function open() {
-    var el = h('div', { class: 'stack' });
+    var el = h('div', { class: 'stack ws-open' });
     return watch(el, function () {
       var s = J.cloudState, E = X.engine, i = X.info || {}, bad = E ? Object.keys(E.refused) : []; el.innerHTML = '';
       if (s.state === 'fresh') el.appendChild(U.notice('warn', 'The record in this browser is not in your account yet.', h('a', { class: 'btn small', style: { justifySelf: 'start' }, href: '#workspace-move' }, 'Look at it and decide')));
@@ -230,7 +234,7 @@
       load(box, function () { return X.look ? X.look : X.engine.compare(); }, function (x) {
         X.look = x; var rows = KEYS.filter(function (k) { return x.sum[k].total; }).map(function (k) { var s = x.sum[k]; return [AREA[k], s.mine, s.theirs, s.same, s.joined, s.both, s.total]; });
         box.appendChild(h('section', { class: 'card' }, h('h2', null, 'What was found'), h('p', null, 'This browser holds ' + figures(J.S()) + '. The account holds ' + (x.used ? U.n(x.used, 'entry', 'entries') + ' of its own' : 'nothing of its own yet') + '. Nothing has been changed so far.'),
-          U.table(['Area', 'Only in this browser', 'Only in the account', 'The same in both', 'To be joined', 'Two versions', 'Together'], rows), h('p', { class: 'small muted' }, 'Figures count single entries, such as one note, one answered question or one day of study. Where the same text was written differently in both places, both versions are kept and you decide later.')));
+          U.table.apply(null, filled(['Area', 'Only in this browser', 'Only in the account', 'The same in both', 'To be joined', 'Two versions', 'Together'], rows)), h('p', { class: 'small muted' }, 'Figures count single entries, such as one note, one answered question or one day of study. Where the same text was written differently in both places, both versions are kept and you decide later.')));
         box.appendChild(h('section', { class: 'card' }, h('h2', null, 'What happens'), h('ol', null, STEPS.map(function (s) { return h('li', null, s[1] + '.'); })), h('p', { class: 'muted' }, 'The move counts as complete only after the last step. It can be undone afterwards.'),
           h('div', { class: 'row' }, h('button', { class: 'btn primary big', type: 'button', onclick: begin }, 'Join and store'), h('button', { class: 'btn', type: 'button', onclick: file }, 'Save a copy as a file first')),
           h('p', { class: 'small muted' }, 'Does this record belong to somebody else? ', link('Keep it separate', function () { X.apart(); }), '. It then stays in this browser under its own name, and your account opens beside it.')));
@@ -431,9 +435,9 @@
   /* ---------- the account itself ---------- */
   /* Signing out: the copy in this browser can stay, locked until the next sign-in, or be removed */
   function leave() {
-    var can = X.canRemove(), m = U.modal([h('h2', null, 'Sign out of this device'), h('p', { class: 'muted' }, 'Your account keeps everything. Decide what happens to the copy in this browser.'), h('div', { class: 'choice2' },
+    var ws = J.S().ws || {}, can = X.engine && X.engine.linked() && ws.ok && !ws.move, m = U.modal([h('h2', null, 'Sign out of this device'), h('p', { class: 'muted' }, 'Your account keeps everything. Decide what happens to the copy in this browser.'), h('div', { class: 'choice2' },
       button('Sign out and keep the copy', function () { return X.signOut(false); }, 'primary big'), h('p', { class: 'small muted' }, 'It can be opened again after signing in. Choose this on your own device.'),
-      can ? button('Sign out and remove the copy', function () { return X.signOut(true); }, 'big') : null, h('p', { class: 'small muted' }, can ? 'Choose this on a device that others use. Everything has been stored in the account.' : 'The copy can be removed as soon as everything in it is stored in the account. At present something is still open.')),
+      can ? button('Sign out and remove the copy', function () { return X.signOut(true); }, 'big') : null, h('p', { class: 'small muted' }, can ? 'Choose this on a device that others use. The copy is removed only after everything in it has been stored in the account.' : 'The copy can be removed as soon as everything in it is stored in the account. At present something is still open.')),
       h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Sign out of this device' });
   }
   V.leave = leave;

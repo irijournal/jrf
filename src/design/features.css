@@ -300,8 +300,9 @@ a.hs-row:hover { border-color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .cloud-dot.busy { animation: none; } }
 .reduce-motion .cloud-dot.busy { animation: none; }
 .login-mid { display: grid; justify-items: center; align-content: start; padding: 24px max(16px, env(safe-area-inset-left, 0px)) 28px; }
-.wrap .login-mid { padding: 8px 0; }
+.wrap .login-mid { padding: 8px 0; } .login > .login-mid { padding-top: clamp(20px, 7vh, 72px); } .ws-open:empty { display: none; }
 .login-back { display: grid; justify-items: center; padding-bottom: 40px; }
+.sign-top { font-size: 1.3rem; line-height: 1; padding-bottom: 4px; } .stack > .bad-text:empty, .sign-card > .bad-text:empty { display: none; }
 .sign-card .field { display: grid; gap: 5px; } .sign-card .btn.big { justify-content: center; }
 .login-card .sign-name { font-size: 2.1rem; line-height: 1; } .sign-card h1 + .muted { margin-top: -4px; } .sign-card h2 { font-size: 1.1rem; }
 .or { display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: max(13px, .88rem); } .or::before, .or::after { content: ''; flex: 1; border-top: 1px solid var(--line); }
@@ -322,7 +323,7 @@ a.hs-row:hover { border-color: var(--accent); }
 fieldset.plain { border: 0; margin: 0; padding: 0; min-width: 0; } fieldset.plain legend { padding: 0; margin-bottom: 6px; }
 .ws-picks { display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .ws-two { display: grid; gap: 12px; padding-block: 16px; border-top: 1px solid var(--line); } .ws-two .btn { justify-self: start; }
-.ws-text { max-height: 20rem; overflow-y: auto; padding: 12px 14px; background: var(--surface-2); border-radius: var(--r-ctl); overflow-wrap: anywhere; white-space: pre-wrap; } .ws-text p { margin: 0; }
+.ws-text { max-height: 20rem; overflow-y: auto; padding: 12px 14px; background: var(--surface-2); border-radius: var(--r-ctl); overflow-wrap: anywhere; white-space: pre-wrap; } .ws-text p { margin: 0; } .ws-text mark { background: var(--herb); color: var(--herb-ink); padding: .02em .1em; border-radius: 3px; }
 .ws-one { display: grid; gap: 6px; padding-block: 10px; border-top: 1px solid var(--line); } .ws-one .btn { justify-self: start; }
 .shelf .ws-ver { flex-wrap: wrap; } .shelf .ws-ver > .stack { flex-basis: 100%; }
 .ws-link { overflow-wrap: anywhere; font-weight: 600; }

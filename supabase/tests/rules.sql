@@ -317,5 +317,17 @@ begin
   reset role; perform t.fails('select app.remove_owner(''owner@example.org'')', 'only owner', 'the last owner stays');
   raise notice 'ok  registration modes and settings';
 end $$;
+-- ---------------------------------------------------------------- weekly files of the owner
+do $$
+declare n bigint; v uuid := (select id from t.people where name = 'owner'); w uuid := (select id from t.people where name = 'asha');
+begin
+  if to_regclass('storage.objects') is null then raise notice 'skipped  the file storage is not present here'; return; end if;
+  perform t.be('owner'); insert into storage.objects (bucket_id, name) values ('backups', v || '/2026-12-01.json'); select count(*) into n from storage.objects; perform t.is(n, 1::bigint, 'the owner stores a file and finds it');
+  perform t.fails(format('insert into storage.objects (bucket_id, name) values (''backups'', %L)', w || '/2026-12-01.json'), 'row-level security', 'in the own folder only');
+  perform t.be('asha'); select count(*) into n from storage.objects; perform t.is(n, 0::bigint, 'a student sees no file');
+  perform t.fails(format('insert into storage.objects (bucket_id, name) values (''backups'', %L)', w || '/2026-12-01.json'), 'row-level security', 'and stores none');
+  delete from storage.objects; perform t.be('owner'); select count(*) into n from storage.objects; perform t.is(n, 1::bigint, 'nor removes one'); delete from storage.objects; select count(*) into n from storage.objects; perform t.is(n, 0::bigint, 'the owner does');
+  reset role; raise notice 'ok  weekly files of the owner';
+end $$;
 rollback;
 \echo All rules hold.

@@ -7,7 +7,7 @@
 (function (J) {
   'use strict';
   var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, CFG = J.cloudConfig, X = J.cloudAuth = { info: null, engine: null }, NEW = 'ctrl-jrf-auth:new', FLOW = 'ctrl-jrf-auth-flow', INVITE = 'ctrl-jrf-invite', DEVICE = 'ctrl-jrf-device';
-  var sb = null, own = false, live = false, channel = null, post = null, typed = null, drawn = 0, used = 0, looked = 0, retry = null, starting = null;
+  var sb = null, own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function keyOf(id) { return 'ctrl-jrf-auth:' + id; }
   function here() { return location.origin + location.pathname; }
@@ -69,9 +69,10 @@
     });
   }
   function screen() { return (location.hash || '#today').slice(1).split('-')[0]; }
-  /* The screen is not touched while the reader writes, answers a dialog, or works through a paper or a set */
-  function busy() { var s = J.session; return !!document.querySelector('.scrim') || (typed && document.contains(typed) && document.activeElement === typed) || !!(s && s.ids && !s.done && screen() === 'quiz'); }
-  document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('textarea, input') && !/^(checkbox|radio|range|button)$/.test(e.target.type)) typed = e.target; }, true);
+  /* The screen is not touched while the reader writes, answers a dialog, or works through a paper or a set. A cursor that
+     has stood in a field for a while without a letter does not hold anything back. */
+  function busy() { var s = J.session; return !!document.querySelector('.scrim') || !!(typed && document.contains(typed) && document.activeElement === typed && Date.now() - typedAt < 10000) || !!(s && s.ids && !s.done && screen() === 'quiz'); }
+  document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('textarea, input') && !/^(checkbox|radio|range|button)$/.test(e.target.type)) { typed = e.target; typedAt = Date.now(); } }, true);
   document.addEventListener('focusout', function () { typed = null; }, true);
   ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('main')) used = Date.now(); }, true); });
   J.on('route', function () { drawn = Date.now(); });

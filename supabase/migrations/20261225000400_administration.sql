@@ -247,6 +247,8 @@ begin
   execute $p$create policy backups_read on storage.objects for select to authenticated using (bucket_id = 'backups' and (storage.foldername(name))[1] = (select app.uid())::text and (select app.is_owner()))$p$;
   execute $p$create policy backups_write on storage.objects for insert to authenticated with check (bucket_id = 'backups' and (storage.foldername(name))[1] = (select app.uid())::text and (select app.is_owner()))$p$;
   execute $p$create policy backups_remove on storage.objects for delete to authenticated using (bucket_id = 'backups' and (storage.foldername(name))[1] = (select app.uid())::text and (select app.is_owner()))$p$;
+exception when others then
+  raise notice 'The bucket for weekly files could not be prepared here (%). Everything else works without it.', sqlerrm;
 end $$;
 
 -- ---------------------------------------------------------------- final permissions
