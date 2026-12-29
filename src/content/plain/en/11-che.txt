@@ -1,0 +1,112 @@
+=== 11-che-1
+@ mole | The amount of substance that contains 6.022 × $10^{23}$ elementary entities
+@ molarity | The number of moles of solute in one litre of solution
+@ molality | The number of moles of solute in one kilogram of solvent
+@ limiting reagent | The reactant that is used up first and limits the amount of product
+@ empirical formula | The simplest whole number ratio of the atoms in a compound
+@ precision | The closeness of several measurements of the same quantity
+% Which law of chemical combination is shown here: {}? | matter can neither be created nor destroyed = Law of conservation of mass ; every sample of a compound has the same elements in the same proportion by mass = Law of definite proportions ; two elements form more than one compound with masses in small whole numbers = Law of multiple proportions ; gases react in simple ratios of volume = Gay Lussac's law of gaseous volumes
+? On which isotope is the present atomic mass scale based? | Carbon-12 | Hydrogen-1 | Oxygen-16 | Nitrogen-14 | One atomic mass unit is one twelfth of the mass of a carbon-12 atom.
+? Which of these is a homogeneous mixture? | Air | Water | Sand and iron filings | Sodium chloride crystal | Its composition is uniform throughout.
+?2 Which concentration term does not change with temperature? | Molality | Molarity | Volume per cent | Moles per litre | Mass does not depend on temperature, but volume does.
+=== 11-che-2
+@ isotopes | Atoms with the same atomic number but different mass numbers
+@ isobars | Atoms with the same mass number but different atomic numbers
+@ photoelectric effect | The ejection of electrons when light of a suitable frequency strikes a metal
+@ quantum | The smallest quantity of energy that can be emitted or absorbed as radiation
+@ orbital | The region or wave function that describes one electron in an atom
+@ nodal surface | A region where the probability of finding the electron is zero
+% Who is linked with {}? | cathode rays and the charge to mass ratio of the electron = J.J. Thomson ; the oil drop experiment = R.A. Millikan ; the scattering of alpha particles by gold foil = Ernest Rutherford ; the discovery of the neutron = James Chadwick ; the uncertainty principle = Werner Heisenberg ; matter waves = Louis de Broglie
+% What does this quantum number determine: {}? | principal quantum number $n$ = Size and, largely, the energy of the orbital ; azimuthal quantum number $l$ = Shape of the orbital ; magnetic quantum number $m~{l}$ = Orientation of the orbital in space ; spin quantum number $m~{s}$ = Direction of the spin of the electron
+? What does the Pauli exclusion principle say? | No two electrons in an atom have the same set of four quantum numbers | Electrons fill the highest orbital first | Electrons are never paired | All orbitals are spheres | An orbital therefore holds at most two electrons.
+? Which rule says that pairing starts only after every orbital of a subshell has one electron? | Hund's rule | Aufbau principle | Bohr's rule | Dalton's law | It explains the three unpaired electrons of nitrogen.
+?2 Which series of the hydrogen spectrum lies in the visible region? | Balmer | Lyman | Paschen | Pfund | It ends at $n = 2$.
+?2 Why does chromium have the configuration $3d^{5}4s^{1}$? | A half-filled subshell has extra stability | It has too few protons | The 4s orbital does not exist | Its nucleus is empty | Symmetry and exchange energy favour it.
+=== 11-che-3
+@ ionization enthalpy | The energy needed to remove an electron from an isolated gaseous atom
+@ electron gain enthalpy | The enthalpy change when an electron is added to a neutral gaseous atom
+@ electronegativity | The ability of an atom in a compound to attract shared electrons
+@ covalent radius | Half the distance between two bonded atoms of the same element
+@ isoelectronic species | Atoms and ions with the same number of electrons
+@ metalloids | Elements with properties of both metals and non-metals
+% How does {} change? | atomic radius across a period from left to right = It decreases ; atomic radius down a group = It increases, because a new shell is added ; electronegativity across a period = It increases ; the first ionization enthalpy down a group = It decreases, because the outer electron is farther away
+% Which scientist or idea belongs to {}? | groups of three similar elements = Dobereiner's triads ; every eighth element is alike = Newlands' law of octaves ; gaps left for undiscovered elements = Mendeleev's table ; the atomic number as basis of the modern law = Henry Moseley
+? How many elements does the third period have? | 8 | 2 | 18 | 32 | The first period has 2 and the fourth 18.
+? Which elements form the d-block? | Groups 3 to 12 | Groups 1 and 2 | Groups 13 to 18 | Lanthanoids only | They are called transition elements.
+?2 Why is the first ionization enthalpy of oxygen smaller than that of nitrogen? | Nitrogen has a stable half-filled p subshell | Oxygen has fewer protons | Oxygen is a metal | Nitrogen is larger | The paired electrons of oxygen repel each other.
+?2 Which element has the most negative electron gain enthalpy? | Chlorine | Fluorine | Oxygen | Iodine | The small size of fluorine leads to repulsion between electrons.
+=== 11-che-4
+@ octet rule | The tendency of atoms to have eight electrons in the outermost shell
+@ lattice enthalpy | The energy needed to separate one mole of an ionic solid into gaseous ions
+@ bond order | Half the difference between bonding and antibonding electrons
+@ dipole moment | The product of the charge and the distance between the centres of charge
+@ resonance | The description of a molecule by several structures of similar energy
+@ hybridisation | The mixing of atomic orbitals to form new equivalent orbitals
+@ hydrogen bond | The attraction between hydrogen bound to F, O or N and another such atom
+% What is the shape of {}? | #CH4# = Tetrahedral ; #NH3# = Trigonal pyramidal ; #H2O# = Bent ; #BF3# = Trigonal planar ; #PCl5# = Trigonal bipyramidal ; #SF6# = Octahedral
+? On what does the VSEPR theory base the shape of a molecule? | On the repulsion of the electron pairs in the valence shell | On the mass of the atoms | On the colour of the compound | On the temperature | Lone pairs repel more strongly than bond pairs.
+? How does a sigma bond form? | By head-on overlap along the internuclear axis | By sideways overlap | By transfer of protons | By attraction of ions | A pi bond is formed by sideways overlap and is weaker.
+?2 Why is oxygen gas paramagnetic? | It has two unpaired electrons in antibonding orbitals | It contains iron | Its bond order is zero | All its electrons are paired | This is a success of the molecular orbital theory.
+?2 Why is the dipole moment of carbon dioxide zero? | The two bond dipoles are opposite and cancel each other | It has no bonds | Carbon and oxygen are equal in electronegativity | It is a bent molecule | The molecule is linear.
+=== 11-che-5
+@ closed system | A system that exchanges energy but no matter with the surroundings
+@ state function | A quantity that depends only on the state and not on the path
+@ extensive property | A property that depends on the amount of matter, such as mass or volume
+@ enthalpy | The quantity $U + pV$ whose change equals the heat at constant pressure
+@ standard enthalpy of formation | The enthalpy change when one mole of a compound forms from its elements
+@ entropy | A measure of the degree of randomness of a system
+% What kind of system is {}? | hot tea in an open cup = Open system ; hot water in a closed steel vessel = Closed system ; tea in a perfect thermos flask = Isolated system | Reversible system ; Homogeneous system
+? What does Hess's law state? | The total enthalpy change does not depend on the steps of the reaction | Every reaction is exothermic | Entropy is constant | Heat flows from cold to hot | It allows the calculation of enthalpies that cannot be measured.
+? When is a process at constant temperature and pressure spontaneous? | When $ΔG$ is negative | When $ΔG$ is positive | When $ΔG$ is zero | Always | At equilibrium $ΔG$ is zero.
+?2 A reaction has a negative $ΔH$ and a positive $ΔS$. When is it spontaneous? | At all temperatures | Only at high temperatures | Only at low temperatures | Never | Both terms make $ΔG$ negative.
+?2 What is the standard enthalpy of formation of an element in its reference state? | Zero | One | It depends on the mass | Always negative | This is a convention.
+=== 11-che-6
+@ dynamic equilibrium | The state in which forward and reverse reactions go on at the same rate
+@ law of chemical equilibrium | The rule that gives a constant ratio of concentrations at a given temperature
+@ reaction quotient | The ratio of concentrations at any stage of the reaction
+@ buffer solution | A solution that resists a change in pH
+@ common ion effect | The shift of an equilibrium by adding a substance with an ion already present
+@ solubility product | The constant for the equilibrium of a sparingly soluble salt with its ions
+@ conjugate pair | An acid and a base that differ by one proton only
+% In which direction does the equilibrium #N2 + 3H2 <=> 2NH3# (exothermic) react when {}? | the pressure is increased = It shifts towards ammonia, because there are fewer moles of gas ; the temperature is raised = It shifts back to nitrogen and hydrogen ; a catalyst is added = It does not shift, only the speed grows ; ammonia is removed = It keeps moving forward to form more product
+% Which concept defines an acid as {}? | a substance that gives hydrogen ions in water = Arrhenius concept ; a proton donor = Brönsted-Lowry concept ; an acceptor of an electron pair = Lewis concept | Faraday concept ; Avogadro concept
+? What does a very large equilibrium constant mean? | The products predominate | The reactants predominate | The reaction is fast | The reaction is impossible | It says nothing about the speed.
+?2 What is the pH of a solution of sodium acetate in water? | Greater than 7 | Less than 7 | Exactly 7 | Zero | It is the salt of a weak acid and a strong base.
+=== 11-che-7
+@ oxidation | The loss of electrons by a species
+@ reduction | The gain of electrons by a species
+@ oxidising agent | A substance that accepts electrons and is itself reduced
+@ reducing agent | A substance that gives electrons and is itself oxidised
+@ oxidation number | The charge an atom would have if all shared pairs went to the more electronegative atom
+@ disproportionation | A reaction in which one element is both oxidised and reduced
+% Which type of redox reaction is {}? | carbon burning in oxygen = Combination reaction ; water splitting into hydrogen and oxygen = Decomposition reaction ; zinc in copper sulphate solution = Displacement reaction ; hydrogen peroxide giving water and oxygen = Disproportionation reaction
+? What is the oxidation number of oxygen in peroxides? | −1 | −2 | 0 | +2 | In most other compounds it is −2.
+? What is the oxidation number of an element in the free state? | 0 | +1 | −1 | Its group number | This holds for #O2#, #P4# or sodium metal alike.
+?2 What happens in a Daniell cell at the anode? | Zinc is oxidised | Copper is oxidised | Zinc ions are reduced | Nothing | Electrons flow from the zinc rod to the copper rod.
+?2 Which element always has the oxidation number −1 in its compounds? | Fluorine | Chlorine | Oxygen | Iodine | It is the most electronegative element.
+=== 11-che-8
+@ homologous series | A series of compounds whose members differ by a #CH2# unit
+@ functional group | The atom or group of atoms that decides the characteristic reactions
+@ electrophile | A reagent that takes away an electron pair
+@ nucleophile | A reagent that brings an electron pair
+@ carbocation | A species with a carbon atom that carries a positive charge and six electrons
+@ inductive effect | The polarisation of a sigma bond by a polar neighbour bond
+@ hyperconjugation | Delocalisation of the sigma electrons of a C-H bond next to a deficient centre
+% Which method purifies or separates {}? | a solid that changes directly into vapour, such as naphthalene = Sublimation ; two liquids whose boiling points differ greatly, such as chloroform and aniline = Simple distillation ; a liquid that boils with steam and does not mix with water = Steam distillation ; pigments that travel at different speeds on an adsorbent = Chromatography
+? What does the Lassaigne's test detect? | Nitrogen, sulphur and halogens | Carbon only | Oxygen only | Metals | The compound is fused with sodium metal first.
+? Which kind of isomerism do pentane and 2-methylbutane show? | Chain isomerism | Position isomerism | Functional isomerism | Metamerism | Their carbon skeletons are different.
+?2 Which carbocation is the most stable? | Tertiary | Secondary | Primary | Methyl | Alkyl groups release electrons and spread the charge.
+?2 What does homolytic cleavage of a bond produce? | Free radicals | Ions | Protons | Neutrons | Each fragment keeps one electron of the shared pair.
+=== 11-che-9
+@ alkanes | Saturated open-chain hydrocarbons with single bonds only
+@ alkenes | Unsaturated hydrocarbons with at least one double bond
+@ alkynes | Unsaturated hydrocarbons with at least one triple bond
+@ conformations | Arrangements that change into one another by rotation about a C-C single bond
+@ Markovnikov's rule | The negative part of the reagent goes to the double-bonded carbon with fewer hydrogen atoms
+@ ozonolysis | The cleavage of a double bond with ozone that helps to locate it
+@ aromaticity | The special stability of planar rings with (4n + 2) pi electrons
+% What is the product or name in this case: {}? | sodium and an alkyl halide in dry ether = Wurtz reaction gives a longer alkane ; calcium carbide and water = Ethyne ; benzene, concentrated nitric and sulphuric acid = Nitrobenzene ; benzene, an alkyl halide and anhydrous aluminium chloride = Friedel-Crafts alkylation
+? Which conformation of ethane is the most stable? | Staggered | Eclipsed | Boat | Planar | The electron clouds of the C-H bonds are as far apart as possible.
+? How many carbon atoms has the smallest alkane with isomers? | 4 | 3 | 5 | 2 | Butane and 2-methylpropane share the formula #C4H10#.
+?2 Which isomer of but-2-ene has the higher dipole moment? | cis | trans | Both have the same | Neither exists | In the trans form the dipoles cancel each other.
+?2 Which group directs a new substituent to the meta position of benzene? | #-NO2# | #-OH# | #-CH3# | #-NH2# | It withdraws electrons and deactivates the ring.

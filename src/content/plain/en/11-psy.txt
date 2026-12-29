@@ -1,0 +1,107 @@
+=== 11-psy-1
+@ psychology | The science that studies mental processes, experiences and behaviour
+@ mind | More than the brain, it emerges from the interaction of the body with the environment
+@ introspection | The method of asking people to describe their own inner experiences
+@ covert behaviour | Internal behaviour that others cannot see, such as thinking
+@ stimulus and response | The pair of terms with which behaviourists describe behaviour
+@ cognition | The process of knowing through thinking, understanding, remembering and problem solving
+% Which approach is linked with {}? | Wilhelm Wundt = Structuralism ; William James = Functionalism ; John Watson = Behaviourism ; Sigmund Freud = Psychoanalysis ; Carl Rogers and Abraham Maslow = Humanistic perspective ; Köhler, Koffka and Wertheimer = Gestalt psychology
+% Which branch deals with {}? | mental processes such as attention and memory = Cognitive psychology ; physical and social changes over the life span = Developmental psychology ; how thoughts and behaviour are influenced by others = Social psychology ; diagnosis and treatment of mental disorders = Clinical psychology
+? Where was the first psychological laboratory opened in 1879? | Leipzig | Vienna | Harvard | Paris | Wilhelm Wundt founded it.
+? Which university started the first syllabus and laboratory of experimental psychology in India? | Calcutta | Bombay | Mysore | Patna | The laboratory was established in 1915 and the department in 1916.
+?2 Who is linked with the early work in experimental psychology in India? | N.N. Sengupta | S. Radhakrishnan | C.V. Raman | P.C. Mahalanobis | Girindrasekhar Bose founded the Indian Psychoanalytical Society in 1922.
+=== 11-psy-2
+@ hypothesis | A tentative statement about the relation between variables
+@ independent variable | The variable that the experimenter manipulates
+@ dependent variable | The variable whose change is measured
+@ extraneous variables | Conditions that must be controlled because they can disturb the result
+@ control group | The group that is treated like the other one except for the manipulated variable
+@ reliability | The consistency of the scores of a test on two occasions
+@ validity | The extent to which a test measures what it claims to measure
+% Which method is used here: {}? | a researcher changes the noise level and measures performance = Experiment ; the relation between study time and marks is described by a number from −1 to +1 = Correlational research ; thousands of people answer questions about their opinions = Survey ; one unusual person is studied in great depth = Case study ; children are watched on the playground without interference = Naturalistic observation
+? What is the correct order of the goals of psychology? | Description, prediction, explanation, control, application | Control, description, application, prediction | Application, explanation, description, control | Prediction, application, control, description | Knowledge is used in the end to improve life.
+? What does a negative correlation mean? | As one variable increases, the other decreases | Both variables increase together | There is no relation | One variable is the cause of the other | A correlation alone never proves a cause.
+? Which ethical principle allows people to leave a study at any time? | Voluntary participation | Debriefing | Confidentiality | Sharing of results | Informed consent is a further principle.
+?2 What is a double blind procedure? | Neither the participants nor the researcher knows who gets the treatment | Participants wear a mask | Two studies run at the same time | The results are kept secret | It reduces the effect of expectations.
+=== 11-psy-3
+@ development | The pattern of progressive, orderly and predictable changes from conception to death
+@ maturation | Changes that follow an orderly sequence and are dictated by the genes
+@ teratogens | Environmental agents that cause deviations in normal prenatal development
+@ attachment | The close emotional bond between infants and their parents
+@ egocentrism | The self-focus in which children see the world only from their own viewpoint
+@ object permanence | The awareness that things continue to exist when they are not seen
+@ identity | Who you are, what your values, commitments and beliefs are
+@ menopause | The end of menstruation, which marks the middle age of women
+% Which stage of Piaget is this: {}? | the infant explores the world with senses and actions = Sensorimotor stage ; symbolic thought develops, but not logical operations = Preoperational stage ; the child reasons logically about concrete events = Concrete operational stage ; the adolescent applies logic more abstractly = Formal operational stage
+? Whose view places development in several environmental systems from microsystem to chronosystem? | Urie Bronfenbrenner | Jean Piaget | Erik Erikson | Harry Harlow | Durganand Sinha presented a model for the Indian context.
+? What did Harlow's study with monkeys show? | Contact comfort is more important than feeding | Milk alone creates a bond | Monkeys need no mother | Monkeys prefer wire | The infants clung to the cloth mother.
+?2 What does an adolescent mean by the imaginary audience? | The belief that others are as preoccupied with them as they are | A group of invented friends | Spectators in a theatre | A dream | The personal fable is their sense of being unique.
+?2 Who described the stages of moral development? | Lawrence Kohlberg | Ivan Pavlov | B.F. Skinner | George Miller | Children first judge by punishment and reward, later by rules and principles.
+=== 11-psy-4
+@ absolute threshold | The smallest value of a stimulus that is needed to activate a sense organ
+@ difference threshold | The smallest difference between two stimuli that can be noticed
+@ selective attention | The choice of a limited number of stimuli out of many
+@ sustained attention | The ability to keep attention on an object for a long time
+@ span of attention | The number of objects that can be attended to in a brief moment
+@ perception | The process by which we recognise, interpret and give meaning to information
+@ perceptual constancy | Stable perception of objects although the stimulation changes
+% Which principle or cue is this: {}? | objects that are near each other are seen together = Principle of proximity ; similar objects are seen as a group = Principle of similarity ; gaps are filled to see a whole figure = Principle of closure ; parallel rails appear to meet in the distance = Linear perspective ; the images of the two eyes differ slightly = Retinal disparity
+? How many sense organs give us information about the world? | Seven | Three | Five | Ten | Five external senses are joined by the kinesthetic and the vestibular system.
+? Who proposed the filter theory of attention in 1956? | Broadbent | Triesman | Johnston and Heinz | Köhler | Triesman later modified it to the filter-attenuation theory.
+? What is bottom-up processing? | Recognition starts from the parts of the stimulus | Recognition starts from the whole | Reading from the last line | Seeing with one eye | Top-down processing starts from the whole.
+?2 In the Müller-Lyer illusion, what is judged wrongly? | The length of two equal lines | The colour of a disc | The height of a tower | The speed of a train | The line with outward wings looks longer.
+?2 What is the apparent movement of still pictures shown in quick succession called? | Phi-phenomenon | Phobia | Constancy | Figure and ground | It is used in films.
+=== 11-psy-5
+@ learning | A relatively permanent change in behaviour produced by experience
+@ classical conditioning | Learning by association of a neutral stimulus with an unconditioned stimulus
+@ operant conditioning | Learning in which behaviour is changed by its consequences
+@ extinction | The disappearance of a learned response when reinforcement is removed
+@ spontaneous recovery | The return of a learned response after a pause following extinction
+@ observational learning | Learning by watching a model
+@ transfer of learning | The effect of prior learning on new learning
+@ learning disability | Difficulty in reading, writing or mathematics in persons of average or better intelligence
+% With whom is this study linked: {}? | the salivation of a dog at the sound of a bell = Ivan Pavlov ; rats and pigeons that press a lever in a box = B.F. Skinner ; children who imitate the beating of a big doll = Albert Bandura ; the chimpanzee Sultan who joins sticks to reach food = Wolfgang Köhler ; rats that form a cognitive map of a maze = Edward Tolman
+? What is the food in Pavlov's experiment before learning? | The unconditioned stimulus | The conditioned stimulus | The conditioned response | A punishment | The bell becomes the conditioned stimulus.
+? What does negative reinforcement do? | It strengthens a response that removes something unpleasant | It punishes a response | It weakens every response | It ends learning | Wearing woollen clothes to escape the cold is an example.
+?2 Which phenomenon did Seligman and Maier demonstrate with dogs? | Learned helplessness | Insight | Phi-phenomenon | Verbal learning | Dogs that could not escape shocks later did not even try.
+?2 What are the three phases of skill learning according to Fitts? | Cognitive, associative and autonomous | Input, storage and output | Fast, slow and still | Reward, punishment and rest | In the last phase the skill runs almost automatically.
+=== 11-psy-6
+@ encoding | The first stage in which information is registered
+@ storage | The process by which information is retained over a period of time
+@ retrieval | Bringing stored information to awareness
+@ sensory memory | The store with a large capacity and a duration of less than a second
+@ chunking | Combining several items into larger units to expand short-term memory
+@ episodic memory | Memory of the biographical details of our lives
+@ semantic memory | Memory of general awareness and knowledge
+@ mnemonics | Strategies such as images and organisation that improve memory
+% Who is linked with {}? | the first systematic study of forgetting with nonsense syllables = Hermann Ebbinghaus ; the stage model of memory = Atkinson and Shiffrin ; the levels of processing view = Craik and Lockhart ; memory as a constructive process with schemas = Frederick Bartlett ; working memory with several components = Alan Baddeley
+? How many items can short-term memory hold on average according to George Miller? | 7 plus or minus 2 | 3 plus or minus 1 | 20 plus or minus 5 | Unlimited | It lasts for about 30 seconds or less without rehearsal.
+? What is proactive interference? | Earlier learning disturbs the recall of later learning | Later learning disturbs earlier learning | Loss of sight | Learning by reward | Retroactive interference works in the opposite direction.
+?2 Which level of processing leads to the longest retention? | The semantic level | The structural level | The phonetic level | The visual level of letters | Meaning is processed most deeply.
+?2 What is the tip of the tongue phenomenon? | We know that we know a word, but cannot retrieve it | We lose the sense of taste | We speak too quickly | We learn a language | It shows failure of retrieval and not of storage.
+=== 11-psy-7
+@ thinking | A complex mental process of manipulating information
+@ concept | A mental category for objects or events that share properties
+@ mental set | The tendency to solve problems with steps already tried
+@ functional fixedness | Failure to see a new use for a familiar object
+@ deductive reasoning | Reasoning that begins with a general assumption and draws a specific conclusion
+@ inductive reasoning | Reasoning from specific facts to a general rule
+@ brainstorming | Producing many ideas freely and evaluating them later
+% Which stage of creative thinking is this: {}? | one defines the task and collects information = Preparation ; one stops thinking about it consciously = Incubation ; the idea appears suddenly = Illumination ; the solution is judged for its worth = Verification
+? Which psychologists hold that language determines thought? | Those who follow Benjamin Lee Whorf | Those who follow Pavlov | Those who follow Harlow | Those who follow Bose | This view is called linguistic relativity.
+? How did Vygotsky see thought and language in early childhood? | They develop separately until about two years of age, then merge | They are the same from birth | Language never influences thought | Thought ends when speech begins | Then thought becomes verbal and speech rational.
+?2 What is convergent thinking? | Thinking that leads to one right answer | Thinking that leads to many answers | Thinking in dreams | Thinking without a goal | Divergent thinking is open-ended and part of creativity.
+?2 Which is a barrier to creative expression? | Habit and fear of failure | Free time | Wide reading | Play with ideas | Cultural and emotional blocks also hinder it.
+=== 11-psy-8
+@ motive | A general state that energises behaviour in a certain direction
+@ need | A lack or deficit of something necessary
+@ need for achievement | The wish to meet standards of excellence
+@ need for affiliation | Seeking other people and wanting to be close to them
+@ homeostasis | The tendency of the body to keep a stable inner balance
+@ emotion | A complex pattern of arousal, subjective feeling and cognitive interpretation
+@ emotional intelligence | Skills of appraising, expressing and regulating emotions
+% Which theory of emotion says this: {}? | we feel afraid because we notice that we tremble = James-Lange theory ; feeling and bodily change occur at the same time = Cannon-Bard theory ; arousal and its cognitive label together make the emotion = Schachter-Singer theory ; needs form a hierarchy from hunger to self-actualisation = Maslow's theory of motives
+? What is an approach-avoidance conflict? | One goal attracts and repels at the same time | Two attractive goals exclude each other | Two unpleasant options exist | There is no goal | Conflict arises when a person must choose between contradictory needs.
+? Which need stands at the top of Maslow's hierarchy? | Self-actualisation | Safety | Esteem | Belongingness | It means the fullest development of one's potential.
+? Which part of the brain regulates hunger and thirst? | The hypothalamus | The cerebellum | The medulla | The occipital lobe | The lateral part starts eating and the ventromedial part ends it.
+?2 Which of these can help to manage negative emotions? | Changing irrational beliefs and thinking positively | Hiding them for ever | Blaming other people | Avoiding all friends | Self-awareness and creative activity help as well.

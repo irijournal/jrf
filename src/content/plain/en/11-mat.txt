@@ -1,0 +1,113 @@
+=== 11-mat-1
+@ set | A well-defined collection of objects
+@ empty set | The set that does not contain any element
+@ subset | A set whose every element also belongs to another set
+@ union | The set of all elements that are in A or in B or in both
+@ intersection | The set of all elements that are common to A and B
+@ complement | The set of all elements of the universal set that are not in A
+? Which of these is a set? | The rivers of India | The three best teachers of a city | The interesting books of a library | The difficult sums of a book | Whether an object belongs to a set must be clear for everybody.
+?2 What is $(A ∪ B)′$ according to De Morgan? | $A′ ∩ B′$ | $A′ ∪ B′$ | $A ∩ B$ | $A − B$ | The complement of a union is the intersection of the complements.
+?2 When are two sets called disjoint? | When $A ∩ B = φ$ | When $A ∪ B = φ$ | When $A = B$ | When $A ⊂ B$ | They have no element in common.
+=== 11-mat-2
+@ ordered pair | A pair of elements in which the order matters
+@ Cartesian product | The set of all ordered pairs with the first element from A and the second from B
+@ relation | A subset of the Cartesian product of two sets
+@ function | A relation in which every element of A has one and only one image in B
+@ identity function | The function that assigns every number to itself
+? Which set of pairs is a function? | {(1, 2), (2, 3), (3, 3)} | {(1, 2), (1, 3), (2, 4)} | {(2, 1), (2, 2), (2, 3)} | {(5, 1), (5, 6)} | No first element may have two different images.
+?2 What is the range of the signum function? | {−1, 0, 1} | {0, 1} | All real numbers | {−1, 1} | It is −1 for negative numbers, 0 for zero and 1 for positive numbers.
+=== 11-mat-3
+@ radian | The angle that an arc of length 1 unit subtends at the centre of a unit circle
+@ initial side | The original ray before the rotation of an angle
+@ terminal side | The final position of the ray after the rotation
+@ negative angle | An angle that is formed by a clockwise rotation
+? Which functions are positive in the third quadrant? | tan and cot | sin and cosec | cos and sec | All of them | In the first quadrant all are positive, in the second sin and cosec.
+? What is $sin² x + cos² x$? | 1 | 0 | $sin 2x$ | 2 | This identity holds for every angle.
+?2 What is $cos (−x)$? | $cos x$ | $−cos x$ | $sin x$ | $−sin x$ | Cosine is an even function, sine is odd.
+?2 What is $cos 2x$? | $1 − 2 sin² x$ | $2 sin x cos x$ | $1 + 2 sin² x$ | $2 cos² x + 1$ | It is also equal to $cos² x − sin² x$.
+=== 11-mat-4
+@ complex number | A number of the form $a + ib$ with real $a$ and $b$
+@ conjugate | The number $a − ib$ that belongs to $a + ib$
+@ modulus | The non-negative number $√{a² + b²}$
+@ Argand plane | The plane in which complex numbers are shown as points
+? What is $i²$? | −1 | 1 | $i$ | 0 | This is the definition of the number $i$.
+? When are two complex numbers equal? | When their real parts and their imaginary parts are equal | When their moduli are equal | When their sum is zero | When both are real | Both conditions must hold at the same time.
+?2 What is the product of a complex number and its conjugate? | The square of its modulus | Zero | Twice its real part | Its modulus | $(a + ib)(a − ib) = a² + b²$.
+=== 11-mat-5
+@ inequality | Two real numbers or expressions related by <, >, ≤ or ≥
+@ strict inequality | An inequality with the sign < or >
+@ slack inequality | An inequality with the sign ≤ or ≥
+@ solution set | The set of all values that make the inequality a true statement
+? What happens when both sides are multiplied by a negative number? | The sign of inequality is reversed | Nothing changes | The inequality becomes an equation | Both sides become zero | From 2 < 3 follows −2 > −3.
+?2 How is a solution $x > 3$ shown on the number line? | With an open circle at 3 and a dark line to the right | With a filled circle at 3 and a line to the right | With an open circle at 3 and a line to the left | With a single point | The open circle says that 3 itself does not belong to the solution.
+=== 11-mat-6
+@ fundamental principle of counting | If one event can occur in m ways and another in n ways, both occur in m × n ways
+@ permutation | An arrangement of objects in a definite order
+@ combination | A selection of objects in which the order does not matter
+@ factorial | The product of the first n natural numbers
+? What is 0! ? | 1 | 0 | Not defined | 10 | This makes the formulas hold for all cases.
+?2 Which relation is right? | $^{n}P~{r} = ^{n}C~{r} × r!$ | $^{n}C~{r} = ^{n}P~{r} × r!$ | $^{n}P~{r} = ^{n}C~{r}$ | $^{n}C~{r} = r!$ | Each selection of r objects can be arranged in r! ways.
+?2 What is $^{n}C~{r}$ equal to? | $^{n}C~{n − r}$ | $^{n}C~{r + 1}$ | $^{r}C~{n}$ | $^{n}P~{r}$ | To choose r objects means to leave n − r.
+=== 11-mat-7
+@ binomial expression | An expression with two terms
+@ Pascal's triangle | The array in which each number is the sum of the two numbers above it
+@ Meru Prastara | The old Indian name of the triangular array, given by Pingala
+@ binomial coefficients | The numbers $^{n}C~{r}$ in the expansion of a power of a sum
+? What is the sum of the exponents of a and b in every term of $(a + b)^{n}$? | $n$ | $n + 1$ | $2n$ | $1$ | The power of a falls by one while that of b rises by one.
+?2 Which row of Pascal's triangle belongs to the power 4? | 1, 4, 6, 4, 1 | 1, 3, 3, 1 | 1, 5, 10, 10, 5, 1 | 1, 2, 1 | The coefficients are $^{4}C~{0}$ to $^{4}C~{4}$.
+=== 11-mat-8
+@ sequence | An arrangement of numbers in a definite order according to some rule
+@ series | The indicated sum of the terms of a sequence
+@ geometric progression | A sequence in which the ratio of each term to the one before is constant
+@ common ratio | The constant factor between consecutive terms
+? Which sequence starts 1, 1, 2, 3, 5, 8? | The Fibonacci sequence | An arithmetic progression | A geometric progression | The sequence of primes | Each term is the sum of the two terms before it.
+?2 What is always true for two different positive numbers? | The arithmetic mean is greater than the geometric mean | The geometric mean is greater | Both means are equal | The geometric mean is negative | The difference is ${{(√{a} − √{b})²//2}}$.
+=== 11-mat-9
+@ inclination | The angle that a line makes with the positive direction of the x-axis
+@ slope | The tangent of the inclination of a line
+@ collinear points | Points that lie on the same line
+@ intercept | The directed distance from the origin at which a line cuts an axis
+? Which equation is the slope-intercept form of a line? | $y = mx + c$ | $y − y~{0} = m(x − x~{0})$ | ${{x//a}} + {{y//b}} = 1$ | $Ax + By + C = 0$ | It shows the slope m and the intercept c on the y-axis.
+? Which equation is the intercept form of a line? | ${{x//a}} + {{y//b}} = 1$ | $y = mx + c$ | $Ax + By + C = 0$ | $y − y~{0} = m(x − x~{0})$ | The line cuts the axes at (a, 0) and (0, b).
+? What is the slope of the y-axis? | Not defined | 0 | 1 | −1 | The tangent of 90° is not defined.
+?2 When are two lines with the slopes $m~{1}$ and $m~{2}$ perpendicular? | $m~{1}m~{2} = −1$ | $m~{1} = m~{2}$ | $m~{1} + m~{2} = 0$ | $m~{1}m~{2} = 1$ | The slope of one is the negative reciprocal of the other.
+=== 11-mat-10
+@ circle | The set of all points at the same distance from a fixed point
+@ parabola | The set of all points equidistant from a fixed line and a fixed point
+@ ellipse | The set of points whose distances from two fixed points have a constant sum
+@ hyperbola | The set of points whose distances from two fixed points have a constant difference
+@ latus rectum | The chord through the focus perpendicular to the axis
+@ eccentricity | The ratio of the distances of focus and vertex from the centre
+? How do we get a circle from a double cone? | By a plane at right angles to the axis | By a plane through the vertex | By a plane parallel to the axis | By a plane along a generator | Other angles give ellipse, parabola and hyperbola.
+?2 What is the eccentricity of a circle? | 0 | 1 | Greater than 1 | Not defined | For an ellipse it is less than 1 and for a hyperbola greater than 1.
+=== 11-mat-11
+@ coordinate planes | The three planes XY, YZ and ZX that divide the space
+@ octants | The eight parts into which the coordinate planes divide the space
+@ origin | The point where the three axes meet
+@ ordered triple | The three coordinates (x, y, z) of a point in space
+? What are the coordinates of a point on the x-axis? | (x, 0, 0) | (0, y, z) | (x, y, 0) | (0, 0, z) | Both other coordinates are zero.
+?2 What is true of every point in the YZ-plane? | Its x-coordinate is zero | Its y-coordinate is zero | All coordinates are equal | Its z-coordinate is zero | The equation of the plane is x = 0.
+=== 11-mat-12
+@ limit | The value that a function approaches as x comes near a point
+@ derivative | The rate at which a function changes at a point
+@ left hand limit | The value that the function approaches when x comes from smaller values
+@ product rule | The rule $(uv)′ = u′v + uv′$
+@ quotient rule | The rule $({{u//v}})′ = {{u′v − uv′//v²}}$
+? When does the limit of a function at a point exist? | When left hand and right hand limits are equal | When the function is positive | When the function has a value there | Always | The value at the point itself does not matter.
+?2 What is $lim~{x ⟶ 0} {{1 − cos x//x}}$? | 0 | 1 | ${{1//2}}$ | Not defined | It follows from the limit of ${{sin x//x}}$.
+=== 11-mat-13
+@ measure of dispersion | A number that shows how far the data are scattered
+@ variance | The mean of the squares of the deviations from the mean
+@ standard deviation | The positive square root of the variance
+@ mean deviation | The mean of the absolute values of the deviations from a central value
+? Why are absolute values used in the mean deviation? | The sum of the deviations from the mean is always zero | They are easier to write | Data are always positive | The median demands it | Positive and negative deviations would cancel.
+?2 Two sets have the same mean, but different standard deviations. Which set is more consistent? | The one with the smaller standard deviation | The one with the larger standard deviation | Both equally | The one with more data | Its values lie closer to the mean.
+=== 11-mat-14
+@ sample space | The set of all possible outcomes of a random experiment
+@ event | A subset of the sample space
+@ mutually exclusive events | Events that cannot occur together
+@ exhaustive events | Events whose union is the whole sample space
+@ sure event | The whole sample space as an event
+@ impossible event | The empty set as an event
+? What is $P(A)$ and $P(not A)$ together? | 1 | 0 | $P(A)²$ | 2 | One of the two events always occurs.
+?2 What is $P(A ∪ B)$ for mutually exclusive events? | $P(A) + P(B)$ | $P(A) × P(B)$ | $P(A) − P(B)$ | 1 | The probability of the intersection is zero.

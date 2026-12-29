@@ -1,0 +1,112 @@
+=== 11-acc-1
+@ accounting | The process of identifying, measuring, recording and communicating economic information
+@ asset | An economic resource of a business that can be expressed in money
+@ liability | An amount that a business owes to outsiders
+@ capital | The amount that the owner has invested in the business
+@ drawings | Money or goods withdrawn by the owner for personal use
+@ debtor | A person who owes money to the business for goods bought on credit
+@ creditor | A person to whom the business owes money for goods or services
+@ voucher | The documentary evidence that supports a transaction
+% Who mainly wants to know this from the accounts: {}? | Safety of the loan and the interest = Banks and lenders ; Correct payment of tax = Tax authorities ; Safety of the investment and its return = Investors ; Ability to pay higher wages = Employees and trade unions
+? Which of these is an external user of accounting information? | Creditors | Chief executive | Finance manager | Plant manager | Managers and owners use the information from inside.
+? What is a revenue of a business? | Amount earned by selling goods or services | Money brought in by the owner | A loan taken from a bank | Payment of a creditor | Rent, interest and commission received are also revenue.
+?2 Which branch of accounting provides information to management for decisions? | Management accounting | Financial accounting | Cost accounting | Tax accounting | Financial accounting records transactions and prepares the final accounts.
+?2 What does reliability of accounting information mean? | Users can depend on it because it is verifiable and free from bias | It is available in time | It can be compared with other firms | It is short and cheap | The other qualities are relevance, understandability and comparability.
+=== 11-acc-2
+@ GAAP | The generally accepted accounting principles that give uniformity to accounts
+@ business entity concept | The business has an existence distinct from its owner
+@ money measurement concept | Only transactions that can be expressed in money are recorded
+@ going concern concept | The business is assumed to carry on for a long period
+@ matching concept | The expenses of a period are set against the revenue of the same period
+@ consistency concept | Accounting policies are kept the same from year to year
+@ full disclosure concept | All material facts must be shown in the financial statements
+@ conservatism concept | Provide for all expected losses, but do not count profits before they are earned
+% Which concept explains this: {}? | Drawings are deducted from capital = Business entity ; Furniture is shown at its purchase price = Cost ; Closing stock is valued at cost or market price, whichever is lower = Conservatism ; Accounts are prepared for a year = Accounting period ; A pencil is treated as an expense at once = Materiality
+? What does the dual aspect concept say? | Every transaction has a two-sided effect | Every firm has two owners | Two books must be kept | Accounts are made twice a year | It is the basis of double entry and of the accounting equation.
+? In which basis of accounting are revenues recorded when they are earned? | Accrual basis | Cash basis | Mixed basis | Single entry basis | In the cash basis they are recorded only when money is received.
+?2 When is revenue from sale normally recognised? | When the title of the goods passes to the buyer | When the order is received | When the goods are made | When the price list is printed | A legal right to receive the money arises at that moment.
+?2 Which tax came into force in India on 1 July 2017? | Goods and Services Tax | Income tax | Wealth tax | Corporation tax | CGST, SGST, UTGST and IGST are its parts.
+=== 11-acc-3
+@ source document | The document that is the origin of an entry, such as a cash memo or an invoice
+@ journal | The book of original entry in which transactions are recorded first
+@ ledger | The principal book that contains all accounts
+@ posting | The transfer of entries from the journal to the ledger
+@ narration | The short explanation written below a journal entry
+@ account | A summary of all transactions about one person or thing under one head
+% What is the effect of a debit on this account: {}? | Machinery = The asset increases ; Loan from bank = The liability decreases ; Rent paid = The expense increases ; Capital = The capital decreases
+% Which two accounts does this transaction affect: {}? | Bought goods for cash = Purchases and Cash ; Sold goods on credit to Rohan = Rohan and Sales ; Paid rent by cheque = Rent and Bank ; Started business with cash = Cash and Capital
+? What is the accounting equation? | Assets = Liabilities + Capital | Assets = Liabilities − Capital | Capital = Assets + Liabilities | Liabilities = Assets + Capital | It always holds, because every transaction has two effects.
+? On which side is an increase in revenue recorded? | Credit side | Debit side | Both sides | Neither side | Increases in liabilities, capital and revenue are credited.
+?2 What is a compound journal entry? | An entry with more than one account on a side | An entry without narration | An entry for two years | An entry made in the ledger | It is used when several accounts are debited or credited together.
+=== 11-acc-4
+@ cash book | The book in which all receipts and payments of cash are recorded
+@ petty cash book | The book for small repeated payments such as postage and tea
+@ imprest system | A fixed sum is given to the petty cashier and restored at the end of the period
+@ purchases book | The book for goods bought on credit
+@ sales book | The book for goods sold on credit
+@ debit note | The document sent to a supplier when goods are returned
+@ credit note | The document sent to a customer who has returned goods
+@ contra entry | An entry that affects both cash and bank
+% In which book is this recorded: {}? | Goods bought on credit = Purchases book ; Goods sold on credit = Sales book ; Goods returned to a supplier = Purchases return book ; Goods returned by a customer = Sales return book ; Furniture bought on credit = Journal proper
+? Which side of the cash book shows receipts? | Debit side | Credit side | Both sides | The side of discount | Payments are written on the credit side.
+? Why can the cash column never show a credit balance? | Nobody can pay out more cash than there is | Banks do not allow it | Cash is a liability | It is balanced only once a year | The bank column can show a credit balance, an overdraft.
+?2 Which purchase is recorded in the purchases book? | Goods for resale on credit | Goods for cash | Machinery on credit | Stationery for the office | Assets bought on credit go to the journal proper.
+=== 11-acc-5
+@ bank reconciliation statement | The statement that explains the difference between cash book and passbook
+@ passbook | The bank's copy of the customer's account given to the customer
+@ overdraft | The amount drawn from a bank in excess of the balance
+@ unpresented cheque | A cheque issued, but not yet paid by the bank
+@ standing instructions | Orders to the bank to make certain payments regularly
+% In which book does this appear first: {}? | Interest allowed by the bank = Passbook ; Cheque issued to a supplier = Cash book ; Bank charges = Passbook ; Cheque deposited, not yet collected = Cash book | Both at once ; Neither book
+? What does a debit balance in the cash book mean? | Money at the bank | An overdraft | A loss | A loan to the bank | In the passbook the same money appears as a credit balance.
+? What does a debit balance in the passbook mean? | An overdraft | Money at the bank | A deposit by a customer | Interest received | The customer owes the money to the bank.
+?2 Cheques were issued, but not presented. Which balance is higher? | The balance of the passbook | The balance of the cash book | Both are equal | It cannot be said | The bank has not yet deducted the amount.
+?2 Cheques were deposited, but not collected. Which balance is higher? | The balance of the cash book | The balance of the passbook | Both are equal | It cannot be said | The bank has not yet credited the amount.
+=== 11-acc-6
+@ trial balance | A statement that lists the balances of all ledger accounts on one day
+@ error of omission | A transaction is left out completely or partly
+@ error of commission | A wrong amount, wrong total or wrong posting of a transaction
+@ error of principle | An entry that breaks accounting principles, as capital expense treated as revenue
+@ compensating errors | Two or more errors that cancel the effect of each other
+@ suspense account | The account that holds the difference of a trial balance until errors are found
+% What kind of error is this: {}? | A sale is not recorded at all = Error of omission ; Repair of a machine is debited to Machinery = Error of principle ; The total of the sales book is ₹100 too high = Error of commission ; Two mistakes of ₹50 cancel each other = Compensating errors
+? Which error does the trial balance not disclose? | Complete omission of a transaction | Wrong total of the purchases book | Posting of an amount on the wrong side | Omission of a balance from the list | Both sides are affected equally, so the totals still agree.
+? On which side of a trial balance do sales appear? | Credit | Debit | Both | Neither | Revenues, liabilities and capital have credit balances.
+?2 Which entry corrects wages of ₹500 for installing a machine that were debited to Wages? | Machinery debit, Wages credit | Wages debit, Machinery credit | Cash debit, Wages credit | Machinery debit, Cash credit | Installation belongs to the cost of the asset.
+=== 11-acc-7
+@ depreciation | The fall in the book value of a fixed asset because of use, time or obsolescence
+@ depletion | The using up of natural resources such as mines and quarries
+@ amortisation | The writing off of intangible assets such as patents
+@ scrap value | The estimated value of an asset at the end of its useful life
+@ provision | An amount set aside for a known loss or liability that cannot be determined exactly
+@ reserve | A part of the profit kept back to strengthen the business
+@ capital reserve | A reserve created out of capital profits and not used for dividend
+@ secret reserve | A reserve that does not appear in the balance sheet
+% Is this a provision, a revenue reserve, a capital profit or a cause of depreciation: {}? | Amount set aside for doubtful debts = A provision ; General reserve = A revenue reserve ; Premium on the issue of shares = A capital profit ; Obsolescence of a computer = A cause of depreciation
+? In which method is the amount of depreciation the same every year? | Straight line method | Written down value method | Both methods | Neither method | In the other method the amount falls every year.
+? On which value is the written down value method based? | The book value at the beginning of the year | The original cost | The market price | The scrap value | That is why the amount becomes smaller each year.
+?2 What is the nature of depreciation? | A non-cash expense | A cash payment | A liability | A source of revenue | No money leaves the business when it is charged.
+?2 What must be created even when there is no profit? | A provision | A general reserve | A dividend equalisation fund | A capital reserve | A provision is a charge against profit, a reserve an appropriation.
+=== 11-acc-8
+@ trading account | The account that shows the gross profit or gross loss
+@ profit and loss account | The account that shows the net profit or net loss
+@ balance sheet | The statement that shows assets and liabilities on a certain date
+@ capital expenditure | Expenditure whose benefit lasts longer than one year
+@ revenue expenditure | Expenditure whose benefit is used up within one year
+@ marshalling | The arrangement of assets and liabilities in a certain order
+% Which kind of expenditure or receipt is this: {}? | Purchase of a machine = Capital expenditure ; Repair of a machine = Revenue expenditure ; Sale of old furniture = Capital receipt ; Sale of goods = Revenue receipt
+? Where are wages shown? | Trading account | Balance sheet | Profit and loss account | Cash book only | Wages, carriage inwards and fuel are direct expenses.
+? Where is carriage outwards shown? | Profit and loss account | Trading account | Asset side of the balance sheet | Liability side of the balance sheet | It is an expense of selling, not of buying.
+?2 What is operating profit? | Profit before items such as interest, loss of assets and other income | Gross profit plus sales | Profit after the owner's drawings | Sales minus purchases | Only the normal activities of the business are considered.
+=== 11-acc-9
+@ outstanding expenses | Expenses of the year that have not been paid
+@ prepaid expenses | Expenses paid in advance for the next year
+@ accrued income | Income earned in the year, but not yet received
+@ unearned income | Income received in advance
+@ bad debts | Amounts that cannot be recovered from debtors
+@ provision for doubtful debts | The amount set aside for debtors who may not pay
+% How is this item shown in the balance sheet: {}? | Outstanding salary = On the liabilities side ; Prepaid insurance = On the assets side ; Provision for doubtful debts = Deducted from debtors ; Interest on drawings = Added to drawings
+? Why are adjustments needed at the end of the year? | To show the true profit and position of the period | To change the opening balances | To increase the sales | To close the bank account | They follow from the accrual and matching concepts.
+? How is closing stock treated when it is given outside the trial balance? | Credit side of the trading account and assets in the balance sheet | Only in the trading account | Only in the balance sheet | Debit side of the trading account | Every adjustment has two effects.
+?2 On what is the commission of a manager after charging such commission calculated? | On the profit left after the commission | On the sales | On the profit before the commission | On the capital | The formula is profit × rate ÷ (100 + rate).
+?2 How is interest on capital treated? | As an expense in the profit and loss account and added to capital | As an income of the business | Deducted from the capital | It is not recorded | The owner is separate from the business.
