@@ -10,6 +10,8 @@
 ? Where was the first psychological laboratory opened in 1879? | Leipzig | Vienna | Harvard | Paris | Wilhelm Wundt founded it.
 ? Which university started the first syllabus and laboratory of experimental psychology in India? | Calcutta | Bombay | Mysore | Patna | The laboratory was established in 1915 and the department in 1916.
 ?2 Who is linked with the early work in experimental psychology in India? | N.N. Sengupta | S. Radhakrishnan | C.V. Raman | P.C. Mahalanobis | Girindrasekhar Bose founded the Indian Psychoanalytical Society in 1922.
+% Which field of psychology is this: {}? | Helping pupils who have problems with learning = School psychology ; Choosing and training the staff of a firm = Organisational psychology ; Preparing athletes for a competition = Sports psychology ; Studying the effect of noise and crowding = Environmental psychology ; Studying how the brain is linked with behaviour = Biological psychology
+? Who founded the Indian Psychoanalytical Society in 1922? | Girindrasekhar Bose | C.V. Raman | Homi Bhabha | Verrier Elwin | He was a physician in Calcutta and corresponded with Freud.
 === 11-psy-2
 @ hypothesis | A tentative statement about the relation between variables
 @ independent variable | The variable that the experimenter manipulates
@@ -23,6 +25,8 @@
 ? What does a negative correlation mean? | As one variable increases, the other decreases | Both variables increase together | There is no relation | One variable is the cause of the other | A correlation alone never proves a cause.
 ? Which ethical principle allows people to leave a study at any time? | Voluntary participation | Debriefing | Confidentiality | Sharing of results | Informed consent is a further principle.
 ?2 What is a double blind procedure? | Neither the participants nor the researcher knows who gets the treatment | Participants wear a mask | Two studies run at the same time | The results are kept secret | It reduces the effect of expectations.
+% Which goal of psychology is served here: {}? | Recording how many hours pupils really sleep = Description ; Saying who will probably do well in a course = Prediction ; Finding out why crowds make people nervous = Explanation ; Helping a child to lose a fear = Control ; Using the findings to improve a classroom = Application
+% What is this in an experiment on noise and memory: {}? | The level of noise = Independent variable ; The number of words remembered = Dependent variable ; The people who learn in silence = Control group ; The time of day, which could disturb the result = Extraneous variable
 === 11-psy-3
 @ development | The pattern of progressive, orderly and predictable changes from conception to death
 @ maturation | Changes that follow an orderly sequence and are dictated by the genes
@@ -37,6 +41,9 @@
 ? What did Harlow's study with monkeys show? | Contact comfort is more important than feeding | Milk alone creates a bond | Monkeys need no mother | Monkeys prefer wire | The infants clung to the cloth mother.
 ?2 What does an adolescent mean by the imaginary audience? | The belief that others are as preoccupied with them as they are | A group of invented friends | Spectators in a theatre | A dream | The personal fable is their sense of being unique.
 ?2 Who described the stages of moral development? | Lawrence Kohlberg | Ivan Pavlov | B.F. Skinner | George Miller | Children first judge by punishment and reward, later by rules and principles.
+% Which period of life shows this: {}? | A single cell grows into a baby in the womb = Prenatal period ; Rapid growth with first words and first steps = Infancy ; A growth spurt and the search for identity = Adolescence ; Choosing a career and founding a family = Early adulthood ; Retirement and the loss of old friends = Old age
+% Which level of moral development of Kohlberg is this: {}? | A child obeys because it fears punishment = Preconventional ; A youth keeps the rules to be approved by others = Conventional ; A person follows principles chosen after reflection = Postconventional | Preoperational
+? What does the cephalocaudal pattern of growth mean? | Growth goes from the head downwards | Growth goes from the feet upwards | Growth goes from the hands to the centre | Growth stops at birth | The head and upper body develop before the legs.
 === 11-psy-4
 @ absolute threshold | The smallest value of a stimulus that is needed to activate a sense organ
 @ difference threshold | The smallest difference between two stimuli that can be noticed
@@ -51,6 +58,8 @@
 ? What is bottom-up processing? | Recognition starts from the parts of the stimulus | Recognition starts from the whole | Reading from the last line | Seeing with one eye | Top-down processing starts from the whole.
 ?2 In the Müller-Lyer illusion, what is judged wrongly? | The length of two equal lines | The colour of a disc | The height of a tower | The speed of a train | The line with outward wings looks longer.
 ?2 What is the apparent movement of still pictures shown in quick succession called? | Phi-phenomenon | Phobia | Constancy | Figure and ground | It is used in films.
+% Which constancy or illusion is this: {}? | A friend does not seem to shrink when walking away = Size constancy ; A plate looks round even when seen from the side = Shape constancy ; A white shirt still looks white in the shade = Brightness constancy ; Of two equal lines the upright one looks longer = Vertical-horizontal illusion
+% Which influence on perception is shown here: {}? | A hungry person sees food in an unclear picture = Motivation ; We see what we have learnt to expect = Perceptual set ; Some people notice wholes first and others details = Cognitive style ; People from different surroundings judge the same picture differently = Cultural background
 === 11-psy-5
 @ learning | A relatively permanent change in behaviour produced by experience
 @ classical conditioning | Learning by association of a neutral stimulus with an unconditioned stimulus
@@ -65,6 +74,8 @@
 ? What does negative reinforcement do? | It strengthens a response that removes something unpleasant | It punishes a response | It weakens every response | It ends learning | Wearing woollen clothes to escape the cold is an example.
 ?2 Which phenomenon did Seligman and Maier demonstrate with dogs? | Learned helplessness | Insight | Phi-phenomenon | Verbal learning | Dogs that could not escape shocks later did not even try.
 ?2 What are the three phases of skill learning according to Fitts? | Cognitive, associative and autonomous | Input, storage and output | Fast, slow and still | Reward, punishment and rest | In the last phase the skill runs almost automatically.
+% Which consequence of behaviour is this: {}? | A child is praised for clean work = Positive reinforcement ; The warning tone stops when the belt is fastened = Negative reinforcement ; A driver has to pay for speeding = Punishment ; Nobody reacts to the shouting any more = Extinction
+% What is shown here: {}? | A child bitten by one dog fears all dogs = Generalisation ; A dog reacts to one tone and not to another = Discrimination ; The solution comes suddenly after looking at the whole problem = Insight learning ; Knowing Hindi makes learning Marathi easier = Positive transfer
 === 11-psy-6
 @ encoding | The first stage in which information is registered
 @ storage | The process by which information is retained over a period of time
@@ -79,6 +90,8 @@
 ? What is proactive interference? | Earlier learning disturbs the recall of later learning | Later learning disturbs earlier learning | Loss of sight | Learning by reward | Retroactive interference works in the opposite direction.
 ?2 Which level of processing leads to the longest retention? | The semantic level | The structural level | The phonetic level | The visual level of letters | Meaning is processed most deeply.
 ?2 What is the tip of the tongue phenomenon? | We know that we know a word, but cannot retrieve it | We lose the sense of taste | We speak too quickly | We learn a language | It shows failure of retrieval and not of storage.
+% Which memory is at work here: {}? | A picture lingers for less than a second = Sensory memory ; A telephone number is kept only until it is dialled = Short-term memory ; An old person remembers the first day at school = Long-term memory ; The body still knows how to ride a bicycle = Procedural memory
+% Which explanation of forgetting is this: {}? | The trace fades because it was never used = Trace decay ; A new address makes the old one hard to recall = Retroactive interference ; The old address keeps coming up instead of the new one = Proactive interference ; The right cue is missing at the moment = Retrieval failure
 === 11-psy-7
 @ thinking | A complex mental process of manipulating information
 @ concept | A mental category for objects or events that share properties
@@ -92,6 +105,10 @@
 ? How did Vygotsky see thought and language in early childhood? | They develop separately until about two years of age, then merge | They are the same from birth | Language never influences thought | Thought ends when speech begins | Then thought becomes verbal and speech rational.
 ?2 What is convergent thinking? | Thinking that leads to one right answer | Thinking that leads to many answers | Thinking in dreams | Thinking without a goal | Divergent thinking is open-ended and part of creativity.
 ?2 Which is a barrier to creative expression? | Habit and fear of failure | Free time | Wide reading | Play with ideas | Cultural and emotional blocks also hinder it.
+% Which kind of thinking is this: {}? | Seeing that glove is to hand as shoe is to foot = Analogy ; Finding many different uses for a brick = Divergent thinking ; Choosing one of several colleges = Decision-making ; Moving step by step towards a goal = Problem solving ; Forming an opinion after weighing the evidence = Judgment
+% Whose view of language and thought is this: {}? | Language determines what we can think = Benjamin Lee Whorf ; Thought comes first and language follows it = Jean Piaget ; Both begin apart and later work together = Lev Vygotsky | Sigmund Freud
+? What are the building blocks of thought? | Mental images and concepts | Muscles and nerves | Dreams and wishes | Tears and laughter | We think with pictures in the mind and with categories.
+? What is the rule in the first phase of brainstorming? | Ideas are collected and not judged | Every idea is criticised at once | Only one idea is allowed | The leader alone may speak | Criticism comes later, so that nobody is afraid to speak.
 === 11-psy-8
 @ motive | A general state that energises behaviour in a certain direction
 @ need | A lack or deficit of something necessary
@@ -105,3 +122,6 @@
 ? Which need stands at the top of Maslow's hierarchy? | Self-actualisation | Safety | Esteem | Belongingness | It means the fullest development of one's potential.
 ? Which part of the brain regulates hunger and thirst? | The hypothalamus | The cerebellum | The medulla | The occipital lobe | The lateral part starts eating and the ventromedial part ends it.
 ?2 Which of these can help to manage negative emotions? | Changing irrational beliefs and thinking positively | Hiding them for ever | Blaming other people | Avoiding all friends | Self-awareness and creative activity help as well.
+% Which motive is at work here: {}? | The body needs water = Thirst ; A runner wants to beat the own record = Need for achievement ; Someone wants to be among friends = Need for affiliation ; Someone wants to lead and influence others = Need for power ; Someone opens a box only to know what is inside = Curiosity
+% Which level of Maslow's hierarchy is this: {}? | Food and sleep = Physiological needs ; A safe home and a steady job = Safety needs ; Friends and a loving family = Belongingness needs ; Respect and recognition = Esteem needs
+? What did Ekman's studies of faces show? | Basic emotions are recognised in many cultures | Every village has other basic emotions | Faces tell nothing about emotions | Only actors can show emotions | Joy, fear, anger, disgust, sadness and surprise are examples.

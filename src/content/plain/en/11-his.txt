@@ -15,6 +15,9 @@
 ? Which legacy of Mesopotamia do we use every day? | The division of an hour into 60 minutes | The use of paper | The printing of books | The decimal coin | The year of 12 months and the day of 24 hours also go back to its astronomers.
 ? What is the clearest sign of city life? | Division of labour | A large number of fields | A dry climate | A high wall | People in a city are not self-sufficient, they depend on the products and services of others.
 ?2 What does the epic of Enmerkar and the lord of Aratta connect? | Kingship, trade and writing | War, music and dance | Farming and fishing | Law and medicine | The messenger could not remember the long message, so the king wrote it on clay.
+% Which city of Mesopotamia is meant: {}? | An early temple town that grew enormously around 3000 BCE = Uruk ; A trading town on the Euphrates with a palace of 260 rooms = Mari ; A town with narrow winding streets and houses round courtyards = Ur ; The city that became a capital under Hammurabi's dynasty = Babylon
+? On what did the scribes of Mesopotamia write? | Tablets of clay | Palm leaves | Sheets of paper | Strips of bamboo | They pressed the wedge-shaped signs into the wet clay.
+? Why was a new tablet needed for every transaction? | Dry clay cannot take new signs | A law allowed one line only | Scribes were paid by weight | Tablets were burnt after use | That is why so many small tablets have been found.
 === 11-his-2
 @ Principate | The regime that the first emperor Augustus established
 @ Senate | The body in which the wealthy aristocracy of Rome sat
@@ -32,6 +35,8 @@
 ? Who were the three main players in the political history of the empire? | The emperor, the aristocracy and the army | The pope, the king and the peasants | The slaves, the traders and the monks | The Greeks, the Persians and the Arabs | Conflicts between them decided the fate of single emperors.
 ?2 How did the Roman army differ from the Persian army? | It was a paid professional army | It was made up of slaves only | It fought only at sea | It had no fixed term of service | Soldiers had to serve for at least 25 years.
 ?2 What tells us about the trade in Spanish olive oil? | Finds of a certain type of amphora called Dressel 20 | Paintings in caves | Letters of Egyptian kings | Silk from China | Such vessels were found in many places of the Mediterranean.
+% What was this region of the Roman empire known for: {}? | Campania = The best kinds of wine ; Sicily and Byzacium = Large exports of wheat ; The south of Spain = Estates with olive trees on the Guadalquivir ; Numidia = Herders with portable huts called mapalia
+? Which dynasty ruled the rival empire in Iran from the third century? | Sasanians | Mauryas | Umayyads | Ottomans | It attacked the eastern provinces of Rome again and again.
 === 11-his-3
 @ Temujin | The birth name of Genghis Khan
 @ quriltai | The assembly of Mongol chieftains
@@ -49,6 +54,9 @@
 ? What was special about the army of Genghis Khan? | Old tribal groups were divided among new units | Only one tribe was allowed | It had no cavalry | It fought only in winter | Soldiers were ordered by tens, hundreds, thousands and ten thousands.
 ?2 What was qubcur? | A levy that nomads paid for the courier system | A kind of tent | A Chinese province | A bow | They gave a tenth of their herd for it.
 ?2 Which source is important for the life of Genghis Khan? | The Secret History of the Mongols | The Epic of Gilgamesh | The Magna Carta | The Almagest | It was written in Mongolian and Chinese versions were made.
+% What did this son of Genghis Khan receive: {}? | Jochi = The Russian steppes ; Chaghatai = The steppe of Transoxiana ; Toluy = The ancestral land of Mongolia | The plain of the Ganga
+? On which number was the division of Genghis Khan's army based? | Ten | Seven | Twelve | Sixty | There were units of 10, 100, 1,000 and about 10,000 soldiers.
+? Why did Nishapur suffer so terribly in 1221? | A Mongol prince was killed during the siege | It opened its gates at once and paid tribute | It was the capital of China | It had refused to grow rice | The town was destroyed as an act of revenge.
 === 11-his-4
 @ feudalism | A society based on land that lords gave to vassals in return for service
 @ manor | The estate of a lord with his house, fields and villages
@@ -67,6 +75,7 @@
 ? Which change in farming raised the harvest from the eleventh century? | The three-field system | The two-field system | Shifting cultivation | The use of tractors | Heavy ploughs with iron tips and horse collars helped too.
 ?2 Why did many serfs move to towns? | They could become free if they stayed there for a year and a day | They got land there | They paid no tax anywhere | The king ordered it | Town air makes free, said a popular proverb.
 ?2 Who are called the new monarchs? | Kings of the fifteenth and sixteenth centuries with strong armies and bureaucracies | Kings chosen by peasants | The first popes | The leaders of guilds | Louis the Eleventh in France and Henry the Seventh in England are examples.
+% What is described here from medieval Europe: {}? | A religious community that lived apart by strict rules = Monastery ; A skilled horseman who fought for a lord = Knight ; A direct tax that kings sometimes put on peasants = Taille ; A travelling singer who told of heroes = Minstrel ; A great church round which a town grew = Cathedral
 === 11-his-5
 @ Renaissance | A French word for rebirth, used for the culture of Italian cities from the fourteenth century
 @ humanities | Grammar, rhetoric, poetry, history and moral philosophy as subjects of study
@@ -84,6 +93,7 @@
 ? Which two early centres of Italy were famous for the study of law? | Padua and Bologna | Rome and Naples | Paris and London | Pisa and Turin | Universities grew in the towns of trade.
 ?2 Who wrote "The Prince", a book on the nature of rulers? | Niccolo Machiavelli | Francesco Petrarch | Thomas More | Martin Luther | He believed that people act out of self-interest.
 ?2 Which Venetian woman argued that every woman should wish for learning? | Cassandra Fedele | Isabella d'Este | Hildegard | Catherine | She was known for her command of Greek and Latin.
+% Who was this in the age of Renaissance and Reformation: {}? | The monk who began the campaign against the Church of Rome = Martin Luther ; The humanist who called the Church an institution marked by greed = Erasmus ; The translator of the Bible into English = William Tyndale ; The marchesa of Mantua who ruled while her husband was away = Isabella d'Este ; The author of The Courtier = Balthasar Castiglione
 === 11-his-6
 @ aborigines | The native peoples of Australia
 @ reservation | A small area to which native Americans were confined
@@ -101,6 +111,9 @@
 ? What did the gold rush in California lead to? | The building of railway lines across the continent | The end of all trade | The return of land to natives | A war with Japan | Thousands of Europeans hurried there in the 1840s.
 ?2 How did native peoples see goods that they gave to Europeans? | As gifts of friendship | As taxes | As payment for work | As stolen things | The Europeans saw fish and fur as goods to sell for profit.
 ?2 What is the name of the day on which Australia apologised for the lost children? | National Sorry Day | Australia Day | Dream Day | Labour Day | Children of mixed blood had been taken by force from their families.
+% Which group of people is meant: {}? | People of mixed native and European descent who revolted in Canada = Métis ; A people of Georgia who were driven far to the west = Cherokees ; British prisoners sent to Australia = Convicts ; Owners of large farms in the south who used slaves = Planters
+? Which animal of the prairies had been almost wiped out by 1890? | Bison | Kangaroo | Camel | Elephant | With it the hunting life of the native peoples ended.
+? What was the frontier in the history of the United States? | The moving western edge of settlement | A wall along the coast | The border with Australia | A line of forts in Europe | Native peoples were forced to move back as it advanced.
 === 11-his-7
 @ shogun | The military ruler who governed Japan in the name of the emperor
 @ daimyo | The lord of a domain in Japan
@@ -120,3 +133,5 @@
 ? Which movement began in Peking on 4 May 1919? | A protest against the decisions of the peace conference | A strike for higher wages | A march to the south | A festival of students | It became a call for science, democracy and nationalism.
 ?2 What was abolished in China in 1905? | The old examination system for officials | The use of paper money | The silk trade | The army | It had tested literary skills and was seen as a barrier to modern science.
 ?2 What was the aim of the Great Leap Forward of 1958? | Rapid industrialisation of the country | A return to small private farms | An alliance with Japan | A new alphabet | People were encouraged to set up steel furnaces in their backyards.
+? Which country did Japan annex in 1910? | Korea | Thailand | Vietnam | Mongolia | Korea remained a colony until 1945.
+? Which city was renamed Tokyo and made the capital in 1868? | Edo | Kyoto | Osaka | Nagasaki | The new name means eastern capital.
