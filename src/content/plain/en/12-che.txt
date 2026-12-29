@@ -1,0 +1,104 @@
+=== 12-che-1
+@ molarity | The number of moles of solute in one litre of solution
+@ molality | The number of moles of solute in one kilogram of solvent
+@ mole fraction | The moles of one component divided by the total moles of all components
+@ Henry's law | The partial pressure of a gas above a solution is proportional to its mole fraction in the solution
+@ Raoult's law | The partial vapour pressure of a volatile component is proportional to its mole fraction in the solution
+@ colligative properties | Properties that depend only on the number of solute particles and not on their nature
+@ osmosis | The flow of solvent through a semipermeable membrane into the solution
+@ azeotropes | Mixtures that boil at a constant temperature with the same composition in liquid and vapour
+?2 Which concentration term does not change with temperature? | Molality | Molarity | Volume percentage | Mass by volume percentage | It depends on masses only. Volumes change with temperature.
+?2 What is the van't Hoff factor of a completely dissociated solution of #NaCl#? | 2 | 1 | 3 | 0.5 | One formula unit gives two ions, #Na^{+}# and #Cl^{−}#.
+?2 Why do divers use air diluted with helium? | To avoid bends caused by dissolved nitrogen | Helium is cheaper than air | Helium gives energy | To stay warm | Nitrogen dissolves in blood under high pressure and forms bubbles when the diver comes up.
+=== 12-che-2
+@ galvanic cell | A cell that converts the energy of a spontaneous redox reaction into electrical energy
+@ electrolytic cell | A cell in which electrical energy brings about a chemical reaction
+@ Nernst equation | The equation that shows how the electrode potential depends on concentration
+@ molar conductivity | The conductivity of a solution divided by its molar concentration
+@ Kohlrausch law | The limiting molar conductivity of an electrolyte is the sum of the contributions of its ions
+@ fuel cell | A galvanic cell that converts the energy of the combustion of fuels directly into electrical energy
+@ corrosion | The slow coating of metal surfaces with oxides or other salts of the metal
+% Which cell or battery is meant: {}? | zinc container and a carbon rod with manganese dioxide = Dry cell ; used in hearing aids and watches = Mercury cell ; anode of lead and cathode of lead dioxide = Lead storage battery ; used in the Apollo space programme = Hydrogen-oxygen fuel cell ; zinc and copper electrodes with a salt bridge = Daniell cell
+?2 Where does oxidation take place in a galvanic cell? | At the anode | At the cathode | In the salt bridge | In the voltmeter | The anode is the negative electrode of a galvanic cell.
+=== 12-che-3
+@ rate of reaction | The change in concentration of a reactant or product in unit time
+@ order of a reaction | The sum of the powers of the concentrations in the rate law
+@ molecularity | The number of species that must collide at the same time in an elementary reaction
+@ half-life | The time in which the concentration of a reactant falls to half of its initial value
+@ activation energy | The energy needed to form the activated complex
+@ catalyst | A substance that raises the rate of a reaction without undergoing a permanent change
+@ pseudo first order reaction | A reaction that is not truly of the first order but behaves like it under certain conditions
+% What is the unit of the rate constant for a reaction of {}? | zero order = mol L⁻¹ s⁻¹ ; first order = s⁻¹ ; second order = L mol⁻¹ s⁻¹ | mol² L s
+?2 How does the half-life of a first order reaction depend on the initial concentration? | It does not depend on it | It is proportional to it | It is inversely proportional to it | It grows with its square | $t~{1/2} = 0.693/k$.
+? Which equation describes how the rate constant depends on temperature? | Arrhenius equation | Nernst equation | Henry's law | Gas equation | $k = Ae^{−E~{a}/RT}$.
+=== 12-che-4
+@ transition metals | Metals with incomplete d subshells in the neutral atom or in their ions
+@ lanthanoid contraction | The steady decrease in atomic and ionic radii from lanthanum to lutetium
+@ interstitial compounds | Compounds in which small atoms are trapped inside the crystal lattice of metals
+@ mischmetall | An alloy with about 95 per cent lanthanoid metal and 5 per cent iron
+@ disproportionation | A reaction in which one oxidation state becomes both more and less stable at the same time
+% Which element of the 3d series is meant: {}? | highest number of oxidation states, from +2 to +7 = Manganese ; only the oxidation state +3 = Scandium ; not counted as a transition metal because of its full d subshell = Zinc ; used in coins and as a catalyst in the hydrogenation of oils = Nickel
+?2 Why are many compounds of transition metals coloured? | Because of d-d transitions of electrons | Because they are heavy | Because they are magnetic | Because of their smell | Light of a certain energy lifts a d electron to a higher d orbital.
+? What is the colour of the chromate ion in solution? | Yellow | Orange | Green | Violet | In acid it changes to the orange dichromate ion.
+?2 What is the oxidation state of manganese in #KMnO4#? | +7 | +4 | +6 | +2 | Potassium is +1 and four oxygen atoms are −8 together.
+? Which is the most common oxidation state of the lanthanoids? | +3 | +1 | +5 | +7 | Some also show +2 or +4, such as #Eu^{2+}# and #Ce^{4+}#.
+=== 12-che-5
+@ ligands | Ions or molecules bound to the central atom or ion in a coordination entity
+@ coordination number | The number of ligand donor atoms to which the metal is directly bonded
+@ chelate ligand | A di- or polydentate ligand that binds one metal ion with two or more donor atoms at the same time
+@ ambidentate ligand | A ligand that can bind through two different donor atoms, one at a time
+@ homoleptic complex | A complex in which the metal is bound to only one kind of donor groups
+@ crystal field splitting | The splitting of the degenerate d orbitals in the field of the ligands
+% Which complex or metal is linked with this use: {}? | treatment of cancer = Cisplatin ; pigment of photosynthesis = Chlorophyll with magnesium ; red pigment of blood = Haemoglobin with iron ; vitamin that prevents pernicious anaemia = Cyanocobalamine with cobalt ; purification of nickel = Nickel tetracarbonyl
+? Who put forward the first theory of coordination compounds? | Alfred Werner | Linus Pauling | Niels Bohr | Gilbert Lewis | He spoke of primary and secondary valences.
+?2 Which kind of isomerism do #[Co(NH3)5(NO2)]Cl2# and #[Co(NH3)5(ONO)]Cl2# show? | Linkage isomerism | Optical isomerism | Ionisation isomerism | Geometrical isomerism | The ligand #NO2^{−}# binds through nitrogen or through oxygen.
+=== 12-che-6
+@ racemic mixture | A mixture of two enantiomers in equal proportions with zero optical rotation
+@ enantiomers | Stereoisomers that are non-superimposable mirror images of each other
+@ chiral carbon | A carbon atom with four different groups attached to it
+@ inversion of configuration | The turning inside out of the arrangement of groups at a carbon during an $S~{N}2$ reaction
+@ Grignard reagent | An alkyl magnesium halide
+@ Zaitsev rule | In dehydrohalogenation the preferred product is the alkene with more alkyl groups at the double bond
+% Which compound is meant: {}? | solvent for paint removers, #CH2Cl2# = Dichloromethane ; antiseptic because of free iodine, #CHI3# = Iodoform ; earlier an anaesthetic, stored in dark bottles = Chloroform ; first chlorinated insecticide with wide use = DDT ; refrigerants that harm the ozone layer = Freons
+?2 Which alkyl halide reacts fastest by the $S~{N}1$ mechanism? | Tertiary | Secondary | Primary | Methyl halide | The reaction goes through a carbocation, and the tertiary one is the most stable.
+?2 Why is chloroform stored in closed dark bottles? | Light and air oxidise it to poisonous phosgene | It smells sweet | It would freeze in light | It would turn into water | Phosgene is carbonyl chloride, #COCl2#.
+=== 12-che-7
+@ phenol | A compound with a hydroxyl group attached directly to an aromatic ring
+@ ethers | Compounds in which two alkyl or aryl groups are joined to one oxygen atom
+@ Lucas reagent | Concentrated hydrochloric acid with zinc chloride
+@ hydroboration-oxidation | The addition of diborane to an alkene and oxidation to an alcohol
+@ denatured alcohol | Alcohol made unfit for drinking by adding copper sulphate and pyridine
+% What is the name of this reaction: {}? | phenol, chloroform and sodium hydroxide give salicylaldehyde = Reimer-Tiemann reaction ; sodium phenoxide and carbon dioxide give salicylic acid = Kolbe's reaction ; an alkyl halide and a sodium alkoxide give an ether = Williamson synthesis ; an alcohol and a carboxylic acid give an ester = Esterification
+?2 Which alcohol gives turbidity at once with the Lucas reagent? | Tertiary | Primary | Secondary | Methanol | Secondary alcohols react within minutes, primary ones do not at room temperature.
+?2 Why is phenol a stronger acid than ethanol? | The phenoxide ion is stabilised by resonance | Phenol is a liquid | Ethanol has no oxygen | Phenol contains more hydrogen | The negative charge is spread over the ring.
+?2 Why do alcohols boil at a higher temperature than ethers of the same mass? | Because of hydrogen bonds between the molecules | They are heavier | They are ionic | They have no oxygen | Ethers have no hydrogen bound to oxygen.
+=== 12-che-8
+@ carbonyl group | A carbon atom joined to an oxygen atom by a double bond
+@ aldol reaction | Two molecules with at least one alpha hydrogen join to a beta-hydroxy aldehyde or ketone in dilute alkali
+@ Cannizzaro reaction | Aldehydes without an alpha hydrogen disproportionate in concentrated alkali
+@ decarboxylation | The loss of carbon dioxide from a carboxylic acid
+@ formalin | A 40 per cent solution of formaldehyde in water
+% What is the name of this reaction: {}? | acid chloride reduced with hydrogen on palladium and barium sulphate = Rosenmund reduction ; carbonyl group reduced to #CH2# with zinc amalgam and hydrochloric acid = Clemmensen reduction ; carbonyl group reduced to #CH2# with hydrazine and alkali = Wolff-Kishner reduction ; toluene oxidised with chromyl chloride = Etard reaction ; carboxylic acid halogenated at the alpha carbon with red phosphorus = Hell-Volhard-Zelinsky reaction
+? Which test gives a silver mirror with aldehydes? | Tollens' test | Lucas test | Iodoform test | Hinsberg test | Ketones do not reduce Tollens' reagent.
+?2 Which compound gives the iodoform test? | Acetone | Benzaldehyde | Formaldehyde | Methanol | The test needs a #CH3CO# group or a group that is oxidised to it.
+?2 Why are aldehydes more reactive than ketones in nucleophilic addition? | Steric and electronic reasons | They are gases | They have no hydrogen | They are always aromatic | Ketones have two alkyl groups, which hinder the attack and lower the positive charge on carbon.
+=== 12-che-9
+@ amines | Compounds formed from ammonia when alkyl or aryl groups replace one or more hydrogen atoms
+@ diazotisation | The conversion of primary aromatic amines into diazonium salts with nitrous acid at 273 to 278 K
+@ coupling reaction | The reaction of a diazonium salt with phenol or aniline to a coloured azo compound
+@ Hinsberg reagent | Benzenesulphonyl chloride, which distinguishes primary, secondary and tertiary amines
+@ zwitter ion | An ion with a positive and a negative charge, as in sulphanilic acid
+% What is the name of this reaction: {}? | amide with bromine and alkali gives an amine with one carbon atom less = Hoffmann bromamide degradation ; phthalimide gives a pure primary amine = Gabriel phthalimide synthesis ; primary amine with chloroform and alkali gives a foul smell = Carbylamine reaction ; diazonium salt with cuprous chloride gives chlorobenzene = Sandmeyer reaction
+?2 Why is aniline a weaker base than ammonia? | The lone pair is shared with the benzene ring | Aniline is heavier | Aniline has no nitrogen | Ammonia is a gas | It is less available for a proton.
+?2 Which amines cannot be made by the Gabriel synthesis? | Aromatic primary amines | Ethylamine | Methylamine | Propylamine | Aryl halides do not undergo nucleophilic substitution with the anion of phthalimide.
+=== 12-che-10
+@ monosaccharide | A carbohydrate that cannot be hydrolysed to a simpler sugar
+@ glycosidic linkage | The oxygen bridge between two monosaccharide units
+@ invert sugar | The mixture of glucose and fructose formed by the hydrolysis of sucrose
+@ peptide bond | The amide link between the carboxyl group of one amino acid and the amino group of another
+@ essential amino acids | Amino acids that the body cannot make and that must come with food
+@ denaturation | The loss of the native structure and activity of a protein by heat or a change of pH
+% Which disease is caused by the lack of {}? | vitamin A = Night blindness ; vitamin C = Scurvy ; vitamin D = Rickets ; vitamin B₁ = Beriberi ; vitamin K = Delayed clotting of blood
+? Which bases does DNA contain? | Adenine, guanine, cytosine and thymine | Adenine, guanine, cytosine and uracil | Only adenine and uracil | Thymine and uracil | In RNA uracil takes the place of thymine.
+?2 Of which sugar units is lactose made? | Galactose and glucose | Two units of glucose | Glucose and fructose | Fructose and ribose | Maltose has two glucose units, sucrose has glucose and fructose.
+?2 Which vitamins are soluble in water? | B group and C | A and D | E and K | A, D, E and K | They are excreted in urine and must be supplied regularly, except vitamin B₁₂.

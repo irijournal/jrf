@@ -1,0 +1,207 @@
+=== 12-geo-1
+@ human geography | The study of the relationship between human societies and the surface of the Earth
+@ environmental determinism | The view that primitive human society was strongly under the control of nature
+@ possibilism | The view that nature gives opportunities and humans make use of them
+@ neodeterminism | The middle path of Griffith Taylor, also called stop and go determinism
+@ humanisation of nature | The process in which human activities leave their imprint on nature
+@ naturalisation of humans | The state in which humans with low technology adapt to the dictates of nature
+% Who said or proposed this about human geography: {}? | synthetic study of the relationship between human societies and the Earth's surface = Friedrich Ratzel ; study of the changing relationship between the unresting man and the unstable Earth = Ellen C. Semple ; new conception of the interrelationships between Earth and human beings = Paul Vidal de la Blache ; stop and go determinism = Griffith Taylor
+? Which school of thought in human geography used Marxian theory to explain poverty and inequality? | Radical school | Humanistic school | Behavioural school | Welfare school | It explained the basic cause of poverty, deprivation and social inequality through capitalism.
+?2 Which is a sub-field of social geography? | Medical geography | Geography of agriculture | Electoral geography | Settlement geography | Social geography also includes the geography of leisure, culture, gender and historical geography.
+?2 What does neodeterminism teach with the image of traffic lights? | Humans can conquer nature by obeying it | Humans are free to do anything | Nature decides everything | Roads change nature | One can proceed on the path of development when nature permits.
+=== 12-geo-2
+@ density of population | The ratio between the number of people and the size of the land
+@ crude birth rate | The number of live births in a year per thousand of population
+@ crude death rate | The number of deaths in a year per thousand of population
+@ natural growth of population | Births minus deaths
+@ push factors | Reasons that make the place of origin seem less attractive, such as unemployment
+@ pull factors | Reasons that make the place of destination seem more attractive, such as better jobs
+@ demographic transition | The change from high births and high deaths to low births and low deaths
+? About what share of the world's population lives on about 10 per cent of its land area? | 90 per cent | 50 per cent | 30 per cent | 10 per cent | The remaining 90 per cent of the land holds only about 10 per cent of the people.
+?2 What is typical of the first stage of demographic transition? | High fertility and high mortality | Low fertility and low mortality | High fertility and falling mortality | Low fertility and high mortality | People reproduce more to compensate for deaths by epidemics and variable food supply; growth is slow.
+?2 Who stated in 1798 that the number of people would increase faster than the food supply? | Thomas Malthus | Karl Marx | Friedrich Ratzel | Amartya Sen | He expected a population crash caused by famine, disease and war.
+? Which factor that influences the distribution of population is economic? | Minerals | Climate | Landform | Soil | Urbanisation and industrialisation are other economic factors.
+? What is a person called who moves into a new place? | Immigrant | Emigrant | Commuter | Nomad | One who moves out of a place is an emigrant.
+?2 What happens in the last stage of demographic transition? | Fertility and mortality both decline considerably | Fertility rises again | Mortality rises strongly | Both remain high | The population becomes urbanised, literate and has high technical know-how.
+=== 12-geo-3
+@ growth | A quantitative change that can be positive or negative and does not consider quality
+@ development | A qualitative change that is always positive in value
+@ equity | Making equal access to opportunities available to everybody
+@ sustainability | Continuity in the availability of opportunities for every generation
+@ productivity | Human labour productivity, enriched by building up the capabilities of people
+@ empowerment | To have the power to make choices
+% To which approach to human development does this belong: {}? | linked to income: more income means more freedom = Income approach ; people as beneficiaries of government spending = Welfare approach ; proposed by the International Labour Organisation: six basic needs = Basic needs approach ; associated with Amartya Sen: building capabilities = Capability approach
+? Who introduced the concept of human development? | Mahbub-ul-Haq | Ratzel | Malthus | Griffith Taylor | He created the Human Development Index in 1990 and worked with Amartya Sen.
+? Which three areas does the Human Development Index measure? | Health, education and access to resources | Army, trade and roads | Climate, soil and water | Religion, language and caste | Each of these dimensions has a weight of one third.
+?2 Which country measures its progress as Gross National Happiness? | Bhutan | Nepal | Norway | Sri Lanka | Material progress there must not come at the cost of the environment or culture.
+=== 12-geo-4
+@ nomadic herding | A primitive subsistence activity in which herders move with their animals
+@ transhumance | Seasonal movement of people and livestock between lowlands and mountains
+@ shifting cultivation | Clearing a patch of forest by slash and burn and moving on when the soil loses fertility
+@ truck farming | Growing vegetables where the distance to the market is what a lorry can cover overnight
+@ viticulture | Cultivation of grapes
+@ mixed farming | Growing crops and rearing animals together on a farm
+@ dairy farming | A capital and labour-intensive rearing of milch animals near cities
+% What is shifting cultivation called in this region: {}? | north-eastern India = Jhuming ; Central America and Mexico = Milpa ; Indonesia and Malaysia = Ladang | Kolkhoz ; Fazenda
+% Which plantation crop was typical here: {}? | the French in West Africa = Cocoa and coffee ; the British in India and Sri Lanka = Tea ; the British in Malaysia = Rubber ; Brazil = Coffee on fazendas
+?2 What is typical of extensive commercial grain cultivation? | Large farms, high mechanisation and low yield per acre | Small farms with much hand labour | Cultivation of vegetables near towns | Terraces on steep slopes | It is practised in prairies, steppes, pampas, veld and downs. The yield per person is high.
+? What are kolkhoz? | Collective farms of the former Soviet Union | Cooperative dairies of Denmark | Plantations in Brazil | Pastures in Australia | Farmers pooled their land, livestock and labour.
+=== 12-geo-5
+@ secondary activities | Activities that add value to natural resources by transforming raw materials
+@ household industries | The smallest manufacturing units, using local material and simple tools with family labour
+@ agglomeration economies | Savings that many industries make by being near a leader industry and other industries
+@ foot loose industries | Industries that can be located in a wide variety of places and do not depend on a weight-losing material
+@ technopolies | High-tech industries that are regionally concentrated and self-sustained
+@ rust bowl | The name for the old steel region of Pittsburgh in the USA
+% To which type does this industry belong: {}? | food processing and beverages = Agro-based industry ; cement and pottery = Mineral-based industry ; plastics and synthetic fibre = Chemical-based industry ; paper and furniture = Forest-based industry ; leather and woollen textiles = Animal-based industry
+? What is the product of a basic industry used for? | As raw material for other goods | For direct consumption | Only for export | As fuel for homes | Iron and steel is a basic industry. Breads, tea and soaps are made by consumer goods industries.
+?2 Which feature marks modern high-tech industry? | White collar workers outnumber the blue collar workers | It needs much coal | It uses only hand tools | It stands next to iron ore mines | Its products come from intensive research and development.
+? Where is Silicon Valley? | Near San Francisco | Near Pittsburgh | In the Ruhr | Near Tokyo | It is one of the best known technopolies.
+=== 12-geo-6
+@ tertiary activities | Activities that offer services through the skills of trained people
+@ quaternary activities | Knowledge-based services such as research, education and information
+@ quinary activities | Services of the highest level decision makers and policy makers
+@ outsourcing | Giving work to an outside agency to improve efficiency and reduce costs
+@ telemedicine | Medical help with the use of communication networks over a distance
+@ digital divide | The unequal distribution of opportunities from information and communication technology
+@ periodic markets | Rural markets held on fixed days, weekly or every second week
+% What is this kind of trade or store called: {}? | shops run by members who share the profit = Consumer cooperatives ; large stores with departments for shoes, clothes and so on = Departmental stores ; stores of one owner in many places that buy directly from the makers = Chain stores | Weekly markets ; Automatic vending
+? What are the colours of the collar for the workers of quinary activities? | Gold | Blue | Red | White | The gold collar professions are special and highly paid skills.
+? Which service sector is one of the largest in the world by jobs and revenue? | Tourism | Fishing | Mining | Lumbering | It has become the world's single largest tertiary activity in total registered jobs.
+?2 Why do patients travel to India for medical tourism? | Good hospitals at lower cost | There are no hospitals elsewhere | The climate cures them | Treatment is always free | Hospitals in India, Thailand, Singapore and Malaysia serve patients from abroad.
+?2 What is offshoring? | Moving outsourced work to an overseas location | Fishing in deep seas | Building ports in the sea | Selling goods by post | Call centres and data processing are typical examples.
+=== 12-geo-7
+@ transcontinental railway | A railway that runs across a continent and links its two ends
+@ Big Trunk Route | The Northern Atlantic sea route, the busiest in the world
+@ port of call | A port that developed as a calling point on main sea routes for refuelling and food
+@ entrepot port | A collection centre where goods are brought from different countries for export
+@ satellite | An object in orbit that lowers the cost of communication regardless of distance
+@ highways | Metalled roads that connect distant places
+% What does this route connect: {}? | Trans-Siberian Railway = St. Petersburg and Vladivostok ; Trans-Canadian Railway = Halifax and Vancouver ; Australian Trans-Continental Railway = Perth and Sydney ; Suez Canal = Mediterranean Sea and Red Sea ; Panama Canal = Atlantic Ocean and Pacific Ocean
+% Where is this pipeline or canal: {}? | Big Inch = From the Gulf of Mexico to the north-eastern USA ; Rhine Waterway = From Rotterdam to Basel ; Soo Canals = Between Lake Superior and Lake Huron | Between the North Sea and the Baltic Sea
+? When was the first public railway line opened? | 1825 | 1769 | 1853 | 1914 | It ran between Stockton and Darlington in northern England.
+?2 Which system of transport is best for liquids and gases over long distances? | Pipelines | Airways | Roads | Animals | They also carry coal in the form of slurry.
+=== 12-geo-8
+@ balance of trade | The difference in value between the exports and the imports of a country
+@ silk route | An early long-distance trade route of 6,000 km that connected Rome and China
+@ dumping | Selling a commodity in two countries at prices that differ for reasons not related to costs
+@ bilateral trade | Trade done by two countries with each other
+@ multilateral trade | Trade conducted with many trading countries
+@ barter system | The direct exchange of goods without money
+@ regional trade blocs | Groups of neighbouring countries that encourage trade among themselves
+? Which organisation replaced the GATT in 1995? | World Trade Organisation | World Bank | OPEC | SAARC | It is the only international organisation dealing with the global rules of trade between nations.
+? Where is the headquarters of the World Trade Organisation? | Geneva | New York | Paris | Vienna | More than 160 countries are members.
+?2 What is a negative balance of trade? | Imports are of greater value than exports | Exports are of greater value than imports | Both are equal | There is no trade | It leads to the exhaustion of financial reserves.
+? What is the main purpose of an oil port? | Processing and shipping of oil | Boarding passengers | Repair of fishing boats | Defence of the coast | Maracaibo is a tanker port, Abadan a refinery port.
+? Which bloc was formed by countries that export petroleum? | OPEC | ASEAN | NAFTA | SAFTA | It was formed in 1960 and has its headquarters in Vienna.
+?2 On what does international trade depend? | Differences in resources, population, development and transport | Equal resources everywhere | The number of rivers | The age of the cities | Because resources are uneven, countries exchange what they can produce at lower cost.
+=== 12-geo-b1
+@ physiological density | Total population divided by net cultivated area
+@ agricultural density | Total agricultural population divided by net cultivable area
+@ main worker | A person who works for at least 183 days in a year
+@ marginal worker | A person who works for less than 183 days in a year
+@ sex ratio | The number of females per thousand males
+@ rural population | People living in villages, about 69 per cent of India's population in 2011
+% What marks this phase of population growth in India: {}? | 1901 to 1921 = Stagnant growth ; 1921 to 1951 = Steady growth ; 1951 to 1981 = Population explosion ; 1981 onwards = High growth that slows down
+? What was the density of population in India in 2011? | 382 persons per sq km | 117 persons per sq km | 1,102 persons per sq km | 17 persons per sq km | It was 117 in 1951.
+? Which state had the highest density in 2011? | Bihar | Arunachal Pradesh | Kerala | Rajasthan | Bihar had about 1,100 persons per sq km. Arunachal Pradesh had the lowest density with 17.
+?2 Why is the year 1921 called the demographic divide? | After it the population grew steadily | The first census was held | India was divided | The census was cancelled | Between 1911 and 1921 the growth was even negative.
+?2 Which religious group was the second largest in India in 2011? | Muslims | Christians | Sikhs | Jains | Hindus were about 80 per cent and Muslims about 14 per cent.
+=== 12-geo-b2
+@ clustered settlement | A compact built-up area of houses, clearly separate from the farms and pastures
+@ hamleted settlement | A settlement broken into several units with a common name, such as panna, para or dhani
+@ dispersed settlement | Isolated huts or hamlets in remote jungles or on small hills
+@ urban agglomeration | A town with its adjoining urban outgrowth, or several towns that touch each other
+@ metropolitan city | A city with a population between one and five million
+@ mega city | A city with more than five million people
+@ cantonment town | A town that grew as a place for the army, such as Ambala
+% Which kind of town is this: {}? | Varanasi and Puri = Religious town ; Raniganj and Jharia = Mining town ; Mussoorie and Udagamandalam = Tourist town ; Jamshedpur and Bhilai = Industrial town ; Chandigarh and Gandhinagar = Administrative town
+? Which town is an example of an ancient town? | Pataliputra | Chandigarh | Gandhidham | Bokaro | Towns with a background of over 2,000 years are called ancient towns.
+?2 What was the share of urban population in India in 2011? | About 31 per cent | About 11 per cent | About 50 per cent | About 69 per cent | It was 11 per cent in 1901.
+? Which urban centres are called cities in the census of India? | Those with at least 1,00,000 people | Those with at least 5,000 people | Those with at least 50 lakh people | Those with at least 20,000 people | Urban centres with fewer than one lakh people are called towns.
+=== 12-geo-b3
+@ net sown area | The physical extent of land on which crops are sown and harvested
+@ current fallow | Land left without cultivation for one agricultural year or less
+@ culturable wasteland | Land left uncultivated for more than five years
+@ common property resources | Land owned by the community, such as village pastures and ponds
+@ cropping intensity | Gross cropped area divided by net sown area, multiplied by 100
+@ dryland farming | Farming in regions with annual rainfall below 75 cm
+@ protective irrigation | Irrigation that protects crops from too little soil moisture
+% Which state is linked with this crop: {}? | Assam = Tea ; Karnataka = Coffee ; Kerala = Rubber ; West Bengal = Jute ; Uttar Pradesh = Sugarcane
+% In which season is this crop grown in northern India: {}? | rice and cotton = Kharif ; wheat and gram = Rabi ; watermelons and cucumbers = Zaid | Samba
+?2 Which land-use category declines when the share of agriculture falls and towns grow? | Net sown area | Built-up land | Area under non-agricultural uses | Land under roads | Area under non-agricultural uses has the highest rate of increase.
+? In which region did the Green Revolution first bring success in the 1960s? | Punjab, Haryana and western Uttar Pradesh | Odisha and Bihar | Assam and Meghalaya | Ladakh and Sikkim | High-yielding seeds of wheat and rice, fertilisers and assured irrigation were the package.
+=== 12-geo-b4
+@ watershed management | Efficient management and conservation of surface and groundwater resources
+@ rainwater harvesting | A method to capture and store rainwater for various uses
+@ water pollution | Degradation of water quality by substances such as wastes, chemicals and microbes
+@ Neeru-Meeru | The water and you programme of Andhra Pradesh
+@ Arvary Pani Sansad | The water parliament in Alwar, Rajasthan
+@ virtual water | Water that leaves a region in the form of crops that are sold
+? What share of the world's water resources does India have? | About 4 per cent | About 16 per cent | About 25 per cent | About 1 per cent | It has about 2.45 per cent of the surface area and more than 16 per cent of the people.
+? Which sector uses the most surface and groundwater in India? | Agriculture | Industry | Domestic use | Power stations | It uses about 89 per cent of the surface water and 92 per cent of the groundwater.
+?2 Which water problem is found in West Bengal because of groundwater? | Arsenic | Mercury | Iron ore dust | Plastic | Concentration of fluoride is found in parts of Rajasthan and Maharashtra.
+? Which act was passed in 1974? | The Water (Prevention and Control of Pollution) Act | The Wildlife Act | The Forest Act | The Biodiversity Act | The Environment Protection Act followed in 1986.
+? Which village in Maharashtra became known for its watershed development? | Ralegan Siddhi | Jhabua | Sukhomajri | Kalahandi | Anna Hazare led the people. Liquor shops were closed and the open grazing of cattle was stopped.
+? Which programme did the Government launch in 2019 for piped water to rural homes? | Jal Jeevan Mission | Operation Flood | Digital India | Bharatmala | It aims at 55 litres per person and day.
+?2 Why are the rivers more polluted in summer? | The flow of water is low | It rains too much | Ice melts everywhere | Fewer people live there | The concentration of pollutants is higher when there is less water. The Ganga and the Yamuna are the most polluted rivers.
+=== 12-geo-b5
+@ ferrous minerals | Minerals that contain iron, such as iron ore and manganese
+@ bauxite | The ore used in making aluminium
+@ mica | A mineral used in the electrical industry because it can be split into thin sheets
+@ non-conventional energy | Energy from the Sun, wind, tides, heat of the Earth and biomass
+@ lignite | Brown coal, found mainly at Neyveli in Tamil Nadu
+% Which mineral or fuel is linked with this place: {}? | Khetri in Rajasthan = Copper ; Koraput in Odisha = Bauxite ; Jharia in Jharkhand = Coal ; Kolar in Karnataka = Gold ; Balaghat in Madhya Pradesh = Manganese ; Digboi in Assam = Petroleum
+% Which kind of power station is here: {}? | Tarapur = Nuclear power ; Manikaran = Geothermal energy ; Jaisalmer = Wind energy ; Gulf of Kachchh = Tidal energy
+?2 In which rocks do over 97 per cent of India's coal reserves lie? | Gondwana rocks of river valleys | Rocks of the Himalaya | Coral rocks | Deccan lava | The valleys are those of the Damodar, Sone, Mahanadi and Godavari.
+? In which year was the Oil and Natural Gas Commission set up? | 1956 | 1901 | 1974 | 1991 | Until then Digboi in Assam was the only oil-producing region.
+=== 12-geo-b6
+@ sectoral planning | Planning for sectors of the economy such as agriculture, irrigation and industry
+@ regional planning | Planning that reduces the differences in development between areas
+@ sustainable development | Development that meets the needs of the present without harming those of the future
+@ target area planning | Programmes for areas or groups that remained backward, such as drought prone areas
+@ waterlogging | The rise of the water table caused by too much irrigation
+@ Gaddis | The tribal people of Bharmaur in Himachal Pradesh
+? In which valley is the Bharmaur tribal area? | The upper Ravi valley | The Beas valley | The Chambal valley | The Jhelum valley | It lies in the Chamba district of Himachal Pradesh.
+? What was the Indira Gandhi Canal called before? | Rajasthan Canal | Punjab Canal | Ganga Canal | Buckingham Canal | It starts at the Harike barrage in Punjab.
+?2 Which effect did irrigation have in the command area of the Indira Gandhi Canal? | Waterlogging and soil salinity | Less greenery | End of agriculture | Snowfall | Canal irrigation also increased the cultivated area and the cropping intensity.
+? Which body replaced the Planning Commission on 1 January 2015? | NITI Aayog | Finance Commission | Gram Sabha | Reserve Bank | It provides strategic and technical advice to the central and state governments.
+? Which report defined sustainable development in 1987? | Our Common Future | The Limits to Growth | The Population Bomb | Agenda 21 | The World Commission on Environment and Development was headed by Gro Harlem Brundtland.
+?2 Which measure promotes sustainable development in the canal area? | Crops that need little water | More sugarcane | More rice | Removal of trees | Plantation crops such as citrus fruits, lining of water courses and afforestation are also advised.
+?2 What was the most significant social benefit of the project in Bharmaur? | A great rise in literacy, improvement in the sex ratio and fewer child marriages | A new steel plant | A big port | Growth of mining | Female literacy rose from about 2 per cent in 1971 to 65 per cent in 2011.
+=== 12-geo-b7
+@ Golden Quadrilateral | A super highway network linking Delhi, Mumbai, Chennai and Kolkata
+@ Border Roads Organisation | The body set up in 1960 that builds roads in high mountains and border areas
+@ broad gauge | A railway track with a distance of 1.676 metres between the rails
+@ Konkan Railway | The line of 1998 between Roha in Maharashtra and Mangaluru in Karnataka
+@ open sky policy | The policy of 1992 that lets foreign airlines bring cargo to India freely
+% Between which places does this route run: {}? | National Waterway 1 = Prayagraj and Haldia ; National Waterway 2 = Sadiya and Dhubri ; National Waterway 3 = Kottapuram and Kollam ; North-South Corridor = Srinagar and Kanniyakumari ; East-West Corridor = Silchar and Porbandar
+? When did the first train in India run? | 1853 | 1825 | 1901 | 1947 | It ran from Bombay to Thane over 34 km.
+? When did radio broadcasting start in India? | 1923 | 1853 | 1959 | 1976 | The Radio Club of Bombay began it. The name All India Radio was given in 1936.
+?2 What are Indian satellite systems grouped into? | INSAT and IRS | NATO and SEATO | GATT and WTO | NW 1 and NW 2 | INSAT serves telecommunication and weather, IRS remote sensing.
+? Which pipeline was the first cross-country natural gas pipeline of India? | Hazira-Vijaipur-Jagdishpur | Naharkatiya-Barauni | Salaya-Mathura | Mumbai-Pune | It was built by GAIL.
+=== 12-geo-b8
+@ hinterland | The land behind a port that it serves
+@ satellite port | A port developed to reduce the pressure on an older port
+@ exports | Goods that are sold to other countries
+@ imports | Goods that are bought from other countries
+@ container terminal | A part of a port that handles standard steel boxes
+% On the coast of which state does this major port lie: {}? | Kandla = Gujarat ; Marmagao = Goa ; Paradip = Odisha ; Visakhapatnam = Andhra Pradesh ; Haldia = West Bengal ; Ennore = Tamil Nadu
+? Which port was developed as a satellite port of Mumbai? | Jawaharlal Nehru Port | Kandla | Kochi | Paradip | It lies at Nhava Sheva and is the largest container port in India.
+? Which port is landlocked and has an artificial harbour in its approach through rock and sand? | Visakhapatnam | Kandla | Chennai | Mumbai | A channel cut through rock and sand connects it to the sea.
+?2 Why was Kandla port developed after 1947? | To make up for the loss of Karachi | To replace Kolkata | To export tea | To serve Goa | It lies at the head of the Gulf of Kachchh.
+?2 Which item had a large share in India's imports? | Petroleum and crude products | Tea | Rice | Jute goods | The import of foodgrains fell after the Green Revolution, that of petroleum and fertilisers rose.
+? Which port is called the Queen of the Arabian Sea? | Kochi | Mumbai | Mangaluru | Kandla | It is a natural harbour at the head of Vembanad Kayal.
+=== 12-geo-b9
+@ land degradation | A temporary or permanent decline in the productive capacity of land
+@ noise pollution | Sound that is unbearable and uncomfortable, measured in decibels
+@ acid rain | Rain that falls through smog in urban areas and harms plants and buildings
+@ slum | A residential area with poor houses, open drains and little drinking water
+@ leachate | The liquid that seeps from waste dumps into the ground
+@ smog | Smoky fog over cities that is harmful to human health
+% Which disease can be caused by this pollution: {}? | bacteria in drinking water = Diarrhoea and hepatitis ; smoke and dust in the air = Asthma and bronchitis ; loud noise over a long time = Hearing loss | Night blindness ; Malaria and dengue
+? Which slum in Mumbai is one of the largest in Asia? | Dharavi | Daryaganj | Jhabua | Bandra | A single main road runs through it, and many goods are made in its small workshops.
+? Which programme was started to clean the Ganga in June 2014? | Namami Gange | Jal Jeevan | Neeru-Meeru | Amrit Sarovar | Sewage treatment, clean river surface and afforestation are among its aims.
+? Which district of Madhya Pradesh is known for its successful watershed work? | Jhabua | Bhopal | Indore | Jabalpur | The Bhil community revived common property resources there.
+?2 Which waste of cities can be turned into energy and compost? | Solid waste | Noise | Smoke | Heat | It should be treated as a resource.
+?2 Why do many people leave the villages for the cities? | Seasonal unemployment and few jobs | Cleaner air in cities | Cheaper houses in cities | Fewer people in cities | Demand for labour in towns attracts them, but many find only low paid work.

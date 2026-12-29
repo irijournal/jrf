@@ -24,7 +24,7 @@ const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const Q = { en: { all: 'Questions of this chapter', line: 'Questions for practice and for tests.', intro: 'The questions of this chapter are ready. Practise them one by one with an explanation after every answer, or take the timed test. The reading text will be added later.', a: (m) => `${m} What is this called?`, b: (x) => `What is meant by “${x}”?`, d: (e) => `When was this: ${e}?`, p: (x, y) => `Right pair: ${x} and ${y}.` }, hi: { all: 'इस अध्याय के प्रश्न', line: 'अभ्यास और परीक्षा के प्रश्न।', intro: 'इस अध्याय के प्रश्न तैयार हैं। एक-एक करके अभ्यास कीजिए, हर उत्तर के बाद व्याख्या मिलेगी, या समय के साथ परीक्षा दीजिए। पढ़ने का पाठ बाद में जोड़ा जाएगा।', a: (m) => `${m} इसे क्या कहते हैं?`, b: (x) => `“${x}” का क्या अर्थ है?`, d: (e) => `यह कब हुआ: ${e}?`, p: (x, y) => `सही जोड़ी: ${x} और ${y}।` } };
 const hash = (s) => [...s].reduce((a, x) => (a * 31 + x.codePointAt(0)) >>> 0, 7), stop = (s) => (/[।.?!]$/.test(s) ? s : s + '.');
 /* four options: the right one first (the page mixes them), three different others of the same kind */
-const four = (right, pool, key) => { const r = rnd(hash(key)), o = [], low = (x) => x.toLowerCase(), left = [...new Set(pool)].filter((x) => low(x) !== low(right)); while (o.length < 3 && left.length) o.push(left.splice(r.int(0, left.length - 1), 1)[0]); return o.length === 3 ? [right, ...o] : null; };
+const four = (right, pool, key) => { const r = rnd(hash(key)), o = [], low = (x) => x.toLowerCase(), left = [...new Set(pool)].filter((x) => low(x) !== low(right)); while (o.length < 3 && left.length) o.push(left.splice(r.int(0, left.length - 1), 1)[0]); if (o.length === 3 && o.every((x) => x.length < right.length)) { const long = left.filter((x) => x.length >= right.length); if (long.length) o[2] = long[r.int(0, long.length - 1)]; } return o.length === 3 ? [right, ...o] : null; };
 export function parse(text, l, file) {
   const out = [], bad = []; let c = null, s = null, no = 0, cs = null, para = null;
   const flush = () => { if (para) { s.p.push(para); para = null; } };
@@ -71,7 +71,20 @@ export function parse(text, l, file) {
   }
   return { out, bad };
 }
+/* Only files that changed are written and only files that are no longer made are removed, so that a build and a check can run at the same time. */
 export function make() {
-  const bad = []; let n = 0; rmSync(M, { recursive: true, force: true }); for (const l of ['hi', 'en']) { mkdirSync(join(M, l), { recursive: true }); if (!existsSync(join(P, l))) continue; const seen = new Set(); for (const f of readdirSync(join(P, l)).filter((x) => x.endsWith('.txt')).sort()) { const r = parse(readFileSync(join(P, l, f), 'utf8'), l, f); bad.push(...r.bad); for (const d of r.out) { if (seen.has(d.id)) bad.push(`${l}/${f}: ${d.id} twice`); seen.add(d.id); if (existsSync(join(C, l, d.id + '.js'))) { bad.push(`${l}/${f}: ${d.id} exists as a full chapter`); continue; } writeFileSync(join(M, l, d.id + '.js'), `/* Written by tools/plain.mjs from src/content/plain/${l}/${f} */\nexport default ${JSON.stringify(d)};\n`); n++; } } } return { bad, n };
+  const bad = []; let n = 0;
+  for (const l of ['hi', 'en']) {
+    const dir = join(M, l), seen = new Set(); mkdirSync(dir, { recursive: true });
+    if (existsSync(join(P, l))) for (const f of readdirSync(join(P, l)).filter((x) => x.endsWith('.txt')).sort()) {
+      const r = parse(readFileSync(join(P, l, f), 'utf8'), l, f); bad.push(...r.bad);
+      for (const d of r.out) {
+        if (seen.has(d.id)) bad.push(`${l}/${f}: ${d.id} twice`); if (existsSync(join(C, l, d.id + '.js'))) { bad.push(`${l}/${f}: ${d.id} exists as a full chapter`); continue; }
+        seen.add(d.id); const p = join(dir, d.id + '.js'), t = `/* Written by tools/plain.mjs from src/content/plain/${l}/${f} */\nexport default ${JSON.stringify(d)};\n`; if (!existsSync(p) || readFileSync(p, 'utf8') !== t) writeFileSync(p, t); n++;
+      }
+    }
+    for (const f of readdirSync(dir)) if (!seen.has(f.replace(/\.js$/, ''))) rmSync(join(dir, f));
+  }
+  return { bad, n };
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) { const r = make(); console.log(r.bad.join('\n') || 'plain texts complete', r.n, 'chapter files'); process.exit(r.bad.length ? 1 : 0); }

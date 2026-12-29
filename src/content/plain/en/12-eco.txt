@@ -1,0 +1,126 @@
+=== 12-eco-1
+@ scarcity of resources | The basic fact that the wants of a society are greater than the means to satisfy them
+@ production possibility frontier | The curve of the greatest amounts of one good for any given amount of the other good
+@ opportunity cost | The amount of other goods that has to be given up for one more unit of a good
+@ centrally planned economy | An economy in which the government plans all the important activities
+@ market economy | An economy in which all activities are organised through the market
+@ positive analysis | The study of how the different mechanisms function
+@ normative analysis | The study of whether these mechanisms are desirable or not
+@ market | A set of arrangements that allows people to exchange goods freely with each other
+? Which is one of the three central problems of an economy? | What to produce and in what quantities | Whom to elect | Where to find gold | When to hold elections | The other two are how to produce and for whom to produce.
+?2 What does microeconomics study? | Behaviour of single consumers, firms and markets | Total output of the country | General level of prices | Total employment | Macroeconomics studies the economy as a whole.
+?2 Where does a point inside the production possibility frontier lead? | Resources are used wastefully or not fully | The combination cannot be reached | Production is at its maximum | The economy has no resources | Points on the curve use resources fully, points outside cannot be reached.
+? What coordinates the decisions of people in a market system? | Prices | Orders of the government | Customs only | The army | Prices send signals to all individuals about the value of goods.
+=== 12-eco-2
+@ utility | The want-satisfying capacity of a commodity
+@ marginal utility | The change in total utility from the consumption of one more unit
+@ indifference curve | The curve that joins all bundles among which the consumer is indifferent
+@ budget line | All bundles that cost exactly the income of the consumer
+@ marginal rate of substitution | The amount of one good a consumer gives up for one more unit of the other while the satisfaction stays the same
+@ law of demand | Other things being equal, demand rises when the price falls and falls when the price rises
+@ Giffen good | A good whose demand rises when its price rises
+% What are these goods called: {}? | goods whose demand rises with income = Normal goods ; goods whose demand falls when income rises = Inferior goods ; tea and sugar, which are used together = Complementary goods ; tea and coffee, which can replace each other = Substitute goods
+?2 When is a consumer in equilibrium with two goods? | Where the budget line touches an indifference curve | Where two indifference curves cross | Where the budget line meets the axis | Where the price is zero | There the marginal rate of substitution equals the ratio of the prices.
+?2 Why can two indifference curves never cross each other? | They would give conflicting results | They are straight lines | They have the same price | They lie on the axes | The point of crossing would belong to two different levels of satisfaction.
+=== 12-eco-3
+@ production function | The relationship between the inputs used and the maximum output produced
+@ short run | A period in which at least one factor cannot be varied
+@ long run | A period in which all factors can be varied
+@ law of diminishing marginal product | After a certain level of employment the marginal product of an input starts falling
+@ constant returns to scale | Output rises in the same proportion as all inputs
+@ fixed cost | The cost that does not change with the level of output
+@ isoquant | The set of all combinations of two inputs that give the same maximum output
+% Which measure is this: {}? | total cost divided by the output = Average cost ; change in total cost for one more unit of output = Marginal cost ; output for one unit of the variable input = Average product ; change in output for one more unit of an input = Marginal product
+?2 What is the shape of the average fixed cost curve? | A rectangular hyperbola | A straight line that rises | The letter U | A circle | It falls all the time but never reaches zero.
+=== 12-eco-4
+@ price-taking behaviour | A firm believes that nobody buys from it above the market price and that it can sell any amount at this price
+@ total revenue | The market price multiplied by the output of the firm
+@ normal profit | The level of profit that just covers the explicit costs and opportunity costs
+@ super-normal profit | The profit that a firm earns over and above the normal profit
+@ supply curve | The levels of output that the firm chooses at the different values of the market price
+@ unit tax | A tax that the government imposes on every unit sold
+? Which is a feature of a perfectly competitive market? | A large number of buyers and sellers | One single seller | Different products of every firm | Firms cannot leave the market | The product is homogeneous, entry and exit are free and information is perfect.
+?2 Which condition holds at the profit-maximising output in the short run? | Price equals marginal cost, which is not falling | Price is lower than average variable cost | Marginal cost is zero | Average cost is at its highest | The price must also be at least equal to the average variable cost.
+?2 What is the short-run shut down point of a firm? | The minimum point of the average variable cost curve | The minimum point of the average fixed cost curve | The highest point of the price line | The point with the largest profit | Below this price the firm produces nothing.
+?2 What does technological progress do to the supply curve of a firm? | It shifts to the right | It shifts to the left | It becomes horizontal at zero | It does not change | The marginal cost falls, so the firm supplies more at every price.
+=== 12-eco-5
+@ market equilibrium | The situation in which the plans of all consumers and firms match and the market clears
+@ excess demand | Market demand is greater than market supply at a price
+@ excess supply | Market supply is greater than market demand at a price
+@ price ceiling | The upper limit that the government sets on the price of a good
+@ price floor | The lower limit that the government sets on the price of a good
+@ Invisible Hand | Adam Smith's name for the force that moves prices towards equilibrium
+% What happens to the equilibrium: {}? | demand rises, supply unchanged = Price and quantity rise ; demand falls, supply unchanged = Price and quantity fall ; supply rises, demand unchanged = Price falls, quantity rises ; supply falls, demand unchanged = Price rises, quantity falls
+?2 What is a likely result of a price ceiling below the equilibrium price? | A shortage and a black market | A large surplus | A higher price in the ration shops | No change at all | Goods such as wheat, rice and kerosene are then rationed.
+? Which is an example of a price floor? | Minimum wage | Ration price of rice | Free school books | Price of a cinema ticket | Agricultural price support programmes are another example.
+=== 12-eco-b1
+@ macroeconomics | The study of the economy as a whole, of total output, prices and employment
+@ capitalist economy | An economy with private ownership of means of production, sale in the market and wage labour
+@ Great Depression | The collapse of output and employment in Europe and North America after 1929
+@ entrepreneurs | People who bear the risk and take the decisions in a firm
+@ unemployment rate | The number of people not working but looking for work, divided by all who work or look for work
+~ 1776 | Adam Smith publishes The Wealth of Nations
+~ 1929 | Beginning of the Great Depression
+~ 1936 | John Maynard Keynes publishes The General Theory of Employment, Interest and Money
+~ 1945 | End of the Second World War
+? Which four sectors make up an economy in macroeconomics? | Households, firms, government and external sector | Farms, mines, banks and schools | Rich, middle, poor and old | Coal, oil, gas and power | They act on each other through the flow of goods and incomes.
+? How high did unemployment in the USA rise in 1933? | About 25 per cent | About 3 per cent | About 60 per cent | About 90 per cent | In 1929 it had been 3 per cent.
+?2 What did classical economists believe before Keynes? | All workers who are ready to work find employment | Unemployment is always high | Governments must set all prices | Markets never work | The Great Depression showed that this theory could not explain unemployment.
+=== 12-eco-b2
+@ final good | An item that will pass through no more stages of production and is meant for final use
+@ intermediate good | A good used up as raw material or input in the production of other goods
+@ depreciation | A yearly allowance for the wear and tear of a capital good
+@ inventory | The stock of unsold goods, half-finished goods and raw materials of a firm
+@ externalities | Benefits or harms a firm or person causes to another without being paid or punished
+@ consumer price index | The index of prices of a basket of goods bought by the representative consumer
+% How is this aggregate obtained: {}? | GNP at market prices = GDP plus net factor income from abroad ; NNP at market prices = GNP minus depreciation ; NNP at factor cost = NNP at market prices minus net indirect taxes ; personal disposable income = Personal income minus personal taxes and non-tax payments
+?2 Which of these is a stock and not a flow? | Wealth on a certain day | Monthly salary | Yearly production | Daily water supply | A stock is measured at one point of time, a flow over a period.
+?2 Why is GDP not a perfect index of welfare? | It does not show how the income is distributed | It counts only services | It is never calculated | It includes all housework | Non-monetary exchanges and externalities are also left out.
+=== 12-eco-b3
+@ double coincidence of wants | The need in barter that each person has what the other wants
+@ cash reserve ratio | The share of deposits that banks must keep with the Reserve Bank of India
+@ repo rate | The rate at which the central bank lends to banks against securities for a short time
+@ open market operations | The buying and selling of government bonds by the central bank
+@ high powered money | The total liability of the monetary authority, also called the monetary base
+@ lender of last resort | The role of the central bank to help banks that cannot meet their obligations
+@ liquidity trap | The situation in which everybody holds the wealth in money because the interest rate is very low
+% Which function of money is this: {}? | everybody accepts it when goods are sold = Medium of exchange ; the value of all goods is expressed in it = Unit of account ; wealth can be kept in it for the future = Store of value ; it is used to settle debts at a later date = Standard of deferred payments
+? Who has the sole right to issue currency notes in India, except the one rupee note and coins? | Reserve Bank of India | State Bank of India | Parliament | NITI Aayog | The one rupee note and coins are issued by the Government of India.
+?2 What happens when the Reserve Bank raises the cash reserve ratio? | Banks can lend less and money supply falls | Banks can lend more | Prices rise at once | Taxes fall | The money multiplier becomes smaller.
+? Since which year has the Reserve Bank been the central bank of India? | 1935 | 1947 | 1950 | 1969 | It was nationalised in 1949.
+=== 12-eco-b4
+@ ex ante | Planned values of variables such as consumption and investment
+@ ex post | Actual values of variables, realised at the end of the period
+@ marginal propensity to consume | The change in consumption for one unit change in income
+@ autonomous consumption | The consumption that is independent of income
+@ paradox of thrift | When all people try to save more, total savings stay the same or fall
+@ deficient demand | The equilibrium level of output is less than the full employment level
+@ excess demand | The equilibrium level of output is more than the full employment level
+? What is the sum of the marginal propensities to consume and to save? | 1 | 0 | 100 | 10 | Every extra rupee is either consumed or saved.
+?2 When is the market for final goods in equilibrium? | When planned demand equals planned output | When savings are zero | When prices rise | When imports are zero | At this level firms have no unplanned change in inventories.
+=== 12-eco-b5
+@ public goods | Goods such as defence, roads and administration that are used by all and from which nobody can be excluded
+@ free rider | A person who uses a public good without paying for it
+@ revenue deficit | The excess of revenue expenditure over revenue receipts
+@ fiscal deficit | The total expenditure minus the total receipts without borrowing
+@ primary deficit | The fiscal deficit minus the net interest payments
+@ Ricardian equivalence | The view that people save more today because they expect higher taxes after government borrowing
+@ GST | A single indirect tax on goods and services from the manufacturer to the consumer
+% Under which head is this item: {}? | income tax and customs duties = Tax revenue ; interest and dividends received by the government = Non-tax revenue ; loans raised from the public = Capital receipts ; salaries, pensions and subsidies = Revenue expenditure ; building of roads and machinery = Capital expenditure
+? Which article of the Constitution asks for an annual financial statement? | Article 112 | Article 21 | Article 356 | Article 370 | It is the main budget document of the government.
+? When did the GST come into force in India? | 1 July 2017 | 26 January 1950 | 1 April 2005 | 15 August 1991 | It replaced many central and state taxes.
+? What does the FRBM Act of 2003 ask of the government? | Fiscal discipline and smaller deficits | A new currency | Free trade with all countries | Higher salaries | Its full name is Fiscal Responsibility and Budget Management Act.
+=== 12-eco-b6
+@ balance of payments | The record of the transactions in goods, services and assets between a country and the rest of the world
+@ nominal exchange rate | The price of one unit of foreign currency in terms of the domestic currency
+@ appreciation | A rise in the value of the domestic currency under flexible exchange rates
+@ depreciation | A fall in the value of the domestic currency under flexible exchange rates
+@ devaluation | A fall in the value of the domestic currency by action of the government under a fixed rate
+@ flexible exchange rate | An exchange rate determined by the market forces of demand and supply
+@ managed floating | A system in which the central bank buys and sells currency to moderate the exchange rate
+% Where is this item recorded: {}? | export of goods = Balance of trade ; software and tourism = Trade in services ; gifts and remittances = Transfer payments ; foreign direct investment = Capital account
+~ 1870 | Start of the gold standard period
+~ 1944 | Bretton Woods conference creates the IMF and the World Bank
+~ 1967 | Special Drawing Rights are created
+~ 1971 | The USA ends the free conversion of the dollar into gold
+? What does a current account deficit mean? | The country pays more abroad than it receives | The country has no debts | The country has no imports | The budget has a surplus | It has to be financed by a surplus on the capital account or by reserves.

@@ -1,0 +1,148 @@
+=== 12-phy-1
+@ quantisation of charge | The charge of a body is always a whole-number multiple of the elementary charge
+@ electric field | The force on a unit positive charge placed at a point
+@ electric dipole | A pair of equal and opposite charges separated by a small distance
+@ electric flux | The number of field lines that cross an area, measured by $EΔS cos θ$
+@ Gauss's law | The flux through a closed surface equals the enclosed charge divided by the permittivity of free space
+@ superposition principle | The force on a charge is the vector sum of the forces due to all other charges
+% How does the electric field depend on the distance $r$ for {}? | a point charge = As $1/r²$ ; a dipole at a large distance = As $1/r³$ ; a long straight charged wire = As $1/r$ ; a large charged plane sheet = Not at all
+?2 What is the net force on a dipole in a uniform electric field? | Zero | $qE$ | $2qE$ | $pE$ | The forces on the two charges are equal and opposite. Only a torque acts on the dipole.
+? What is the SI unit of the electric field? | N/C | C/N | N m | J/C | The unit V/m is the same.
+?2 What is the electric field inside a thin charged spherical shell? | Zero | Largest at the centre | Equal to that at the surface | Equal to $σ/ε₀$ | A Gaussian surface inside encloses no charge.
+=== 12-phy-2
+@ electrostatic potential | The work done in bringing a unit positive charge from infinity to a point
+@ equipotential surface | A surface with the same value of the potential at all points
+@ capacitance | The ratio of the charge on a conductor to its potential
+@ dielectric constant | The factor by which the capacitance grows when a dielectric fills the space between the plates
+@ dielectric strength | The largest electric field that a dielectric can stand without breaking down
+@ electrostatic shielding | The field inside the cavity of a conductor is always zero
+?2 How much work is done in moving a charge along an equipotential surface? | None | $qV$ | $2qV$ | $qE$ | The potential difference between any two points is zero. The field is normal to the surface.
+? What is the SI unit of capacitance? | Farad | Volt | Coulomb | Ohm | One farad is one coulomb per volt: 1 F = 1 C/V.
+?2 What happens to the capacitance when the plates of a parallel plate capacitor are moved apart? | It decreases | It increases | It does not change | It becomes infinite | $C = ε₀A/d$, so the capacitance falls as $d$ grows.
+=== 12-phy-3
+@ electric current | The rate of flow of charge through a cross-section
+@ drift velocity | The average velocity of the electrons in a conductor due to an electric field
+@ mobility | The magnitude of the drift velocity for a unit electric field
+@ resistivity | The resistance of a conductor of unit length and unit area of cross-section
+@ electromotive force | The potential difference between the electrodes of a cell when no current flows
+@ internal resistance | The resistance that the electrolyte of a cell offers to the current
+% On which conservation law or idea is this based: {}? | Kirchhoff's junction rule = Conservation of charge ; Kirchhoff's loop rule = Conservation of energy ; Wheatstone bridge at balance = No current through the galvanometer ; relaxation time = Average time between two collisions
+?2 How does the resistivity of a semiconductor change when it is heated? | It decreases | It increases | It stays the same | It becomes zero at once | More charge carriers become free. In metals the resistivity increases.
+? What is the SI unit of resistivity? | Ω m | Ω/m | Ω | S/m | $ρ = RA/l$ has the unit Ω m² divided by m.
+=== 12-phy-4
+@ Lorentz force | The total force on a charge in electric and magnetic fields
+@ Biot-Savart law | The law for the magnetic field due to a small current element
+@ Ampere's circuital law | The line integral of the magnetic field round a closed loop equals $μ₀$ times the enclosed current
+@ solenoid | A long wire wound in the form of a helix with closely spaced turns
+@ shunt | A small resistance joined in parallel to a galvanometer to make an ammeter
+@ magnetic moment | The product of the current and the area of a loop
+% What path does a charge take in a uniform magnetic field when it moves {}? | at right angles to the field = Circle ; along the field = Straight line ; at an angle between 0° and 90° = Helix | Parabola
+?2 How much work does a magnetic force do on a moving charge? | None | $qvB$ | $qV$ | $2qvB$ | The force is always perpendicular to the velocity. It changes the direction, not the speed.
+? How do two parallel wires with currents in the same direction behave? | They attract each other | They repel each other | They do not act on each other | They rotate | Wires with currents in opposite directions repel each other.
+?2 How is a galvanometer changed into a voltmeter? | By a large resistance in series | By a small resistance in parallel | By a large resistance in parallel | By a small resistance in series | A voltmeter must draw only a very small current.
+=== 12-phy-5
+@ magnetisation | The net magnetic moment per unit volume of a material
+@ magnetic susceptibility | The ratio of the magnetisation to the magnetic intensity
+@ Curie temperature | The temperature above which a ferromagnet becomes a paramagnet
+@ Meissner effect | The perfect diamagnetism of superconductors
+@ domains | Small regions in a ferromagnet in which all atomic dipoles are aligned
+% To which class does this material belong: {}? | bismuth and copper = Diamagnetic ; aluminium and sodium = Paramagnetic ; iron, cobalt and nickel = Ferromagnetic | Superconducting
+? What does Gauss's law for magnetism state? | The net magnetic flux through a closed surface is zero | Magnetic poles exist alone | The flux equals the current | The field is zero everywhere | There are no magnetic monopoles.
+?2 What happens when a bar magnet is cut into two halves? | Two smaller magnets with two poles each result | One half is a north pole only | Both halves lose their magnetism | One half has no pole | A single magnetic pole does not exist.
+?2 How does a diamagnetic substance behave in a non-uniform field? | It moves from the stronger to the weaker part | It moves to the stronger part | It does not feel any force | It begins to turn quickly | The susceptibility of a diamagnetic substance is small and negative.
+? What is the shape of magnetic field lines? | Continuous closed loops | Straight lines without end | Lines that begin at charges | Circles that cross each other | They leave the magnet at the north pole and run inside it from south to north.
+=== 12-phy-6
+@ electromagnetic induction | The production of an emf by a changing magnetic flux
+@ Lenz's law | The induced emf has a direction in which it opposes the change that produced it
+@ motional emf | The emf in a conductor that moves in a magnetic field
+@ self-inductance | The flux linkage of a coil for a unit current through the same coil
+@ mutual inductance | The flux linkage of one coil for a unit current in another coil
+@ AC generator | A machine that converts mechanical energy into electrical energy by rotating a coil
+? Who discovered electromagnetic induction in Europe in 1831? | Michael Faraday | Hans Christian Oersted | André-Marie Ampère | Heinrich Hertz | Joseph Henry made similar discoveries in the USA.
+? What is the SI unit of magnetic flux? | Weber | Tesla | Henry | Farad | One weber is one tesla times one square metre: 1 Wb = 1 T m².
+?2 Which conservation law stands behind Lenz's law? | Conservation of energy | Conservation of charge | Conservation of mass | Conservation of momentum | If the induced current helped the change, energy would come from nothing.
+?2 On what does the self-inductance of a solenoid depend? | On its geometry and the medium inside | On the current through it | On the applied voltage | On the time | $L = μ₀μᵣn²Al$ for a long solenoid.
+=== 12-phy-7
+@ rms value | The value of a direct current that produces the same average heat as the alternating current
+@ capacitive reactance | The opposition of a capacitor to an alternating current, $1/ωC$
+@ impedance | The total opposition of a circuit with resistor, inductor and capacitor to an alternating current
+@ power factor | The cosine of the phase angle between voltage and current
+@ transformer | A device that changes an alternating voltage by mutual induction
+@ wattless current | A current that flows in a circuit without using power
+% How does the current stand to the voltage in an AC circuit with only {}? | a resistor = In phase with it ; an inductor = Behind it by 90° ; a capacitor = Ahead of it by 90° | Opposite to it by 180°
+?2 What is true at resonance in a series LCR circuit? | The impedance is least and the current largest | The impedance is largest | The current is zero | The phase angle is 90° | Inductive and capacitive reactance are equal, so $Z = R$.
+?2 Why is electric power sent over long distances at high voltage? | The current is small and so is the loss of heat | High voltage is safer | The wires become lighter | The frequency becomes higher | The loss is $I²R$.
+=== 12-phy-8
+@ displacement current | The current due to a changing electric field, added by Maxwell
+@ electromagnetic wave | A wave of oscillating electric and magnetic fields perpendicular to each other
+@ electromagnetic spectrum | The classification of electromagnetic waves by their frequency
+@ Maxwell's equations | The four equations that describe all electric and magnetic phenomena
+@ radiation pressure | The pressure that electromagnetic waves exert on a surface
+% Which kind of wave is used for {}? | radar systems and ovens in the kitchen = Microwaves ; remote switches of televisions = Infrared waves ; killing germs in water purifiers = Ultraviolet rays ; pictures of broken bones = X-rays ; radio and television broadcasting = Radio waves ; destroying cancer cells = Gamma rays
+? What is the source of an electromagnetic wave? | An accelerated charge | A charge at rest | A steady current | A permanent magnet | An oscillating charge produces a wave of the same frequency.
+?2 What is the ratio of the amplitudes $E₀/B₀$ in an electromagnetic wave in vacuum? | The speed of light $c$ | $1/c$ | $c²$ | Always 1 | The two amplitudes are linked by $B₀ = E₀/c$.
+? Which waves have the shortest wavelength? | Gamma rays | X-rays | Radio waves | Infrared waves | Their wavelength is below about $10^{−10}$ m, that of radio waves above 0.1 m.
+? Who produced and detected electromagnetic waves for the first time in 1887? | Heinrich Hertz | James Clerk Maxwell | Jagdish Chandra Bose | Guglielmo Marconi | Maxwell had predicted them in theory. Bose later made much shorter waves.
+=== 12-phy-9
+@ total internal reflection | Light is completely reflected inside a denser medium when the angle of incidence is greater than the critical angle
+@ critical angle | The angle of incidence for which the angle of refraction is 90°
+@ power of a lens | The reciprocal of the focal length in metres
+@ near point | The closest distance at which the eye can see clearly, about 25 cm
+@ angle of minimum deviation | The smallest angle by which a prism turns a ray of light
+@ optical fibre | A thin glass thread that guides light by repeated total internal reflection
+% Which optical part or property is meant: {}? | lens near the object in a telescope with a large focal length and aperture = Objective ; lens through which the eye looks = Eyepiece ; mirror instead of an objective lens in large telescopes = Concave mirror ; unit of the power of a lens = Dioptre
+?2 Why are the objectives of modern telescopes mirrors? | There is no chromatic aberration in a mirror | Mirrors make objects smaller | Lenses do not collect light | Mirrors need no support | A mirror also weighs less and can be supported over its whole back.
+? Which device depends on total internal reflection? | Optical fibre | Plane mirror | Spectacles | Camera lens | The sparkle of a diamond is another example.
+=== 12-phy-10
+@ wavefront | A surface of constant phase
+@ Huygens principle | Every point of a wavefront is a source of secondary wavelets
+@ coherent sources | Sources with a constant phase difference
+@ interference | The redistribution of light intensity when two coherent waves meet
+@ diffraction | The bending of light round the edges of an obstacle
+@ Brewster's angle | The angle of incidence at which the reflected light is completely polarised
+% What is the shape of the wavefront of light {}? | from a point source = Spherical ; from a very distant star = Plane ; from a long narrow slit = Cylindrical | Cubical
+?2 What happens to the fringe width in Young's experiment when the distance between the slits is doubled? | It becomes half | It doubles | It does not change | It becomes four times as large | The fringe width is $β = λD/d$.
+?2 What does polarisation prove about light? | It is a transverse wave | It is a longitudinal wave | It consists of particles | It has no speed limit | Sound waves in air are longitudinal and cannot be polarised.
+?2 Which property of light does not change on refraction? | Frequency | Wavelength | Speed | Direction | Speed and wavelength change in the same ratio.
+=== 12-phy-11
+@ photoelectric effect | The emission of electrons from a metal when light of suitable frequency falls on it
+@ work function | The smallest energy that an electron needs to escape from a metal surface
+@ threshold frequency | The lowest frequency of light that can cause photoelectric emission
+@ stopping potential | The negative potential of the collector at which the photocurrent becomes zero
+@ photon | A quantum of light energy $hν$
+@ de Broglie wavelength | The wavelength of the wave that belongs to a moving particle, $h/p$
+% Who is connected with this: {}? | explanation of the photoelectric effect in 1905 = Albert Einstein ; matter waves in 1924 = Louis de Broglie ; discovery of the electron in 1897 = J.J. Thomson ; measurement of the charge of the electron with oil drops = R.A. Millikan
+?2 What happens when the intensity of light above the threshold frequency is raised? | More electrons are emitted | The electrons become faster | The stopping potential rises | The work function falls | The maximum kinetic energy depends only on the frequency and the metal.
+=== 12-phy-12
+@ impact parameter | The perpendicular distance of the initial velocity of the alpha particle from the centre of the nucleus
+@ ionisation energy | The smallest energy needed to free the electron from the ground state
+@ ground state | The lowest energy state of an atom
+@ excited state | A state of an atom with an energy above the lowest
+@ energy level diagram | A picture of the energies of the stationary states of an atom
+% Who proposed or did this: {}? | plum pudding model = J.J. Thomson ; nuclear model of the atom = Ernest Rutherford ; stationary orbits with fixed angular momentum = Niels Bohr ; scattering of alpha particles on a gold foil in the laboratory = Hans Geiger and Ernest Marsden
+?2 What did the scattering of a few alpha particles through large angles show? | The positive charge is concentrated in a tiny nucleus | Electrons are heavy | The atom is solid everywhere | Gold is radioactive | Only about 1 in 8000 particles was deflected by more than 90°.
+?2 What is the condition for the orbits in Bohr's model? | Angular momentum is a multiple of $h/2π$ | The speed is always the same | The radius is a multiple of $h$ | The energy is zero | De Broglie later explained this with standing waves.
+=== 12-phy-13
+@ isotopes | Nuclides with the same number of protons but different numbers of neutrons
+@ isobars | Nuclides with the same mass number
+@ isotones | Nuclides with the same number of neutrons
+@ mass defect | The difference between the mass of the nucleons and the mass of the nucleus
+@ binding energy | The energy needed to separate a nucleus into its nucleons
+@ nuclear fission | The splitting of a heavy nucleus into lighter nuclei
+@ nuclear fusion | The joining of light nuclei to a heavier nucleus
+% What is emitted or true: {}? | alpha decay = A helium nucleus ; beta minus decay = An electron and an antineutrino ; gamma decay = A photon of high energy | A free proton
+?2 For which mass numbers is the binding energy per nucleon nearly constant and largest? | 30 to 170 | 1 to 4 | 200 to 240 | 5 to 10 | It has a maximum of about 8.75 MeV at iron 56.
+?2 How does the density of nuclear matter depend on the mass number? | It does not depend on it | It grows with it | It falls with it | It grows with its square | The radius is $R₀A^{1/3}$, so the volume is proportional to $A$.
+? What is the source of energy in the Sun? | Fusion of hydrogen to helium | Fission of uranium | Burning of coal | Radioactive decay of radium | Very high temperature is needed for thermonuclear fusion.
+=== 12-phy-14
+@ intrinsic semiconductor | A pure semiconductor with equal numbers of electrons and holes
+@ doping | The deliberate addition of a small amount of an impurity to a semiconductor
+@ hole | The vacancy with an effective positive charge left by an electron
+@ depletion region | The zone on both sides of a junction without free charge carriers
+@ forward bias | The p-side is connected to the positive terminal of the battery
+@ rectifier | A circuit that converts alternating current into direct current
+% How large is the energy gap $E~{g}$ of this kind of solid: {}? | metals = Zero or overlapping bands ; insulators = More than 3 eV ; semiconductors = Less than 3 eV | Exactly 100 eV
+? Which element makes silicon an n-type semiconductor? | Arsenic | Boron | Aluminium | Indium | Pentavalent atoms give one extra electron. Trivalent atoms make a p-type semiconductor.
+?2 What are the majority carriers in a p-type semiconductor? | Holes | Electrons | Protons | Ions | In an n-type semiconductor they are electrons.
+?2 What happens to the depletion region under reverse bias? | It becomes wider | It becomes narrower | It disappears | It becomes a conductor | The barrier height grows and only a very small current flows.
+? How often per cycle does a full-wave rectifier give an output? | In both half cycles | In one half cycle only | Never | Once in two cycles | A half-wave rectifier uses only one half of the cycle.

@@ -2,12 +2,9 @@
    and the answer is calculated. NUM[chapter] = [{ n: how many, d: difficulty, f: (r) => ({ en, hi, o: [right, three wrong ones] or { en: [...], hi: [...] }, ex: { en, hi } }) }]
    A pattern may have up to 20 questions; new patterns belong at the end of a chapter, so that the numbers of the questions keep their meaning. */
 import { gcd, N, F, root } from '../src/lib/drill.js';
-/* the right answer and the first three candidates that differ from it and from each other */
-export const W = (right, ...c) => { const o = [String(right)]; for (const x of c.map(String)) if (o.length < 4 && !o.includes(x) && !/NaN|undefined|Infinity/.test(x)) o.push(x); return o; };
-/* numbers near the right one, with a unit */
-export const near = (v, s = 1, en = '', hi = en, d = 2) => { const l = [v, v + s, v - s, v + 2 * s, v + 3 * s].filter((x, i) => !i || x > 0 || v <= 0), f = (u) => W(...l.map((x) => N(x, d) + u)); return { en: f(en), hi: f(hi) }; };
-export const TR = [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29], [9, 40, 41]];
-const u = (en, hi) => (v) => ({ en: v.map((x) => x + en), hi: v.map((x) => x + hi) }), cm = u(' cm', ' सेमी'), m = u(' m', ' मीटर');
+import { W, near, TR, u, cm, m } from './num.mjs';
+import NUM11 from './numbers-11.mjs';
+import NUM12 from './numbers-12.mjs';
 export const NUM = {
   '10-mat-6': [
     { n: 3, f: (r) => { const k = r.int(2, 4), a = r.int(2, 6), c = r.int(2, 7), b = a * k; return { en: `In triangle $ABC$ the line $DE$ is parallel to $BC$, with $D$ on $AB$ and $E$ on $AC$. $AD = ${a}$ cm, $DB = ${b}$ cm and $AE = ${c}$ cm. How long is $EC$?`, hi: `त्रिभुज $ABC$ में $DE ∥ BC$ है, जहाँ $D$ भुजा $AB$ पर और $E$ भुजा $AC$ पर है। $AD = ${a}$ सेमी, $DB = ${b}$ सेमी और $AE = ${c}$ सेमी है। $EC$ की लंबाई कितनी है?`, o: cm(W(c * k, c * k + a, c + b - a, c * (k + 1), c * k - 1)), ex: { en: `By the basic proportionality theorem {{AD//DB}} = {{AE//EC}}, so $EC = {{${b} × ${c}//${a}}} = ${c * k}$ cm.`, hi: `आधारभूत समानुपातिकता प्रमेय से {{AD//DB}} = {{AE//EC}}, अतः $EC = {{${b} × ${c}//${a}}} = ${c * k}$ सेमी।` } }; } },
@@ -50,3 +47,4 @@ export const NUM = {
     { n: 3, f: (r) => { const s = r.int(4, 10), k = 6 - Math.abs(s - 7); return { en: `Two dice are thrown together. What is the probability that the sum is ${s}?`, hi: `दो पासे एक साथ फेंके जाते हैं। योग ${s} आने की प्रायिकता क्या है?`, o: W(F(k, 36), F(k + 1, 36), F(1, 6) === F(k, 36) ? F(1, 4) : F(1, 6), F(s, 36), F(k + 3, 36), F(1, 12)), ex: { en: `There are 36 equally likely results and ${k} of them have the sum ${s}.`, hi: `36 समप्रायिक परिणामों में से ${k} का योग ${s} है।` } }; } },
     { n: 3, d: 1, f: (r) => { const p = r.int(5, 95) / 100; return { en: `The probability of an event is ${N(p)}. What is the probability that it does not happen?`, hi: `किसी घटना की प्रायिकता ${N(p)} है। उसके न होने की प्रायिकता क्या है?`, o: W(N(1 - p), N(p), N(1 + p), N(p / 2, 3), N(1 - p / 2, 3)), ex: { en: `The two probabilities add up to 1: $1 − ${N(p)} = ${N(1 - p)}$.`, hi: `दोनों प्रायिकताओं का योग 1 होता है: $1 − ${N(p)} = ${N(1 - p)}$।` } }; } }],
 };
+Object.assign(NUM, NUM11, NUM12);
