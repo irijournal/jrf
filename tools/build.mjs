@@ -8,16 +8,18 @@ import { gzipSync } from 'node:zlib';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'); const C = join(ROOT, 'src/content');
 import { plain as bare } from '../src/lib/marks.js';
+import { make } from './plain.mjs';
 const plain = (s) => bare(s).replace(/\s+/g, ' ').trim();
 const words = (b) => (typeof b === 'string' ? b : b.list ? b.list.join(' ') : b.tab ? b.tab.flat().join(' ') : b.box ? [b.box.t].concat(b.box.p).join(' ') : b.more ? [b.more.t].concat(b.more.p).map(words).join(' ') : b.work ? [b.work.t, b.work.q].join(' ') : b.eq || b.rx ? [].concat(b.eq || b.rx).join(' ') : b.h || '');
 export async function chapters() {
-  const out = []; for (const l of ['hi', 'en']) for (const f of readdirSync(join(C, l)).filter((x) => x.endsWith('.js')).sort()) { const p = join(C, l, f); out.push({ l, f, p, d: (await import(pathToFileURL(p).href + '?t=' + statSync(p).mtimeMs)).default }); } return out;
+  const r = make(); if (r.bad.length) { console.error(r.bad.join('\n')); process.exit(1); }
+  const out = []; for (const dir of ['', 'made']) for (const l of ['hi', 'en']) for (const f of readdirSync(join(C, dir, l)).filter((x) => x.endsWith('.js')).sort()) { const p = join(C, dir, l, f); out.push({ l, f, p, dir, d: (await import(pathToFileURL(p).href + '?t=' + statSync(p).mtimeMs)).default }); } return out;
 }
 export async function index() {
   const list = await chapters(), META = {}, LOAD = {}, SRC = {}, S = { hi: [], en: [] };
-  for (const { l, f, d } of list) {
+  for (const { l, f, d, dir } of list) {
     const at = 'c' + d.id; (META[d.id] = META[d.id] || {})[l] = { q: d.q.length, qi: d.q.map((q) => q.id), s: d.read.map((s) => s.id), m: d.explore.map((m) => [m.id, m.kind, m.t, m.d]), c: (d.cards || []).length, w: (d.watch || []).length, tp: d.topics || {}, min: d.min, line: d.line, st: d.st };
-    (LOAD[d.id] = LOAD[d.id] || {})[l] = `() => import('./${l}/${f}')`; (SRC[d.id] = SRC[d.id] || {})[l] = d.src ? { ed: d.src.ed } : null;
+    (LOAD[d.id] = LOAD[d.id] || {})[l] = `() => import('./${dir ? dir + '/' : ''}${l}/${f}')`; (SRC[d.id] = SRC[d.id] || {})[l] = d.src ? { ed: d.src.ed } : null;
     d.read.forEach((s) => { const x = plain(s.p.map(words).join(' ')); S[l].push(['section', d.id, `${at}-read-${s.id}`, s.h, x.slice(0, 130) + (x.length > 130 ? ' …' : ''), x.slice(0, 2600)]); });
     (d.terms || []).forEach((x) => S[l].push(['term', d.id, `${at}-revise-terms`, x[0], plain(x[1])])); (d.dates || []).forEach((x) => S[l].push(['date', d.id, `${at}-revise-dates`, x[0], plain(x[1])]));
     d.explore.forEach((m) => S[l].push(['module', d.id, `${at}-explore-${m.id}`, plain(m.t), plain(m.d)]));

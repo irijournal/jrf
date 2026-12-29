@@ -1,0 +1,255 @@
+=== 10-geo-1
+@ resource | Anything in our environment that can satisfy our needs, is technically accessible, economically feasible and culturally acceptable
+@ sustainable development | Development that does not damage the environment and does not compromise the needs of future generations
+@ stock | Materials in the environment that could satisfy human needs but for which the technology is missing
+@ reserves | A part of the stock that can be used with existing technology but is being saved for future needs
+@ gross cropped area | The net sown area plus the area sown more than once in an agricultural year
+@ bad land | Land that has become unfit for cultivation because running water has cut deep channels into it
+@ sheet erosion | The washing away of the top layer of soil over large areas by flowing water
+@ bhangar | The old alluvial soil that often contains kanker nodules
+% Which soil fits this description best: {}? | deposited by the Indus, Ganga and Brahmaputra = Alluvial soil ; ideal for growing cotton and made of lava = Black soil ; develops under high temperature and heavy rainfall with intense leaching = Laterite soil ; sandy, saline and poor in humus = Arid soil ; loamy in valleys and coarse grained on upper slopes = Forest soil
+% In which group of resources does this belong: {}? | coal = Non-renewable ; solar energy = Renewable ; oceanic resources beyond 200 nautical miles = International ; a private house = Individual ; a public park = Community owned
+? When was the International Earth Summit held at Rio de Janeiro? | 1992 | 1972 | 1987 | 2002 | More than 100 heads of state met there in June 1992 and signed a declaration on climate change and biological diversity.
+? What share of the land area of India is plain? | About 43 per cent | About 30 per cent | About 27 per cent | About 60 per cent | Plains cover about 43 per cent, mountains 30 and plateaus 27 per cent.
+?2 Which method reduces soil erosion on steep slopes? | Terrace farming | Deep ploughing downhill | Overgrazing | Felling of trees | Steps cut into the slope slow down the running water.
+?2 In which state is over-irrigation the main cause of land degradation? | Punjab | Jharkhand | Odisha | Gujarat | Too much irrigation leads to waterlogging and raises salinity and alkalinity.
+?a2 Black soil is good for growing cotton. | It holds moisture well and is made of fine clayey material. | 0 | Because it keeps moisture, the cotton plant gets water even in dry weather.
+=== 10-geo-2
+@ biodiversity | The rich variety of wildlife and cultivated species in form and function, closely linked by a network of dependencies
+@ reserved forests | Forests regarded as the most valuable for the conservation of forest and wildlife resources
+@ protected forests | Forest land that is protected by the state from any further depletion
+@ unclassed forests | Forests and wastelands that belong to the government, private individuals and communities
+@ sacred groves | Patches of forest left untouched by local people because they belong to gods and goddesses
+@ Joint Forest Management | A programme in which local communities take part in managing and restoring degraded forests
+% With which place or people is this linked: {}? | Chipko movement = Himalayas ; Sariska Tiger Reserve = Rajasthan ; Beej Bachao Andolan = Tehri ; Bhairodev Dakav Sonchuri = Alwar ; first resolution for Joint Forest Management = Odisha
+? In which year was the Indian Wildlife Protection Act passed? | 1972 | 1952 | 1986 | 1992 | It provided for the protection of habitats and published a list of protected species.
+? When was Project Tiger launched? | 1973 | 1988 | 1965 | 1991 | It is one of the best-known wildlife campaigns in the world.
+? Which state has the largest area under permanent forests? | Madhya Pradesh | Kerala | Bihar | Punjab | About 75 per cent of its total forest area is reserved or protected.
+?2 Which drug, obtained from the Himalayan yew, is used against some cancers? | Taxol | Quinine | Aspirin | Penicillin | It is taken from the bark, needles, twigs and roots of the yew, which is therefore under threat.
+?2 What did the villagers of Alwar district forbid in the Bhairodev Dakav Sonchuri? | Hunting | Farming | Grazing of goats | Collecting water | They declared 1,200 hectares of forest a reserve with their own rules.
+?2 Which of these was a main reason for forest losses in the colonial period? | Railways, agriculture and commercial forestry | Tourism in national parks | Nuclear power plants | Growth of sacred groves | Expansion of railways, farming, forestry and mining caused the greatest damage.
+?a2 Conservation of forests needs the help of local communities. | Many communities depend on the forest for their living. | 0 | Those who live from the forest have a strong interest in its protection.
+=== 10-geo-3
+@ water scarcity | A shortage of water caused by over-use, unequal access or pollution, not only by low rainfall
+@ multi-purpose project | A river project that serves several aims such as irrigation, electricity, flood control and water supply
+@ rainwater harvesting | The collecting and storing of rainwater for later use
+@ dam | A barrier across flowing water that obstructs, directs or slows down the flow
+@ tankas | Underground tanks in the houses of Bikaner, Phalodi and Barmer for storing drinking water
+@ guls | Diversion channels of the Western Himalayas for agriculture
+@ khadins | Rain-fed storage structures in Jaisalmer that let the water stand and moisten the soil
+@ palar pani | Rainwater, considered the purest form of natural water in Rajasthan
+% On which river does this dam stand: {}? | Hirakud = Mahanadi ; Sardar Sarovar = Narmada ; Bhakra Nangal = Satluj ; Tehri = Bhagirathi ; Nagarjuna Sagar = Krishna
+? Who called dams the temples of modern India? | Jawaharlal Nehru | Mahatma Gandhi | Sardar Patel | Lal Bahadur Shastri | He believed that they would join the development of farming and village life with industry.
+? In which state is the bamboo drip irrigation system about 200 years old? | Meghalaya | Rajasthan | Kerala | Punjab | Spring water is carried by bamboo pipes and drips near the roots of the plants.
+? Which was the first state to make rooftop rainwater harvesting compulsory for all houses? | Tamil Nadu | Gujarat | Assam | Haryana | There are legal provisions to punish those who do not follow the rule.
+?2 Against which project did the Narmada Bachao Andolan protest? | Sardar Sarovar Dam | Hirakud Dam | Bhakra Nangal Dam | Tehri Dam | It first took up the trees that would be under water and later the rehabilitation of the displaced people.
+?2 Why can large dams increase floods? | Sediment fills the reservoir | They stop all rainfall | They cool the river water | They raise the sea level | When the reservoir holds sediment, there is less room for the water of heavy rain.
+=== 10-geo-4
+@ primitive subsistence farming | Farming on small patches of land with simple tools and family labour, depending on the monsoon and natural fertility
+@ jhumming | The name of slash and burn agriculture in Assam, Meghalaya, Mizoram and Nagaland
+@ intensive subsistence farming | Labour-intensive farming in densely populated areas with high doses of inputs and irrigation
+@ plantation | A kind of commercial farming in which a single crop is grown on a large area
+@ zaid | The short cropping season in the summer months between rabi and kharif
+@ sericulture | The rearing of silkworms for the production of silk fibre
+@ horticulture | The growing of fruits, vegetables and flowers
+@ Minimum Support Price | The price announced by the government at which it buys farm produce to protect farmers
+% In which group does this crop belong: {}? | wheat = Rabi crop ; paddy = Kharif crop ; watermelon = Zaid crop ; tea = Plantation crop ; jute = Fibre crop ; mustard = Oilseed of the rabi season
+% Which temperature and rainfall does this crop need: {}? | rice = Above 25 °C and more than 100 cm of rain ; wheat = Cool growing season and 50 to 75 cm of rain ; sugar cane = 21 to 27 °C and 75 to 100 cm of rain ; coffee of the Arabica kind = Shade, hills and well-drained soil
+? Which crop is known as the golden fibre? | Jute | Cotton | Silk | Hemp | It grows well on fertile soils of flood plains that are renewed every year.
+? Which are the main rabi crops of India? | Wheat, barley, peas and gram | Paddy, maize and jowar | Cucumber and watermelon | Cotton and jute | They are sown in winter from October to December and harvested in summer.
+?2 Which crop is a legume and helps to restore the fertility of the soil? | Pulses | Wheat | Sugar cane | Maize | Leguminous plants fix nitrogen from the air.
+? Who started the Bhoodan Gramdan movement? | Vinoba Bhave | Jawaharlal Nehru | Mahatma Phule | Sunderlal Bahuguna | He began it at Pochampalli in Telangana; it is also called the bloodless revolution.
+?2 Which state is the largest producer of rubber in India? | Kerala | Punjab | Bihar | Rajasthan | Rubber is an equatorial crop and needs moist, humid climate with more than 200 cm of rain.
+=== 10-geo-5
+@ mineral | A homogeneous, naturally occurring substance with a definable internal structure
+@ ore | An accumulation of any mineral mixed with other elements
+@ placer deposits | Minerals found as alluvial deposits in the sands of valley floors and at the base of hills
+@ rat-hole mining | Mining in Meghalaya done by family members in the form of a long narrow tunnel
+@ biogas | A gas made by the decomposition of shrubs, farm waste, animal and human waste
+@ geothermal energy | Heat and electricity produced by using the heat from the interior of the Earth
+@ tidal energy | Electricity generated by using the rise and fall of the sea
+% What is this place best known for: {}? | Khetri = Copper ; Bailadila = Iron ore ; Koderma = Mica ; Panchpatmali = Bauxite ; Jharia = Coking coal ; Digboi = Petroleum
+% Which kind of coal is this: {}? | highest quality hard coal = Anthracite ; the most popular coal in commercial use = Bituminous ; low grade brown coal, soft with high moisture = Lignite ; decaying plants in swamps = Peat
+? Which is the finest iron ore with up to 70 per cent iron? | Magnetite | Hematite | Limonite | Siderite | It has excellent magnetic qualities, which are valuable in the electrical industry.
+? From which ore is aluminium obtained? | Bauxite | Galena | Cassiterite | Pyrite | Alumina is first extracted from bauxite and then aluminium.
+?2 Why is solar energy important for the future of India? | The country is tropical and gets much sunlight | Coal has no use in power plants | It needs no equipment at all | It works only at night | India has enormous possibilities for tapping solar energy.
+? Where are the largest wind farm clusters in India? | From Nagarcoil to Madurai | From Delhi to Agra | From Patna to Gaya | From Shimla to Leh | The largest cluster is located in Tamil Nadu.
+?2 Which state is the largest producer of manganese ore according to the present textbook? | Madhya Pradesh | Kerala | Punjab | Assam | Manganese is used mainly in the manufacture of steel and ferro-manganese alloy.
+=== 10-geo-6
+@ manufacturing | The production of goods in large quantities after processing from raw materials to more valuable products
+@ agglomeration economies | The advantages that industries gain by coming together near urban centres
+@ basic industry | An industry that supplies its products as raw materials to make other goods
+@ consumer industry | An industry that makes goods for direct use by people
+@ joint sector industry | An industry run jointly by the state and individuals
+@ thermal pollution | Pollution of water by hot water from factories and thermal plants
+% To which group does this industry belong: {}? | cotton textiles = Agro-based ; iron and steel = Mineral-based ; sugar mills run by producers of the raw material = Cooperative ; BHEL and SAIL = Public sector ; TISCO = Private sector
+% For which industry is this place well known: {}? | Bengaluru = Electronics ; Kolkata and the Hugli basin = Jute ; Jamshedpur = Iron and steel ; Chennai and Gurugram = Automobiles ; Mumbai and Ahmedabad = Cotton textiles
+? In what proportion are iron ore, coking coal and limestone needed for steel? | 4 : 2 : 1 | 1 : 2 : 4 | 2 : 4 : 1 | 1 : 1 : 1 | Some manganese is also required to harden the steel.
+? In which year was the first successful textile mill established in Mumbai? | 1854 | 1905 | 1818 | 1947 | The two world wars later helped the growth of the industry.
+?2 Why is most of the jute industry in the Hugli basin? | Jute areas are near and water transport is cheap | It has the largest coal mines | The climate is dry | The government forbids mills elsewhere | Water for processing raw jute, cheap labour and the port of Kolkata help too.
+?2 What is the main raw material of cement? | Limestone | Bauxite | Copper | Mica | Silica and gypsum are also needed. The first plant was set up in Chennai in 1904.
+?2 Which step reduces industrial pollution of fresh water? | Reusing and recycling water in stages | Pumping more groundwater | Building taller chimneys | Using more coal | Hot water and effluents must also be treated before they are let into rivers and ponds.
+=== 10-geo-7
+@ Golden Quadrilateral | The six-lane super highways that link Delhi, Kolkata, Chennai and Mumbai
+@ National Highways | Roads that link extreme parts of the country and are maintained by the central government
+@ balance of trade | The difference between exports and imports of a country
+@ trade | The exchange of goods among people, states and countries
+@ favourable balance of trade | The value of exports is higher than the value of imports
+@ mass communication | Entertainment and information for many people through radio, television, newspapers, books and films
+% In which state is this port: {}? | Kandla = Gujarat ; Marmagao = Goa ; Paradip = Odisha ; Tuticorin = Tamil Nadu ; Kochi = Kerala ; Haldia = West Bengal
+% What is this port or waterway known for: {}? | Mumbai = The biggest port with a spacious natural harbour ; Visakhapatnam = The deepest landlocked and well-protected port ; Chennai = One of the oldest artificial ports ; National Waterway No. 1 = The Ganga between Prayagraj and Haldia ; Kandla = The first port developed after Independence
+? Which two places are the ends of the North-South Corridor? | Srinagar and Kanniyakumari | Silchar and Porbandar | Delhi and Mumbai | Amritsar and Kolkata | The East-West Corridor joins Silchar and Porbandar.
+? When did the first train run in India, from Mumbai to Thane? | 1853 | 1947 | 1900 | 1818 | It covered a distance of 34 km.
+?2 What is the great advantage of pipelines? | No losses or delays by reloading | Low cost of laying | They carry passengers | They need no planning | The first cost is high, but the running costs are very low.
+? Which organisation builds roads in the bordering areas of the country? | Border Roads Organisation | Food Corporation of India | Reserve Bank of India | Indian Railways | It was established in 1960 for roads of strategic importance.
+?2 Why is air travel especially useful in the north-eastern states? | Rivers, dense forests and hills make other routes difficult | Air fares are the lowest there | There are no people in the villages | Railways are forbidden | Big rivers and frequent floods add to the difficulties.
+=== 10-pol-1
+@ ethnic | A social division based on shared culture, common descent or similarity of physical type
+@ majoritarianism | The belief that the majority community may rule as it wants and disregard the wishes of the minority
+@ civil war | A violent conflict between opposing groups within a country
+@ prudential | Based on careful calculation of gains and losses, not only on moral considerations
+@ checks and balances | A system in which each organ of government limits the power of the others
+@ community government | A government elected by people of one language community, with power over culture, education and language
+% What fits this group or place: {}? | the majority in the Flemish region of Belgium = Dutch-speaking ; the Wallonia region of Belgium = French-speaking ; the majority community of Sri Lanka = Sinhala-speaking ; a large minority in Sri Lanka = Tamil-speaking
+% Which kind of power sharing is this: {}? | legislature, executive and judiciary = Horizontal distribution ; central and state governments = Vertical division ; reserved seats for women and minorities = Sharing among social groups ; a coalition of two parties = Sharing among political parties
+? In which year did Sinhala become the only official language of Sri Lanka? | 1956 | 1948 | 1972 | 1983 | The Act of 1956 disregarded Tamil and began a series of majoritarian measures.
+? How often did Belgium amend its constitution between 1970 and 1993? | Four times | Once | Ten times | Never | The aim was an arrangement that lets everyone live together in the same country.
+?2 Which is a moral reason for power sharing? | It is the very spirit of democracy | It reduces conflict | It makes the state stable | It avoids civil war | People have a right to be consulted on how they are governed.
+?2 Why is Brussels a special case? | The French-speaking majority of the city is a minority in the country | It lies outside Belgium | Nobody there speaks French | It has no government | About 80 per cent of its people speak French; in the country Dutch speakers are the majority.
+?a2 Power sharing is good for democracy. | It helps to reduce the possibility of conflict between social groups. | 0 | This is the prudential reason; the moral reason is the value of sharing itself.
+=== 10-pol-2
+@ federalism | A system in which power is divided between a central authority and the constituent units of the country
+@ jurisdiction | The area over which someone has legal authority
+@ coalition government | A government formed by at least two political parties coming together
+@ decentralisation | Taking power away from central and state governments and giving it to local government
+@ gram sabha | A body of all voters of a village that supervises the panchayat
+@ holding together federation | A federation in which a large country divides its power between the states and the centre
+@ coming together federation | A federation formed when independent states join to make a bigger unit
+% To which list does this subject belong: {}? | defence and currency = Union List ; police and agriculture = State List ; education and marriage = Concurrent List ; computer software = Residuary subjects
+% Which kind of system is this: {}? | India = Holding together federation ; USA = Coming together federation ; Sri Lanka = Unitary system | Confederation of kings
+? Which amendment gave rural and urban local government constitutional status? | The amendment of 1992 | The amendment of 1976 | The amendment of 1950 | The amendment of 2005 | At least one-third of all positions are reserved for women.
+? How many languages are included in the Eighth Schedule? | 22 | 18 | 14 | 29 | Hindi is the official language; the other scheduled languages are recognised besides it.
+? Who heads a municipal corporation? | Mayor | Sarpanch | Governor | Collector | Municipalities have a chairperson, corporations a mayor.
+?2 Which law prevails if a state law and a central law on a concurrent subject conflict? | The central law | The state law | Both fail | The older one | The Constitution gives priority to the law of the Union in such a case.
+?2 What was the basis of the first big change of state borders after 1947? | Language | Religion | Rivers | Population | Linguistic states made the administration easier and the country more united.
+=== 10-pol-3
+@ sexual division of labour | A system in which women do or organise all the work inside the home
+@ feminist | A person who believes in equal rights and opportunities for women and men
+@ patriarchy | Literally the rule of the father; a system that values men more and gives them power over women
+@ family laws | Laws on marriage, divorce, adoption and inheritance
+@ communal politics | Politics that uses religion as the main basis of a community against others
+@ caste hierarchy | A ladder in which all caste groups are placed from the highest to the lowest
+@ occupational mobility | The shift from one occupation to another, often when a new generation takes up other work
+@ urbanisation | The shift of population from rural areas to urban areas
+? What share of the seats in local government is reserved for women in India? | At least one-third | One-tenth | Two-thirds | Three-quarters | There are now more than ten lakh elected women in rural and urban local bodies.
+? Which statement describes India as a secular state? | It has no official religion | It has one state religion | It forbids all religions | It gives tax money to one faith | The Constitution lets everyone profess and practise any religion or none.
+?2 What does the Equal Remuneration Act of 1976 demand? | Equal pay for equal work | Free food for workers | Equal land for all | Equal working hours | In practice women are often still paid less than men.
+?2 Which is an example of communal politics? | Asking for votes in the name of a religion | Building a road | Reducing taxes for all | Electing a woman as mayor | Sacred symbols and appeals to fear are used to win votes.
+?2 Why can no party win an Indian election with the votes of one caste alone? | No constituency has a clear majority of one single caste | Voting is by show of hands | Castes may not vote | Only rich people vote | Every party needs the confidence of more than one community.
+? Who among these fought against caste inequality? | Jyotiba Phule | Viceroy Irwin | General Dyer | Lord Curzon | Gandhi, Ambedkar and Periyar also worked for a society without caste inequality.
+=== 10-pol-4
+@ political party | A group of people who come together to contest elections and hold power in the government
+@ partisanship | A strong commitment to a party, group or faction and the inability to take a balanced view
+@ defection | Changing the party on whose ticket a person was elected to a legislative body
+@ affidavit | A signed document submitted to an officer with a sworn statement on personal information
+@ ruling party | The political party that runs the government
+@ multiparty system | A system in which more than two parties have a reasonable chance of coming to power
+@ coalition | An alliance of several parties that form a government together
+% Which party system is this: {}? | China = One-party system ; USA and United Kingdom = Two-party system ; India = Multiparty system | No-party system
+% Who or what is linked with this party: {}? | Bahujan Samaj Party = Kanshi Ram ; Indian National Congress = Founded in 1885 ; Bharatiya Janata Party = Founded in 1980 ; Communist Party of India (Marxist) = Founded in 1964
+? How many votes and seats does a party need in a Lok Sabha election to be a national party? | 6 per cent of votes in four states and four seats | 50 per cent of votes in all states | 2 per cent of votes in one state | One seat in ten states | Recognition is given by the Election Commission.
+? Which body registers and recognises political parties in India? | Election Commission | Supreme Court | Parliament | Reserve Bank | A recognised party gets its own election symbol.
+?2 Which is a challenge for political parties? | Lack of internal democracy | Too many open meetings | Too few symbols | Too much membership data | Power is often concentrated in one or few leaders at the top.
+?2 What must every election candidate declare in an affidavit? | Property and pending criminal cases | Religion and caste | Name of the voters | Favourite newspaper | The Supreme Court ordered this to reduce the influence of money and criminals.
+?2 What is the role of the opposition? | To criticise the government and offer other views | To appoint the judges | To run the ministries | To print the ballot papers | It also mobilises people against wrong policies.
+=== 10-pol-5
+@ accountable government | A government that has to answer to the people for its decisions
+@ transparency | The right and the means of citizens to examine how a decision was taken
+@ legitimate government | A government that is the people's own because they elected it
+@ economic inequality | A situation in which few people own a highly unequal share of wealth and incomes
+@ dignity | The feeling of worth and respect that every individual needs from others
+? Why may democratic decisions take more time? | They are based on deliberation and negotiation | The judges take long holidays every year | Nobody may speak | Elections are secret | Decisions that follow procedures are more acceptable to the people.
+? What is a basic outcome that every democracy should have? | A government accountable to the citizens | A single leader who is never questioned | A single newspaper | Equal incomes for all | People should choose their rulers and control them.
+?2 What do the figures on economic growth from 1950 to 2000 suggest? | Dictatorships had a slightly higher rate of growth | Democracies did not have any economic growth | Poor countries were all dictatorships | There are no differences at all | Among poor countries the difference between the two is negligible, and growth depends on many factors.
+?2 In what does democracy do better than other forms of government? | Dignity and freedom of the citizens | Speed of every decision | The size and the strength of the army | Number of factories | The passion for respect and freedom is the basis of democracy.
+?2 What is a sign of the success of a democracy? | People complain and expect more | Nobody votes | Newspapers are closed | Everybody is silent and nobody asks questions | Complaints show that people have changed from subjects into citizens.
+?2 Which condition must be fulfilled for social diversity to be accommodated? | The majority works together with the minority | One common language is spoken by all the people | One party for ever | No elections | Majority and minority opinions are not permanent, and rule by majority is not rule by one religion.
+?2 Why is democracy seen as legitimate even when it is slow? | It is the people's own government | It never makes any mistakes | It costs the people nothing at all | It has no laws | There is great support for the idea of democracy all over the world.
+? Which right helps citizens in India to find out how a decision was made? | Right to Information | Right to Property | Right to Trade | Right to Travel | The Act came into force in 2005.
+?a2 Democracies often fail to reduce economic inequalities. | A small number of very rich people enjoy a highly unequal share of wealth and incomes. | 0 | Political equality in voting does not automatically lead to equal incomes.
+? Which practice does democracy strengthen the claims against? | Discrimination of women and low castes | Reading of newspapers | Voting by secret ballot | Peaceful assembly | Once the principle is recognised, it becomes easier to fight against what is not acceptable by law.
+=== 10-eco-1
+@ per capita income | The total income of a country divided by its total population
+@ literacy rate | The proportion of literate people in the age group of seven years and above
+@ infant mortality rate | The number of children who die before the age of one year per 1000 live children born in that year
+@ net attendance ratio | The number of children of an age group attending school as a percentage of all children in that age group
+@ Body Mass Index | Weight in kilograms divided by the square of the height in metres
+@ Human Development Report | A report by the UNDP that compares countries by education, health and per capita income
+% What is the most likely goal of this person: {}? | landless rural labourer = More days of work and better wages ; prosperous farmer from Punjab = High support price for crops ; a girl from a rich urban family = As much freedom as her brother ; adivasi from Narmada valley = Not to be displaced by a dam
+? Which organisation uses per capita income to classify countries? | World Bank | UNDP | WHO | UNESCO | It publishes the figures in the World Development Report.
+? What do we use to compare the average income of countries? | Per capita income | Total income | Number of banks | Size of the area | Countries have different populations, so total income says little.
+?2 Four persons earn 5,000, 7,000, 8,000 and 10,000 rupees. What is the average income? | 7,500 rupees | 8,000 rupees | 7,000 rupees | 30,000 rupees | The sum is 30,000 rupees and there are four persons.
+?2 Why does Kerala have a low infant mortality rate? | It has enough health and education facilities | It has the highest income of all states | It has no villages | It has a small area | Money alone cannot buy all the goods and services that people need to live well.
+?2 Why is groundwater over-use a problem of sustainable development? | More is taken out than rain can refill | Groundwater is always salty | It cannot be measured | Farmers do not need it | Future generations will not have enough water if this goes on.
+? Which is a non-renewable resource? | Crude oil | Groundwater | Solar energy | Wind | The stock is fixed and will be used up after some years.
+=== 10-eco-2
+@ primary sector | Activities in which goods are produced by using natural resources
+@ secondary sector | Activities in which natural products are changed into other forms by manufacturing
+@ tertiary sector | Activities that help in the development of the other two sectors by giving services
+@ Gross Domestic Product | The value of all final goods and services produced within a country in a particular year
+@ disguised unemployment | A situation in which more people work than are needed, so that output does not fall if some leave
+@ organised sector | Enterprises with regular employment that follow government rules
+@ unorganised sector | Small and scattered units outside the control of the government with low-paid and irregular jobs
+@ intermediate goods | Goods that are used up in the production of final goods and services
+% In which sector does this person work: {}? | fisherman = Primary sector ; basket weaver = Secondary sector ; courier = Tertiary sector | Joint sector
+? Which law guarantees 100 days of work in rural areas? | MGNREGA 2005 | Factories Act 1948 | Right to Education Act 2009 | Consumer Protection Act 2019 | If work is not given, the government has to pay an unemployment allowance.
+? In which sector do most people in India still find work? | Primary | Secondary | Tertiary | Public | It gives work to many, but its share in the GDP is small.
+?2 Why are only final goods counted in the GDP? | To avoid double counting | To save paper | Because other goods are free | Because the law forbids it | The value of the final good already contains the value of the intermediate goods.
+?2 A farmer sells wheat for 100 rupees, the mill sells the flour for 150 and the baker the bread for 220. What enters the GDP? | 220 rupees | 470 rupees | 320 rupees | 150 rupees | Only the final good, the bread, is counted.
+?2 Which enterprise belongs to the public sector? | Indian Railways | Tata Steel | Reliance Industries | A grocery shop | In the public sector the government owns most of the assets and provides the services.
+=== 10-eco-3
+@ double coincidence of wants | A situation in which both parties agree to buy and sell each other's commodities
+@ demand deposits | Deposits in a bank that can be withdrawn on demand
+@ cheque | A paper that instructs the bank to pay a certain amount from a person's account to another person
+@ collateral | An asset that the borrower owns and uses as a guarantee until the loan is repaid
+@ debt trap | A situation in which borrowing pushes the borrower into a position from which recovery is very painful
+@ terms of credit | Interest rate, collateral, documents and the mode of repayment taken together
+@ self-help group | A small group of 15 to 20 members, usually women, who save regularly and give loans to each other
+% Which kind of source of credit is this: {}? | State Bank of India = Formal source ; a moneylender = Informal source | No source at all ; Foreign source only
+? Who issues currency notes in India on behalf of the central government? | Reserve Bank of India | State Bank of India | Ministry of Trade | Every bank | No other person or organisation is allowed to issue currency.
+? What share of deposits do banks in India hold as cash? | About 15 per cent | About 50 per cent | About 75 per cent | 100 per cent | The larger part of the deposits is given out as loans.
+?2 From what do banks earn their main income? | The difference between interest charged and interest paid | Selling of cheques | Printing of notes | Taxes on deposits | They charge more on loans than they pay on deposits.
+?2 Why do poor households often borrow from informal sources? | They lack collateral and documents | Informal loans have lower interest | Banks are closed for villages | The law demands it | Informal lenders know the borrowers and give loans without collateral, but at high rates.
+? Who founded the Grameen Bank of Bangladesh? | Muhammad Yunus | Amartya Sen | Kurien Verghese | C.D. Deshmukh | He received the Nobel Prize for Peace in 2006 together with the bank.
+?2 What does the RBI check in the formal sector? | That banks lend also to small farmers and small borrowers | That every village has a moneylender | That interest is never paid | That all loans are in dollars | It also monitors that banks keep the minimum cash balance.
+=== 10-eco-4
+@ multinational corporation | A company that owns or controls production in more than one nation
+@ foreign investment | Investment made by multinational corporations in another country
+@ globalisation | The process of rapid integration or interconnection between countries
+@ trade barrier | A restriction set by the government on foreign trade, for example a tax on imports
+@ liberalisation | The removal of barriers or restrictions set by the government
+@ quota | A limit on the number of goods that can be imported
+@ Special Economic Zones | Industrial areas with world-class facilities where companies pay no taxes for an initial period
+? Which organisation aims at liberalising international trade? | World Trade Organisation | World Health Organisation | International Labour Office | Red Cross | It establishes rules and sees that they are obeyed.
+? Around which year did India begin to remove barriers on foreign trade and investment? | 1991 | 1947 | 1975 | 2010 | The government decided that Indian producers should compete with producers around the globe.
+?2 What did most to make globalisation possible? | Improvement in transport and information technology | Higher import taxes | Shorter school hours | Fewer languages | Containers, airlines, internet and telephones reduce distance and costs.
+?2 Which group gained most from globalisation in India? | Well-off consumers in cities | Small producers of toys and capacitors | Workers without contracts | Landless farm labourers | They enjoy greater choice, better quality and lower prices of several products.
+?2 How did Ford Motors enter the Indian market? | It set up a plant near Chennai with Mahindra and Mahindra | It bought the Indian Railways | It sold only old cars | It opened a bank | Joint production gives money for new machines and brings the latest technology.
+?2 Why do MNCs set up production in some countries rather than others? | Cheap labour, near markets and good policies | Bad roads | High taxes | Lack of electricity | They look for places where the cost of production is low.
+? Which of these is an Indian company that became a multinational? | Tata Motors | Honda | Nokia | Coca-Cola | Infosys, Ranbaxy and Asian Paints are other examples.
+=== 10-eco-5
+@ COPRA | The Consumer Protection Act, first passed in 1986
+@ right to be informed | The right to know details of the goods and services that are purchased
+@ right to choose | The right to decide whether to continue to receive a service, without being forced to buy
+@ right to seek redressal | The right to demand compensation against unfair trade practices and exploitation
+@ consumer forum | A voluntary organisation that guides consumers how to file cases
+@ hallmark | The quality mark for gold and silver jewellery
+@ Agmark | The quality mark for agricultural products such as honey and spices
+@ ISI mark | The quality mark for industrial goods such as gas cylinders and electrical appliances
+? On which date is National Consumers' Day observed in India? | 24 December | 26 January | 15 August | 5 June | The Consumer Protection Act was passed on this day in 1986.
+? Which law helps a citizen to ask a government department about its work? | RTI Act, 2005 | MGNREGA, 2005 | Factories Act, 1948 | Corn Laws | It ensures information about the functions of government departments.
+? What does MRP on a packet mean? | Maximum Retail Price | Minimum Rate of Payment | Market Rate Printed | Monthly Retail Price | The seller may not ask more; the buyer may bargain to pay less.
+?2 Reji lost his leg through negligence of doctors and got compensation. Which right was used? | Right to seek redressal | Right to choose | Right to information | Right to vote | A consumer court ordered the hospital to pay for the damage.
+?2 What should a consumer keep to be able to complain later? | The cash memo | The empty bag | The advertisement | The price list of a rival | The bill is the proof of purchase.
+?2 Why did the consumer movement arise in India in the 1960s? | Food shortage, hoarding and adulteration | Too many courts | Free goods | Falling prices | Dissatisfaction with unfair practices of sellers led to organised action.
+?2 A gas company forces you to buy a stove with a new connection. Which right is denied? | Right to choose | Right to be heard in Parliament | Right to equality | Right to work | Nobody may be forced to buy a good that he or she does not want.

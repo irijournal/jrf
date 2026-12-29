@@ -69,7 +69,7 @@ export const ReadPage = withChapter(({ c, d, route, l }) => {
     <div class="rgrid"><nav class="toc" aria-label={t('tocLabel')}><b>{t('inChapter')}</b><Line f={count / secs.length} label={t('m_read')} /><ol lang={l}>{secs.map((x) => <li key={x.id} class={cls(x.id === s.id && 'on', p.r[x.id] && 'done')}><a href={'#' + chPath(c.id, 'read', x.id)} aria-current={x.id === s.id ? 'true' : null}>{x.h}</a></li>)}</ol></nav>
       <article class="prose" lang={l}>
         <div class="tools"><Tabs label={t('layerLabel')} v={quick ? 'q' : 's'} on={(v) => { setQ(v === 'q'); U.quick = v === 'q'; saveUser(); }} items={[['s', t('layerStd')], ['q', t('layerQuick')]]} /><span class="grow" />{voice.ok ? <IBtn icon={voice.on === s.id ? 'stop' : 'listen'} label={voice.on === s.id ? t('stopVoice') : t('readAloud')} onClick={() => (voice.has(l) || !voice.ready ? voice.say(s.id, quick ? s.q.join('\n') : plain(s), l) : toast(t('noVoice')))} /> : null}<SaveBtn k={'s:' + c.id + ':' + l + ':' + s.id} label={s.h} data={{ to: chPath(c.id, 'read', s.id), sub: anyTitle(c) }} /></div>
-        <h1 class="rh">{s.h}</h1><p class="pg">{t('pageRef', { p: s.pg })}</p>
+        <h1 class="rh">{s.h}</h1>{s.pg ? <p class="pg">{t('pageRef', { p: s.pg })}</p> : null}
         {quick ? <><ul class="quick">{s.q.map((x, i) => <li key={i}><Rich s={x} terms={terms} onTerm={(id) => setTerm(id)} /></li>)}</ul><p class="soft">{t('quickNote')}</p></> : s.p.map((b, i) => <Block key={i} b={b} terms={terms} onTerm={(id) => setTerm(id)} l={l} />)}
         <div ref={end} />
         {s.ask ? <div class="inask"><h2 class="h3">{t('checkSelf')}</h2><Ask key={s.id} q={{ y: 'std', ch: c.id, ...s.ask, id: s.ask.id || c.id + ':' + l + ':s-' + s.id }} plain /></div> : null}

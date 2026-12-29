@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.0, December 2026
+- Question banks for many chapters at once: chapters can now hold questions only, written as plain text in `src/content/plain/`. Practice, chapter tests, subject tests and full tests use them at once. The reading text follows later.
+- `tools/plain.mjs` makes chapter files from the plain text; terms, dates and pairs become questions by themselves, exercises with numbers come from `tools/numbers.mjs`.
+
 ## 0.6.0, December 2026
 - Class 10 Science in both languages: Carbon and its Compounds, Control and Coordination. Class 10 Mathematics: Pair of Linear Equations, Quadratic Equations, Arithmetic Progressions.
 - Laboratories: chains of carbon atoms, discriminant of a parabola, columns of an arithmetic progression, a seedling that answers light and gravity.

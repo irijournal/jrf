@@ -3,3 +3,4 @@ dist/
 src/content/gen.js
 src/content/gen-search-*.js
 *.log
+src/content/made/
