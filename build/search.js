@@ -6,7 +6,7 @@ function strip(s) { return String(s || '').replace(/\*\*/g, ''); }
 function year(y) { return G.fmtYear(y); }
 function build() {
 var I = []; function add(g, ic, t, s, go, body, w) { I.push({ g: g, ic: ic, t: t, s: s || '', go: go, w: w || 0, tl: t.toLowerCase(), b: (t + ' ' + (s || '') + ' ' + (body || '')).toLowerCase() }); }
-Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if (r.d && (!r.cloud || J.cloudOn())) add('Screens', 'home', r.t, r.d, k, '', 4); });
+Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if (r.d && J.cloudHas(k)) add('Screens', 'home', r.t, r.d, k, '', 4); });
 J.units.forEach(function (u) { add('Units', 'book', J.unitLabel(u.id, 1), u.syl, 'unit-' + u.id, '', 4); });
 J.topics.forEach(function (t) { add('Topics', 'book', t.t, J.unitLabel(t.u, 1), 'learn-' + t.id, strip((t.p || []).join(' ')) + ' ' + (t.m || []).map(function (m) { return m.join(' '); }).join(' '), 7); });
 J.historians.forEach(function (x) { add('Historians', 'library', x.n, x.w.slice(0, 2).map(function (w) { return J.H.show(w.t) + (w.y !== null ? ' (' + J.H.yl(w) + ')' : ''); }).join('; '), 'histo-' + x.id, x.w.map(function (w) { return w.t; }).join(' ') + ' ' + x.i.join(' '), 6); });

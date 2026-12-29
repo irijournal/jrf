@@ -23,17 +23,10 @@
   var C = J.cloud = J.cloud || {}, PAGE = 1000, BATCH = 300, BYTES = 500000, ROUNDS = 6, LAZY = 60000;
   /* Answers of the account after which nothing more is tried until the reader has acted */
   var END = { 'signed-out': 1, 'device-revoked': 1, 'email-unconfirmed': 1, 'account-pending': 1, 'account-paused': 1, 'account-leaving': 1 };
-  /* A record that holds only these has not been used for study yet */
-  var BLANK = { prefs: 1, profile: 1, studio: 1, view: 1, other: 1, totals: 1, plan: 1, milestones: 1, set: 1 };
+  var BLANK = C.BLANK;
   function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function size(o) { var n = 0; for (var k in o) if (has(o, k)) n++; return n; }
   function kindOf(id) { return id.slice(0, id.indexOf('|')); }
-  C.newId = function () {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    var b = new Uint8Array(16); (window.crypto || { getRandomValues: function (a) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256; } }).getRandomValues(b);
-    b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
-    return Array.prototype.map.call(b, function (x, i) { return (i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '') + (x + 256).toString(16).slice(1); }).join('');
-  };
 
   C.engine = function (o) {
     var E = { state: 'off', why: '', uid: '', at: 0, conflicts: 0, refused: {}, open: 0, gone: 0 };
@@ -57,7 +50,7 @@
     }
     /* The present record as single records. The time of each change is noted; two versions are compared by it later. */
     function scan() {
-      var S = o.record(), R = C.records(S, memo), t = o.now(), now = {}, id;
+      var S = o.record(), R = (C.clean(S), C.records(S, memo)), t = o.now(), now = {}, id;
       for (id in R) { now[id] = R[id].s; if (seen ? seen[id] !== R[id].s : !touched[id]) touched[id] = seen ? t : S.savedAt || t; }
       for (id in seen || B) if (!R[id] && (seen || !touched[id])) touched[id] = seen ? t : S.savedAt || t;
       for (id in touched) if (!change(id, R)) delete touched[id];
@@ -101,9 +94,9 @@
         if (!C.KINDS[t.k]) { base(id, t.v, t.s); return; }
         c = change(id, R);
         if (!c) { if (!b || b.s !== t.s) { if (R[id] ? R[id].s !== t.s : t.d !== null) { put(S, out, id, was, t.d); out[out.length - 1].taken = 1; } } base(id, t.v, t.s, b && b.s === t.s ? b.l : undefined); return; }
-        if (c.s === t.s && !(b && C.KINDS[t.k].sums && t.dev !== o.device && !strict())) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
+        if (c.s === t.s && !(C.KINDS[t.k].sums && t.dev !== o.device && !strict())) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
         if (b && b.s === t.s) { base(id, t.v, t.s); return; }
-        r = C.join(t.k, t.i, b ? JSON.parse(b.s) : undefined, c.d, t.d, { later: later(id, t) });
+        r = C.join(t.k, t.i, b ? JSON.parse(b.s) : C.nothing(t.k), c.d, t.d, { later: later(id, t) });
         if (r.other !== undefined) pending[id] = { d: r.other, v: r.from === 'm' ? o.device : t.dev || null };
         if (r.s !== c.s) { put(S, out, id, was, r.d); if (r.s === t.s) out[out.length - 1].taken = 1; }
         base(id, t.v, t.s);
@@ -230,7 +223,7 @@
     /* Starts for an account. Answer: 'new' when this browser's record has never been connected with it. */
     E.start = function (uid, account) {
       var S = o.record(), w = S.ws; E.uid = uid; stopped = false; needPull = true; if (account && account.now) skew = Date.parse(account.now) - o.now(); if (account) E.conflicts = account.conflicts || 0;
-      if (!w || w.u !== uid) { set('new'); stopped = true; return Promise.resolve('new'); }
+      if (!w || w.u !== uid || w.one) { set('new'); stopped = true; return Promise.resolve('new'); }
       return (o.lock ? o.lock(w.g, lost) : Promise.resolve(null)).then(function (free) {
         var g = w.g; release = free; if (stopped) { if (free) free(); release = null; return 'resting'; } if (o.again) o.again(); w = o.record().ws;
         if (!w || w.g !== g) { if (free) free(); release = null; if (!w) { set('new'); stopped = true; return 'new'; } return E.start(uid, account); }      // connected anew while this window waited
@@ -293,32 +286,5 @@
     E.linked = function () { return !!o.record().ws; };
     E.knows = function () { return { base: size(B), inbox: size(inbox), since: since, pending: size(pending), epoch: epoch }; };
     return E;
-  };
-
-  /* ---------- the base in this browser ----------
-     One entry per record and one per base. Without this storage the engine still works, but joins without a base at every start. */
-  C.baseStore = function () {
-    var DB = 'ctrl-jrf-cloud', opened = null;
-    function open() {
-      if (!opened) opened = new Promise(function (ok, no) {
-        if (!window.indexedDB) return no(new Error('no storage')); var q = indexedDB.open(DB, 1);
-        q.onupgradeneeded = function () { q.result.createObjectStore('rows', { keyPath: ['g', 'id'] }); q.result.createObjectStore('meta', { keyPath: 'g' }); };
-        q.onsuccess = function () { q.result.onversionchange = function () { q.result.close(); opened = null; }; ok(q.result); }; q.onerror = function () { no(q.error); }; q.onblocked = function () { no(new Error('blocked')); };
-      }).catch(function (e) { opened = null; throw e; });
-      return opened;
-    }
-    function range(g) { return IDBKeyRange.bound([g], [g, []]); }
-    function work(mode, fn) { return open().then(function (db) { return new Promise(function (ok, no) { var t = db.transaction(['rows', 'meta'], mode), out = {}; t.oncomplete = function () { ok(out); }; t.onerror = t.onabort = function () { no(t.error || new Error('storage')); }; fn(t.objectStore('rows'), t.objectStore('meta'), out); }); }); }
-    return {
-      load: function (g) {
-        return work('readonly', function (R, M, out) { var a = M.get(g), b = R.getAll(range(g)); a.onsuccess = function () { out.meta = a.result && a.result.m; }; b.onsuccess = function () { out.rows = {}; b.result.forEach(function (x) { out.rows[x.id] = [x.v, x.s, x.l]; }); }; });
-      },
-      save: function (g, meta, rows, whole) {
-        return work('readwrite', function (R, M) { if (whole) R.delete(range(g)); for (var id in rows) { var r = rows[id]; if (r) R.put({ g: g, id: id, v: r[0], s: r[1], l: r[2] }); else if (!whole) R.delete([g, id]); } M.put({ g: g, m: JSON.parse(JSON.stringify(meta)) }); });
-      },
-      drop: function (g) { return work('readwrite', function (R, M) { R.delete(range(g)); M.delete(g); }).catch(function () {}); },
-      /* bases that no window has used for thirty days */
-      tidy: function (now, keep) { return work('readonly', function (R, M, out) { var q = M.getAll(); q.onsuccess = function () { out.old = q.result.filter(function (x) { return x.g !== keep && now - (x.m.at || 0) > 30 * 86400000; }).map(function (x) { return x.g; }); }; }).then(function (r) { return work('readwrite', function (R, M) { r.old.forEach(function (g) { R.delete(range(g)); M.delete(g); }); }); }).catch(function () {}); }
-    };
   };
 })(window.JRF);

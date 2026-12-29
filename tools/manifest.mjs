@@ -38,7 +38,7 @@ export const bundles = {
   desk: { files: f('desk'), needs: ['bank', 'practice', 'research'] },
   /* accounts and synchronisation; needed only on the website, so the single-file copies leave them out */
   supabase: { files: ['vendor/supabase.js'], needs: [] },
-  cloud: { files: ['src/cloud/map.js', 'src/cloud/engine.js', 'src/cloud/auth.js', ...f('cloud')], needs: ['supabase'] },
+  cloud: { files: ['src/cloud/map.js', 'src/cloud/base.js', 'src/cloud/engine.js', 'src/cloud/mirror.js', 'src/cloud/auth.js', ...f('cloud')], needs: ['supabase'] },
   owner: { files: f('cloud-owner'), needs: ['cloud', 'analytics'] }
 };
 export const ONLINE = ['supabase', 'cloud', 'owner'];

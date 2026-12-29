@@ -113,6 +113,7 @@
     root.classList.add('wide');
     J.planEnsure();
     if (J.migrated && !S.told) { root.appendChild(U.notice('good', 'Your earlier progress has been carried over in full. The platform has a new name, ' + J.BRAND.name + ', and a new layout.', h('button', { class: 'btn small', onclick: function () { S.told = 1; J.save(); U.route(); } }, 'Continue'))); }
+    var lost = J.lostNotice(); if (lost) root.appendChild(lost);
     root.appendChild(poster(next()));
     if (!S.onboarded && !J.learnedCount() && !J.totalQ()) root.appendChild(U.notice('', h('span', null, 'Set your examination date and take the diagnostic assessment to receive a plan based on what you already know.'), h('div', { class: 'row' }, h('a', { class: 'btn small primary', href: '#welcome' }, 'Set up the plan'), h('button', { class: 'btn small', onclick: function () { S.onboarded = 1; J.save(); U.route(); } }, 'Not now'))));
     var bh = behindCard(); if (bh) root.appendChild(bh);

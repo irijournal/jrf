@@ -39,10 +39,18 @@ node tests/cloud/journeys.mjs 'phone|backup'       # only those whose name match
 SHOTS=/path SKIN=dark node tests/cloud/journeys.mjs   # with pictures of the screens, here in the dark theme
 ```
 
+The journeys of the simple form, in which the database holds one row for each record, stand in `simple.mjs` and belong to
+the same run. Alone they take about half a minute:
+
+```
+node tests/cloud/journeys.mjs 'simple form'
+```
+
 These need neither a database nor a browser:
 
 ```
 node tests/cloud-map.mjs      # the record taken apart and put together again, and the rules for joining
-node tests/cloud-sync.mjs     # two and three devices, lost answers, a restored account
+node tests/cloud-sync.mjs     # the complete form: two and three devices, lost answers, a restored account
+node tests/cloud-mirror.mjs   # the simple form: the same, and beside a device with the version of 25 December
 node tests/windows.mjs        # several windows of one browser
 ```

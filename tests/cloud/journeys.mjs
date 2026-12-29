@@ -8,6 +8,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { start } from './stand.mjs';
 import { rich } from '../fixtures/rich-record.mjs';
+import { simple } from './simple.mjs';
 const { chromium } = createRequire(process.env.PLAYWRIGHT_FROM || '/opt/node22/lib/node_modules/x.js')('playwright');
 const only = process.argv[2] ? new RegExp(process.argv[2]) : null, SHOTS = process.env.SHOTS || '', PASS = 'a long password';
 const S = await start({ keep: !!process.env.KEEP }), browser = await chromium.launch(); if (SHOTS) mkdirSync(SHOTS, { recursive: true });
@@ -19,10 +20,10 @@ const holding = (name, record) => ({ 'jrf-accounts-v1': registry(name), 'ctrl-jr
 
 /* ---------- people and their devices ---------- */
 const lane = new AsyncLocalStorage();              // the browsers opened by one journey
-async function device({ phone, store, hash = '', sw = 'block', name = '' } = {}) {
+async function device({ phone, store, hash = '', sw = 'block', name = '', table = '' } = {}) {
   const opened = lane.getStore();
   const ctx = await browser.newContext({ ...(phone ? { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true } : { viewport: { width: 1280, height: 860 } }), serviceWorkers: sw, acceptDownloads: true, deviceScaleFactor: 1 }); ctx.setDefaultTimeout(12000); opened.push(ctx);
-  await ctx.addInitScript(([url, key]) => { window.JRF_CLOUD = { url, key }; }, [S.api, S.key]);
+  await ctx.addInitScript(([url, key, table]) => { window.JRF_CLOUD = { url, key, table }; }, [S.api, S.key, table]);
   if (store) await ctx.addInitScript((s) => { if (location.port === '54340' && !localStorage.getItem('test-filled')) { for (const k in s) localStorage.setItem(k, s[k]); localStorage.setItem('test-filled', '1'); } }, store);
   const p = await ctx.newPage(); p.faults = []; p.on('pageerror', (e) => p.faults.push((name ? name + ': ' : '') + e.message)); p.on('console', (m) => { if (process.env.TALK) console.log('   ', name, m.text()); });
   await p.goto(S.site + hash); return p;
@@ -234,6 +235,8 @@ const journeys = {
     await p.evaluate(() => { const k = Object.keys(localStorage).find((x) => /^ctrl-jrf-auth:main$/.test(x)), s = JSON.parse(localStorage.getItem(k)), t = s.access_token.split('.'); s.access_token = 'x' + s.access_token.slice(1); s.expires_at = Math.floor(Date.now() / 1000) - 10; localStorage.setItem(k, JSON.stringify(s)); }); await p.evaluate(() => { JRF.S().notes['h1-src'] = 'After the renewal'; JRF.save(true); }); await settle(p); eq((await S.db(`select data #>> '{}' as t from public.notes where user_id = $1`, [await uid(mail)]))[0].t, 'After the renewal', 'the change is stored'); clean(p);
   }
 };
+/* The simple form of the accounts, in which the database holds one row for each record */
+Object.assign(journeys, simple({ S, PASS, eq, ok, wait, registry, holding, device, sign, until, agree, loaded, go, record, same, settle, clean, shot, says, state, call, token, uid }));
 async function p2(p, name) { await p.waitForSelector('.ws-two'); await shot(p, name); }
 
 /* ---------- run ---------- */

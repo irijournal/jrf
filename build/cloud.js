@@ -15,6 +15,13 @@ return out + '}';
 function tidy(s) { return s.replace(/\\(?:u(0000|d[89a-f][0-9a-f]{2})|[^])/gi, function (m, code) { return !code ? m : code === '0000' ? '' : '\ufffd'; }); }
 function text(x) { var s = canon(x); return /\\u(0000|d[89a-f])/i.test(s) ? tidy(s) : s; }
 C.canon = canon; C.text = text;
+var BAD = /\\u(0000|d[89a-f][0-9a-f]{2})/i, HALF = /[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]|\u0000/;
+function sound(s) { var out = '', i, c, d; for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); if (!c || (c >= 0xdc00 && c <= 0xdfff)) continue; if (c >= 0xd800 && c <= 0xdbff) { d = s.charCodeAt(i + 1); if (!(d >= 0xdc00 && d <= 0xdfff)) continue; out += s[i] + s[++i]; } else out += s[i]; } return out; }
+C.clean = function (o) {
+if (!BAD.test(JSON.stringify(o))) return 0; var n = 0;
+(function walk(x) { for (var k in x) { var v = x[k], t; if (typeof v === 'string') { if (HALF.test(v)) { x[k] = sound(v); n++; } } else if (v && typeof v === 'object') walk(v); if (HALF.test(k) && !Array.isArray(x)) { t = sound(k); if (!(t in x)) x[t] = x[k]; delete x[k]; n++; } } })(o);
+return n;
+};
 function eq(a, b) { return canon(a) === canon(b); }
 function copy(x) { return x === undefined || x === null ? x : JSON.parse(JSON.stringify(x)); }
 function plain(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
@@ -26,6 +33,13 @@ a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909
 return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
 }
 C.hash = hash;
+C.newId = function () {
+if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+var b = new Uint8Array(16); (window.crypto || { getRandomValues: function (a) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256; } }).getRandomValues(b);
+b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+return Array.prototype.map.call(b, function (x, i) { return (i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '') + (x + 256).toString(16).slice(1); }).join('');
+};
+C.BLANK = { prefs: 1, profile: 1, studio: 1, view: 1, other: 1, totals: 1, plan: 1, milestones: 1, set: 1 };
 function pick(m, t, x) { return x.later === 't' ? t : m; }
 function num(b, m, t) { return Math.max(0, Math.round(((+t || 0) + (+m || 0) - (+b || 0)) * 100) / 100); }
 function most(m, t) { return Math.max(+m || 0, +t || 0); }
@@ -47,6 +61,7 @@ return m === undefined ? t : m;
 }
 function zero(v) { return typeof v === 'number' ? 0 : Array.isArray(v) ? [] : plain(v) ? {} : undefined; }
 var joinText = J.joinText;
+function pair(m, t, x) { if (t.indexOf(m) >= 0) return t; if (m.indexOf(t) >= 0) return m; var a = pick(m, t, x), z = a === m ? t : m; return a + (/\n/.test(a + z) || a.length + z.length > 120 ? '\n\n' : ' / ') + z; }
 C.joinText = joinText; C.bag = bag;
 function deep(b, m, t, x) {
 if (eq(m, t)) return m;
@@ -60,7 +75,7 @@ if (x.lists) return bag(Array.isArray(b) ? b : undefined, m, t);
 if (m.length === t.length && (!Array.isArray(b) || b.length === m.length)) return m.map(function (v, i) { return deep(Array.isArray(b) ? b[i] : undefined, v, t[i], x); });
 if (x.texts) x.clash = true; return pick(m, t, x);
 }
-if (typeof m === 'string' && typeof t === 'string' && x.texts) { var j = joinText(typeof b === 'string' ? b : undefined, m, t, x.later); if (j !== null) return j; if (Math.max(m.length, t.length) > 3 && !/^\d{4}-\d{2}-\d{2}$/.test(m)) x.clash = true; }
+if (typeof m === 'string' && typeof t === 'string' && x.texts) { var j = joinText(typeof b === 'string' ? b : undefined, m, t, x.later); if (j !== null) return j; if (Math.max(m.length, t.length) > 3 && !/^\d{4}-\d{2}-\d{2}$/.test(m)) { if (x.both) return pair(m, t, x); x.clash = true; } }
 return pick(m, t, x);
 }
 C.deep = deep;
@@ -95,7 +110,7 @@ o.bestCombo = most(m.bestCombo, t.bestCombo); o.combo = pick(m, t, x).combo || 0
 o.streak = { cur: lead.cur || 0, best: Math.max(s[0].best || 0, s[1].best || 0, lead.cur || 0), last: lead.last || '' };
 o.created = [m.created, t.created].filter(Boolean).sort()[0] || ''; return o;
 }
-function note(b, m, t, x) { var j = joinText(typeof b === 'string' ? b : undefined, String(m), String(t), x.later); if (j !== null) return j; x.clash = true; return pick(m, t, x); }
+function note(b, m, t, x) { var j = joinText(typeof b === 'string' ? b : undefined, String(m), String(t), x.later); if (j !== null) return j; if (x.both) return pair(String(m), String(t), x); x.clash = true; return pick(m, t, x); }
 function mistake(b, m, t, x) { var o = deep(b, m, t, Object.assign(x, { texts: true })), lead = (m.last || 0) >= (t.last || 0) ? m : t; o.n = b ? num(b.n, m.n, t.n) : most(m.n, t.n); ['last', 'p', 'c'].forEach(function (k) { if (lead[k] !== undefined) o[k] = lead[k]; }); if (m.by !== t.by) { var own = m.by === 'reader' ? m : t; o.t = own.t; o.by = own.by; } return o; }
 function kind(k, c, o) { o.k = k; o.c = c; KINDS[k] = o; ORDER.push(k); }
 function at(S, path) { return path.reduce(function (o, p) { return o[p] || (o[p] = {}); }, S); }
@@ -179,7 +194,7 @@ get: function (S, put) { var o = {}; (S.att || []).forEach(function (a) { (o[a[1
 set: function (S, i, d) { var day = +i, l = S.att || [], a = l.filter(function (r) { return r[1] < day; }), z = l.filter(function (r) { return r[1] > day; }); S.att = a.concat(copy(d || []), z).slice(-6000); } });
 single('paper', 'test_attempts', function (S) { return S.exam; }, function (S, d) { S.exam = d; }, newer, { lazy: true });
 single('set', 'test_attempts', function (S) { return S.sess; }, function (S, d) { S.sess = d; }, newer, { lazy: true });
-C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws'];
+C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws', 'sync'];
 var KNOWN = C.KNOWN = ['prefs', 'profile', 'vis', 'topics', 'q', 'cards', 'mem', 'log', 'read', 'vid', 'lab', 'retest', 'planTicks', 'plan', 'badges', 'xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created', 'seen', 'did', 'diag', 'notes', 'marks', 'dump', 'mnem', 'teach',
 'teachDraft', 'debates', 'own', 'mmaps', 'cmaps', 'boards', 'hl', 'desk', 'reports', 'bm', 'lib', 'vault', 'err', 'pyq', 'mocks', 'att', 'exam', 'sess'].concat(VIEW);
 kind('other', 'user_preferences', { merge: settings, get: function (S, put) { for (var k in S) if (KNOWN.indexOf(k) < 0 && C.LOCAL.indexOf(k) < 0 && !empty(S[k])) put(k, S[k]); }, set: function (S, i, d) { if (d === null) delete S[i]; else S[i] = d; } });
@@ -191,6 +206,7 @@ out[id] = { k: k, i: i, d: d, s: s === undefined ? text(d) : s };
 }); });
 return out;
 };
+C.nothing = function (k) { var K = KINDS[k]; return !K || !K.sums ? undefined : /^(answer|card|memory)$/.test(k) ? [] : {}; };
 C.split = function (id) { var n = id.indexOf('|'); return { k: id.slice(0, n), i: id.slice(n + 1) }; };
 C.apply = function (S, k, i, d) { if (KINDS[k]) KINDS[k].set(S, i, d === undefined ? null : d); };
 C.build = function (rows) { var S = J.normalize({ v: 1, profile: {}, prefs: {}, marks: {} }); rows.forEach(function (r) { C.apply(S, r[1], r[2], r[3]); }); return S; };
@@ -215,16 +231,23 @@ var old = S.pyq; S.pyq = null;
 S.pyq = old; var was = old.slice(); Object.keys(moves).forEach(function (i) { S.pyq[+i] = GONE(); }); Object.keys(moves).forEach(function (i) { while (S.pyq.length <= moves[i]) S.pyq.push(GONE()); S.pyq[moves[i]] = was[+i]; });
 return n;
 };
-C.moves = function (R, T) {
+C.moves = function (R, T, fixed) {
 var out = {}, by = {}, top = 0, id; function no(id) { return +id.slice(9); } function im(id) { return id.slice(0, 9) === 'imported|'; }
 for (id in T) if (im(id)) { if (by[T[id].s] === undefined) by[T[id].s] = no(id); top = Math.max(top, no(id) + 1); } for (id in R) if (im(id)) top = Math.max(top, no(id) + 1);
-for (id in R) if (im(id) && !(T[id] && T[id].s === R[id].s)) { if (by[R[id].s] !== undefined) out[no(id)] = by[R[id].s]; else if (T[id]) out[no(id)] = top++; }
+for (id in R) if (im(id) && !(fixed && fixed[id] !== undefined) && !(T[id] && T[id].s === R[id].s)) { if (by[R[id].s] !== undefined) out[no(id)] = by[R[id].s]; else if (T[id]) out[no(id)] = top++; }
 return out;
 };
 C.addMissing = function (S, T) {
 T = JSON.parse(JSON.stringify(T)); delete T.ws; var R = C.records(S), t = C.records(T), m = C.moves(t, R), n = 0;
 if (Object.keys(m).length) { C.renumber(T, m); t = C.records(T); }
 Object.keys(t).forEach(function (id) { var x = t[id]; if (R[id] || x.k === 'prefs' || x.k === 'profile' || x.k === 'view' || x.k === 'studio') return; C.apply(S, x.k, x.i, x.d); n++; });
+return n;
+};
+C.merge = function (S, T) {
+T = JSON.parse(JSON.stringify(T)); delete T.ws; var R = C.records(S), t = C.records(T), m = C.moves(t, R), n = 0, r, mine = (S.savedAt || 0) >= (T.savedAt || 0) ? 'm' : 't';
+if (Object.keys(m).length) { C.renumber(T, m); t = C.records(T); }
+r = C.joinAll(R, t, { later: function (id) { return C.BLANK[C.split(id).k] ? 'm' : mine; }, both: true }).out;
+Object.keys(r).forEach(function (id) { if (R[id] && R[id].s === r[id].s) return; C.apply(S, r[id].k, r[id].i, copy(r[id].d)); n++; });
 return n;
 };
 C.compareLogs = function (mine, theirs) {
@@ -249,7 +272,7 @@ Object.keys(Object.assign({}, theirs, mine)).forEach(function (id) {
 var p = C.split(id), K = KINDS[p.k]; if (!K) return; var m = mine[id], t = theirs[id], s = sum[K.c], r, dn = p.k === 'day' && J.date ? logs.apart[String(J.date.num(p.i))] : false; s.total++;
 if (!t) { s.mine++; r = { d: m.d, s: m.s }; } else if (!m) { s.theirs++; r = { d: t.d, s: t.s }; } else if (m.s === t.s && !dn) { s.same++; r = { d: t.d, s: t.s }; }
 else {
-r = C.join(p.k, p.i, undefined, m.d, t.d, { later: x && x.later ? x.later(id) : 'm', tally: logs.count, sum: !!dn });
+r = C.join(p.k, p.i, undefined, m.d, t.d, { later: x && x.later ? x.later(id) : 'm', tally: logs.count, sum: !!dn, both: !!(x && x.both) });
 if (r.other !== undefined) { s.both++; clashes.push(id); } else s.joined++;
 }
 r.k = p.k; r.i = p.i; out[id] = r;
@@ -261,18 +284,41 @@ runs(out); return { out: out, sum: sum, clashes: clashes };
 
 (function (J) {
 'use strict';
+var C = J.cloud = J.cloud || {};
+C.baseStore = function () {
+var DB = 'ctrl-jrf-cloud', opened = null;
+function open() {
+if (!opened) opened = new Promise(function (ok, no) {
+if (!window.indexedDB) return no(new Error('no storage')); var q = indexedDB.open(DB, 1);
+q.onupgradeneeded = function () { q.result.createObjectStore('rows', { keyPath: ['g', 'id'] }); q.result.createObjectStore('meta', { keyPath: 'g' }); };
+q.onsuccess = function () { q.result.onversionchange = function () { q.result.close(); opened = null; }; ok(q.result); }; q.onerror = function () { no(q.error); }; q.onblocked = function () { no(new Error('blocked')); };
+}).catch(function (e) { opened = null; throw e; });
+return opened;
+}
+function range(g) { return IDBKeyRange.bound([g], [g, []]); }
+function work(mode, fn) { return open().then(function (db) { return new Promise(function (ok, no) { var t = db.transaction(['rows', 'meta'], mode), out = {}; t.oncomplete = function () { ok(out); }; t.onerror = t.onabort = function () { no(t.error || new Error('storage')); }; fn(t.objectStore('rows'), t.objectStore('meta'), out); }); }); }
+return {
+load: function (g) {
+return work('readonly', function (R, M, out) { var a = M.get(g), b = R.getAll(range(g)); a.onsuccess = function () { out.meta = a.result && a.result.m; }; b.onsuccess = function () { out.rows = {}; b.result.forEach(function (x) { out.rows[x.id] = [x.v, x.s, x.l]; }); }; });
+},
+save: function (g, meta, rows, whole) {
+return work('readwrite', function (R, M) { if (whole) R.delete(range(g)); for (var id in rows) { var r = rows[id]; if (r) R.put({ g: g, id: id, v: r[0], s: r[1], l: r[2] }); else if (!whole) R.delete([g, id]); } M.put({ g: g, m: JSON.parse(JSON.stringify(meta)) }); });
+},
+drop: function (g) { return work('readwrite', function (R, M) { R.delete(range(g)); M.delete(g); }).catch(function () {}); },
+tidy: function (now, keep) { return work('readonly', function (R, M, out) { var q = M.getAll(); q.onsuccess = function () { out.old = q.result.filter(function (x) { return x.g !== keep && now - (x.m.at || 0) > 30 * 86400000; }).map(function (x) { return x.g; }); }; }).then(function (r) { return work('readwrite', function (R, M) { r.old.forEach(function (g) { R.delete(range(g)); M.delete(g); }); }); }).catch(function () {}); }
+};
+};
+})(window.JRF);
+
+
+(function (J) {
+'use strict';
 var C = J.cloud = J.cloud || {}, PAGE = 1000, BATCH = 300, BYTES = 500000, ROUNDS = 6, LAZY = 60000;
 var END = { 'signed-out': 1, 'device-revoked': 1, 'email-unconfirmed': 1, 'account-pending': 1, 'account-paused': 1, 'account-leaving': 1 };
-var BLANK = { prefs: 1, profile: 1, studio: 1, view: 1, other: 1, totals: 1, plan: 1, milestones: 1, set: 1 };
+var BLANK = C.BLANK;
 function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
 function size(o) { var n = 0; for (var k in o) if (has(o, k)) n++; return n; }
 function kindOf(id) { return id.slice(0, id.indexOf('|')); }
-C.newId = function () {
-if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-var b = new Uint8Array(16); (window.crypto || { getRandomValues: function (a) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256; } }).getRandomValues(b);
-b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
-return Array.prototype.map.call(b, function (x, i) { return (i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '') + (x + 256).toString(16).slice(1); }).join('');
-};
 C.engine = function (o) {
 var E = { state: 'off', why: '', uid: '', at: 0, conflicts: 0, refused: {}, open: 0, gone: 0 };
 var B = {}, rows = {}, whole = false, inbox = {}, pending = {}, touched = {}, seen = null, flight = null, memo = {}, since = 0, safe = 0, epoch = null, skew = 0, n = 0;
@@ -289,7 +335,7 @@ if (K.same && b.s !== 'null' && !strict()) { d = K.same(JSON.parse(b.s), m.d); s
 return m;
 }
 function scan() {
-var S = o.record(), R = C.records(S, memo), t = o.now(), now = {}, id;
+var S = o.record(), R = (C.clean(S), C.records(S, memo)), t = o.now(), now = {}, id;
 for (id in R) { now[id] = R[id].s; if (seen ? seen[id] !== R[id].s : !touched[id]) touched[id] = seen ? t : S.savedAt || t; }
 for (id in seen || B) if (!R[id] && (seen || !touched[id])) touched[id] = seen ? t : S.savedAt || t;
 for (id in touched) if (!change(id, R)) delete touched[id];
@@ -326,9 +372,9 @@ var t = inbox[id], b = B[id], was = R[id] ? R[id].d : null, c, r; delete inbox[i
 if (!C.KINDS[t.k]) { base(id, t.v, t.s); return; }
 c = change(id, R);
 if (!c) { if (!b || b.s !== t.s) { if (R[id] ? R[id].s !== t.s : t.d !== null) { put(S, out, id, was, t.d); out[out.length - 1].taken = 1; } } base(id, t.v, t.s, b && b.s === t.s ? b.l : undefined); return; }
-if (c.s === t.s && !(b && C.KINDS[t.k].sums && t.dev !== o.device && !strict())) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
+if (c.s === t.s && !(C.KINDS[t.k].sums && t.dev !== o.device && !strict())) { base(id, t.v, t.s, R[id] && R[id].s !== t.s ? R[id].s : undefined); return; }
 if (b && b.s === t.s) { base(id, t.v, t.s); return; }
-r = C.join(t.k, t.i, b ? JSON.parse(b.s) : undefined, c.d, t.d, { later: later(id, t) });
+r = C.join(t.k, t.i, b ? JSON.parse(b.s) : C.nothing(t.k), c.d, t.d, { later: later(id, t) });
 if (r.other !== undefined) pending[id] = { d: r.other, v: r.from === 'm' ? o.device : t.dev || null };
 if (r.s !== c.s) { put(S, out, id, was, r.d); if (r.s === t.s) out[out.length - 1].taken = 1; }
 base(id, t.v, t.s);
@@ -439,7 +485,7 @@ reread(list); return commit().then(function () { if (o.applied) o.applied(list);
 };
 E.start = function (uid, account) {
 var S = o.record(), w = S.ws; E.uid = uid; stopped = false; needPull = true; if (account && account.now) skew = Date.parse(account.now) - o.now(); if (account) E.conflicts = account.conflicts || 0;
-if (!w || w.u !== uid) { set('new'); stopped = true; return Promise.resolve('new'); }
+if (!w || w.u !== uid || w.one) { set('new'); stopped = true; return Promise.resolve('new'); }
 return (o.lock ? o.lock(w.g, lost) : Promise.resolve(null)).then(function (free) {
 var g = w.g; release = free; if (stopped) { if (free) free(); release = null; return 'resting'; } if (o.again) o.again(); w = o.record().ws;
 if (!w || w.g !== g) { if (free) free(); release = null; if (!w) { set('new'); stopped = true; return 'new'; } return E.start(uid, account); }
@@ -497,28 +543,172 @@ E.linked = function () { return !!o.record().ws; };
 E.knows = function () { return { base: size(B), inbox: size(inbox), since: since, pending: size(pending), epoch: epoch }; };
 return E;
 };
-C.baseStore = function () {
-var DB = 'ctrl-jrf-cloud', opened = null;
-function open() {
-if (!opened) opened = new Promise(function (ok, no) {
-if (!window.indexedDB) return no(new Error('no storage')); var q = indexedDB.open(DB, 1);
-q.onupgradeneeded = function () { q.result.createObjectStore('rows', { keyPath: ['g', 'id'] }); q.result.createObjectStore('meta', { keyPath: 'g' }); };
-q.onsuccess = function () { q.result.onversionchange = function () { q.result.close(); opened = null; }; ok(q.result); }; q.onerror = function () { no(q.error); }; q.onblocked = function () { no(new Error('blocked')); };
-}).catch(function (e) { opened = null; throw e; });
-return opened;
+})(window.JRF);
+
+
+(function (J) {
+'use strict';
+var C = J.cloud = J.cloud || {}, LOG = 30, FULL = 6000, ROUNDS = 6, LAZY = 300000;
+var END = { 'signed-out': 1, 'email-unconfirmed': 1 };
+function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+function size(o) { var n = 0; for (var k in o) if (has(o, k)) n++; return n; }
+function kindOf(id) { return id.slice(0, id.indexOf('|')); }
+function copy(x) { return x === undefined || x === null ? null : JSON.parse(JSON.stringify(x)); }
+function texts(R) { var t = {}; for (var id in R) t[id] = R[id].s; return t; }
+C.mirror = function (o) {
+var E = { state: 'off', why: '', uid: '', at: 0, conflicts: 0, refused: {}, open: 0, gone: 0, calls: 0 };
+var B = null, flight = null, row = null, memo = {}, known = false, wrote = o.now(), weight = 0, touched = false;
+var stopped = true, running = null, again = false, ask = true, timer = null, due = 0, wait = 0, flush = false, release = null, dead = false, joining = false, echo = '', echoes = 0;
+function set(state, why) { E.state = state; E.why = why || ''; if (o.changed) o.changed(E); }
+function ws() { return o.record().ws || {}; }
+function strict() { return !!ws().all; }
+function base() { return B && B.no === ws().b ? B : null; }
+function blank(R) { for (var id in R) if (!C.BLANK[kindOf(id)]) return false; return true; }
+function open(data) { data = copy(data); delete data.sync; delete data.ws; return C.records(J.normalize(data)); }
+function store() { var w = ws(); w.n = (w.n || 0) + 1; E.full = !o.store(); return !E.full; }
+function note(rows) {
+var meta = { u: E.uid, base: B ? { rev: B.rev, no: B.no, log: B.log, cut: B.cut } : null, flight: flight ? { rev: flight.rev, no: flight.no, log: flight.log, cut: flight.cut } : null, at: o.now() };
+return o.base.save(ws().g, meta, rows, false).catch(function () {});
 }
-function range(g) { return IDBKeyRange.bound([g], [g, []]); }
-function work(mode, fn) { return open().then(function (db) { return new Promise(function (ok, no) { var t = db.transaction(['rows', 'meta'], mode), out = {}; t.oncomplete = function () { ok(out); }; t.onerror = t.onabort = function () { no(t.error || new Error('storage')); }; fn(t.objectStore('rows'), t.objectStore('meta'), out); }); }); }
-return {
-load: function (g) {
-return work('readonly', function (R, M, out) { var a = M.get(g), b = R.getAll(range(g)); a.onsuccess = function () { out.meta = a.result && a.result.m; }; b.onsuccess = function () { out.rows = {}; b.result.forEach(function (x) { out.rows[x.id] = [x.v, x.s, x.l]; }); }; });
-},
-save: function (g, meta, rows, whole) {
-return work('readwrite', function (R, M) { if (whole) R.delete(range(g)); for (var id in rows) { var r = rows[id]; if (r) R.put({ g: g, id: id, v: r[0], s: r[1], l: r[2] }); else if (!whole) R.delete([g, id]); } M.put({ g: g, m: JSON.parse(JSON.stringify(meta)) }); });
-},
-drop: function (g) { return work('readwrite', function (R, M) { R.delete(range(g)); M.delete(g); }).catch(function () {}); },
-tidy: function (now, keep) { return work('readonly', function (R, M, out) { var q = M.getAll(); q.onsuccess = function () { out.old = q.result.filter(function (x) { return x.g !== keep && now - (x.m.at || 0) > 30 * 86400000; }).map(function (x) { return x.g; }); }; }).then(function (r) { return work('readwrite', function (R, M) { r.old.forEach(function (g) { R.delete(range(g)); M.delete(g); }); }); }).catch(function () {}); }
+function load(x) {
+var m = x && x.meta, r = (x && x.rows) || {}; B = flight = null; if (!m || m.u !== E.uid) return;
+if (m.flight && r.flight) flight = Object.assign({}, m.flight, { txt: r.flight[1] });
+if (m.base && r.base) B = Object.assign({}, m.base, { rec: texts(open(JSON.parse(r.base[1]))) });
+if (flight && flight.no === ws().b) { B = Object.assign({}, flight, { rev: flight.rev + 1, rec: texts(open(JSON.parse(flight.txt))) }); flight = null; }
+}
+function edge(R) { var n = 0, first = Infinity; for (var id in R) if (id.slice(0, 8) === 'answers|') { n += (R[id].d || JSON.parse(R[id].s)).length; first = Math.min(first, +id.slice(8)); } return n >= FULL ? first : -1; }
+function differs(R, t) {
+var out = 0, id, K, m, s, all = {}, cut = null; for (id in R) all[id] = 1; for (id in t) all[id] = 1;
+for (id in all) {
+m = R[id] ? R[id].s : 'null'; s = t[id] === undefined ? 'null' : t[id]; if (m === s) continue; K = C.KINDS[kindOf(id)]; if (!K) continue;
+if (K.same && R[id] && s !== 'null' && !strict() && C.text(K.same(JSON.parse(s), R[id].d)) === s) continue;
+if (K.grow && !strict()) { if (!R[id]) continue; if (cut === null) { var T = {}; for (var i in t) if (kindOf(i) === 'answers') T[i] = { s: t[i] }; cut = Math.max(edge(R), edge(T)); } if (+id.slice(id.indexOf('|') + 1) <= cut) continue; }
+if (!K.lazy) return 2; out = 1;
+}
+return out;
+}
+function lost(b, R) { var n = 0, gone = 0; for (var id in b) if (b[id] !== 'null' && !(C.KINDS[kindOf(id)] || {}).grow) { n++; if (!R[id]) gone++; } return gone > 20 && gone > n * 0.3; }
+function join(r) {
+var P = r.data || {}, S = o.record(), w = S.ws, mark = P.sync && P.sync.rev === r.rev && P.sync.no ? P.sync : null, b = null, T, R, x, m, out = [], res = {}, id, clash = 0, later, order = !!w.all, now = {};
+if (flight) { if (mark && mark.log.indexOf(flight.no) >= 0) { B = Object.assign({}, flight, { rec: texts(open(JSON.parse(flight.txt))) }); w.b = B.no; } flight = null; }
+T = open(P); R = C.records(S, memo); if (base()) b = B.rec;
+if (b && !mark) b = null; if (b && !(mark.cut && (!B.cut || B.cut.no !== mark.cut.no)) && lost(b, T)) b = null; if (b && !order && lost(b, R)) b = null;
+later = (!b && blank(R)) || (S.savedAt || 0) < (P.savedAt || 0) ? 't' : 'm';
+if (!b && order) { if (o.keep && size(T)) o.keep('from the account, before the record was replaced', JSON.stringify(P)); }
+else {
+m = C.moves(R, T, b); if (size(m)) { C.renumber(S, m); R = C.records(S, memo); }
+if (b) {
+var all = {}, stop = edge(R); for (id in b) all[id] = 1; for (id in R) all[id] = 1; for (id in T) all[id] = 1;
+for (id in all) {
+var K = C.KINDS[kindOf(id)], p = C.split(id), ms = R[id] ? R[id].s : 'null', ts = T[id] ? T[id].s : 'null', bs = b[id] === undefined ? 'null' : b[id], here = ms !== bs, there = ts !== bs; if (!K) continue;
+if (K.same && bs !== 'null' && !order) { if (here && R[id] && C.text(K.same(JSON.parse(bs), R[id].d)) === bs) here = false; if (there && T[id] && C.text(K.same(JSON.parse(bs), T[id].d)) === bs) there = false; }
+if (K.grow) { if (here && !R[id] && !order) here = false; if (there && !T[id] && !(mark.cut && (!B.cut || B.cut.no !== mark.cut.no))) there = false; if (+p.i <= stop) continue; }
+if (!there) continue; if (!here) { res[id] = { d: T[id] ? T[id].d : null, s: ts }; continue; }
+if (ms === ts && !(K.sums && mark.dev !== o.device && !order)) continue;
+x = C.join(p.k, p.i, bs === 'null' ? C.nothing(p.k) : JSON.parse(bs), R[id] ? R[id].d : null, T[id] ? T[id].d : null, { later: later, both: true }); if (x.other !== undefined) clash++; res[id] = x;
+}
+} else {
+x = C.joinAll(R, T, { later: function () { return later; }, both: true }); clash = x.clashes.length; stop = edge(R);
+for (id in x.out) if (!(id.slice(0, 8) === 'answers|' && +id.slice(8) <= stop)) res[id] = x.out[id];
+}
+if (clash && o.keep) o.keep('before two versions were joined');
+for (id in res) { if ((R[id] ? R[id].s : 'null') === res[id].s) continue; out.push({ id: id, k: C.split(id).k, i: C.split(id).i, old: R[id] ? JSON.parse(R[id].s) : null, now: copy(res[id].d) }); }
+out.forEach(function (y) { C.apply(S, y.k, y.i, copy(y.now)); });
+}
+B = { rev: r.rev, no: mark ? mark.no : 'r' + r.rev, log: mark ? mark.log : [], cut: (mark && mark.cut) || (B && B.cut) || null, rec: texts(T) };
+w.b = B.no; w.ok = 1; known = true;
+if (!store()) return { list: out, wait: Promise.resolve() };
+return { list: out, wait: note({ base: [r.rev, JSON.stringify(P)], flight: null }) };
+}
+function write() {
+var S = o.record(), R = (C.clean(S), C.records(S, memo)), f = { no: C.newId().replace(/-/g, '').slice(0, 12), rev: B ? B.rev : 0 }, p = {}, k;
+f.log = [f.no].concat(B ? B.log : []).slice(0, LOG); f.cut = strict() ? { no: f.no, at: o.now(), why: String(S.ws.all) } : (B && B.cut) || null;
+if (!store()) return Promise.resolve(true);
+for (k in S) if (C.LOCAL.indexOf(k) < 0 || k === 'v' || k === 'savedAt' || k === 'activeAt') p[k] = S[k];
+p.sync = { rev: f.rev + 1, no: f.no, log: f.log, dev: o.device, cut: f.cut }; f.txt = JSON.stringify(p); f.rec = texts(R); f.of = S; flight = f; weight = f.txt.length;
+return note({ flight: [f.rev, f.txt] }).then(fly);
+}
+function fly() {
+var f = flight, data = JSON.parse(f.txt); if (dead) return Promise.reject({ code: 'resting' }); E.calls++;
+return (f.rev ? o.table.update(data, f.rev) : o.table.insert(data)).then(function (ok) {
+if (!ok) { f.over = true; known = false; return false; }
+var S = o.record(), w = S.ws; if (!w) return true; B = { rev: f.rev + 1, no: f.no, log: f.log, cut: f.cut, rec: f.rec || texts(open(data)) }; flight = null; known = true; wrote = o.now(); touched = false;
+w.b = f.no; w.ok = 1; if (w.all && f.cut && f.cut.no === f.no && f.of === S) delete w.all; if (!store()) return true;
+return note({ base: [B.rev, f.txt], flight: null }).then(function () { return true; });
+});
+}
+function turn(round) {
+var held = false; if (stopped) return Promise.resolve();
+return (flight && !flight.over ? fly() : Promise.resolve(true)).then(function () {
+if (row || stopped) return row; var b = base(), d; if (flight) { ask = false; E.calls++; return o.table.read(); }
+if (b && known && !ask) { d = differs(C.records(o.record(), memo), b.rec); E.open = d; return d > 1 || (d && (flush || o.now() - wrote > LAZY)) ? 'write' : 'same'; }
+ask = false; E.calls++;
+return o.table.head().then(function (h) { if (!h) return null; if (b && h.rev === b.rev) { known = true; return 'again'; } E.calls++; return o.table.read(); });
+}).then(function (r) {
+if (stopped || r === 'same') return; if (r === 'again') return turn(round); if (r === 'write') return write().then(function (ok) { if (!ok) return next(round); });
+if (!r) { if (ws().ok) { E.stop('account-empty'); return; } B = null; flight = null; return write().then(function (ok) { if (!ok) return next(round); }); }
+if (!joining && o.busy && o.busy()) { row = r; held = true; return; }
+row = null; var j = join(r); return j.wait.then(function () {
+if (j.list.length && o.applied) o.applied(j.list); if (E.full) return;
+var R = C.records(o.record(), memo); if (strict() && !differs(R, B.rec)) delete o.record().ws.all;
+if (differs(R, B.rec) < 2) { echoes = 0; return; }
+var h = C.hash(JSON.stringify(texts(R))); echoes = h === echo && !touched ? echoes + 1 : 0; echo = h; if (echoes < 3) return next(round);
+});
+}).then(function () { E.held = held; });
+}
+function next(round) { if (round >= ROUNDS) throw { code: 'busy' }; return turn(round + 1); }
+function cycle() {
+if (stopped) return Promise.resolve(E); if (running) { again = true; return running; } set('working');
+running = Promise.resolve().then(function () { if (o.again) o.again(); return turn(1); }).then(function () {
+running = null; wait = 0; if (stopped) return E; E.at = o.now(); if (again) { again = false; return cycle(); } flush = false;
+set(E.full ? 'full' : row ? 'held' : 'synced'); if (row) E.kick(2000); else if (E.open === 1) E.kick(LAZY); return E;
+}, function (e) {
+running = null; again = false; if (stopped) return E; var c = e && e.code || 'network'; if (END[c]) { E.stop(c); return E; } if (c === 'resting') return E;
+ask = true; wait = Math.min(300000, wait ? wait * 3 : 5000); set('waiting', c); E.kick(wait); return E;
+});
+return running;
+}
+E.kick = function (ms) { var at = o.now() + (ms || 0); if (stopped || (timer && due <= at)) return; clearTimeout(timer); due = at; timer = setTimeout(function () { timer = null; cycle(); }, ms || 0); };
+E.saved = function () { touched = true; if (E.state === 'waiting') return; E.kick(o.delay !== undefined ? o.delay : Math.max(5000, wrote + Math.min(300000, Math.max(15000, weight / 5)) - o.now())); };
+E.leave = function () { if (stopped || row) return; flush = true; cycle(); };
+E.look = function () { ask = true; if (!stopped) { wait = 0; E.kick(0); } };
+E.now = function () { ask = true; flush = true; wait = 0; return cycle().then(function (x) { return !stopped && ask && E.state !== 'waiting' ? cycle() : x; }); };
+E.stop = function (why) { stopped = true; clearTimeout(timer); timer = null; if (release) { release(); release = null; } set('stopped', why); };
+E.rest = function () { if (stopped) return Promise.resolve(); stopped = true; clearTimeout(timer); timer = null; return (running || Promise.resolve()).then(function () { E.stop('resting'); }); };
+function taken() { dead = true; release = null; if (!stopped) E.stop('resting'); }
+E.waiting = function () { var R = C.records(o.record(), memo), b = base(), n = 0, id; if (!b) return size(R); for (id in R) if (R[id].s !== b.rec[id]) { var one = {}, t = {}; one[id] = R[id]; if (b.rec[id] !== undefined) t[id] = b.rec[id]; if (differs(one, t)) n++; } for (id in b.rec) if (!R[id] && !(C.KINDS[kindOf(id)] || {}).grow) n++; return n; };
+E.linked = function () { return !!o.record().ws; };
+E.answer = function () { return E.now(); };
+function begin(g) {
+return (o.lock ? o.lock(g, taken) : Promise.resolve(null)).then(function (free) {
+release = free; if (stopped) { if (free) free(); release = null; return 'resting'; } if (o.again) o.again(); var w = o.record().ws;
+if (!w || w.g !== g) { if (free) free(); release = null; if (!w) { set('new'); stopped = true; return 'new'; } return E.start(E.uid); }
+return o.base.load(g).catch(function () { return null; }).then(function (x) { if (stopped) return 'resting'; load(x); return cycle().then(function () { return 'open'; }); });
+});
+}
+E.start = function (uid) {
+var w = o.record().ws; E.uid = uid; if (!w || w.u !== uid || !w.one) { set('new'); return Promise.resolve('new'); } stopped = false; ask = true; return begin(w.g);
 };
+E.compare = function () {
+return o.table.read().then(function (r) {
+var R = C.records(J.normalize(copy(o.record()))), T = r ? open(r.data) : {}, id, none = blank(R), n = 0, j; for (id in T) if (!C.BLANK[T[id].k]) n++;
+j = C.joinAll(R, T, { later: function () { return none ? 't' : 'm'; }, both: true }); return { blank: none, mine: size(R), theirs: size(T), used: n, sum: j.sum, clashes: j.clashes, empty: !r };
+});
+};
+E.connect = function (step) {
+var tell = step || function () {}, S = o.record(), was = texts(C.records(S));
+tell('copy'); S.ws = { u: E.uid, g: C.newId(), n: 1, one: 1 }; stopped = false; ask = joining = true; tell('join');
+return begin(S.ws.g).then(function (how) {
+joining = false; if (how === 'resting') throw { code: 'resting' }; if (E.state !== 'synced' && E.state !== 'held') throw { code: E.why || E.state }; tell('test'); return o.table.read();
+}).then(function (r) {
+var T = r ? open(r.data) : {}, c = {}, bad = 0; C.COLLECTIONS.forEach(function (x) { c[x[0]] = { read: 0, present: 0, identical: 0 }; });
+for (var id in was) { var p = C.split(id), a = c[C.KINDS[p.k].c]; a.read++; if (T[id]) { a.present++; if (T[id].s === was[id]) a.identical++; } else if (!/^(imported|answers)$/.test(p.k)) bad++; }
+return { state: bad ? 'merged' : 'verified', counts: c };
+}).catch(function (e) { joining = false; throw e; });
+};
+E.part = function () { var S = o.record(), g = S.ws && S.ws.g; E.stop('parted'); delete S.ws; o.store(); return g ? o.base.drop(g) : Promise.resolve(); };
+E.knows = function () { return { rev: B && B.rev, no: B && B.no, b: ws().b, flight: flight && flight.no, base: !!base(), log: B && B.log, cut: B && B.cut }; };
+return E;
 };
 })(window.JRF);
 
@@ -526,7 +716,7 @@ tidy: function (now, keep) { return work('readonly', function (R, M, out) { var 
 (function (J) {
 'use strict';
 var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, CFG = J.cloudConfig, X = J.cloudAuth = { info: null, engine: null }, NEW = 'ctrl-jrf-auth:new', FLOW = 'ctrl-jrf-auth-flow', INVITE = 'ctrl-jrf-invite', DEVICE = 'ctrl-jrf-device';
-var sb = null, sbKey = '', own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null, resting = false;
+var PLAIN = !!CFG.table, sb = null, sbKey = '', own = false, live = false, channel = null, post = null, typed = null, typedAt = 0, drawn = 0, used = 0, looked = 0, retry = null, starting = null, resting = false, urgent = false;
 function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
 function keyOf(id) { return 'ctrl-jrf-auth:' + id; }
 function here() { return location.origin + location.pathname; }
@@ -540,10 +730,18 @@ signup_disabled: 'New accounts are not being opened at present.', otp_expired: '
 'signed-out': 'Your session has ended. Sign in again to go on synchronising.', 'device-revoked': 'This device was signed out from another device. Sign in again to use the account here.', 'account-pending': 'Your registration has not been approved yet.', 'account-paused': 'The owner has paused this account. Nothing in it has been deleted.', 'account-leaving': 'This account is about to be deleted, so nothing new is stored in it.',
 'not-owner': 'Only the owner of the platform can do this.', 'name-missing': 'Enter a name.', 'owner-stays': 'The account of the owner cannot be deleted from here.', 'too-many-backups': 'There are already fifty backups made by hand. Delete one of them first.', 'snapshot-unknown': 'This backup no longer exists.', 'conflict-unknown': 'These two versions have already been settled on another device.', 'version-unknown': 'This version is no longer kept.', 'email-invalid': 'This is not a valid address.', 'already-registered': 'There is already an account with this address.', 'student-unknown': 'This account no longer exists.', 'no-space': 'This browser has no room left to store the record.', 'too-large': 'One entry is too large to be stored.', full: 'This browser has no room left to store the record.'
 };
+if (PLAIN) {
+SAY.over_email_send_rate_limit = 'The account service has reached its limit for messages. Wait an hour before asking for another one.';
+SAY.email_address_not_authorized = 'The platform cannot send messages to this address yet. The maintainer has to set up a sender for messages first.';
+SAY['account-empty'] = 'The account holds no record any more. It was removed there, perhaps from another device. The record in this browser is complete.';
+SAY['no-table'] = 'The table of the records was not found in the account service. The maintainer has to set it up.';
+SAY.refused = 'The account service does not allow this device to reach the record. Sign out and sign in again.';
+}
 X.say = function (e) { var c = (e && (e.code || e.why)) || ''; return SAY[c] || (/provider is not enabled/i.test(e && e.message || '') ? SAY.provider_disabled : 'The account service answered with an error' + (c ? ' (' + String(c).slice(0, 60) + ')' : '') + '. Please try again.'); };
 function read(e, status) {
 if (e && e.code && SAY[e.code] && !e.status) return e; var m = String(e && e.message || e || ''); status = status || (e && e.status) || 0;
 if (/^[a-z]+(-[a-z]+)+$/.test(m)) return fault(m); if (e && e.name === 'AuthRetryableFetchError' || /Failed to fetch|NetworkError|Load failed|fetch failed|timed? ?out/i.test(m) || (e && !status && /TypeError|AbortError/.test(String(e.name) + m))) return fault('network');
+if (/^(42P01|PGRST205)$/.test(e && e.code || '')) return fault('no-table'); if ((e && e.code) === '42501') return fault('refused');
 if (/provider is not enabled/i.test(m)) return fault('provider_disabled'); if (status === 429) return fault((e && e.code) || 'over_request_rate_limit'); if (status >= 500) return fault('busy'); if (status === 401 || /JWT|jwt expired/i.test(m) && status === 403) return fault('signed-out');
 if (/refresh_token|session_not_found|session_expired|user_not_found/.test(e && e.code || '')) return fault('signed-out'); var o = fault((e && e.code) || 'unknown'); o.message = m; return o;
 }
@@ -562,16 +760,34 @@ function platform() { var a = navigator.userAgent || ''; return /iPhone/.test(a)
 function browser() { var a = navigator.userAgent || ''; return /Edg/.test(a) ? 'Edge' : /OPR|Opera/.test(a) ? 'Opera' : /SamsungBrowser/.test(a) ? 'Samsung Internet' : /Firefox|FxiOS/.test(a) ? 'Firefox' : /CriOS|Chrome|Chromium/.test(a) ? 'Chrome' : /Safari/.test(a) ? 'Safari' : 'Browser'; }
 function raw(name, args) { return sb.rpc(name, args).then(function (r) { if (r.error) throw read(r.error, r.status); return r.data; }, function (e) { throw read(e); }); }
 var again = null;
-function rpc(name, args) {
-args = Object.assign({ p_device: deviceId() }, args); if (!sb) return Promise.reject(fault('signed-out'));
-return raw(name, args).catch(function (e) {
+function renewed(call) {
+if (!sb) return Promise.reject(fault('signed-out'));
+return call().catch(function (e) {
 if (e.code !== 'signed-out') throw e;
 again = again || sb.auth.refreshSession().then(function (r) { again = null; if (r.error || !r.data.session) throw read(r.error || fault('signed-out')); }, function (x) { again = null; throw read(x); });
-return again.then(function () { return raw(name, args); });
+return again.then(call);
 });
 }
+function rpc(name, args) { args = Object.assign({ p_device: deviceId() }, args); return renewed(function () { return raw(name, args); }); }
 X.rpc = rpc;
-X.platform = function () { if (!sb) use(NEW); return raw('platform_info', {}); };
+X.platform = function () { if (PLAIN) return Promise.resolve({ registration: 'open' }); if (!sb) use(NEW); return raw('platform_info', {}); };
+function ask(make) {
+return renewed(function () {
+var late, over = new Promise(function (ok, no) { late = setTimeout(function () { no(fault('network')); }, 60000); });
+return Promise.race([make(), over]).then(function (r) { clearTimeout(late); if (r.error) throw read(r.error, r.status); return r.data; }, function (e) { clearTimeout(late); throw read(e); });
+});
+}
+function table() {
+var uid = X.info.user, W = J.workspace();
+function row(q) { return q.eq('user_id', uid).eq('workspace', W); }
+function one(what) { return ask(function () { return row(sb.from(CFG.table).select(what)).maybeSingle(); }).then(function (d) { return d ? { rev: +d.revision, data: d.payload } : null; }); }
+function fields(data, rev) { return { payload: data, schema_version: 1, revision: rev, updated_at: new Date().toISOString() }; }
+return {
+head: function () { return one('revision'); }, read: function () { return one('revision,payload'); },
+insert: function (data) { return ask(function () { return sb.from(CFG.table).insert(Object.assign({ user_id: uid, workspace: W }, fields(data, 1))); }).then(function () { return true; }, function (e) { if (e.code === '23505') return false; throw e; }); },
+update: function (data, rev) { return ask(function () { return row(sb.from(CFG.table).update(fields(data, rev + 1))).eq('revision', rev).select('revision'); }).then(function (l) { return !!(l && l.length); }); }
+};
+}
 function lock(g, lost) {
 if (!navigator.locks) return Promise.resolve(function () {});
 return new Promise(function (ok) {
@@ -585,7 +801,7 @@ late = setTimeout(function () { if (!mine) navigator.locks.request(name, { steal
 function rest() { if (resting || !X.engine) return; resting = true; X.engine.rest(); }
 function wake() { if (resting && document.visibilityState !== 'hidden') X.start(); }
 function screen() { return (location.hash || '#today').slice(1).split('-')[0]; }
-function busy() { var s = J.session; return !!document.querySelector('.scrim') || !!(typed && document.contains(typed) && document.activeElement === typed && Date.now() - typedAt < 10000) || !!(s && s.ids && !s.done && screen() === 'quiz'); }
+function busy() { var s = J.session; if (urgent) return false; return !!document.querySelector('.scrim') || !!(typed && document.contains(typed) && document.activeElement === typed && Date.now() - typedAt < 10000) || !!(s && s.ids && !s.done && screen() === 'quiz'); }
 document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('textarea, input') && !/^(checkbox|radio|range|button)$/.test(e.target.type)) { typed = e.target; typedAt = Date.now(); } }, true);
 document.addEventListener('focusout', function () { typed = null; }, true);
 ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function (e) { if (e.target.closest && e.target.closest('main')) used = Date.now(); }, true); });
@@ -605,16 +821,18 @@ if (prefs) U.applyPrefs(); if (name && a && S.profile.name && S.profile.name !==
 if (used <= drawn || /^#?(|today|workspace|analytics|mastery|insights|badges)$/.test(location.hash)) U.route();
 }
 function changed(E) { var s = E.state; if (s === 'new') s = 'fresh'; if (s === 'off') return; if (s === 'stopped') { ended(E.why); return; } J.cloudSet(s, E.why, { at: E.at || J.cloudState.at, conflicts: E.conflicts }); }
+function aside(why, txt) { J.keepCopy(why, txt); }
 function ended(why) {
 if (why === 'parted' || why === 'moved') return; if (why === 'resting') { resting = true; J.cloudSet('resting'); return; } if (why === 'device-unknown') { reopen(0); return; }
 if (why === 'device-revoked') { shut(); return; }
-var a = A.active(); if (why === 'signed-out' && a && a.cloud) raw('device_revoked', { p_user: a.cloud, p_device: deviceId() }).then(function (yes) { if (yes) shut(); }, function () {});
-J.cloudSet(why === 'signed-out' ? 'signed-out' : 'stopped', why); if (why !== 'account-leaving') U.toast(X.say({ code: why }), 8000);
+var a = A.active(); if (!PLAIN && why === 'signed-out' && a && a.cloud) raw('device_revoked', { p_user: a.cloud, p_device: deviceId() }).then(function (yes) { if (yes) shut(); }, function () {});
+J.cloudSet(why === 'signed-out' ? 'signed-out' : 'stopped', why); if (why !== 'account-leaving' && why !== 'gone') U.toast(X.say({ code: why }), 8000);
 }
 function shut() { var a = A.active(); if (!a) return; A.note(a.id, { out: 1 }); ls(keyOf(a.id), null); A.logout(); location.reload(); }
 function engine() {
 if (X.engine) X.engine.stop('moved');
-X.engine = C.engine({ device: deviceId(), record: J.S, again: J.refresh, store: function () { own = true; J.save(true); own = false; return J.kept(); }, base: X.base = X.base || C.baseStore(), rpc: rpc, now: Date.now, busy: busy, lock: lock, applied: applied, changed: changed }); return X.engine;
+var o = { device: deviceId(), record: J.S, again: J.refresh, store: function () { own = true; J.save(true); own = false; return J.kept(); }, base: X.base = X.base || C.baseStore(), now: Date.now, busy: busy, lock: lock, applied: applied, changed: changed };
+if (PLAIN) { o.table = table(); o.keep = aside; X.engine = C.mirror(o); } else { o.rpc = rpc; X.engine = C.engine(o); } return X.engine;
 }
 function look() { if (resting) { wake(); return; } looked = Date.now(); if (X.engine && X.engine.linked() && !/^(signed-out|stopped|fresh|off)$/.test(J.cloudState.state)) X.engine.look(); else if (J.cloudState.state === 'waiting') reopen(0); }
 function reopen(ms) { clearTimeout(retry); retry = setTimeout(function () { X.start(); }, ms); }
@@ -623,13 +841,19 @@ J.on('joined', function () { if (X.engine && !resting) X.engine.saved(); });
 window.addEventListener('online', look); window.addEventListener('focus', function () { if (resting) wake(); else if (Date.now() - looked > 15000) look(); });
 document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (X.engine) X.engine.leave(); } else if (resting || Date.now() - looked > 5000) look(); });
 document.addEventListener('pointerdown', wake, true);
-setInterval(function () { if (!resting && document.visibilityState === 'visible' && Date.now() - looked > (live ? 600000 : 120000)) look(); }, 30000);
+setInterval(function () { if (!resting && document.visibilityState === 'visible' && Date.now() - looked > (live ? 600000 : PLAIN ? 45000 : 120000)) look(); }, PLAIN ? 15000 : 30000);
 try { post = new BroadcastChannel('ctrl-jrf-account'); post.onmessage = function (m) { if (m.data === 'signed-out') location.reload(); else if (m.data && m.data.mine && m.data.mine === (J.S().ws || {}).g) rest(); }; } catch (e) {}
 function listen(uid) {
-if (channel || !sb.channel) return;
+if (PLAIN || channel || !sb.channel) return;
 channel = sb.channel('account-' + uid).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'sync_metadata', filter: 'user_id=eq.' + uid }, function (m) { if (!m.new || m.new.changed_by !== deviceId()) look(); }).subscribe(function (s) { live = s === 'SUBSCRIBED'; });
 }
-function open(invite) { return rpc('open_session', { p_name: browser() + ' on ' + platform(), p_platform: platform(), p_invite: invite || null }).then(function (i) { X.info = i; return i; }); }
+function open(invite) {
+if (PLAIN) return sb.auth.getSession().then(function (r) {
+var u = r.data && r.data.session && r.data.session.user; if (!u) throw r.error ? read(r.error) : fault('signed-out');
+X.info = { user: u.id, email: u.email || '', name: String((u.user_metadata || {}).display_name || '').trim(), role: 'reader', status: 'active' }; return X.info;
+});
+return rpc('open_session', { p_name: browser() + ' on ' + platform(), p_platform: platform(), p_invite: invite || null }).then(function (i) { X.info = i; return i; });
+}
 X.start = function () {
 var a = A.active(); if (starting) return starting; if (!a || !a.cloud) return Promise.resolve(null);
 if (document.visibilityState === 'hidden') { resting = true; J.cloudSet('resting'); return Promise.resolve(null); }
@@ -649,12 +873,32 @@ starting = null; e = read(e); if (X.engine && X.engine.state === 'stopped') X.en
 return starting;
 };
 function begin() {
-J.cloudSet('fresh'); var E = X.engine;
+J.cloudSet(PLAIN ? 'working' : 'fresh'); var E = X.engine; if (PLAIN) return first(E);
 return E.compare().then(function (x) { X.look = x; if (x.blank) return X.connect().then(function () { if (x.used) U.toast('Your record has been loaded from the account'); }); if (screen() === 'workspace') { if (location.hash === '#workspace-move') U.route(); else U.go('workspace-move'); } else U.toast(h('span', null, 'The record in this browser is not in your account yet. ', h('a', { href: '#workspace-move', style: { color: 'inherit', pointerEvents: 'auto' } }, 'Look at it')), 9000); }).catch(function (e) { e = read(e); J.cloudSet('waiting', e.code); reopen(60000); });
 }
+function first(E) {
+return E.compare().then(function (x) {
+X.look = x; return X.connect().then(function () {
+U.toast(x.blank ? (x.used ? 'Your record has been loaded from the account' : 'This browser is connected with your account') : x.empty ? 'Your record is now stored in your account' : 'The record of this browser and the one in your account have been joined', 7000);
+});
+}).catch(function (e) { e = read(e); if (e.code === 'resting') return; J.cloudSet('waiting', e.code); reopen(60000); });
+}
+X.anew = function () { return (X.engine ? X.engine.part() : Promise.resolve()).then(function () { return X.start(); }); };
+function settle() { urgent = true; return X.now().then(function (E) { urgent = false; if (E.state !== 'synced') throw fault(E.why || E.state); return E; }, function (e) { urgent = false; throw e; }); }
+function other() {
+var o = J.otherRecord(), R, W = J.workspace() === 'student' ? 'personal' : 'student'; if (!PLAIN || !o) return Promise.resolve(true); R = C.records(o); if (!X.used(o)) return Promise.resolve(true);
+return ask(function () { return sb.from(CFG.table).select('payload').eq('user_id', X.info.user).eq('workspace', W).maybeSingle(); }).then(function (d) { var T = d ? C.records(J.normalize(d.payload)) : {}; return Object.keys(R).every(function (id) { return (T[id] && T[id].s === R[id].s) || /^(view|prefs|studio)\|/.test(id); }); });
+}
+X.clear = function () {
+var a = A.active();
+return settle().then(function () { X.engine.stop('moved'); return ask(function () { return sb.from(CFG.table).delete().eq('user_id', X.info.user); }); }).then(function () { return X.engine.part(); }).then(function () { return sb.auth.signOut({ scope: 'local' }).catch(function () {}); }).then(function () {
+ls(keyOf(a.id), null); A.note(a.id, { cloud: null, mail: null, role: null, out: null }); if (post) post.postMessage('signed-out'); history.replaceState(null, '', location.pathname + '#account'); location.reload();
+});
+};
+X.others = function () { return sb.auth.signOut({ scope: 'others' }).then(done, function (e) { throw read(e); }); };
 X.now = function () { return (resting || !X.engine ? X.start() : Promise.resolve()).then(function () { if (!X.engine) throw fault(J.cloudState.why || 'network'); return X.engine.now(); }); };
 X.connect = function (step) {
-var E = X.engine; J.keepCopy('before it was connected with the account'); J.cloudSet('working');
+var E = X.engine; if (!PLAIN || X.used(J.S())) J.keepCopy('before it was connected with the account'); J.cloudSet('working');
 return E.connect(step).then(function (r) { var a = A.active(), n = J.S().profile.name; if (n && a && a.name !== n) A.note(a.id, { name: n }); X.moved = r; J.cloudSet(E.state, E.why, { at: E.at }); weekly(); return r; }, function (e) { e = read(e); J.cloudSet(E.linked() ? E.state : 'fresh', e.code); throw e; });
 };
 function weekly() {
@@ -679,11 +923,12 @@ return open(X.invite()).then(function (i) {
 if (i.status === 'pending' || i.status === 'paused') return { state: i.status, info: i }; ls(INVITE, null);
 var have = A.connected(i.user), a = A.active(), name = i.name || String(i.email || '').split('@')[0];
 if (have) return give(have.id, i, 'workspace');
-if (a && a.cloud) return give(A.create(name, '').acc.id, i); if (X.used(J.S())) return { state: 'choose', info: i };
+if (a && a.cloud) return give(A.create(name, '').acc.id, i);
+if (X.used(J.S())) return !PLAIN ? { state: 'choose', info: i } : table().head().then(function (r) { return r ? { state: 'choose', info: i } : X.keep(i); });
 if (!a) a = A.create(name, '').acc; return give(a.id, i);
 });
 };
-X.keep = function (info) { var a = A.active() || A.create(info.name || J.S().profile.name || 'Me', '').acc; return give(a.id, info, 'workspace-move'); };
+X.keep = function (info) { var a = A.active() || A.create(info.name || J.S().profile.name || 'Me', '').acc; return give(a.id, info, PLAIN ? 'workspace' : 'workspace-move'); };
 X.separate = function (info) { if (!A.active()) A.create(J.S().profile.name || 'Earlier record', ''); return give(A.create(info.name || String(info.email || '').split('@')[0], '').acc.id, info); };
 X.signIn = function (mail, pass) { use(NEW); return sb.auth.signInWithPassword({ email: mail.trim(), password: pass }).then(done, function (e) { throw read(e); }).then(X.enter); };
 X.google = function () { use(NEW); ls(FLOW, JSON.stringify({ kind: 'google', at: Date.now() })); return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: here(), queryParams: { prompt: 'select_account' } } }).then(done, function (e) { throw read(e); }); };
@@ -699,7 +944,12 @@ X.password = function (pass) { return sb.auth.updateUser({ password: pass }).the
 X.methods = function () { return sb.auth.getUserIdentities().then(done).then(function (d) { return (d.identities || []).map(function (i) { return i.provider; }); }, function () { return []; }); };
 X.reload = function () { return open().then(function (i) { J.emit('cloud', J.cloudState); return i; }); };
 X.waiting = function () { if (!ls(NEW)) return Promise.resolve(null); if (!sb || X.engine) use(NEW); return sb.auth.getSession().then(function (r) { if (!r.data || !r.data.session) { if (!r.error) ls(NEW, null); return null; } return X.enter(); }); };
-X.giveUp = function () { var c = sb; if (c && ls(NEW)) raw('close_session', { p_device: deviceId() }).catch(function () {}); [NEW, NEW + '-code-verifier', NEW + '-user', FLOW].forEach(function (k) { ls(k, null); }); return c ? c.auth.signOut({ scope: 'local' }).catch(function () {}) : Promise.resolve(); };
+X.giveUp = function () { var c = sb; if (c && ls(NEW) && !PLAIN) raw('close_session', { p_device: deviceId() }).catch(function () {}); [NEW, NEW + '-code-verifier', NEW + '-user', FLOW].forEach(function (k) { ls(k, null); }); return c ? c.auth.signOut({ scope: 'local' }).catch(function () {}) : Promise.resolve(); };
+X.adopt = function () {
+var K = J.gate.OLD, s = ls(K), a = A.active(), u = null; [K, K + '-code-verifier', K + '-user'].forEach(function (k) { ls(k, null); }); if (!s) return;
+try { u = JSON.parse(s).user; } catch (e) {} if (!u || !u.id || (a && a.cloud) || ls(NEW)) return;
+if (a && A.list().length === 1) { ls(keyOf(a.id), s); A.note(a.id, { cloud: u.id, mail: u.email || '', out: null }); J.cloudSet('opening'); } else ls(NEW, s);
+};
 X.resume = function () { return X.waiting().then(function (r) { if (r && r.state === 'choose') U.toast(h('span', null, 'Your account is open. ', h('a', { href: '#sign-in', style: { color: 'inherit', pointerEvents: 'auto' } }, 'Decide about the record in this browser')), 9000); }, function () {}); };
 X.apart = function () {
 var a = A.active(), i = X.info, s = ls(keyOf(a.id)); if (X.engine) X.engine.stop('moved'); try { sb.auth.stopAutoRefresh(); } catch (e) {}
@@ -723,13 +973,14 @@ X.after = function (box, on) { return X.enter().then(function (r) { if (r.state 
 X.canRemove = function () { var w = J.S().ws; return !!(w && w.ok && !w.move && X.engine && X.engine.state === 'synced' && !X.engine.waiting() && !Object.keys(X.engine.refused).length); };
 X.signOut = function (remove) {
 var a = A.active(), g = (J.S().ws || {}).g, on = X.engine && !/^(signed-out|stopped)$/.test(J.cloudState.state);
-return (on ? X.now() : Promise.resolve()).then(function () {
-if (remove && !X.canRemove()) throw fault('not-stored'); if (X.engine) X.engine.stop('moved');
-return on ? rpc('close_session').catch(function () {}).then(function () { return sb.auth.signOut({ scope: 'local' }); }).catch(function () {}) : null;
+return (!on ? Promise.resolve() : remove ? settle().catch(function (e) { if (e.code === 'network') throw e; }) : X.now()).then(function () { return !remove || other(); }).then(function (safe) {
+if (!safe) throw fault('other-open'); if (remove && !X.canRemove()) throw fault('not-stored'); if (X.engine) X.engine.stop('moved');
+return on ? (PLAIN ? Promise.resolve() : rpc('close_session').catch(function () {})).then(function () { return sb.auth.signOut({ scope: 'local' }); }).catch(function () {}) : null;
 }).then(function () {
 if (remove) { return (g ? X.base.drop(g) : Promise.resolve()).then(function () { A.forget(a.id); }); } ls(keyOf(a.id), null); A.note(a.id, { out: 1 }); A.logout();
 }).then(function () { if (post) post.postMessage('signed-out'); history.replaceState(null, '', location.pathname + '#today'); location.reload(); });
 };
+SAY['other-open'] = 'The second record has changes that are not in the account yet. Open it once under Workspace, and then sign out.';
 SAY['not-stored'] = 'Something in this browser has not reached the account yet, so the copy here was not removed.';
 X.between = function (fn) { return X.now().then(function (E) { if (E.state !== 'synced') throw fault(E.why || E.state); return fn(); }).then(function (r) { return X.engine.now().then(function () { return r; }); }); };
 })(window.JRF);
@@ -737,7 +988,7 @@ X.between = function (fn) { return X.now().then(function (E) { if (E.state !== '
 
 (function (J) {
 'use strict';
-var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, X = J.cloudAuth, V = (J.VC = {}), AREA = (V.AREA = {}), KEYS = (V.KEYS = C.COLLECTIONS.map(function (c) { AREA[c[0]] = c[1]; return c[0]; })), count = 0;
+var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, X = J.cloudAuth, V = (J.VC = {}), AREA = (V.AREA = {}), KEYS = (V.KEYS = C.COLLECTIONS.map(function (c) { AREA[c[0]] = c[1]; return c[0]; })), PLAIN = J.cloudPlain(), count = 0;
 function two(n) { return ('0' + n).slice(-2); }
 function day(d) { return d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()); }
 function when(t) {
@@ -798,18 +1049,18 @@ var CARD = {
 var m = mailField(o.mail), p = passField('current-password');
 return [head('Your academic workspace, everywhere.'), o.note ? U.notice('warn', o.note) : null, h('h2', null, 'Continue with Email'),
 form({ rows: [field('Email address', m), field('Password', p)], verb: 'Sign in', doing: 'Signing in', check: function () { return wrong(m) ? [m, 'Enter the address of your account.'] : !p.value ? [p, 'Enter your password.'] : null; }, run: function () { return X.signIn(m.value, p.value).then(after); } }),
-h('div', { class: 'or' }, 'or'), google(), h('div', { class: 'row between' }, link('Forgot password?', function () { o.mail = m.value; go('reset'); }), link('Create account', function () { o.mail = m.value; go('register'); })), o.back ? h('button', { type: 'button', class: 'btn ghost', onclick: o.back }, 'Back') : null];
+PLAIN ? null : [h('div', { class: 'or' }, 'or'), google()], h('div', { class: 'row between' }, link('Forgot password?', function () { o.mail = m.value; go('reset'); }), link('Create account', function () { o.mail = m.value; go('register'); })), o.back ? h('button', { type: 'button', class: 'btn ghost', onclick: o.back }, 'Back') : null];
 },
 register: function (o, go, after) {
 var n = text('text', 'name', { maxlength: '80' }), m = mailField(o.mail, 'email'), p = passField('new-password'), c = text('text', 'off', { value: X.invite(), placeholder: 'XXXX-XXXX-XXXX', autocapitalize: 'characters', spellcheck: 'false' }), way = 'approval', rule = h('p', { class: 'small muted' }), code = field('Invitation code', c, 'if you have received one');
 function ways(w) { way = w; code.hidden = w === 'open'; rule.textContent = w === 'invitation' ? 'New accounts are opened by invitation. Enter the code you have received, or use the address to which it was sent.' : w === 'open' ? '' : 'The owner of the platform approves new accounts. With an invitation the account opens at once.'; }
-ways(way); X.platform().then(function (i) { ways(i.registration); }, function () {});
+if (PLAIN) { ways('open'); c.value = ''; } else { ways(way); X.platform().then(function (i) { ways(i.registration); }, function () {}); }
 return [head('Your academic workspace, everywhere.'), h('h2', null, 'Create account'),
 form({ rows: [field('Name', n), field('Email address', m), field('Password', p, 'at least eight characters'), code, rule], verb: 'Create account', doing: 'Creating the account',
 check: function () { return !n.value.trim() ? [n, 'Enter your name.'] : wrong(m) ? [m, 'Enter an address that you can open. A message is sent to it.'] : p.value.length < 8 ? [p, 'Choose a password with at least eight characters.'] : null; },
 run: function () { X.invite(c.value); return X.register(n.value, m.value, p.value).then(function (r) { if (r.state === 'sent' || r.state === 'known') { o.mail = m.value.trim(); go(r.state); return; } return after(r); }); } }),
-h('div', { class: 'or' }, 'or'), google(function () { X.invite(c.value); }),
-h('p', { class: 'small muted' }, 'The account stores your name, your address and your study record: topics, answers, notes, saved questions, test results and settings. The owner of the platform can see your progress and test results, but not the text of your notes. You can download or delete everything at any time.'),
+PLAIN ? null : [h('div', { class: 'or' }, 'or'), google(function () { X.invite(c.value); })],
+h('p', { class: 'small muted' }, 'The account stores your name, your address and your study record: topics, answers, notes, saved questions, test results and settings. ' + (PLAIN ? 'Other readers cannot open it. Whoever administers the database could technically read it. You can download the record, or remove it from the account, at any time.' : 'The owner of the platform can see your progress and test results, but not the text of your notes. You can download or delete everything at any time.')),
 h('div', { class: 'row between' }, h('span', { class: 'small muted' }, 'Already registered?'), link('Sign in', function () { o.mail = m.value; go('sign-in'); }))];
 },
 sent: function (o, go) {
@@ -817,7 +1068,7 @@ return [h('h1', null, 'Confirm your address'), h('p', null, 'A message has been 
 h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn primary', onclick: function () { go('sign-in'); } }, 'Sign in'), button('Send the message again', function () { return X.resend(o.mail).then(function () { U.toast('Another message is on its way'); }); }))];
 },
 known: function (o, go) {
-return [h('h1', null, 'This address already has an account'), h('p', null, 'There is an account with ', h('b', null, o.mail), '. If it was opened with Google, continue with Google. Both ways lead to the same workspace.'),
+return [h('h1', null, 'This address already has an account'), h('p', null, 'There is an account with ', h('b', null, o.mail), PLAIN ? '. Sign in with it, or choose a new password if you have forgotten the old one.' : '. If it was opened with Google, continue with Google. Both ways lead to the same workspace.'),
 h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn primary', onclick: function () { go('sign-in'); } }, 'Sign in'), h('button', { type: 'button', class: 'btn', onclick: function () { go('reset'); } }, 'Set a new password'))];
 },
 reset: function (o, go) {
@@ -835,7 +1086,7 @@ paused: function (o, go) { return [h('h1', null, 'This account is paused'), h('p
 choose: function (o, go, after, r) {
 var S = J.S(), a = A.active(), who = (a && a.name) || S.profile.name || '';
 return [h('h1', null, 'A record is already here'), h('p', null, (who ? 'The record of ' + who + ' in this browser' : 'The record in this browser') + ' holds ' + figures(S) + '. What should happen to it?'),
-h('div', { class: 'choice2' }, h('button', { type: 'button', class: 'btn primary big', onclick: function () { X.keep(r.info); } }, 'Bring it into my account'), h('p', { class: 'small muted' }, 'You first see a summary of both records. Nothing in this browser is deleted.'),
+h('div', { class: 'choice2' }, h('button', { type: 'button', class: 'btn primary big', onclick: function () { X.keep(r.info); } }, 'Bring it into my account'), h('p', { class: 'small muted' }, PLAIN ? 'It is joined with the record in your account. Nothing is deleted, neither here nor there, and a copy of the present state is kept in this browser.' : 'You first see a summary of both records. Nothing in this browser is deleted.'),
 h('button', { type: 'button', class: 'btn big', onclick: function () { X.separate(r.info); } }, 'Keep it separate'), h('p', { class: 'small muted' }, 'It stays in this browser under its own name, and the account opens beside it. Choose this when the record belongs to somebody else.')),
 h('div', null, link('Cancel and sign out', function () { X.giveUp(); go('sign-in'); }))];
 }
@@ -886,6 +1137,10 @@ if (i.waiting) el.appendChild(U.notice('', cap(U.n(i.waiting, 'registration wait
 });
 }
 function closed(root, why, i) {
+if (why === 'account-empty') {
+U.add(root, [h('h1', null, 'Your account holds no record'), h('p', null, 'It was removed there, perhaps from another device. The record in this browser is complete: ' + figures(J.S()) + '.'),
+h('div', { class: 'row' }, button('Store this record in the account', function () { return X.anew(); }, 'primary'), h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), h('button', { class: 'btn ghost', type: 'button', onclick: leave }, 'Sign out'))]); return;
+}
 var own = i && i.leave_own; root.appendChild(h('h1', null, why === 'account-leaving' ? 'This account will be deleted' : why === 'account-paused' ? 'This account is paused' : 'The account is not open'));
 root.appendChild(h('p', null, why === 'account-leaving' ? (own ? 'You asked for the deletion. It is carried out on ' : 'The owner of the platform has closed this account. It is deleted on ') + on(i.leave_at) + ', with everything stored in it. Until then the record can be read and downloaded, but nothing new is stored.' : X.say({ code: why })));
 root.appendChild(h('p', { class: 'muted' }, 'The record in this browser is still here and can be used without the account.'));
@@ -894,7 +1149,7 @@ root.appendChild(h('div', { class: 'row' }, why === 'account-leaving' && own ? b
 function file() { J.download(J.BRAND.slug + '-backup-' + J.date.today() + '.json', J.exportData(), 'application/json'); }
 function ready(root, draw) {
 var a = A.active(), s = J.cloudState, i = X.info; shown = group();
-if (!a || !a.cloud) { root.classList.add('narrow'); root.appendChild(U.empty('This record is not connected with an account', 'With an account the same record opens on every device and is backed up. What is stored in this browser stays as it is until you decide.', h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#sign-in' }, 'Sign in'), h('a', { class: 'btn', href: '#register' }, 'Create account')))); return; }
+if (!a || !a.cloud) { root.classList.add('narrow'); root.appendChild(U.empty('This record is not connected with an account', 'With an account the same record opens on every device' + (PLAIN ? '' : ' and is backed up') + '. What is stored in this browser stays as it is until you decide.', h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#sign-in' }, 'Sign in'), h('a', { class: 'btn', href: '#register' }, 'Create account')))); return; }
 if (s.state === 'signed-out') { root.classList.add('narrow'); var box = h('div', { class: 'login-mid' }); root.appendChild(box); V.enter(box, 'sign-in', { mail: a.mail, note: X.say({ code: s.why || 'signed-out' }) }); return; }
 if (s.state === 'stopped') { root.classList.add('narrow'); closed(root, s.why, i); return; }
 if (s.state === 'off') { root.appendChild(U.loading()); X.start(); return; }
@@ -905,6 +1160,7 @@ draw(i);
 V.ready = ready; V.sync = sync; V.notices = open;
 function back(label) { return h('p', null, h('a', { href: '#workspace' }, label || 'Return to the dashboard')); }
 V.workspace = function (root) {
+if (PLAIN) { simple(root); return; }
 ready(root, function (i) {
 var owner = i.role === 'owner', S = J.S(), grid = h('div', { class: 'ws-grid' }), skins = { auto: 'follows the device', light: 'Harbor', dark: 'Night', meadow: 'Meadow', sepia: 'Archive', contrast: 'High contrast' };
 root.appendChild(U.pageHead(owner ? 'Owner dashboard' : 'Your workspace', owner ? 'Your own study record, the accounts of your students, and the protection of both.' : 'The same record on every device you sign in to: topics, answers, notes, saved questions, tests and settings.'));
@@ -920,6 +1176,20 @@ root.appendChild(grid);
 root.appendChild(h('p', { class: 'muted' }, 'Signed in as ', h('b', null, i.email), i.student_no ? ', student number ' + i.student_no : '', i.cohort ? ', ' + i.cohort : '', '. ', h('a', { href: '#workspace-profile' }, 'Name, password, signing out and deletion'), '.'));
 });
 };
+function simple(root) {
+ready(root, function (i) {
+var S = J.S(), n = Object.keys(S.notes || {}).filter(function (k) { return S.notes[k]; }).length + (S.dump || []).length, lost = J.lostNotice();
+root.classList.add('narrow'); root.appendChild(U.pageHead('Your workspace', 'The same record on every device you sign in to: topics, answers, notes, saved questions, tests and settings.'));
+root.appendChild(sync()); root.appendChild(open()); if (lost) root.appendChild(lost);
+root.appendChild(h('div', { class: 'stat-row' }, U.stat(U.num(J.totalQ()), 'questions answered'), U.stat(J.learnedCount(), 'topics studied'), U.stat(n, n === 1 ? 'note' : 'notes')));
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Continue on another device'), h('ol', null, h('li', null, 'Open ', h('b', null, J.BRAND.links.site.replace(/^https?:\/\/|\/$/g, '')), ' on the other device.'), h('li', null, 'Choose Sign in, and enter ', h('b', null, i.email), ' with your password.'), h('li', null, 'Your record opens there. From then on a change made on one device appears on the other within a few minutes, or at once with the button Synchronise now.')),
+h('p', { class: 'small muted' }, 'Work without a connection is kept in the browser and sent later. When the same note was changed on two devices, both texts stay in it.')));
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Safety and settings'), h('p', { class: 'muted' }, ['The account holds the newest state of the record. Earlier copies are kept in each browser and listed under ', h('a', { href: '#tweaks' }, 'Settings'), '. For a copy that depends on nobody, download the record as a file now and then.']),
+h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), h('a', { class: 'btn ghost', href: '#workspace-profile' }, 'Password, signing out and removal'))));
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'A second record'), h('p', { class: 'muted' }, 'Beside your own record the account can hold another one, for example to go through the platform as a student would. Each has its own progress, notes and settings.'),
+U.seg([['personal', 'My own record'], ['student', 'The second record']], J.workspace(), function (v) { if (J.switchWorkspace(v)) location.reload(); }, 'Record in use')));
+});
+}
 var STEPS = [['copy', 'The record of this browser is set aside in the account'], ['join', 'Both records are joined'], ['send', 'The result is stored in the account'], ['test', 'A backup is made, read back and compared']];
 function progress(root) {
 var ol = h('ol', { class: 'ws-steps', role: 'status' }); root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Moving the record'), ol, h('p', { class: 'muted' }, 'Please keep this page open.')));
@@ -1135,9 +1405,19 @@ can ? button('Sign out and remove the copy', function () { return X.signOut(true
 h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Sign out of this device' });
 }
 V.leave = leave;
+function own(root, i) {
+var p = passField('new-password'); root.appendChild(U.pageHead('Your account', i.email));
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Password'), form({ rows: [field('New password', p, 'at least eight characters')], verb: 'Save the password', big: false, check: function () { return p.value.length < 8 ? [p, 'Choose a password with at least eight characters.'] : null; }, run: function () { return X.password(p.value).then(function () { p.value = ''; U.toast('The new password is saved'); }); } }), h('p', { class: 'small muted' }, ['The name of the record is changed on the page ', h('a', { href: '#account' }, 'Account'), '.'])));
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Signing out'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: leave }, 'Sign out of this device'),
+h('button', { class: 'btn ghost', type: 'button', onclick: function (e) { var b = e.target; U.confirm('Sign out all other devices?', 'They lose the connection with your account within an hour. The copies of the record on them stay. If a device was lost, also choose a new password.', 'Sign out the others', function () { run(b, function () { return X.others().then(function () { U.toast('All other devices are signed out'); }); }); }, true); } }, 'Sign out all other devices'))));
+root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Removing the record from the account'), h('p', { class: 'muted' }, 'Everything stored in the account is deleted there at once, the second record included. This browser keeps its record and is no longer connected. Your address stays with the account service until the maintainer deletes it there.'),
+h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), h('button', { class: 'btn bad', type: 'button', onclick: function (e) { var b = e.target; U.confirm('Remove the record from the account?', 'It is deleted in the account and cannot be brought back from there. The copies in your browsers stay.', 'Remove it', function () { run(b, function () { return X.clear(); }); }, true); } }, 'Remove it from the account'))));
+root.appendChild(back());
+}
 V['workspace-profile'] = function (root) {
 root.classList.add('narrow');
 ready(root, function (i) {
+if (PLAIN) { own(root, i); return; }
 root.appendChild(U.pageHead('Your account', i.email + (i.role === 'owner' ? ', owner of the platform' : '')));
 var n = text('text', 'name', { value: i.name || '', maxlength: '80' }), p = passField('new-password'), ways = h('p', { class: 'muted' }, '…');
 root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Name'), form({ rows: [field('Name', n)], verb: 'Save the name', big: false, check: function () { return !n.value.trim() ? [n, 'Enter a name.'] : null; }, run: function () { return X.rpc('update_profile', { p_name: n.value }).then(function () { var a = A.active(); i.name = n.value.trim(); if (a) A.rename(a.id, i.name); U.refreshChips(); U.toast('Name saved'); }); } })));

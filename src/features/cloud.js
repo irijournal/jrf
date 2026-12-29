@@ -1,9 +1,11 @@
 /* The screens of the account: sign-in and registration, the dashboard, moving a record into the account, backups,
    versions, devices, activity and the reader's own data. The administration of students is in cloud-owner.js.
-   What an account may see and do is decided by the functions of the database (supabase/migrations), not here. */
+   What an account may see and do is decided by the database (supabase/migrations), not here.
+   In the simple form of the accounts (src/brand.js) only the sign-in, one page for the workspace and one for the account
+   itself are used; they are marked with PLAIN. */
 (function (J) {
   'use strict';
-  var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, X = J.cloudAuth, V = (J.VC = {}), AREA = (V.AREA = {}), KEYS = (V.KEYS = C.COLLECTIONS.map(function (c) { AREA[c[0]] = c[1]; return c[0]; })), count = 0;
+  var U = J.UI, h = U.h, A = J.accounts, C = J.cloud, X = J.cloudAuth, V = (J.VC = {}), AREA = (V.AREA = {}), KEYS = (V.KEYS = C.COLLECTIONS.map(function (c) { AREA[c[0]] = c[1]; return c[0]; })), PLAIN = J.cloudPlain(), count = 0;
 
   /* ---------- small parts, shared with cloud-owner.js ---------- */
   function two(n) { return ('0' + n).slice(-2); }
@@ -76,18 +78,18 @@
       var m = mailField(o.mail), p = passField('current-password');
       return [head('Your academic workspace, everywhere.'), o.note ? U.notice('warn', o.note) : null, h('h2', null, 'Continue with Email'),
         form({ rows: [field('Email address', m), field('Password', p)], verb: 'Sign in', doing: 'Signing in', check: function () { return wrong(m) ? [m, 'Enter the address of your account.'] : !p.value ? [p, 'Enter your password.'] : null; }, run: function () { return X.signIn(m.value, p.value).then(after); } }),
-        h('div', { class: 'or' }, 'or'), google(), h('div', { class: 'row between' }, link('Forgot password?', function () { o.mail = m.value; go('reset'); }), link('Create account', function () { o.mail = m.value; go('register'); })), o.back ? h('button', { type: 'button', class: 'btn ghost', onclick: o.back }, 'Back') : null];
+        PLAIN ? null : [h('div', { class: 'or' }, 'or'), google()], h('div', { class: 'row between' }, link('Forgot password?', function () { o.mail = m.value; go('reset'); }), link('Create account', function () { o.mail = m.value; go('register'); })), o.back ? h('button', { type: 'button', class: 'btn ghost', onclick: o.back }, 'Back') : null];
     },
     register: function (o, go, after) {
       var n = text('text', 'name', { maxlength: '80' }), m = mailField(o.mail, 'email'), p = passField('new-password'), c = text('text', 'off', { value: X.invite(), placeholder: 'XXXX-XXXX-XXXX', autocapitalize: 'characters', spellcheck: 'false' }), way = 'approval', rule = h('p', { class: 'small muted' }), code = field('Invitation code', c, 'if you have received one');
       function ways(w) { way = w; code.hidden = w === 'open'; rule.textContent = w === 'invitation' ? 'New accounts are opened by invitation. Enter the code you have received, or use the address to which it was sent.' : w === 'open' ? '' : 'The owner of the platform approves new accounts. With an invitation the account opens at once.'; }
-      ways(way); X.platform().then(function (i) { ways(i.registration); }, function () {});
+      if (PLAIN) { ways('open'); c.value = ''; } else { ways(way); X.platform().then(function (i) { ways(i.registration); }, function () {}); }
       return [head('Your academic workspace, everywhere.'), h('h2', null, 'Create account'),
         form({ rows: [field('Name', n), field('Email address', m), field('Password', p, 'at least eight characters'), code, rule], verb: 'Create account', doing: 'Creating the account',
           check: function () { return !n.value.trim() ? [n, 'Enter your name.'] : wrong(m) ? [m, 'Enter an address that you can open. A message is sent to it.'] : p.value.length < 8 ? [p, 'Choose a password with at least eight characters.'] : null; },
           run: function () { X.invite(c.value); return X.register(n.value, m.value, p.value).then(function (r) { if (r.state === 'sent' || r.state === 'known') { o.mail = m.value.trim(); go(r.state); return; } return after(r); }); } }),
-        h('div', { class: 'or' }, 'or'), google(function () { X.invite(c.value); }),
-        h('p', { class: 'small muted' }, 'The account stores your name, your address and your study record: topics, answers, notes, saved questions, test results and settings. The owner of the platform can see your progress and test results, but not the text of your notes. You can download or delete everything at any time.'),
+        PLAIN ? null : [h('div', { class: 'or' }, 'or'), google(function () { X.invite(c.value); })],
+        h('p', { class: 'small muted' }, 'The account stores your name, your address and your study record: topics, answers, notes, saved questions, test results and settings. ' + (PLAIN ? 'Other readers cannot open it. Whoever administers the database could technically read it. You can download the record, or remove it from the account, at any time.' : 'The owner of the platform can see your progress and test results, but not the text of your notes. You can download or delete everything at any time.')),
         h('div', { class: 'row between' }, h('span', { class: 'small muted' }, 'Already registered?'), link('Sign in', function () { o.mail = m.value; go('sign-in'); }))];
     },
     sent: function (o, go) {
@@ -95,7 +97,7 @@
         h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn primary', onclick: function () { go('sign-in'); } }, 'Sign in'), button('Send the message again', function () { return X.resend(o.mail).then(function () { U.toast('Another message is on its way'); }); }))];
     },
     known: function (o, go) {
-      return [h('h1', null, 'This address already has an account'), h('p', null, 'There is an account with ', h('b', null, o.mail), '. If it was opened with Google, continue with Google. Both ways lead to the same workspace.'),
+      return [h('h1', null, 'This address already has an account'), h('p', null, 'There is an account with ', h('b', null, o.mail), PLAIN ? '. Sign in with it, or choose a new password if you have forgotten the old one.' : '. If it was opened with Google, continue with Google. Both ways lead to the same workspace.'),
         h('div', { class: 'row' }, h('button', { type: 'button', class: 'btn primary', onclick: function () { go('sign-in'); } }, 'Sign in'), h('button', { type: 'button', class: 'btn', onclick: function () { go('reset'); } }, 'Set a new password'))];
     },
     reset: function (o, go) {
@@ -114,7 +116,7 @@
     choose: function (o, go, after, r) {
       var S = J.S(), a = A.active(), who = (a && a.name) || S.profile.name || '';
       return [h('h1', null, 'A record is already here'), h('p', null, (who ? 'The record of ' + who + ' in this browser' : 'The record in this browser') + ' holds ' + figures(S) + '. What should happen to it?'),
-        h('div', { class: 'choice2' }, h('button', { type: 'button', class: 'btn primary big', onclick: function () { X.keep(r.info); } }, 'Bring it into my account'), h('p', { class: 'small muted' }, 'You first see a summary of both records. Nothing in this browser is deleted.'),
+        h('div', { class: 'choice2' }, h('button', { type: 'button', class: 'btn primary big', onclick: function () { X.keep(r.info); } }, 'Bring it into my account'), h('p', { class: 'small muted' }, PLAIN ? 'It is joined with the record in your account. Nothing is deleted, neither here nor there, and a copy of the present state is kept in this browser.' : 'You first see a summary of both records. Nothing in this browser is deleted.'),
           h('button', { type: 'button', class: 'btn big', onclick: function () { X.separate(r.info); } }, 'Keep it separate'), h('p', { class: 'small muted' }, 'It stays in this browser under its own name, and the account opens beside it. Choose this when the record belongs to somebody else.')),
         h('div', null, link('Cancel and sign out', function () { X.giveUp(); go('sign-in'); }))];
     }
@@ -171,6 +173,10 @@
     });
   }
   function closed(root, why, i) {
+    if (why === 'account-empty') {
+      U.add(root, [h('h1', null, 'Your account holds no record'), h('p', null, 'It was removed there, perhaps from another device. The record in this browser is complete: ' + figures(J.S()) + '.'),
+        h('div', { class: 'row' }, button('Store this record in the account', function () { return X.anew(); }, 'primary'), h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), h('button', { class: 'btn ghost', type: 'button', onclick: leave }, 'Sign out'))]); return;
+    }
     var own = i && i.leave_own; root.appendChild(h('h1', null, why === 'account-leaving' ? 'This account will be deleted' : why === 'account-paused' ? 'This account is paused' : 'The account is not open'));
     root.appendChild(h('p', null, why === 'account-leaving' ? (own ? 'You asked for the deletion. It is carried out on ' : 'The owner of the platform has closed this account. It is deleted on ') + on(i.leave_at) + ', with everything stored in it. Until then the record can be read and downloaded, but nothing new is stored.' : X.say({ code: why })));
     root.appendChild(h('p', { class: 'muted' }, 'The record in this browser is still here and can be used without the account.'));
@@ -180,7 +186,7 @@
   /* A connected account is needed. While it is being opened the screen waits; otherwise it says what can be done. */
   function ready(root, draw) {
     var a = A.active(), s = J.cloudState, i = X.info; shown = group();
-    if (!a || !a.cloud) { root.classList.add('narrow'); root.appendChild(U.empty('This record is not connected with an account', 'With an account the same record opens on every device and is backed up. What is stored in this browser stays as it is until you decide.', h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#sign-in' }, 'Sign in'), h('a', { class: 'btn', href: '#register' }, 'Create account')))); return; }
+    if (!a || !a.cloud) { root.classList.add('narrow'); root.appendChild(U.empty('This record is not connected with an account', 'With an account the same record opens on every device' + (PLAIN ? '' : ' and is backed up') + '. What is stored in this browser stays as it is until you decide.', h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#sign-in' }, 'Sign in'), h('a', { class: 'btn', href: '#register' }, 'Create account')))); return; }
     if (s.state === 'signed-out') { root.classList.add('narrow'); var box = h('div', { class: 'login-mid' }); root.appendChild(box); V.enter(box, 'sign-in', { mail: a.mail, note: X.say({ code: s.why || 'signed-out' }) }); return; }
     if (s.state === 'stopped') { root.classList.add('narrow'); closed(root, s.why, i); return; }
     if (s.state === 'off') { root.appendChild(U.loading()); X.start(); return; }
@@ -193,6 +199,7 @@
 
   /* ---------- the dashboard ---------- */
   V.workspace = function (root) {
+    if (PLAIN) { simple(root); return; }
     ready(root, function (i) {
       var owner = i.role === 'owner', S = J.S(), grid = h('div', { class: 'ws-grid' }), skins = { auto: 'follows the device', light: 'Harbor', dark: 'Night', meadow: 'Meadow', sepia: 'Archive', contrast: 'High contrast' };
       root.appendChild(U.pageHead(owner ? 'Owner dashboard' : 'Your workspace', owner ? 'Your own study record, the accounts of your students, and the protection of both.' : 'The same record on every device you sign in to: topics, answers, notes, saved questions, tests and settings.'));
@@ -208,6 +215,22 @@
       root.appendChild(h('p', { class: 'muted' }, 'Signed in as ', h('b', null, i.email), i.student_no ? ', student number ' + i.student_no : '', i.cohort ? ', ' + i.cohort : '', '. ', h('a', { href: '#workspace-profile' }, 'Name, password, signing out and deletion'), '.'));
     });
   };
+
+  /* The same page in the simple form: one record on every device, without backups and devices in the account */
+  function simple(root) {
+    ready(root, function (i) {
+      var S = J.S(), n = Object.keys(S.notes || {}).filter(function (k) { return S.notes[k]; }).length + (S.dump || []).length, lost = J.lostNotice();
+      root.classList.add('narrow'); root.appendChild(U.pageHead('Your workspace', 'The same record on every device you sign in to: topics, answers, notes, saved questions, tests and settings.'));
+      root.appendChild(sync()); root.appendChild(open()); if (lost) root.appendChild(lost);
+      root.appendChild(h('div', { class: 'stat-row' }, U.stat(U.num(J.totalQ()), 'questions answered'), U.stat(J.learnedCount(), 'topics studied'), U.stat(n, n === 1 ? 'note' : 'notes')));
+      root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Continue on another device'), h('ol', null, h('li', null, 'Open ', h('b', null, J.BRAND.links.site.replace(/^https?:\/\/|\/$/g, '')), ' on the other device.'), h('li', null, 'Choose Sign in, and enter ', h('b', null, i.email), ' with your password.'), h('li', null, 'Your record opens there. From then on a change made on one device appears on the other within a few minutes, or at once with the button Synchronise now.')),
+        h('p', { class: 'small muted' }, 'Work without a connection is kept in the browser and sent later. When the same note was changed on two devices, both texts stay in it.')));
+      root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Safety and settings'), h('p', { class: 'muted' }, ['The account holds the newest state of the record. Earlier copies are kept in each browser and listed under ', h('a', { href: '#tweaks' }, 'Settings'), '. For a copy that depends on nobody, download the record as a file now and then.']),
+        h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), h('a', { class: 'btn ghost', href: '#workspace-profile' }, 'Password, signing out and removal'))));
+      root.appendChild(h('section', { class: 'card' }, h('h2', null, 'A second record'), h('p', { class: 'muted' }, 'Beside your own record the account can hold another one, for example to go through the platform as a student would. Each has its own progress, notes and settings.'),
+        U.seg([['personal', 'My own record'], ['student', 'The second record']], J.workspace(), function (v) { if (J.switchWorkspace(v)) location.reload(); }, 'Record in use')));
+    });
+  }
 
   /* ---------- bringing the record of this browser into the account ---------- */
   var STEPS = [['copy', 'The record of this browser is set aside in the account'], ['join', 'Both records are joined'], ['send', 'The result is stored in the account'], ['test', 'A backup is made, read back and compared']];
@@ -441,9 +464,20 @@
       h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Sign out of this device' });
   }
   V.leave = leave;
+  /* The page of the account in the simple form */
+  function own(root, i) {
+    var p = passField('new-password'); root.appendChild(U.pageHead('Your account', i.email));
+    root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Password'), form({ rows: [field('New password', p, 'at least eight characters')], verb: 'Save the password', big: false, check: function () { return p.value.length < 8 ? [p, 'Choose a password with at least eight characters.'] : null; }, run: function () { return X.password(p.value).then(function () { p.value = ''; U.toast('The new password is saved'); }); } }), h('p', { class: 'small muted' }, ['The name of the record is changed on the page ', h('a', { href: '#account' }, 'Account'), '.'])));
+    root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Signing out'), h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: leave }, 'Sign out of this device'),
+      h('button', { class: 'btn ghost', type: 'button', onclick: function (e) { var b = e.target; U.confirm('Sign out all other devices?', 'They lose the connection with your account within an hour. The copies of the record on them stay. If a device was lost, also choose a new password.', 'Sign out the others', function () { run(b, function () { return X.others().then(function () { U.toast('All other devices are signed out'); }); }); }, true); } }, 'Sign out all other devices'))));
+    root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Removing the record from the account'), h('p', { class: 'muted' }, 'Everything stored in the account is deleted there at once, the second record included. This browser keeps its record and is no longer connected. Your address stays with the account service until the maintainer deletes it there.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: file }, 'Download the record'), h('button', { class: 'btn bad', type: 'button', onclick: function (e) { var b = e.target; U.confirm('Remove the record from the account?', 'It is deleted in the account and cannot be brought back from there. The copies in your browsers stay.', 'Remove it', function () { run(b, function () { return X.clear(); }); }, true); } }, 'Remove it from the account'))));
+    root.appendChild(back());
+  }
   V['workspace-profile'] = function (root) {
     root.classList.add('narrow');
     ready(root, function (i) {
+      if (PLAIN) { own(root, i); return; }
       root.appendChild(U.pageHead('Your account', i.email + (i.role === 'owner' ? ', owner of the platform' : '')));
       var n = text('text', 'name', { value: i.name || '', maxlength: '80' }), p = passField('new-password'), ways = h('p', { class: 'muted' }, '…');
       root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Name'), form({ rows: [field('Name', n)], verb: 'Save the name', big: false, check: function () { return !n.value.trim() ? [n, 'Enter a name.'] : null; }, run: function () { return X.rpc('update_profile', { p_name: n.value }).then(function () { var a = A.active(); i.name = n.value.trim(); if (a) A.rename(a.id, i.name); U.refreshChips(); U.toast('Name saved'); }); } })));

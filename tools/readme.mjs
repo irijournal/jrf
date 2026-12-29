@@ -32,7 +32,7 @@ ${B.affiliation}
 - **Sources.** The bibliographic details of ${confirmed} of the ${J.LIB.length} sources were compared with a public catalogue. Fields that could not be confirmed are left blank.
 - **Lectures.** The YouTube playlists were found through web searches and have not been opened one by one.
 - **World history** is not a unit of the official Paper 2 syllabus and is offered for comparison only.
-- **Data.** ${B.cloud.url && B.cloud.key ? 'Without an account, progress is kept only in the browser. With an account it is also stored in the central database, where the owner of the platform can see progress and test results of the students, but not the text of their notes.' : 'Progress is kept in the browser. Accounts that open the same record on every device are written and tested but not connected yet: they need a database project, and [docs/CLOUD-SETUP.md](docs/CLOUD-SETUP.md) describes the steps. Until then nothing is sent to the maintainer.'} A backup can be downloaded and restored on another device from Account. What is stored, and where, is listed in [docs/DATA-INVENTORY.md](docs/DATA-INVENTORY.md).
+- **Data.** ${B.cloud.url && B.cloud.key ? 'Without an account, progress is kept only in the browser. With an account it is also stored in the central database, ' + (B.cloud.table ? 'in a row of its own for each record. Other readers cannot open it; whoever administers the database could technically read it.' : 'where the owner of the platform can see progress and test results of the students, but not the text of their notes.') : 'Progress is kept in the browser. Accounts that open the same record on every device are written and tested but not connected yet: they need a database project, and [docs/CLOUD-SETUP.md](docs/CLOUD-SETUP.md) describes the steps. Until then nothing is sent to the maintainer.'} A backup can be downloaded and restored on another device from Account. What is stored, and where, is listed in [docs/DATA-INVENTORY.md](docs/DATA-INVENTORY.md).
 
 ## Working on it
 
@@ -45,6 +45,7 @@ node tests/contrast.mjs        # contrast of text and controls in all five theme
 node tests/windows.mjs         # several windows of one browser on the same record
 node tests/cloud-map.mjs       # the record taken apart for the account and put together again
 node tests/cloud-sync.mjs      # two and three devices on one account
+node tests/cloud-mirror.mjs    # the same in the simple form of the accounts, one row for each record
 node tools/icons.mjs           # redraws the PNG icons after a change of mark or name
 \`\`\`
 

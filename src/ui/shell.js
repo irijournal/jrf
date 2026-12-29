@@ -147,7 +147,7 @@
     [['study', 'Open the study plan for today', function () { U.go('plan'); }], ['timer', 'Start the study timer', U.openTimer], ['note', 'Open the notepad', U.openDump], ['sliders', 'Adjust text size and reading width', U.openSize],
       ['eye', 'Turn focus mode on or off', function () { var p = J.S().prefs; p.focus = !p.focus; J.save(); U.applyPrefs(); U.toast(p.focus ? 'Focus mode is on: navigation is hidden. Press Ctrl K to leave it.' : 'Focus mode is off'); }],
       ['target', 'Practise ten mixed questions', function () { J.need(['topics', 'bank', 'practice']).then(function () { J.quickSet(10); }); }]].forEach(function (c) { out.push({ g: 'Actions', ic: c[0] === 'study' ? 'book' : c[0], t: c[1], run: c[2] }); });
-    Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv && (!r.cloud || J.cloudOn())) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
+    Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv && J.cloudHas(k)) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
     return out;
   }
   var openPal = null;

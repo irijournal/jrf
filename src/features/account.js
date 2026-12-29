@@ -15,6 +15,21 @@
   function validPin(v) { return !v || /^[0-9]{4,6}$/.test(v); }
   function summary(st) { return (st.learned ? U.n(st.learned, 'topic') + ' studied' : 'No topics studied yet'); }
 
+  /* The synchronisation of the version of 25 December 2026 could replace a full record by a poorer one. When a better copy is
+     still in this browser, it is offered on the dashboard, on the account page and in the workspace. */
+  J.lostNotice = function () {
+    var c = J.lostCopy(); if (!c) return null;
+    function bring(e) {
+      e.target.disabled = true;
+      J.need(['cloud']).then(function () {
+        var d = J.copies()[c.i]; if (!d || d.at !== c.at) { U.route(); return; }
+        J.keepCopy('before an earlier copy was brought back'); var n = J.cloud.merge(J.S(), JSON.parse(d.data)); J.leaveCopy(c.at); J.save(true); U.applyPrefs(); U.toast(n ? 'The earlier copy has been joined with your record' : 'Your record already holds everything in this copy', 7000); U.route();
+      }).catch(function () { e.target.disabled = false; U.toast('The copy could not be read. Please try again with a connection.'); });
+    }
+    return U.notice('warn', h('span', null, h('b', null, 'An earlier copy holds more than this record. '), 'It was kept on ' + U.date(new Date(c.at), { y: 1 }) + ' with ' + U.n(c.q, 'answer') + ' and ' + U.n(c.learned, 'studied topic') + '. An earlier version of the synchronisation may have replaced your record by a poorer one. Bringing the copy back only adds; nothing in the present record is lost.'),
+      h('div', { class: 'row' }, h('button', { class: 'btn small primary', type: 'button', onclick: bring }, 'Bring it back'), h('button', { class: 'btn small', type: 'button', onclick: function () { J.leaveCopy(c.at); U.route(); } }, 'Leave it')));
+  };
+
   U.loginScreen = function (mode, done) {
     var splash = document.getElementById('splash'); if (splash) splash.remove();
     var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
@@ -36,7 +51,7 @@
         if (!name.value.trim()) { err.textContent = 'Enter a name so that progress can be kept under it.'; name.focus(); return; }
         if (!validPin(pin.value)) { err.textContent = 'A PIN has four to six digits. It can also be left empty.'; pin.focus(); return; }
         finish(A.create(name.value, pin.value));
-      } }, h('h2', null, first ? 'Begin' : 'New record'), first && on ? [h('p', { class: 'muted small' }, 'With an account the same record opens on every device and is backed up every day.'), h('div', { class: 'row' }, h('button', { class: 'btn primary big', type: 'button', onclick: function () { sign('register'); } }, 'Create account'), h('button', { class: 'btn big', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in')), h('div', { class: 'or' }, 'or'), h('h3', null, 'Without an account')] : null,
+      } }, h('h2', null, first ? 'Begin' : 'New record'), first && on ? [h('p', { class: 'muted small' }, 'With an account the same record opens on every device' + (J.cloudPlain() ? '.' : ' and is backed up every day.')), h('div', { class: 'row' }, h('button', { class: 'btn primary big', type: 'button', onclick: function () { sign('register'); } }, 'Create account'), h('button', { class: 'btn big', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in')), h('div', { class: 'or' }, 'or'), h('h3', null, 'Without an account')] : null,
         h('p', { class: 'muted small' }, had ? 'The progress already on this device will be kept under this name.' : first ? 'Progress is kept on this device under the name you give. No email address is asked for' + (on ? ', and the record can be brought into an account later.' : '.') : 'It stays separate from the other records on this device.'),
         h('label', { class: 'field' }, 'Name', name), h('label', { class: 'field' }, h('span', null, 'PIN ', h('span', { class: 'hint' }, 'optional, four to six digits, for a shared device')), pin), err,
         h('button', { class: 'btn big' + (first && on ? '' : ' primary'), type: 'submit' }, first ? 'Start studying' : 'Create the record'), first ? null : h('button', { class: 'btn ghost', type: 'button', onclick: pick }, 'Back'));
@@ -82,9 +97,10 @@
     root.classList.add('narrow');
     if (!a) { root.appendChild(U.empty('Accounts are not available here', 'This browser does not allow the page to store data, so progress lasts only until the page is closed. Turning off private browsing usually restores storage.')); return; }
     root.appendChild(h('header', { class: 'row' }, avatar(a, 56), h('div', null, h('h1', null, a.name), h('p', { class: 'muted small' }, 'Record begun on ' + U.date(a.created, { y: 1 }) + (a.pin ? ', protected by a PIN' : '')))));
+    var lost = J.lostNotice(); if (lost) root.appendChild(lost);
     root.appendChild(h('div', { class: 'stat-row' }, U.stat(U.num(J.totalQ()), 'questions answered'), U.stat(J.learnedCount(), 'topics studied'), U.stat(S.streak.best, 'longest run of study days')));
-    if (on && a.cloud) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Connected with your account'), h('p', null, 'This record is kept on this device and in the account of ', h('b', null, a.mail || a.name), '. ' + J.cloudWords() + '.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#workspace' }, 'Open the workspace'), h('a', { class: 'btn', href: '#workspace-profile' }, 'Password, signing out and deletion'))));
-    else if (on) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Use this record on all your devices'), h('p', null, 'At present the record exists on this device only. Connected with an account, it opens wherever you sign in, and it is backed up every day. Nothing here is deleted or changed before you have seen a summary.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#register' }, 'Create account'), h('a', { class: 'btn', href: '#sign-in' }, 'Sign in'))));
+    if (on && a.cloud) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Connected with your account'), h('p', null, 'This record is kept on this device and in the account of ', h('b', null, a.mail || a.name), '. ' + J.cloudWords() + '.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#workspace' }, 'Open the workspace'), h('a', { class: 'btn', href: '#workspace-profile' }, J.cloudPlain() ? 'Password and signing out' : 'Password, signing out and deletion'))));
+    else if (on) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Use this record on all your devices'), h('p', null, 'At present the record exists on this device only. Connected with an account, it opens wherever you sign in' + (J.cloudPlain() ? '. Nothing here is deleted by that.' : ', and it is backed up every day. Nothing here is deleted or changed before you have seen a summary.')), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#register' }, 'Create account'), h('a', { class: 'btn', href: '#sign-in' }, 'Sign in'))));
     else root.appendChild(h('p', { class: 'muted small' }, J.syncStatus ? 'Progress is stored on this device and in your claude.ai account. ' + J.syncStatus + '.' : 'Progress is stored on this device only. Use a backup to carry it to another device.'));
 
     var name = h('input', { class: 'input', value: a.name, maxlength: '40' }), pin = pinInput(a.pin ? 'New PIN' : 'PIN');
@@ -122,7 +138,7 @@
       function b(label, fn, cls) { var el = h('button', { class: 'btn big ' + (cls || ''), type: 'button', onclick: function () { el.disabled = true; J.need(['cloud']).then(fn).then(function () { m.close(); }).catch(function (e) { el.disabled = false; out.textContent = e.message; }); } }, label); return el; }
       var m = U.modal([h('h2', null, 'Restore from this file'), h('p', null, 'The file holds ' + U.n(Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length, 'studied topic') + ' and activity up to ' + when + '.'), h('div', { class: 'choice2' },
         b('Only add what is missing', function () { J.keepCopy('before adding a backup'); var n = J.cloud.addMissing(J.S(), J.normalize(o)); J.save(true); U.applyPrefs(); U.toast(n ? U.n(n, 'entry was', 'entries were').replace(/^./, function (c) { return c.toUpperCase(); }) + ' added from the file' : 'The record already holds everything in this file'); U.route(); }, 'primary'), h('p', { class: 'small muted' }, 'Everything in your present record stays as it is.'),
-        b('Replace the record', function () { J.keepCopy('before restoring a backup'); J.importData(txt); if (a) A.rename(a.id, a.name); U.applyPrefs(); U.toast('The backup has been restored'); U.go('today'); }), h('p', { class: 'small muted' }, 'The record becomes what it was in the file, here and on your other devices. The account first keeps a backup of the present state.')), out, h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Restore from this file' });
+        b('Replace the record', function () { J.keepCopy('before restoring a backup'); J.importData(txt); if (a) A.rename(a.id, a.name); U.applyPrefs(); U.toast('The backup has been restored'); U.go('today'); }), h('p', { class: 'small muted' }, 'The record becomes what it was in the file, here and on your other devices. ' + (J.cloudPlain() ? 'A copy of the present state is kept in this browser.' : 'The account first keeps a backup of the present state.'))), out, h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Restore from this file' });
     }
     var file = h('input', { type: 'file', accept: '.json,application/json,text/plain', class: 'visually-hidden', 'aria-label': 'Backup file', onchange: function () { var f = file.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { restore(String(rd.result)); file.value = ''; }; rd.readAsText(f); } });
     return h('section', { class: 'card' }, h('h2', null, 'Backup and transfer'),

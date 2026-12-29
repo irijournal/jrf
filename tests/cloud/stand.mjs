@@ -70,7 +70,7 @@ const google = http.createServer(async (req, res) => {
 /* ---------- the gateway ---------- */
 const pool = new pg.Pool({ host: '127.0.0.1', port: P.db, user: 'authenticator', database: 'postgres', max: 8 }), admin = new pg.Pool({ host: '127.0.0.1', port: P.db, user: 'postgres', database: 'postgres', max: 2 });
 pool.on('error', () => {}); admin.on('error', () => {});
-const control = { down: false, lag: 0, slow: '', calls: [], log: false };
+const control = { down: false, lose: '', lag: 0, slow: '', calls: [], log: false };
 let FUNCTIONS = {};
 function claims(req) {
   const t = (req.headers.authorization || '').replace(/^Bearer /i, ''); if (!t || t === KEY) return { role: 'anon' };
@@ -102,15 +102,25 @@ async function rpc(name, req, res) {
     tell();
   } catch (e) { if (control.log) console.log(name, e.code, e.message); refused(res, e, who); }
 }
-async function rest(table, req, res) {
+/* The table service, as far as the platform and the tests use it: columns, filters with eq, and the answer that is wanted.
+   Without the header `prefer` the number of changed rows is answered, which the tests of the rules look at. */
+async function rest(table, req, res, u) {
   const who = claims(req); if (!who || who === 'expired') return json(res, 401, { message: 'JWT expired', code: 'PGRST303' }); if (!/^[a-z_]+$/.test(table)) return json(res, 404, {});
+  const q = u.searchParams, cols = (q.get('select') || '*').split(',').filter((c) => c === '*' || /^[a-z_]+$/.test(c)), prefer = req.headers.prefer || '', one = /pgrst\.object/.test(req.headers.accept || ''), a = [];
+  const where = (from) => { const l = [...q].filter(([k, v]) => /^[a-z_]+$/.test(k) && v.startsWith('eq.')).map(([k, v]) => { a.push(v.slice(3)); return `t.${k}::text = $${a.length + from}`; }); return l.length ? ' where ' + l.join(' and ') : ''; };
+  const rows = (r, status) => { const l = r.rows.map((x) => x.r); if (one && l.length !== 1) return json(res, 406, { code: 'PGRST116', message: 'JSON object requested, multiple (or no) rows returned', details: `The result contains ${l.length} rows`, hint: null }); return json(res, status, one ? l[0] : l); };
+  const want = /return=representation/.test(prefer), back = want ? ` returning to_jsonb((select x from (select ${cols.map((c) => 't.' + c).join(', ')}) x)) as r` : '';
   try {
-    if (req.method === 'GET') return json(res, 200, (await as(who, (c) => c.query(`select coalesce(jsonb_agg(t), '[]') as r from (select * from public.${table} limit 1000) t`))).rows[0].r);
-    if (req.method === 'DELETE') { const r = await as(who, (c) => c.query(`delete from public.${table}`)); return json(res, 200, { count: r.rowCount }); }
-    const o = JSON.parse((await body(req)).toString()), k = Object.keys(o).filter((x) => /^[a-z_]+$/.test(x));
-    if (req.method === 'POST') { await as(who, (c) => c.query(`insert into public.${table} (${k.join(', ')}) select ${k.join(', ')} from jsonb_populate_record(null::public.${table}, $1::jsonb)`, [JSON.stringify(o)])); return json(res, 201, {}); }
-    if (req.method === 'PATCH') { const r = await as(who, (c) => c.query(`update public.${table} t set ${k.map((x) => `${x} = v.${x}`).join(', ')} from (select * from jsonb_populate_record(null::public.${table}, $1::jsonb)) v`, [JSON.stringify(o)])); return json(res, 200, { count: r.rowCount }); }
-    json(res, 405, {});
+    const text = /POST|PATCH/.test(req.method) ? (await body(req)).toString() : ''; let r, status = 200; control.calls.push({ name: req.method + ' ' + table, bytes: text.length, uid: who.sub || null });
+    if (req.method === 'GET') { const w = where(0); r = await as(who, (c) => c.query(`select to_jsonb(x) as r from (select ${cols.join(', ')} from public.${table} t${w} limit 1000) x`, a)); }
+    else if (req.method === 'DELETE') { const w = where(0); r = await as(who, (c) => c.query(`delete from public.${table} t${w}${back}`, a)); }
+    else if (text) {
+      const k = Object.keys(JSON.parse(text)).filter((x) => /^[a-z_]+$/.test(x));
+      if (req.method === 'POST') { status = 201; r = await as(who, (c) => c.query(`insert into public.${table} as t (${k.join(', ')}) select ${k.join(', ')} from jsonb_populate_record(null::public.${table}, $1::jsonb)${back}`, [text])); }
+      else { const w = where(1); r = await as(who, (c) => c.query(`update public.${table} t set ${k.map((x) => `${x} = v.${x}`).join(', ')} from (select * from jsonb_populate_record(null::public.${table}, $1::jsonb)) v${w}${back}`, [text, ...a])); }
+    } else return json(res, 405, {});
+    if (control.lose && control.lose === req.method) { control.lose = ''; return req.socket.destroy(); }          // carried out, and the answer is lost on the way
+    if (want || req.method === 'GET') return rows(r, status); if (prefer) { res.writeHead(status === 201 ? 201 : 204); return res.end(); } json(res, status, status === 201 ? {} : { count: r.rowCount });
   } catch (e) { refused(res, e, who); }
 }
 async function storage(path, req, res) {
@@ -141,7 +151,7 @@ const gateway = http.createServer(async (req, res) => {
     }
     if (!req.headers.apikey || req.headers.apikey !== KEY) return json(res, 401, { message: 'No API key found in request' });
     if ((m = /^\/rest\/v1\/rpc\/(\w+)$/.exec(u.pathname)) && req.method === 'POST') return await rpc(m[1], req, res);
-    if ((m = /^\/rest\/v1\/(\w+)$/.exec(u.pathname))) return await rest(m[1], req, res);
+    if ((m = /^\/rest\/v1\/(\w+)$/.exec(u.pathname))) return await rest(m[1], req, res, u);
     if ((m = /^\/storage\/v1\/(.+)$/.exec(u.pathname))) return await storage(m[1], req, res);
     json(res, 404, {});
   } catch (e) { console.error('gateway', req.url, e); if (!res.headersSent) json(res, 500, { message: e.message }); }

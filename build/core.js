@@ -1,4 +1,4 @@
-window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"ec3ceae3a6","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"supabase":[],"cloud":["supabase"],"owner":["cloud","analytics"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
+window.JRF = window.JRF || {}; JRF.BUNDLE = {"base":"build/","build":"fc99a81405","needs":{"topics":[],"bank":["topics"],"practice":["bank"],"papers":["practice"],"study":[],"diagrams":["topics"],"atlas":["bank"],"research":["topics"],"scholars":["bank","research"],"visual":["bank","atlas","research"],"chronicle":["visual"],"shelf":["visual","scholars"],"process":["visual","diagrams"],"mapping":["visual"],"minds":["visual","practice"],"vault":["memory"],"memory":["chronicle","shelf","process","mapping","minds","study","practice"],"search":["bank","atlas","diagrams","research"],"lab":["bank","practice","research","atlas"],"analytics":[],"lectures":[],"books":["bank","practice","study"],"pages":[],"desk":["bank","practice","research"],"supabase":[],"cloud":["supabase"],"owner":["cloud","analytics"],"notes-h1":["topics"],"notes-h2":["topics"],"notes-h3":["topics"],"notes-h4":["topics"],"notes-h5":["topics"],"notes-h6":["topics"],"notes-h7":["topics"],"notes-h8":["topics"],"notes-h9":["topics"],"notes-h10":["topics"],"notes-p1":["topics"],"notes-w1":["topics"]}}; JRF.loaded = {};
 
 (function (root) {
 'use strict';
@@ -25,14 +25,14 @@ repo: 'https://github.com/irijournal/jrf',
 issues: 'https://github.com/irijournal/jrf/issues',
 nta: 'https://ugcnet.nta.nic.in/'
 },
-edition: '2027.5',
+edition: '2027.6',
 theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
 storage: {
 key: 'ctrl-jrf-v1',
 legacy: ['jrf-sadhana-v1'],
 registry: 'jrf-accounts-v1'
 },
-cloud: { url: '', key: '' },
+cloud: { url: 'https://aympkmbzjvcxridqigln.supabase.co', key: 'sb_publishable_uzf_JwfZX4-hVwewu4TAlA_hfNOagUv', table: 'jrf_cloud_backups' },
 mark: mark
 };
 })(typeof window !== 'undefined' ? window : globalThis);
@@ -407,6 +407,9 @@ var storageOK = (function () { try { localStorage.setItem('jrf-t', '1'); localSt
 function readReg() { try { var r = JSON.parse(localStorage.getItem(REG) || 'null'); if (r && r.list && r.list.length) return r; } catch (e) {} return null; }
 function writeReg(r) { try { localStorage.setItem(REG, JSON.stringify(r)); } catch (e) {} }
 function keyFor(id) { return id === 'main' ? BASEKEY : BASEKEY + ':' + id; }
+var SIDE = ':workspace:student', CHOICE = 'jrf-workspace:';
+function sideOf(id) { try { return localStorage.getItem(CHOICE + id) === 'student' ? 'student' : 'personal'; } catch (e) { return 'personal'; } }
+function openKey(id) { return keyFor(id) + (sideOf(id) === 'student' ? SIDE : ''); }
 function migrate() {
 if (!storageOK) return 0;
 var moved = 0;
@@ -433,8 +436,7 @@ moved++;
 return moved;
 }
 J.migrated = migrate();
-var reg = readReg();
-var KEY = keyFor(reg ? reg.active : 'main');
+var reg = readReg(), OWNER = reg ? reg.active : 'main', SPACE = sideOf(OWNER), KEY = openKey(OWNER);
 function todayStr(d) {
 d = d || new Date();
 var m = d.getMonth() + 1, dd = d.getDate();
@@ -477,7 +479,7 @@ for (var k in f) if (!(k in o)) o[k] = f[k];
 for (var p in f.prefs) if (!(p in o.prefs)) o.prefs[p] = f.prefs[p];
 for (var q in f.profile) if (!(q in o.profile)) o.profile[q] = f.profile[q];
 if (!o.seen || !o.seen.dyn) o.seen = { dyn: {} };
-if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} };
+if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} }; delete o.sync;
 for (var mk in f.marks) if (!o.marks[mk]) o.marks[mk] = {};
 if (!o.hasBooks) { for (var c in o.cards) if (c.indexOf('f|') === 0) { o.hasBooks = 1; break; } for (var b in o.q) if (!o.hasBooks && b.indexOf('b|') === 0) { o.hasBooks = 1; break; } }
 return o;
@@ -487,7 +489,7 @@ try {
 var raw = localStorage.getItem(KEY);
 if (raw) { S = normalize(JSON.parse(raw)); known = raw; return; }
 } catch (e) { /* storage blocked: run in memory */ }
-S = fresh();
+S = fresh(); if (reg && SPACE === 'student') S.profile.name = (reg.list.filter(function (a) { return a.id === reg.active; })[0] || {}).name || '';
 }
 var WHOLE = { plan: 1, exam: 1, sess: 1, now: 1, streak: 1, diag: 1, dayMin: 1, teachDraft: 1, pf: 1 };
 function plain(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
@@ -557,7 +559,7 @@ load();
 J.bootActiveAt = S.activeAt || 0;
 function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
 function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
-function wipe(id) { [keyFor(id), keyFor(id) + '~copies', 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
+function wipe(id) { [keyFor(id), keyFor(id) + '~copies', keyFor(id) + SIDE, keyFor(id) + SIDE + '~copies', CHOICE + id, 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
 function relist() { var r = readReg(); if (r) { if (reg) reg.list = r.list; else reg = r; } }
 function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
 var COLORS = ['#2F62A8', '#4E6413', '#0B1E3A', '#742F35', '#1C6E72', '#6A4A9C', '#7A5B00'];
@@ -598,7 +600,7 @@ var a = findAcc(id); if (!a || a.out || !J.accounts.checkPin(id, pin)) return fa
 return J.accounts.open(id);
 },
 open: function (id) {
-var same = reg.active === id && KEY === keyFor(id);
+var same = reg.active === id && KEY === openKey(id);
 if (!same) save(true);
 reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now()));
 return { reload: !same };
@@ -631,18 +633,33 @@ J.S = function () { return S; };
 J.save = save;
 J.refresh = refresh;
 J.recordKey = KEY;
+J.workspace = function () { return SPACE; };
+J.otherRecord = function () { try { var o = JSON.parse(localStorage.getItem(keyFor(reg ? reg.active : 'main') + (SPACE === 'student' ? '' : SIDE)) || 'null'); return o && o.v === 1 ? normalize(o) : null; } catch (e) { return null; } };
+J.switchWorkspace = function (name) {
+if (name !== 'personal' && name !== 'student') throw new Error('Unknown workspace.'); if (name === SPACE) return false;
+save(true); try { localStorage.setItem(CHOICE + (reg ? reg.active : 'main'), name); } catch (e) { return false; } return true;
+};
 J.normalize = normalize;
 function replace(o, why) { refresh(); var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
 J.resetAll = function () { replace(fresh(), 'reset'); };
 J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws') o[k] = S[k]; return JSON.stringify(o); };
 var COPIES = KEY + '~copies';
 J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
-J.keepCopy = function (why) {
-var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: J.exportData() }); l = l.slice(0, 3);
-while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { l.pop(); } }
+function weigh(o) { var n = 0, q = 0; for (var t in o.topics || {}) if (o.topics[t].st >= 2) n++; for (var d in o.log || {}) q += o.log[d].q || 0; return { learned: n, q: q }; }
+function spare(l) { var best = 0, i; for (i = 1; i < l.length; i++) if ((l[i].q || 0) * 10 + (l[i].learned || 0) * 50 > (l[best].q || 0) * 10 + (l[best].learned || 0) * 50) best = i; return best === l.length - 1 ? l.length - 2 : l.length - 1; }
+J.keepCopy = function (why, txt) {
+var l = J.copies(), w; try { w = txt ? weigh(JSON.parse(txt)) : { learned: learnedCount(), q: totalQ() }; } catch (e) { return false; }
+l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: w.learned, q: w.q, data: txt || J.exportData() }); while (l.length > 3) l.splice(spare(l), 1);
+while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { if (l.length < 2) break; l.splice(spare(l), 1); } }
 return false;
 };
 J.restoreCopy = function (i) { var c = J.copies()[i]; if (!c) return false; var data = c.data; J.keepCopy('before returning to an earlier copy'); J.importData(data); return true; };
+J.lostCopy = function () {
+var l = J.copies(), q = totalQ(), n = learnedCount(), best = null, OLD = 'before cloud sync restore'; if (!l.some(function (c) { return c.why === OLD; })) return null;
+l.forEach(function (c, i) { if ((c.why !== OLD && c.why !== 'weekly copy') || c.no || ((c.q || 0) <= q && (c.learned || 0) <= n)) return; if (!best || (c.q || 0) > best.q) best = { at: c.at, learned: c.learned || 0, q: c.q || 0, i: i }; });
+return best;
+};
+J.leaveCopy = function (at) { var l = J.copies(); l.forEach(function (c) { if (c.at === at) c.no = 1; }); try { localStorage.setItem(COPIES, JSON.stringify(l)); } catch (e) {} };
 J.weeklyCopy = function () { if ((!S.copyAt || diffDays(S.copyAt, todayStr()) >= 7) && (learnedCount() || totalQ())) { J.keepCopy('weekly copy'); save(); } };
 J.importData = function (txt) {
 var o = JSON.parse(txt);
@@ -1896,7 +1913,7 @@ var out = [], lv = 3;
 [['study', 'Open the study plan for today', function () { U.go('plan'); }], ['timer', 'Start the study timer', U.openTimer], ['note', 'Open the notepad', U.openDump], ['sliders', 'Adjust text size and reading width', U.openSize],
 ['eye', 'Turn focus mode on or off', function () { var p = J.S().prefs; p.focus = !p.focus; J.save(); U.applyPrefs(); U.toast(p.focus ? 'Focus mode is on: navigation is hidden. Press Ctrl K to leave it.' : 'Focus mode is off'); }],
 ['target', 'Practise ten mixed questions', function () { J.need(['topics', 'bank', 'practice']).then(function () { J.quickSet(10); }); }]].forEach(function (c) { out.push({ g: 'Actions', ic: c[0] === 'study' ? 'book' : c[0], t: c[1], run: c[2] }); });
-Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv && (!r.cloud || J.cloudOn())) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
+Object.keys(J.ROUTES).forEach(function (k) { var r = J.ROUTES[k]; if ((r.d || r.hub || k === 'today') && (r.lv || 1) <= lv && J.cloudHas(k)) out.push({ g: 'Pages', ic: r.ic || (J.SECTIONS.filter(function (s) { return s.id === r.s; })[0] || {}).ic || 'grid', t: r.t, s: r.d || '', go: k }); });
 return out;
 }
 var openPal = null;
@@ -1978,13 +1995,17 @@ document.addEventListener('visibilitychange', back); window.addEventListener('fo
 (function (J) {
 'use strict';
 var U = J.UI, h = U.h, A = J.accounts, CFG = window.JRF_CLOUD || J.BRAND.cloud || {}, G = (J.gate = {});
+var PLAIN = { 'sign-in': 1, register: 1, reset: 1, workspace: 1, 'workspace-profile': 1 };
 var SCREENS = ['sign-in', 'register', 'reset', 'workspace', 'workspace-profile', 'workspace-move', 'workspace-backup', 'workspace-versions', 'workspace-devices', 'workspace-activity', 'workspace-students', 'workspace-student'];
-J.cloudConfig = { url: String(CFG.url || '').replace(/\/+$/, ''), key: String(CFG.key || '') };
+J.cloudConfig = { url: String(CFG.url || '').replace(/\/+$/, ''), key: String(CFG.key || ''), table: String(CFG.table || '') };
 J.cloudOn = function () { return !!(J.cloudConfig.url && J.cloudConfig.key && A && A.ok && J.BUNDLE.base && /^https?:$/.test(location.protocol) && !(window.claude && typeof window.claude.use === 'function')); };
+J.cloudPlain = function () { return !!J.cloudConfig.table && J.cloudOn(); };
+J.cloudHas = function (name) { return !(J.ROUTES[name] || {}).cloud || (J.cloudOn() && (!J.cloudConfig.table || !!PLAIN[name])); };
+G.OLD = 'sb-' + J.cloudConfig.url.replace(/^https?:\/\//, '').split('.')[0] + '-auth-token';
 var ST = J.cloudState = { state: 'off', why: '', at: 0 };
-var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', resting: 'Another window of this browser is synchronising', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' };
+var WORDS = { opening: 'Connecting with the account', working: 'Synchronising', synced: 'Everything is stored in the account', waiting: 'No connection; changes are kept here and sent later', held: 'Changes from another device wait until you have finished here', resting: 'Another window of this browser is synchronising', ask: 'A question has to be answered before synchronising', full: 'This browser has no room left for the record', fresh: 'This record is not yet in the account', 'signed-out': 'Signed out of the account', stopped: 'Synchronisation has stopped' }, EMPTY = 'The account holds no record at present';
 J.cloudSet = function (state, why, more) { ST.state = state; ST.why = why || ''; for (var k in more || {}) ST[k] = more[k]; J.emit('cloud', ST); mark(); };
-J.cloudWords = function () { return WORDS[ST.state] || ''; };
+J.cloudWords = function () { return (ST.why === 'account-empty' && EMPTY) || WORDS[ST.state] || ''; };
 function kind() { return { synced: 'good', resting: 'good', working: 'busy', opening: 'busy', held: 'busy', waiting: 'wait' }[ST.state] || 'bad'; }
 J.cloudDot = function () { return h('span', { class: 'cloud-dot ' + kind(), 'aria-hidden': 'true' }); };
 var host = null;
@@ -1995,7 +2016,7 @@ host.appendChild(J.cloudDot()); host.setAttribute('aria-label', 'Account: ' + a.
 G.mark = mark;
 G.read = function () {
 var q = new URLSearchParams(location.search), f = new URLSearchParams(/[=&]/.test(location.hash) ? location.hash.slice(1) : ''), o = null, inv = /^#join-([\w-]{4,40})$/.exec(location.hash);
-if (inv) { try { localStorage.setItem('ctrl-jrf-invite', inv[1].toUpperCase()); } catch (e) {} G.want = 'register'; history.replaceState(null, '', location.pathname + '#register'); }
+if (inv) { if (!J.cloudConfig.table) { try { localStorage.setItem('ctrl-jrf-invite', inv[1].toUpperCase()); } catch (e) {} } G.want = 'register'; history.replaceState(null, '', location.pathname + '#register'); }
 if (q.get('error') || f.get('error') || f.get('error_code')) o = { error: f.get('error_description') || q.get('error_description') || q.get('error') || f.get('error') || '', code: f.get('error_code') || q.get('error_code') || '' };
 else if (q.get('code')) o = { code: q.get('code') };
 else if (f.get('access_token')) o = { access: f.get('access_token'), refresh: f.get('refresh_token') || '', type: f.get('type') || '' };
@@ -2011,13 +2032,14 @@ function on() { wait.remove(); go(); }
 J.need(['cloud']).then(function () { J.cloudAuth.returned(back, on, wait); }, function () { on(); U.toast('The sign-in could not be completed without a connection. Please try again.', 6000); }); return true;
 };
 G.wake = function () {
-if (!J.cloudOn()) return; var a = A.active(), open = false; try { open = !!localStorage.getItem('ctrl-jrf-auth:new'); } catch (e) {}
-if (!(a && a.cloud) && !open) return; if (a && a.cloud) J.cloudSet('opening');
-var load = function () { J.need(['cloud']).then(function () { if (a && a.cloud) J.cloudAuth.start(); else J.cloudAuth.resume(); }, function () { J.cloudSet('waiting', 'network'); window.addEventListener('online', load, { once: true }); }); };
+if (!J.cloudOn()) return; var a = A.active(), open = false, old = false; try { open = !!localStorage.getItem('ctrl-jrf-auth:new'); old = J.cloudPlain() && !!localStorage.getItem(G.OLD); } catch (e) {}
+if (!(a && a.cloud) && !open && !old) return; if (a && a.cloud) J.cloudSet('opening');
+var load = function () { J.need(['cloud']).then(function () { if (old) J.cloudAuth.adopt(); a = A.active(); if (a && a.cloud) J.cloudAuth.start(); else J.cloudAuth.resume(); }, function () { J.cloudSet('waiting', 'network'); window.addEventListener('online', load, { once: true }); }); };
 if (window.requestIdleCallback) requestIdleCallback(load, { timeout: 1500 }); else setTimeout(load, 300);
 };
 SCREENS.forEach(function (name) {
 J.V[name] = function (root, param) {
+if (J.cloudOn() && J.cloudConfig.table && !PLAIN[name]) { history.replaceState(null, '', location.pathname + '#workspace'); U.route(); return; }
 if (!J.cloudOn()) { root.classList.add('narrow'); root.appendChild(U.empty('Accounts are not connected on this copy', 'Your record is kept in this browser. To use it on another device, download a backup here and restore it there.', h('a', { class: 'btn primary', href: '#account' }, 'Open the account page'))); return; }
 U.later(root, /student/.test(name) ? ['owner'] : ['cloud'], function (b) { J.VC[name](b, param); });
 };
@@ -2038,6 +2060,18 @@ U.avatar = avatar;
 function pinInput(label) { return h('input', { class: 'input pin', type: 'password', inputmode: 'numeric', pattern: '[0-9]*', maxlength: '6', autocomplete: 'off', 'aria-label': label || 'PIN' }); }
 function validPin(v) { return !v || /^[0-9]{4,6}$/.test(v); }
 function summary(st) { return (st.learned ? U.n(st.learned, 'topic') + ' studied' : 'No topics studied yet'); }
+J.lostNotice = function () {
+var c = J.lostCopy(); if (!c) return null;
+function bring(e) {
+e.target.disabled = true;
+J.need(['cloud']).then(function () {
+var d = J.copies()[c.i]; if (!d || d.at !== c.at) { U.route(); return; }
+J.keepCopy('before an earlier copy was brought back'); var n = J.cloud.merge(J.S(), JSON.parse(d.data)); J.leaveCopy(c.at); J.save(true); U.applyPrefs(); U.toast(n ? 'The earlier copy has been joined with your record' : 'Your record already holds everything in this copy', 7000); U.route();
+}).catch(function () { e.target.disabled = false; U.toast('The copy could not be read. Please try again with a connection.'); });
+}
+return U.notice('warn', h('span', null, h('b', null, 'An earlier copy holds more than this record. '), 'It was kept on ' + U.date(new Date(c.at), { y: 1 }) + ' with ' + U.n(c.q, 'answer') + ' and ' + U.n(c.learned, 'studied topic') + '. An earlier version of the synchronisation may have replaced your record by a poorer one. Bringing the copy back only adds; nothing in the present record is lost.'),
+h('div', { class: 'row' }, h('button', { class: 'btn small primary', type: 'button', onclick: bring }, 'Bring it back'), h('button', { class: 'btn small', type: 'button', onclick: function () { J.leaveCopy(c.at); U.route(); } }, 'Leave it')));
+};
 U.loginScreen = function (mode, done) {
 var splash = document.getElementById('splash'); if (splash) splash.remove();
 var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
@@ -2057,7 +2091,7 @@ e.preventDefault();
 if (!name.value.trim()) { err.textContent = 'Enter a name so that progress can be kept under it.'; name.focus(); return; }
 if (!validPin(pin.value)) { err.textContent = 'A PIN has four to six digits. It can also be left empty.'; pin.focus(); return; }
 finish(A.create(name.value, pin.value));
-} }, h('h2', null, first ? 'Begin' : 'New record'), first && on ? [h('p', { class: 'muted small' }, 'With an account the same record opens on every device and is backed up every day.'), h('div', { class: 'row' }, h('button', { class: 'btn primary big', type: 'button', onclick: function () { sign('register'); } }, 'Create account'), h('button', { class: 'btn big', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in')), h('div', { class: 'or' }, 'or'), h('h3', null, 'Without an account')] : null,
+} }, h('h2', null, first ? 'Begin' : 'New record'), first && on ? [h('p', { class: 'muted small' }, 'With an account the same record opens on every device' + (J.cloudPlain() ? '.' : ' and is backed up every day.')), h('div', { class: 'row' }, h('button', { class: 'btn primary big', type: 'button', onclick: function () { sign('register'); } }, 'Create account'), h('button', { class: 'btn big', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in')), h('div', { class: 'or' }, 'or'), h('h3', null, 'Without an account')] : null,
 h('p', { class: 'muted small' }, had ? 'The progress already on this device will be kept under this name.' : first ? 'Progress is kept on this device under the name you give. No email address is asked for' + (on ? ', and the record can be brought into an account later.' : '.') : 'It stays separate from the other records on this device.'),
 h('label', { class: 'field' }, 'Name', name), h('label', { class: 'field' }, h('span', null, 'PIN ', h('span', { class: 'hint' }, 'optional, four to six digits, for a shared device')), pin), err,
 h('button', { class: 'btn big' + (first && on ? '' : ' primary'), type: 'submit' }, first ? 'Start studying' : 'Create the record'), first ? null : h('button', { class: 'btn ghost', type: 'button', onclick: pick }, 'Back'));
@@ -2101,9 +2135,10 @@ var a = A.active(), S = J.S(), on = J.cloudOn();
 root.classList.add('narrow');
 if (!a) { root.appendChild(U.empty('Accounts are not available here', 'This browser does not allow the page to store data, so progress lasts only until the page is closed. Turning off private browsing usually restores storage.')); return; }
 root.appendChild(h('header', { class: 'row' }, avatar(a, 56), h('div', null, h('h1', null, a.name), h('p', { class: 'muted small' }, 'Record begun on ' + U.date(a.created, { y: 1 }) + (a.pin ? ', protected by a PIN' : '')))));
+var lost = J.lostNotice(); if (lost) root.appendChild(lost);
 root.appendChild(h('div', { class: 'stat-row' }, U.stat(U.num(J.totalQ()), 'questions answered'), U.stat(J.learnedCount(), 'topics studied'), U.stat(S.streak.best, 'longest run of study days')));
-if (on && a.cloud) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Connected with your account'), h('p', null, 'This record is kept on this device and in the account of ', h('b', null, a.mail || a.name), '. ' + J.cloudWords() + '.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#workspace' }, 'Open the workspace'), h('a', { class: 'btn', href: '#workspace-profile' }, 'Password, signing out and deletion'))));
-else if (on) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Use this record on all your devices'), h('p', null, 'At present the record exists on this device only. Connected with an account, it opens wherever you sign in, and it is backed up every day. Nothing here is deleted or changed before you have seen a summary.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#register' }, 'Create account'), h('a', { class: 'btn', href: '#sign-in' }, 'Sign in'))));
+if (on && a.cloud) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Connected with your account'), h('p', null, 'This record is kept on this device and in the account of ', h('b', null, a.mail || a.name), '. ' + J.cloudWords() + '.'), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#workspace' }, 'Open the workspace'), h('a', { class: 'btn', href: '#workspace-profile' }, J.cloudPlain() ? 'Password and signing out' : 'Password, signing out and deletion'))));
+else if (on) root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Use this record on all your devices'), h('p', null, 'At present the record exists on this device only. Connected with an account, it opens wherever you sign in' + (J.cloudPlain() ? '. Nothing here is deleted by that.' : ', and it is backed up every day. Nothing here is deleted or changed before you have seen a summary.')), h('div', { class: 'row' }, h('a', { class: 'btn primary', href: '#register' }, 'Create account'), h('a', { class: 'btn', href: '#sign-in' }, 'Sign in'))));
 else root.appendChild(h('p', { class: 'muted small' }, J.syncStatus ? 'Progress is stored on this device and in your claude.ai account. ' + J.syncStatus + '.' : 'Progress is stored on this device only. Use a backup to carry it to another device.'));
 var name = h('input', { class: 'input', value: a.name, maxlength: '40' }), pin = pinInput(a.pin ? 'New PIN' : 'PIN');
 root.appendChild(h('section', { class: 'card' }, h('h2', null, 'Name and PIN'),
@@ -2135,7 +2170,7 @@ var out = h('p', { class: 'small bad-text', role: 'alert' });
 function b(label, fn, cls) { var el = h('button', { class: 'btn big ' + (cls || ''), type: 'button', onclick: function () { el.disabled = true; J.need(['cloud']).then(fn).then(function () { m.close(); }).catch(function (e) { el.disabled = false; out.textContent = e.message; }); } }, label); return el; }
 var m = U.modal([h('h2', null, 'Restore from this file'), h('p', null, 'The file holds ' + U.n(Object.keys(o.topics || {}).filter(function (k) { return o.topics[k].st >= 2; }).length, 'studied topic') + ' and activity up to ' + when + '.'), h('div', { class: 'choice2' },
 b('Only add what is missing', function () { J.keepCopy('before adding a backup'); var n = J.cloud.addMissing(J.S(), J.normalize(o)); J.save(true); U.applyPrefs(); U.toast(n ? U.n(n, 'entry was', 'entries were').replace(/^./, function (c) { return c.toUpperCase(); }) + ' added from the file' : 'The record already holds everything in this file'); U.route(); }, 'primary'), h('p', { class: 'small muted' }, 'Everything in your present record stays as it is.'),
-b('Replace the record', function () { J.keepCopy('before restoring a backup'); J.importData(txt); if (a) A.rename(a.id, a.name); U.applyPrefs(); U.toast('The backup has been restored'); U.go('today'); }), h('p', { class: 'small muted' }, 'The record becomes what it was in the file, here and on your other devices. The account first keeps a backup of the present state.')), out, h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Restore from this file' });
+b('Replace the record', function () { J.keepCopy('before restoring a backup'); J.importData(txt); if (a) A.rename(a.id, a.name); U.applyPrefs(); U.toast('The backup has been restored'); U.go('today'); }), h('p', { class: 'small muted' }, 'The record becomes what it was in the file, here and on your other devices. ' + (J.cloudPlain() ? 'A copy of the present state is kept in this browser.' : 'The account first keeps a backup of the present state.'))), out, h('div', null, h('button', { class: 'btn ghost', type: 'button', onclick: function () { m.close(); } }, 'Cancel'))], { label: 'Restore from this file' });
 }
 var file = h('input', { type: 'file', accept: '.json,application/json,text/plain', class: 'visually-hidden', 'aria-label': 'Backup file', onchange: function () { var f = file.files[0]; if (!f) return; var rd = new FileReader(); rd.onload = function () { restore(String(rd.result)); file.value = ''; }; rd.readAsText(f); } });
 return h('section', { class: 'card' }, h('h2', null, 'Backup and transfer'),
@@ -2269,6 +2304,7 @@ var S = J.S();
 root.classList.add('wide');
 J.planEnsure();
 if (J.migrated && !S.told) { root.appendChild(U.notice('good', 'Your earlier progress has been carried over in full. The platform has a new name, ' + J.BRAND.name + ', and a new layout.', h('button', { class: 'btn small', onclick: function () { S.told = 1; J.save(); U.route(); } }, 'Continue'))); }
+var lost = J.lostNotice(); if (lost) root.appendChild(lost);
 root.appendChild(poster(next()));
 if (!S.onboarded && !J.learnedCount() && !J.totalQ()) root.appendChild(U.notice('', h('span', null, 'Set your examination date and take the diagnostic assessment to receive a plan based on what you already know.'), h('div', { class: 'row' }, h('a', { class: 'btn small primary', href: '#welcome' }, 'Set up the plan'), h('button', { class: 'btn small', onclick: function () { S.onboarded = 1; J.save(); U.route(); } }, 'Not now'))));
 var bh = behindCard(); if (bh) root.appendChild(bh);
@@ -2294,7 +2330,7 @@ window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault()
 O.supported = function () { return !!(J.BUNDLE.base && 'serviceWorker' in navigator && window.caches && /^https?:$/.test(location.protocol)); };
 function url(name) { return J.BUNDLE.base + name + '.js?v=' + J.BUNDLE.build; }
 O.units = function () { return J.bundleNames().filter(function (n) { return n.indexOf('notes-') === 0; }); };
-O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0 && (n !== 'supabase' && n !== 'cloud' && n !== 'owner' || J.cloudOn()); }); };
+O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0 && (n !== 'supabase' && n !== 'cloud' && n !== 'owner' || J.cloudOn()) && (n !== 'owner' || !J.cloudPlain()); }); };
 O.saved = function () {
 if (!window.caches) return Promise.resolve([]);
 return caches.open(PACK).then(function (c) { return c.keys(); }).then(function (ks) { var have = ks.map(function (r) { return r.url; }); return J.bundleNames().filter(function (n) { return have.some(function (x) { return x.indexOf('/' + url(n)) >= 0; }); }); });
@@ -2312,14 +2348,19 @@ O.drop = function (names) { return caches.open(PACK).then(function (c) { return 
 O.update = function () { if (O.waiting) O.waiting.postMessage('activate-now'); };
 J.offlineInit = function () {
 if (!O.supported()) return;
-var had = !!navigator.serviceWorker.controller, reloading = false;
-navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !reloading) { reloading = true; J.save(true); location.reload(); } had = true; });
+var had = !!navigator.serviceWorker.controller, reloading = false, quiet = false, asked = Date.now();
+navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !quiet && !reloading) { reloading = true; J.save(true); location.reload(); } had = true; quiet = false; });
 navigator.serviceWorker.register('sw.js').then(function (reg) {
 O.on = true;
-function found(w) { if (!w || !navigator.serviceWorker.controller) return; O.waiting = w; J.emit('offline'); J.UI.toast(J.UI.h('span', null, 'A new content edition is ready. ', J.UI.h('button', { class: 'linkish', style: { color: 'inherit', pointerEvents: 'auto' }, onclick: O.update }, 'Update now')), 12000); }
+function found(w) {
+if (!w || !navigator.serviceWorker.controller) return; var line = new MessageChannel(), told = false;
+function tell() { if (told) return; told = true; O.waiting = w; J.emit('offline'); J.UI.toast(J.UI.h('span', null, 'A new version of the platform is ready. ', J.UI.h('button', { class: 'linkish', style: { color: 'inherit', pointerEvents: 'auto' }, onclick: O.update }, 'Show it now')), 12000); }
+line.port1.onmessage = function (m) { if (m.data.own) { told = true; quiet = !!m.data.quiet; } else tell(); }; w.postMessage({ build: J.BUNDLE.build }, [line.port2]); setTimeout(tell, 3000);
+}
 if (reg.waiting) found(reg.waiting);
 reg.addEventListener('updatefound', function () { var w = reg.installing; w.addEventListener('statechange', function () { if (w.state === 'installed') found(w); }); });
-setInterval(function () { reg.update().catch(function () {}); }, 6 * 3600000);
+function look(gap) { if (document.visibilityState !== 'visible' || Date.now() - asked < gap) return; asked = Date.now(); reg.update().catch(function () {}); }
+setInterval(function () { look(3600000); }, 600000); document.addEventListener('visibilitychange', function () { look(600000); });
 }).catch(function () {});
 window.addEventListener('offline', function () { J.UI.toast('You are offline. Sections already opened or saved remain available.'); });
 };

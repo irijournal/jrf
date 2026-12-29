@@ -30,7 +30,7 @@
       issues: 'https://github.com/irijournal/jrf/issues',
       nta: 'https://ugcnet.nta.nic.in/'
     },
-    edition: '2027.5',
+    edition: '2027.6',
     theme: { light: '#F3F6FF', bar: '#3770BF', dark: '#081426' },
     storage: {
       key: 'ctrl-jrf-v1',
@@ -38,9 +38,11 @@
       registry: 'jrf-accounts-v1'
     },
     /* The project that holds the accounts (docs/CLOUD-SETUP.md). Both values are meant to be public: the publishable key
-       only opens the sign-in and the functions that check the account themselves. The secret and service-role keys must
-       never be written into this repository. While the two are empty, records stay in the browser and no sign-in is offered. */
-    cloud: { url: '', key: '' },
+       only opens the sign-in and what the database allows each reader to reach. The secret and service-role keys must never
+       be written into this repository. Without the two, records stay in the browser and no sign-in is offered.
+       With `table` the accounts work in the simple form: the database holds one row for each record (src/cloud/mirror.js).
+       Without it the complete form is used, which needs the functions of supabase/migrations in a project of their own. */
+    cloud: { url: 'https://aympkmbzjvcxridqigln.supabase.co', key: 'sb_publishable_uzf_JwfZX4-hVwewu4TAlA_hfNOagUv', table: 'jrf_cloud_backups' },
     mark: mark
   };
 })(typeof window !== 'undefined' ? window : globalThis);

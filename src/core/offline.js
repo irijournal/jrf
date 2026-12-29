@@ -8,7 +8,7 @@
   O.supported = function () { return !!(J.BUNDLE.base && 'serviceWorker' in navigator && window.caches && /^https?:$/.test(location.protocol)); };
   function url(name) { return J.BUNDLE.base + name + '.js?v=' + J.BUNDLE.build; }
   O.units = function () { return J.bundleNames().filter(function (n) { return n.indexOf('notes-') === 0; }); };
-  O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0 && (n !== 'supabase' && n !== 'cloud' && n !== 'owner' || J.cloudOn()); }); };
+  O.app = function () { return J.bundleNames().filter(function (n) { return n !== 'core' && n.indexOf('notes-') !== 0 && (n !== 'supabase' && n !== 'cloud' && n !== 'owner' || J.cloudOn()) && (n !== 'owner' || !J.cloudPlain()); }); };
   /* Names of the bundles already stored for the present edition */
   O.saved = function () {
     if (!window.caches) return Promise.resolve([]);
@@ -27,14 +27,21 @@
   O.update = function () { if (O.waiting) O.waiting.postMessage('activate-now'); };
   J.offlineInit = function () {
     if (!O.supported()) return;
-    var had = !!navigator.serviceWorker.controller, reloading = false;
-    navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !reloading) { reloading = true; J.save(true); location.reload(); } had = true; });
+    var had = !!navigator.serviceWorker.controller, reloading = false, quiet = false, asked = Date.now();
+    navigator.serviceWorker.addEventListener('controllerchange', function () { if (had && !quiet && !reloading) { reloading = true; J.save(true); location.reload(); } had = true; quiet = false; });
     navigator.serviceWorker.register('sw.js').then(function (reg) {
       O.on = true;
-      function found(w) { if (!w || !navigator.serviceWorker.controller) return; O.waiting = w; J.emit('offline'); J.UI.toast(J.UI.h('span', null, 'A new content edition is ready. ', J.UI.h('button', { class: 'linkish', style: { color: 'inherit', pointerEvents: 'auto' }, onclick: O.update }, 'Update now')), 12000); }
+      /* A new worker is ready. When it belongs to the version that this page already shows, there is nothing to tell. */
+      function found(w) {
+        if (!w || !navigator.serviceWorker.controller) return; var line = new MessageChannel(), told = false;
+        function tell() { if (told) return; told = true; O.waiting = w; J.emit('offline'); J.UI.toast(J.UI.h('span', null, 'A new version of the platform is ready. ', J.UI.h('button', { class: 'linkish', style: { color: 'inherit', pointerEvents: 'auto' }, onclick: O.update }, 'Show it now')), 12000); }
+        line.port1.onmessage = function (m) { if (m.data.own) { told = true; quiet = !!m.data.quiet; } else tell(); }; w.postMessage({ build: J.BUNDLE.build }, [line.port2]); setTimeout(tell, 3000);
+      }
       if (reg.waiting) found(reg.waiting);
       reg.addEventListener('updatefound', function () { var w = reg.installing; w.addEventListener('statechange', function () { if (w.state === 'installed') found(w); }); });
-      setInterval(function () { reg.update().catch(function () {}); }, 6 * 3600000);
+      /* A page that stays open for days looks for a new version now and then, and when the reader comes back to it */
+      function look(gap) { if (document.visibilityState !== 'visible' || Date.now() - asked < gap) return; asked = Date.now(); reg.update().catch(function () {}); }
+      setInterval(function () { look(3600000); }, 600000); document.addEventListener('visibilitychange', function () { look(600000); });
     }).catch(function () {});
     window.addEventListener('offline', function () { J.UI.toast('You are offline. Sections already opened or saved remain available.'); });
   };

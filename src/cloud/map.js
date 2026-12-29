@@ -25,6 +25,16 @@
   function tidy(s) { return s.replace(/\\(?:u(0000|d[89a-f][0-9a-f]{2})|[^])/gi, function (m, code) { return !code ? m : code === '0000' ? '' : '\ufffd'; }); }
   function text(x) { var s = canon(x); return /\\u(0000|d[89a-f])/i.test(s) ? tidy(s) : s; }
   C.canon = canon; C.text = text;
+  /* PostgreSQL refuses two things that a browser accepts: the character number nought, and one half of a character that
+     consists of two, which remains when a text is cut in the middle of an emoji. Both are taken out of the record.
+     Answer: how many texts were changed. */
+  var BAD = /\\u(0000|d[89a-f][0-9a-f]{2})/i, HALF = /[\ud800-\udbff](?![\udc00-\udfff])|(^|[^\ud800-\udbff])[\udc00-\udfff]|\u0000/;
+  function sound(s) { var out = '', i, c, d; for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); if (!c || (c >= 0xdc00 && c <= 0xdfff)) continue; if (c >= 0xd800 && c <= 0xdbff) { d = s.charCodeAt(i + 1); if (!(d >= 0xdc00 && d <= 0xdfff)) continue; out += s[i] + s[++i]; } else out += s[i]; } return out; }
+  C.clean = function (o) {
+    if (!BAD.test(JSON.stringify(o))) return 0; var n = 0;
+    (function walk(x) { for (var k in x) { var v = x[k], t; if (typeof v === 'string') { if (HALF.test(v)) { x[k] = sound(v); n++; } } else if (v && typeof v === 'object') walk(v); if (HALF.test(k) && !Array.isArray(x)) { t = sound(k); if (!(t in x)) x[t] = x[k]; delete x[k]; n++; } } })(o);
+    return n;
+  };
   function eq(a, b) { return canon(a) === canon(b); }
   function copy(x) { return x === undefined || x === null ? x : JSON.parse(JSON.stringify(x)); }
   function plain(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
@@ -37,6 +47,14 @@
     return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
   }
   C.hash = hash;
+  C.newId = function () {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var b = new Uint8Array(16); (window.crypto || { getRandomValues: function (a) { for (var i = 0; i < a.length; i++) a[i] = Math.random() * 256; } }).getRandomValues(b);
+    b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128;
+    return Array.prototype.map.call(b, function (x, i) { return (i === 4 || i === 6 || i === 8 || i === 10 ? '-' : '') + (x + 256).toString(16).slice(1); }).join('');
+  };
+  /* A record that holds only these kinds has not been used for study yet */
+  C.BLANK = { prefs: 1, profile: 1, studio: 1, view: 1, other: 1, totals: 1, plan: 1, milestones: 1, set: 1 };
 
   /* ---------- joining values ----------
      b is the version both sides started from, m the one on this device, t the one in the account; b is undefined when
@@ -64,6 +82,9 @@
   }
   function zero(v) { return typeof v === 'number' ? 0 : Array.isArray(v) ? [] : plain(v) ? {} : undefined; }
   var joinText = J.joinText;       // the store joins the texts of two windows by the same rule
+  /* Two texts that cannot be joined line by line stand one after the other, the later one first. For accounts that have
+     no place to keep a second version beside the first (x.both). */
+  function pair(m, t, x) { if (t.indexOf(m) >= 0) return t; if (m.indexOf(t) >= 0) return m; var a = pick(m, t, x), z = a === m ? t : m; return a + (/\n/.test(a + z) || a.length + z.length > 120 ? '\n\n' : ' / ') + z; }
   C.joinText = joinText; C.bag = bag;
   /* Objects field by field, lists of the same length place by place. When x.texts is set, two different versions of one
      text or list raise x.clash, and the whole other version is then kept beside the joined one; everywhere else the
@@ -80,7 +101,7 @@
       if (m.length === t.length && (!Array.isArray(b) || b.length === m.length)) return m.map(function (v, i) { return deep(Array.isArray(b) ? b[i] : undefined, v, t[i], x); });
       if (x.texts) x.clash = true; return pick(m, t, x);
     }
-    if (typeof m === 'string' && typeof t === 'string' && x.texts) { var j = joinText(typeof b === 'string' ? b : undefined, m, t, x.later); if (j !== null) return j; if (Math.max(m.length, t.length) > 3 && !/^\d{4}-\d{2}-\d{2}$/.test(m)) x.clash = true; }
+    if (typeof m === 'string' && typeof t === 'string' && x.texts) { var j = joinText(typeof b === 'string' ? b : undefined, m, t, x.later); if (j !== null) return j; if (Math.max(m.length, t.length) > 3 && !/^\d{4}-\d{2}-\d{2}$/.test(m)) { if (x.both) return pair(m, t, x); x.clash = true; } }
     return pick(m, t, x);
   }
   C.deep = deep;
@@ -118,7 +139,7 @@
     o.streak = { cur: lead.cur || 0, best: Math.max(s[0].best || 0, s[1].best || 0, lead.cur || 0), last: lead.last || '' };
     o.created = [m.created, t.created].filter(Boolean).sort()[0] || ''; return o;
   }
-  function note(b, m, t, x) { var j = joinText(typeof b === 'string' ? b : undefined, String(m), String(t), x.later); if (j !== null) return j; x.clash = true; return pick(m, t, x); }
+  function note(b, m, t, x) { var j = joinText(typeof b === 'string' ? b : undefined, String(m), String(t), x.later); if (j !== null) return j; if (x.both) return pair(String(m), String(t), x); x.clash = true; return pick(m, t, x); }
   function mistake(b, m, t, x) { var o = deep(b, m, t, Object.assign(x, { texts: true })), lead = (m.last || 0) >= (t.last || 0) ? m : t; o.n = b ? num(b.n, m.n, t.n) : most(m.n, t.n); ['last', 'p', 'c'].forEach(function (k) { if (lead[k] !== undefined) o[k] = lead[k]; }); if (m.by !== t.by) { var own = m.by === 'reader' ? m : t; o.t = own.t; o.by = own.by; } return o; }
 
   /* ---------- the kinds of record ----------
@@ -226,7 +247,7 @@
   single('set', 'test_attempts', function (S) { return S.sess; }, function (S, d) { S.sess = d; }, newer, { lazy: true });
 
   /* What belongs to one browser and is never sent, and fields of earlier versions that are no longer read */
-  C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws'];
+  C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws', 'sync'];
   var KNOWN = C.KNOWN = ['prefs', 'profile', 'vis', 'topics', 'q', 'cards', 'mem', 'log', 'read', 'vid', 'lab', 'retest', 'planTicks', 'plan', 'badges', 'xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created', 'seen', 'did', 'diag', 'notes', 'marks', 'dump', 'mnem', 'teach',
     'teachDraft', 'debates', 'own', 'mmaps', 'cmaps', 'boards', 'hl', 'desk', 'reports', 'bm', 'lib', 'vault', 'err', 'pyq', 'mocks', 'att', 'exam', 'sess'].concat(VIEW);
   /* A field that a later version adds before this file knows it still travels, whole */
@@ -243,6 +264,9 @@
     }); });
     return out;
   };
+  /* The common version of an entry that did not exist when both sides last agreed: whatever was counted since then was
+     counted from nothing, on each side for itself. */
+  C.nothing = function (k) { var K = KINDS[k]; return !K || !K.sums ? undefined : /^(answer|card|memory)$/.test(k) ? [] : {}; };
   C.split = function (id) { var n = id.indexOf('|'); return { k: id.slice(0, n), i: id.slice(n + 1) }; };
   C.apply = function (S, k, i, d) { if (KINDS[k]) KINDS[k].set(S, i, d === undefined ? null : d); };
   /* a record made from nothing but the entries of the account: [[collection, kind, key, data]] */
@@ -275,11 +299,11 @@
   };
 
   /* Imported questions are numbered by their place. A question that the account holds under another number takes that
-     number; one whose number is taken by a different question gets a free one. */
-  C.moves = function (R, T) {
+     number; one whose number is taken by a different question gets a free one. Those named in `fixed` keep theirs. */
+  C.moves = function (R, T, fixed) {
     var out = {}, by = {}, top = 0, id; function no(id) { return +id.slice(9); } function im(id) { return id.slice(0, 9) === 'imported|'; }
     for (id in T) if (im(id)) { if (by[T[id].s] === undefined) by[T[id].s] = no(id); top = Math.max(top, no(id) + 1); } for (id in R) if (im(id)) top = Math.max(top, no(id) + 1);
-    for (id in R) if (im(id) && !(T[id] && T[id].s === R[id].s)) { if (by[R[id].s] !== undefined) out[no(id)] = by[R[id].s]; else if (T[id]) out[no(id)] = top++; }
+    for (id in R) if (im(id) && !(fixed && fixed[id] !== undefined) && !(T[id] && T[id].s === R[id].s)) { if (by[R[id].s] !== undefined) out[no(id)] = by[R[id].s]; else if (T[id]) out[no(id)] = top++; }
     return out;
   };
   /* Adds to S every entry of the record T that S does not have. Entries that exist in both stay as they are in S.
@@ -288,6 +312,16 @@
     T = JSON.parse(JSON.stringify(T)); delete T.ws; var R = C.records(S), t = C.records(T), m = C.moves(t, R), n = 0;
     if (Object.keys(m).length) { C.renumber(T, m); t = C.records(T); }
     Object.keys(t).forEach(function (id) { var x = t[id]; if (R[id] || x.k === 'prefs' || x.k === 'profile' || x.k === 'view' || x.k === 'studio') return; C.apply(S, x.k, x.i, x.d); n++; });
+    return n;
+  };
+
+  /* Joins the record T into S. Nothing that S holds is lost, and of counts the greater one stays, so doing it twice changes
+     nothing more. Answer: how many entries were added or changed. */
+  C.merge = function (S, T) {
+    T = JSON.parse(JSON.stringify(T)); delete T.ws; var R = C.records(S), t = C.records(T), m = C.moves(t, R), n = 0, r, mine = (S.savedAt || 0) >= (T.savedAt || 0) ? 'm' : 't';
+    if (Object.keys(m).length) { C.renumber(T, m); t = C.records(T); }
+    r = C.joinAll(R, t, { later: function (id) { return C.BLANK[C.split(id).k] ? 'm' : mine; }, both: true }).out;
+    Object.keys(r).forEach(function (id) { if (R[id] && R[id].s === r[id].s) return; C.apply(S, r[id].k, r[id].i, copy(r[id].d)); n++; });
     return n;
   };
 
@@ -319,7 +353,7 @@
       var p = C.split(id), K = KINDS[p.k]; if (!K) return; var m = mine[id], t = theirs[id], s = sum[K.c], r, dn = p.k === 'day' && J.date ? logs.apart[String(J.date.num(p.i))] : false; s.total++;
       if (!t) { s.mine++; r = { d: m.d, s: m.s }; } else if (!m) { s.theirs++; r = { d: t.d, s: t.s }; } else if (m.s === t.s && !dn) { s.same++; r = { d: t.d, s: t.s }; }
       else {
-        r = C.join(p.k, p.i, undefined, m.d, t.d, { later: x && x.later ? x.later(id) : 'm', tally: logs.count, sum: !!dn });
+        r = C.join(p.k, p.i, undefined, m.d, t.d, { later: x && x.later ? x.later(id) : 'm', tally: logs.count, sum: !!dn, both: !!(x && x.both) });
         if (r.other !== undefined) { s.both++; clashes.push(id); } else s.joined++;
       }
       r.k = p.k; r.i = p.i; out[id] = r;

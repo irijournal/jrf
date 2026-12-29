@@ -10,6 +10,11 @@
   function readReg() { try { var r = JSON.parse(localStorage.getItem(REG) || 'null'); if (r && r.list && r.list.length) return r; } catch (e) {} return null; }
   function writeReg(r) { try { localStorage.setItem(REG, JSON.stringify(r)); } catch (e) {} }
   function keyFor(id) { return id === 'main' ? BASEKEY : BASEKEY + ':' + id; }
+  /* An entry can hold a second record beside its own, for going through the platform as a student. Which of the two is
+     open is noted for each entry. */
+  var SIDE = ':workspace:student', CHOICE = 'jrf-workspace:';
+  function sideOf(id) { try { return localStorage.getItem(CHOICE + id) === 'student' ? 'student' : 'personal'; } catch (e) { return 'personal'; } }
+  function openKey(id) { return keyFor(id) + (sideOf(id) === 'student' ? SIDE : ''); }
 
   /* Progress saved under an earlier platform name is copied to the current key, checked, and only then removed.
      Where both exist, the copy with the later activity is kept. */
@@ -39,8 +44,7 @@
     return moved;
   }
   J.migrated = migrate();
-  var reg = readReg();
-  var KEY = keyFor(reg ? reg.active : 'main');
+  var reg = readReg(), OWNER = reg ? reg.active : 'main', SPACE = sideOf(OWNER), KEY = openKey(OWNER);
 
   function todayStr(d) {
     d = d || new Date();
@@ -88,7 +92,7 @@
     for (var p in f.prefs) if (!(p in o.prefs)) o.prefs[p] = f.prefs[p];
     for (var q in f.profile) if (!(q in o.profile)) o.profile[q] = f.profile[q];
     if (!o.seen || !o.seen.dyn) o.seen = { dyn: {} };
-    if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} };
+    if (!o.vid) o.vid = { it: {}, goal: 3, cnt: {} }; delete o.sync;          // the mark of the row in the account, which an earlier version took over with the record
     for (var mk in f.marks) if (!o.marks[mk]) o.marks[mk] = {};
     if (!o.hasBooks) { for (var c in o.cards) if (c.indexOf('f|') === 0) { o.hasBooks = 1; break; } for (var b in o.q) if (!o.hasBooks && b.indexOf('b|') === 0) { o.hasBooks = 1; break; } }
     return o;
@@ -98,7 +102,7 @@
       var raw = localStorage.getItem(KEY);
       if (raw) { S = normalize(JSON.parse(raw)); known = raw; return; }
     } catch (e) { /* storage blocked: run in memory */ }
-    S = fresh();
+    S = fresh(); if (reg && SPACE === 'student') S.profile.name = (reg.list.filter(function (a) { return a.id === reg.active; })[0] || {}).name || '';
   }
   /* ---------- several windows of one browser ----------
      The record can be open in several windows. When another one has written since this one last read, the changes of both
@@ -180,7 +184,7 @@
 
   function sess(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function pinHash(id, pin) { return J.hash('pin|' + id + '|' + pin).toString(36); }
-  function wipe(id) { [keyFor(id), keyFor(id) + '~copies', 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
+  function wipe(id) { [keyFor(id), keyFor(id) + '~copies', keyFor(id) + SIDE, keyFor(id) + SIDE + '~copies', CHOICE + id, 'ctrl-jrf-auth:' + id].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} }); }
   /* Another window may have changed the list of records. Which one is open is a matter of each window. */
   function relist() { var r = readReg(); if (r) { if (reg) reg.list = r.list; else reg = r; } }
   function findAcc(id) { return reg ? reg.list.filter(function (a) { return a.id === id; })[0] : null; }
@@ -224,7 +228,7 @@
     },
     /* opens an account whose owner has already been recognised, by the PIN or by a sign-in */
     open: function (id) {
-      var same = reg.active === id && KEY === keyFor(id);
+      var same = reg.active === id && KEY === openKey(id);
       if (!same) save(true);
       reg.active = id; reg.remember = true; writeReg(reg); sess('jrf-in', id); sess('jrf-in-at', String(Date.now()));
       return { reload: !same };
@@ -260,20 +264,42 @@
   J.save = save;
   J.refresh = refresh;
   J.recordKey = KEY;
+  J.workspace = function () { return SPACE; };
+  /* The record of this entry that is not open, or null */
+  J.otherRecord = function () { try { var o = JSON.parse(localStorage.getItem(keyFor(reg ? reg.active : 'main') + (SPACE === 'student' ? '' : SIDE)) || 'null'); return o && o.v === 1 ? normalize(o) : null; } catch (e) { return null; } };
+  /* Chooses the other record of this entry. It is opened by loading the page again. */
+  J.switchWorkspace = function (name) {
+    if (name !== 'personal' && name !== 'student') throw new Error('Unknown workspace.'); if (name === SPACE) return false;
+    save(true); try { localStorage.setItem(CHOICE + (reg ? reg.active : 'main'), name); } catch (e) { return false; } return true;
+  };
   J.normalize = normalize;
   /* `ws` ties the record to the account it is synchronised with; it belongs to this browser and is not exported */
   function replace(o, why) { refresh(); var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
   J.resetAll = function () { replace(fresh(), 'reset'); };
   J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws') o[k] = S[k]; return JSON.stringify(o); };
-  /* The last three automatic copies: one a week, and one before anything that replaces the record */
+  /* Three automatic copies: one a week, and one before anything that replaces or joins the record. The oldest makes room
+     for a new one, but the fullest always stays, so that a series of poor copies cannot push out the last good one. */
   var COPIES = KEY + '~copies';
   J.copies = function () { try { return JSON.parse(localStorage.getItem(COPIES) || '[]'); } catch (e) { return []; } };
-  J.keepCopy = function (why) {
-    var l = J.copies(); l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: learnedCount(), q: totalQ(), data: J.exportData() }); l = l.slice(0, 3);
-    while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { l.pop(); } }
+  function weigh(o) { var n = 0, q = 0; for (var t in o.topics || {}) if (o.topics[t].st >= 2) n++; for (var d in o.log || {}) q += o.log[d].q || 0; return { learned: n, q: q }; }
+  function spare(l) { var best = 0, i; for (i = 1; i < l.length; i++) if ((l[i].q || 0) * 10 + (l[i].learned || 0) * 50 > (l[best].q || 0) * 10 + (l[best].learned || 0) * 50) best = i; return best === l.length - 1 ? l.length - 2 : l.length - 1; }
+  /* txt: another record to be kept, such as the version in the account; without it the present one */
+  J.keepCopy = function (why, txt) {
+    var l = J.copies(), w; try { w = txt ? weigh(JSON.parse(txt)) : { learned: learnedCount(), q: totalQ() }; } catch (e) { return false; }
+    l.unshift({ at: Date.now(), why: why || 'weekly copy', learned: w.learned, q: w.q, data: txt || J.exportData() }); while (l.length > 3) l.splice(spare(l), 1);
+    while (l.length) { try { localStorage.setItem(COPIES, JSON.stringify(l)); S.copyAt = todayStr(); return true; } catch (full) { if (l.length < 2) break; l.splice(spare(l), 1); } }
     return false;
   };
   J.restoreCopy = function (i) { var c = J.copies()[i]; if (!c) return false; var data = c.data; J.keepCopy('before returning to an earlier copy'); J.importData(data); return true; };
+  /* The sync of 25 December could replace a full record by a poorer one. Where it has been at work and a copy holds more
+     than the present record, that copy is offered. Answer: { at, learned, q, i } or null */
+  J.lostCopy = function () {
+    var l = J.copies(), q = totalQ(), n = learnedCount(), best = null, OLD = 'before cloud sync restore'; if (!l.some(function (c) { return c.why === OLD; })) return null;
+    l.forEach(function (c, i) { if ((c.why !== OLD && c.why !== 'weekly copy') || c.no || ((c.q || 0) <= q && (c.learned || 0) <= n)) return; if (!best || (c.q || 0) > best.q) best = { at: c.at, learned: c.learned || 0, q: c.q || 0, i: i }; });
+    return best;
+  };
+  /* The reader does not want it back */
+  J.leaveCopy = function (at) { var l = J.copies(); l.forEach(function (c) { if (c.at === at) c.no = 1; }); try { localStorage.setItem(COPIES, JSON.stringify(l)); } catch (e) {} };
   J.weeklyCopy = function () { if ((!S.copyAt || diffDays(S.copyAt, todayStr()) >= 7) && (learnedCount() || totalQ())) { J.keepCopy('weekly copy'); save(); } };
   J.importData = function (txt) {
     var o = JSON.parse(txt);

@@ -9,12 +9,54 @@ of these can be added later.
 formerly `service_role`), the Google client secret, the password of the mail sender. The website needs only the project
 URL and the *publishable* key. These two are meant to be public.
 
+There are two forms of the accounts:
+
+| | The simple form | The complete form |
+|---|---|---|
+| In use | On the website since edition 2027.6 | Finished and tested, waits for a project of its own |
+| Database | One table, `jrf_cloud_backups` | The tables and functions of the other four files |
+| The same record on every device | Yes | Yes |
+| A second record beside the first | Yes | No |
+| Daily backups, earlier versions, list of devices, students, Google | No | Yes |
+| In `src/brand.js` | `cloud: { url, key, table: 'jrf_cloud_backups' }` | `cloud: { url, key }` |
+
+Section 0 is about the simple form, and the sections after it about the complete one.
+
+## 0. The simple form
+
+According to the change of 25 December 2026, the project whose address stands in `src/brand.js` already contains the table.
+This has not been checked from here. It is also said to contain older tables whose names
+clash with those of the complete form, so **do not run the files `…000100` to `…000400` there**.
+
+**Please check three settings in the dashboard of that project.** They cannot be changed from the website or this
+repository:
+
+1. **Authentication, URL Configuration.** *Site URL* and one of the *Redirect URLs* must be
+   `https://irijournal.github.io/jrf/`. Otherwise the link in a message opens a wrong page. The address is confirmed even
+   then, and the reader can sign in on the website afterwards.
+2. **Authentication, Sign In / Providers, Email.** The provider must be on. With *Confirm email* a new reader confirms the
+   address first, which is recommended, because it proves that a forgotten password can be replaced.
+3. **Authentication, Emails, SMTP Settings.** The built-in sender of Supabase is only for trying things out. It writes to
+   members of the project's own organisation and to few of them an hour. Students need a mail sender of your own; section 5
+   says more.
+
+For a new project, run only `supabase/migrations/20261225000600_main_app_cloud_sync.sql` in the SQL Editor, write the
+project URL, the publishable key and the name of the table into `src/brand.js`, and run `node tools/build.mjs`.
+
+How several devices share the one row, and what protects the work of a reader, is explained at the head of
+`src/cloud/mirror.js`. A copy of the whole database is made as section 7 describes. The files hold the records of all
+readers: keep them in a private place.
+
+**From the simple to the complete form:** create a new project, follow the sections below, and write its URL and key into
+`src/brand.js` without the entry `table`. Every record is still in the browsers of its reader and is brought into the new
+account after signing in there.
+
 ## 1. The project
 
 1. Create a project at [supabase.com](https://supabase.com/dashboard). For readers in India choose the region Mumbai.
    Keep the database password in a password manager.
-2. Open the **SQL Editor** and run the four files of `supabase/migrations/` one after the other, in the order of their
-   names. Each must end without an error. A *notice* about the nightly work or the bucket is not an error; see section 7.
+2. Open the **SQL Editor** and run the files `…000100` to `…000400` of `supabase/migrations/` one after the other, in the
+   order of their names. The file `…000600` belongs to the simple form and is not needed. Each must end without an error. A *notice* about the nightly work or the bucket is not an error; see section 7.
 3. If a notice said that the nightly work could not be scheduled, switch on **Cron** under **Integrations** and run
    `select cron.schedule('ctrl-jrf-nightly', '35 20 * * *', 'select app.nightly()');` in the SQL Editor.
 

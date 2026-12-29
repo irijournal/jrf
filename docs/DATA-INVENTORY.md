@@ -8,21 +8,36 @@ Contents: [places in the browser](#1-places-in-the-browser), [the record field b
 [what stays in one browser](#3-what-stays-in-one-browser), [features and their data](#4-features-and-their-data),
 [the central database](#5-the-central-database), [limits](#6-limits).
 
+The accounts exist in two forms, which `src/brand.js` chooses between (see [CLOUD-SETUP.md](CLOUD-SETUP.md)):
+
+- **The simple form**, which the website uses now: one table, `jrf_cloud_backups`, with one row for each record. The row
+  holds the whole record. Section 5 describes it first.
+- **The complete form**: every entry of a record is a row of its own, with daily backups, a list of devices, earlier
+  versions and an overview of students. It needs a database project of its own and waits for one.
+
+A record is divided into the same entries, and joined by the same rules, in both forms.
+
 ## 1. Places in the browser
 
 | Place | Name | Contents | In the account |
 |---|---|---|---|
 | Local storage | `ctrl-jrf-v1` | The record of the first reader of this browser, one JSON text | Yes, entry by entry |
 | Local storage | `ctrl-jrf-v1:<id>` | The records of further readers of this browser | Yes, each in its own account |
-| Local storage | `<record>~copies` | The last three automatic copies: one a week, and one before anything that replaces the record | No. The account has its own backups |
+| Local storage | `<record>:workspace:student` | The second record that a reader can keep beside the first, see *Workspace* | Yes, in a row of its own |
+| Local storage | `jrf-workspace:<id>` | Which of the two records is open in this browser | No |
+| Local storage | `<record>~copies` | The last three automatic copies: one a week, and one before anything that replaces the record | No |
 | Local storage | `jrf-accounts-v1` | The list of records in this browser: name, colour, day of creation, a weak check value of the PIN, and the account a record belongs to | No |
 | Local storage | the name under `storage.legacy` in `src/brand.js` | The record of the first version of the site. It is read once, carried over, and never written to or deleted | Through the record |
 | Local storage | `ctrl-jrf-auth:<id>` | The sign-in of an account, written by the library of the authentication service | It is the key to the account |
+| Local storage | `sb-<project>-auth-token` | The sign-in of the version of 25 December 2026. It is moved to the place above at the first visit, and the old place is emptied | No |
 | Local storage | `ctrl-jrf-device`, `ctrl-jrf-invite`, `ctrl-jrf-auth-flow`, `ctrl-jrf-weekly:<account>` | The number of this device, an invitation code that has not been used yet, a sign-in under way, the day of the last weekly file | The device is listed |
 | Session storage | `jrf-in`, `jrf-in-at` | Which record this window has opened, and when. A record with a PIN asks for it again after thirty minutes | No |
 | IndexedDB | `ctrl-jrf-cloud` | The common version: what this browser and the account last agreed on. Changes on two devices are told apart with it | It is a copy of what the account holds |
 | IndexedDB | `jrf-books` | Books the reader has added. They are never uploaded | No |
 | Cache storage | `ctrl-jrf-shell-<build>`, `ctrl-jrf-packs` | The files of the website for use without a connection | No personal data |
+
+When a copy that was put aside before the synchronisation of 25 December 2026 replaced a record holds more than the
+present record, the dashboard offers to join it (`J.lostCopy` in `src/core/store.js`).
 
 On the page at claude.ai the whole record is also written into the private storage of that page by `src/core/sync.js`.
 That path is separate from the accounts described here.
@@ -114,7 +129,8 @@ means that a second version is stored beside the first one, and the reader decid
 ## 3. What stays in one browser
 
 `savedAt`, `activeAt`, `copyAt`, `lastBackup`, `hasBooks`, `navOpen` describe this browser and are not sent. `ws` ties
-the record to its account and is left out of downloaded backups. `quests`, `act` and `books2` belong to earlier versions;
+the record to its account and is left out of downloaded backups. `sync` is a field of the row in the account, described in
+section 5; it never stays in the record of a browser. `quests`, `act` and `books2` belong to earlier versions;
 they are kept but no longer read. The PIN of a record, books and the automatic copies are not sent either.
 
 ## 4. Features and their data
@@ -136,7 +152,36 @@ database.
 
 ## 5. The central database
 
-`supabase/migrations/` creates it. The names asked for in the plan exist as tables of their own:
+### The simple form
+
+The file `20261225000600_main_app_cloud_sync.sql` creates one table, `jrf_cloud_backups`:
+
+| Column | Contents |
+|---|---|
+| `user_id`, `workspace` | The account, and which of its two records it is: `personal` or `student`. Both together are the key |
+| `payload` | The whole record in the form of a backup file, with one more field, `sync` |
+| `revision` | The number of the version. It grows by one with every change |
+| `schema_version`, `updated_at` | The form of the record, always 1, and the time of the last change |
+
+The field `sync` belongs to the row and not to the record:
+
+| Part | Contents |
+|---|---|
+| `rev` | The revision this mark was written with. When it differs from the row, another program wrote the row, and the record is joined without assuming that anything was deleted |
+| `no`, `log` | The name of the version and the names of up to thirty versions before it. A device recognises by them that its own version arrived although the answer was lost |
+| `dev` | The device that wrote the version |
+| `cut` | Set when a reader replaced or emptied the record on purpose. Only then do other devices accept that a large part is missing |
+
+A version is written only while the row still has the revision that was read. Otherwise the row is read again and joined.
+Row level security lets every reader see and change only their own rows, and a visitor none. The owner of the platform
+has no screen that shows these records, but whoever administers the database could read them.
+
+There are no backups inside the account in this form. The protection against mistakes is in the browsers: three automatic
+copies of each record on every device, and the file a reader downloads.
+
+### The complete form
+
+The other files of `supabase/migrations/` create it. The names asked for in the plan exist as tables of their own:
 
 | Table | Contents |
 |---|---|
@@ -158,9 +203,11 @@ the students. The text of their notes is not shown to the owner.
 | What | Limit |
 |---|---|
 | One record in a browser | About 5 MB for all records of the site together; 6,000 answers take about 600 KB |
-| Answers kept in a browser | The last 6,000; the account keeps all of them |
-| Single answers of finished papers | The last six papers in the browser; all of them in the account |
-| Entries of one workspace | 80,000, changeable in `platform_settings` |
-| One entry | 1 MB |
-| Backups | Daily ones for 30 days, then one a week for 26 weeks; those made before a restoration for 90 days; manual ones until they are deleted |
-| Earlier versions of notes and saved questions | 90 days |
+| Answers kept in a browser | The last 6,000. The account keeps the same number in the simple form and all of them in the complete one |
+| Single answers of finished papers | The last six papers in the browser; all of them in the account of the complete form |
+| Requests, simple form | A change is sent five seconds after it was made, and a further one after 15 to 300 seconds, longer for large records. A device looks for changes of others about once a minute while it is in use |
+| Leaving a page, simple form | Records above about 60,000 characters may not be sent completely while a page closes. The change stays in the browser and is sent at the next visit |
+| Entries of one workspace, complete form | 80,000, changeable in `platform_settings` |
+| One entry, complete form | 1 MB |
+| Backups in the account, complete form | Daily ones for 30 days, then one a week for 26 weeks; those made before a restoration for 90 days; manual ones until they are deleted |
+| Earlier versions of notes and saved questions, complete form | 90 days |
