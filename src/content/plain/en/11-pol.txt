@@ -13,6 +13,8 @@
 ? How were the members of the Assembly chosen? | By the elected members of the provincial assemblies | By direct vote of all adults | By the British king | By lottery | The election was indirect, under the plan of the Cabinet Mission.
 ?2 Which function of a constitution protects citizens from unfair laws? | It sets limits on what a government can do | It fixes the prices | It chooses the prime minister | It names the capital | Fundamental rights are the most common way of limiting power.
 ?2 How long did the Assembly work on the Constitution? | Two years and eleven months | Six months | Ten years | Five years | Its sessions were spread over 166 days.
+% Who was this in the making of the Constitution: {}? | Chairman of the Drafting Committee = B.R. Ambedkar ; President of the Constituent Assembly = Rajendra Prasad ; Constitutional adviser of the Assembly = B.N. Rau ; Temporary chairman of the first meeting = Sachchidananda Sinha
+% Which number is right for the Constituent Assembly: {}? | Members after Partition = 299 ; Members who signed the Constitution on 26 November 1949 = 284 ; Days of sittings = 166 ; Major committees = 8
 === 11-pol-2
 @ Bill of Rights | A list of rights mentioned and protected by the constitution
 @ Fundamental Rights | Rights that are protected by the Constitution and that the government cannot violate
@@ -25,6 +27,8 @@
 ? Which right was removed from the list of Fundamental Rights in 1978? | Right to property | Right to equality | Right to freedom | Right against exploitation | The 44th Amendment turned it into a simple legal right.
 ? Which amendment added the Fundamental Duties? | 42nd Amendment | 44th Amendment | 61st Amendment | 73rd Amendment | It was passed in 1976 and listed ten duties.
 ?2 Which committee demanded a bill of rights for India as early as 1928? | Motilal Nehru committee | Sarkaria Commission | Cabinet Mission | Thungon committee | The leaders of the freedom movement knew the value of rights.
+% Under which Fundamental Right does this fall: {}? | Abolition of untouchability = Right to equality ; Freedom of speech and movement = Right to freedom ; Ban on forced labour = Right against exploitation ; Freedom of conscience and worship = Right to freedom of religion ; Schools run by minorities = Cultural and educational rights
+% Which article of the Constitution is this: {}? | Equality before law = Article 14 ; End of untouchability = Article 17 ; Protection of life and personal liberty = Article 21 ; Free education for children of six to fourteen years = Article 21A ; Right to move the Supreme Court for rights = Article 32
 === 11-pol-3
 @ First Past the Post | The system in which the candidate with the most votes in a constituency wins
 @ proportional representation | The system in which a party gets seats in the same share as its votes
@@ -38,6 +42,9 @@
 ? How many members does the Election Commission of India have now? | Three | One | Five | Twelve | The Chief Election Commissioner and two Election Commissioners.
 ?2 Why did the makers of the Constitution choose the FPTP system? | It is simple and gives stable governments | It helps small parties | It needs no constituencies | It was used in Israel | Voters can choose between persons as well as parties.
 ?2 By which amendment was the voting age lowered from 21 to 18? | 61st Amendment | 42nd Amendment | 52nd Amendment | 86th Amendment | It was passed in 1989.
+% What is this in an Indian election: {}? | The body that conducts it = Election Commission ; The official list of voters = Electoral roll ; The area that elects one member = Constituency ; The rules for parties during the campaign = Model Code of Conduct ; The machine that records the votes = EVM
+% Which number is right for the Lok Sabha: {}? | Elected members = 543 ; Seats reserved for Scheduled Castes = 84 ; Seats reserved for Scheduled Tribes = 47 | 245
+% Which method of election is this: {}? | The candidate with the most votes in the area wins = Plurality system ; Seats are given in the same share as the votes = Proportional system | Nomination ; Election by lot
 === 11-pol-4
 @ executive | The branch of government that implements laws and policies
 @ political executive | The heads of government and ministers who are elected for a term
@@ -51,6 +58,9 @@
 ? Which services belong to the All India Services? | IAS and IPS | Indian Foreign Service and Revenue Service | State police and sales tax | Army and Navy | Their officers serve in the states but are chosen by the Union.
 ?2 In which situation has the President real discretion? | When no leader has a clear majority | When a budget is passed | When a judge retires | When a state holds elections | Then the President must decide whom to appoint as Prime Minister.
 ?2 Who is the ex officio Chairman of the Rajya Sabha? | The Vice President | The Prime Minister | The President | The Speaker | They act as President when that office falls vacant.
+% Who does this work: {}? | Is the formal head of the Union and signs the bills = President ; Leads the Council of Ministers of the Union = Prime Minister ; Is the formal head of a state = Governor ; Leads the government of a state = Chief Minister ; Keeps the offices running under every government = Civil servants
+% Which power of the President is this: {}? | Sending a bill back once for a second discussion = Suspensive veto ; Keeping a bill without any decision = Pocket veto ; Making a law while Parliament is not in session = Ordinance ; Taking over the government of a state = President's Rule
+? Which body selects the officers of the All India Services? | Union Public Service Commission | Election Commission | Finance Commission | NITI Aayog | It is an independent body that holds the civil services examination.
 === 11-pol-5
 @ bicameral | A legislature with two houses
 @ money bill | A bill on taxes and spending, introduced only in the Lok Sabha
@@ -64,6 +74,10 @@
 ? What happens when the two houses disagree on an ordinary bill? | A joint session is called | The bill is lost at once | The Supreme Court decides | The states vote | The Lok Sabha has the advantage there because of its larger number.
 ?2 Which law acts against defection? | Tenth Schedule of the Constitution | Eleventh Schedule | Article 370 | Article 32 | It was added by the 52nd Amendment in 1985.
 ?2 Why are parliamentary committees called little legislatures? | They discuss bills in detail before the House does | They pass laws alone | They elect ministers | They meet in the states | The system of departmental committees started in 1983 and grew to over twenty.
+% Which instrument of control over the government is this: {}? | Members ask ministers about their work = Question hour ; A member raises an urgent matter without earlier notice = Zero hour ; The House cuts or refuses the money of a ministry = Financial control ; The Lok Sabha withdraws its trust from the government = No-confidence motion
+% Which stage of a bill is this: {}? | The bill is introduced and its title is read = First reading ; A small group of members studies it in detail = Committee stage ; The whole bill is put to the vote = Third reading ; The President signs it = Assent
+? What is the largest possible strength of the Rajya Sabha? | 250 members | 545 members | 238 members | 100 members | 238 represent the states and union territories, 12 are nominated.
+? Which of these states has a legislature with two houses? | Bihar | Kerala | Punjab | Gujarat | The second house of a state is called the Legislative Council.
 === 11-pol-6
 @ judicial review | The power of a court to examine whether a law is constitutional
 @ public interest litigation | A case filed by someone on behalf of the affected people
@@ -77,6 +91,10 @@
 ? What shape does the Indian judiciary have? | A pyramid with the Supreme Court at the top | Two separate systems for centre and states | A circle of equal courts | A single court | India has a single integrated judicial system.
 ?2 What is the collegium in the appointment of judges? | The Chief Justice together with senior judges | A group of ministers | The bar council | A committee of the Lok Sabha | The Supreme Court developed this principle in the 1990s.
 ?2 What does an independent judiciary need? | Security of tenure and freedom from criticism of its decisions | Elections every five years | Daily reports to the government | Pay fixed for each case | Judges must be able to decide without fear or favour.
+% Which jurisdiction of the Supreme Court is this: {}? | Disputes between the union and the states = Original ; Cases that come up from lower courts = Appellate ; Opinions on questions of the President = Advisory ; Orders to protect Fundamental Rights = Writ
+% Which court is meant: {}? | Its decisions bind all courts of the country = Supreme Court ; It is the highest court of a state = High Court ; It deals with the cases of a district = District Court ; It hears small civil and criminal cases = Subordinate court
+? At what age does a judge of the Supreme Court retire? | 65 years | 62 years | 60 years | 70 years | Judges of the High Courts retire at the age of 62.
+? What is meant by judicial activism? | Courts take an active part in questions of public interest | Judges take part in election campaigns | Courts refuse to hear cases of poor people | Parliament appoints the judges | Letters and newspaper reports have been treated as petitions.
 === 11-pol-7
 @ federalism | An arrangement with two sets of governments, one for the nation and one for the regions
 @ residuary powers | Powers over subjects that are in none of the three lists
@@ -90,6 +108,9 @@
 ? Which article allows the takeover of a state by the centre? | Article 356 | Article 324 | Article 21 | Article 51 | It can be used when the government of a state cannot be carried on according to the Constitution.
 ?2 What was the demand of the Anandpur Sahib Resolution of 1973? | More regional autonomy | Abolition of the states | A new national language | A monarchy | It was passed by the Akali Dal in Punjab.
 ?2 Between which states was the dispute about the water of the Cauvery? | Tamil Nadu and Karnataka | Punjab and Haryana | Gujarat and Goa | Bihar and Odisha | Both depend on the river for their agriculture.
+% Which country fits this story of a federation: {}? | It broke up into many states after 1989 = USSR ; It divided peacefully into two countries in 1993 = Czechoslovakia ; It was a union of Caribbean islands and ended in 1962 = West Indies ; It brings many peoples of West Africa together in thirty-six states = Nigeria
+% Which state was formed in this way: {}? | From Madras in 1953 = Andhra ; From Bihar in 2000 = Jharkhand ; From Uttar Pradesh in 2000 = Uttarakhand ; From Madhya Pradesh in 2000 = Chhattisgarh ; From Andhra Pradesh in 2014 = Telangana
+? What is the task of the Finance Commission? | To recommend how taxes are shared between the centre and the states | To print money for the states and decide about its value | To collect taxes in the villages | To check the accounts of banks | It is set up every five years.
 === 11-pol-8
 @ local government | Government at the level of village and district
 @ Gram Sabha | All adult voters of the Panchayat area
@@ -102,6 +123,9 @@
 ? What is the term of a Panchayat? | Five years | Three years | Seven years | One year | If it is dissolved early, new elections are held within six months.
 ?2 Why did Gandhi support strong village Panchayats? | Independence should begin at the bottom | They were cheaper than courts | He wanted a strong centre | The British asked for them | He saw decentralisation as a way of real democracy.
 ?2 Which committee recommended constitutional recognition for local bodies in 1989? | Thungon Committee | Sarkaria Commission | Balwant Rai Mehta Committee | Rajamannar Committee | Its advice led to the two amendments of 1992.
+% Which local body works at this level: {}? | A village = Gram Panchayat ; A block = Panchayat Samiti ; A district = Zilla Parishad ; A small town = Municipality ; A big city = Municipal Corporation
+% What happened in this year: {}? | 1919 = Village Panchayats begin in many provinces ; 1952 = The Community Development Programme starts ; 1992 = Parliament passes the two amendments on local bodies ; 1993 = The two amendments on local bodies come into force
+? In which list of the Constitution is local government? | State List | Union List | Concurrent List | None of the lists | Every state therefore has its own Panchayat laws.
 === 11-pol-9
 @ living document | A constitution that responds to changing needs and situations
 @ amendment | A change in the text of the constitution
@@ -114,6 +138,9 @@
 ? What is needed for a change in the federal structure? | A special majority and the consent of half of the states | A simple majority | A referendum | The order of a court | Subjects such as the election of the President belong to this group.
 ?2 Can the President send back a constitutional amendment bill? | No, the President has to sign it | Yes, once | Yes, three times | Only in an emergency | The elected representatives alone have the power to amend.
 ?2 Which body reviewed the working of the Constitution in the year 2000? | A commission under Justice Venkatachaliah | A committee of the Rajya Sabha | The Election Commission | The Law Minister | The review was limited so that the basic structure was not touched.
+% Which majority is needed for this: {}? | An ordinary bill = Simple majority ; A change of Fundamental Rights = Special majority in both houses ; A change in the division of powers = Special majority and the consent of half of the states | Consent of all the states
+% Who does this when the Constitution is amended: {}? | Passes the amendment bill = Parliament ; Signs the bill without sending it back = President ; Decides if the basic structure is harmed = Supreme Court ; Agree to changes in the federal structure = State legislatures
+% Which amendment brought this: {}? | Right to education = 86th Amendment ; Limit on the size of the Council of Ministers = 91st Amendment ; Goods and services tax = 101st Amendment ; Reservation for economically weaker sections = 103rd Amendment
 === 11-pol-10
 @ political philosophy approach | A way of looking at the moral vision behind the constitution
 @ principled distance | The state may keep away from religion or intervene, whatever serves freedom and equality
@@ -124,6 +151,12 @@
 ? What is a limitation of the Constitution according to the text? | It has a centralised idea of national unity | It gives no right to vote | It forbids amendments | It has no preamble | It also passed over some questions of gender justice within the family.
 ?2 Why is the Constitution of Japan of 1947 called the peace constitution? | It renounces war for ever | It was written by monks in a temple | It has no army of police | It was signed in Geneva | The memory of the Second World War shaped it.
 ?2 Which criticism says that the Constitution is a borrowed document? | It is alien to Indian conditions | It is too short | It is too old | It is too rigid | The answer is that Western ideas were adapted, not blindly copied.
+% Which word of the Preamble has this meaning: {}? | The state has no religion of its own = Secular ; The head of the state is elected = Republic ; The country is not ruled from outside = Sovereign ; The people choose their rulers = Democratic ; The state works against great inequality of wealth = Socialist
+% Which criticism is answered by this: {}? | Details that other countries put into separate laws stand in one document = It is unwieldy ; The members were elected indirectly, but many opinions were heard = It is unrepresentative ; Foreign ideas were adapted to the needs of the country = It is alien | It is unwritten
+? Which part of the Constitution states its ideals in short form? | Preamble | First Schedule | Emergency provisions | Union List | It begins with the words "We, the people of India".
+?2 What does principled distance allow the state to do? | To support or to restrict religions when equality and freedom require it | To give the religion of the majority a higher rank than all others | To forbid all religions | To ignore every religious conflict | The state is guided by values, not by equal closeness to everyone.
+?2 How did the Assembly try to decide in difficult questions? | By discussion and agreement of as many members as possible | By the order of one leader | By drawing lots | By the vote of the largest party without debate | This shows faith in political deliberation.
+?2 Where were many social and economic rights placed, which is seen as a weakness? | Among the Directive Principles | In the Preamble | In the Union List | In the Tenth Schedule | Courts cannot enforce them like Fundamental Rights.
 === 11-pol-b1
 @ political theory | The study of the ideas and principles that shape constitutions, governments and social life
 @ politics | More than the work of politicians, it covers every joint decision about society
@@ -135,6 +168,10 @@
 ? What new question about freedom has the internet raised? | How far it should be regulated by governments | How to print books | How to build roads | How to count votes | Unwanted mails and the free exchange of ideas are both at stake.
 ?2 What do political theorists do like mathematicians? | They define their terms clearly | They use only numbers | They avoid examples | They repeat experiments | They clarify the meaning of concepts such as freedom and justice.
 ?2 What should we do with our ideas about justice and equality? | Examine them critically and refine them | Keep them secret | Never change them | Leave them to politicians and officials | Political theory trains us to think and argue rationally.
+% Who wrote this work of political thought: {}? | Politics = Aristotle ; The Social Contract = Jean-Jacques Rousseau ; Das Kapital = Karl Marx ; Annihilation of Caste = B.R. Ambedkar ; Leviathan = Thomas Hobbes
+% Which idea of political theory does this case touch first: {}? | The state forbids a book = Freedom ; Girls get fewer years of school than boys = Equality ; A poor person cannot pay for a lawyer = Justice ; Workers from abroad have no papers = Citizenship ; The state pays for the festivals of only one religion = Secularism
+? Who asks the questions in the Republic of Plato? | Socrates | Aristotle | Alexander | Homer | The discussion begins with the question what justice is.
+?2 Why does political theory use dialogue with other opinions? | Our own ideas become clearer when they are questioned | Every opinion is equally right | The loudest speaker wins | Questions are forbidden in politics | Socrates examined opinions in this way.
 === 11-pol-b2
 @ freedom | The absence of external constraints and the chance to develop oneself
 @ negative liberty | An area in which no external authority can interfere
@@ -146,6 +183,12 @@
 ? Why do we need some constraints in society? | To avoid chaos and conflict | To please the police | To make everybody the same | To stop all change | Disagreements must be settled without violence.
 ?2 What does Mill call actions that affect only the person who acts? | Self-regarding | Other-regarding | Harmful | Social | The state has no business to interfere with them.
 ?2 Why should even ideas that seem false not be banned, according to Mill? | They may contain some truth and keep the truth alive | They are always right | They are useful for trade | They amuse people | Truth emerges through the conflict of opposing views.
+% Who is linked with this view of freedom: {}? | Defending the right of others to say what one rejects = Voltaire ; All-round freedom for men and women, rich and poor = Subhas Chandra Bose ; Two concepts of liberty = Isaiah Berlin ; Self-rule as a birthright = Bal Gangadhar Tilak
+% What is this an example of: {}? | A law forbids factories to poison a river = Limit to prevent harm ; A woman learns to read and can use new chances = Positive liberty ; Nobody may enter my room against my will = Negative liberty ; A film is banned because a group is angry = Restriction of free expression
+? Which system did Nelson Mandela fight against? | Apartheid | Feudalism | Communism | Monarchy | It separated people by the colour of their skin.
+? For how long was Nelson Mandela kept in prison? | About 27 years | About 3 years | About 10 years | About 50 years | He became President of South Africa in 1994.
+?2 What should a state show before it limits a freedom? | That there is a serious reason | That it has a large army | That nobody will notice it | That the majority is angry | Limits must be reasonable and as small as possible.
+?2 What is the difference between liberty and doing whatever one likes? | Liberty respects the equal freedom of others | Liberty is only for the rich | Liberty has no connection with society | There is no difference at all | Freedom of one person ends where serious harm to others begins.
 === 11-pol-b3
 @ equality | The idea that all human beings have equal worth because of their common humanity
 @ natural inequalities | Differences that come from capabilities and talents with which people are born
@@ -158,6 +201,11 @@
 ? Which school of thought sees private ownership of important resources as the root of inequality? | Marxism | Liberalism | Fascism | Monarchism | It demands public control of essential resources.
 ? What do liberals see as the best way to share rewards in society? | Fair competition | Birth | Lottery | Orders of the king | The state should guarantee a minimum standard of living and equal opportunities.
 ?2 Is different treatment always against equality? | No, sometimes it is needed for real equality | Yes, in every case | Only in sport | Only in families | Ramps for wheelchair users are an example.
+% Which way to equality is this: {}? | Seats for groups that were kept out for centuries = Affirmative action ; One law for rich and poor = Equality before law ; Ramps at public buildings = Equal access for persons with disabilities ; Free schooling for every child = Equality of opportunity
+% Which school of thought says this: {}? | Competition with equal chances is fair = Liberalism ; Private ownership of key resources has to end = Marxism ; The power of men over women is made by society = Feminism ; Inequality should be reduced by democratic means and public planning = Socialism
+? What did the civil rights movement in the United States fight in the 1960s? | Racial segregation | High taxes | The use of machines | The power of the Senate | Black citizens demanded equal rights.
+? Which of these is a natural difference between people? | Height | Caste | Wealth | Title | The other differences are made by society.
+?2 Why is equality before the law not enough by itself? | People may be too poor or too oppressed to use their rights | Laws are not needed in a democracy | Nobody knows the law | Courts have nothing to do with equality | Formal equality has to be joined with real opportunities.
 === 11-pol-b4
 @ justice | Giving each person his or her due
 @ proportionate justice | Rewarding people according to the scale and quality of their effort
@@ -169,6 +217,13 @@
 ? Who supports free competition without the interference of the state? | Defenders of the free market | Followers of Marx | Village assemblies | Monarchs | They believe that merit is then rewarded.
 ?2 Why would people behind the veil think of the worst-off? | They might be in that position themselves | They are ordered to do so | They know their future | They are saints | Rational thinking, not morality, leads to fair rules here.
 ?2 Why is a fair start needed in life? | Birth in a poor family should not decide the future | All must earn the same | Work should be avoided | Rich children are lazy | Resources have to be redistributed for a life project of equal chances.
+% Which principle of justice is used here: {}? | Women and men get the same pay for the same work = Equal treatment for equals ; A surgeon earns more than a helper because of skill and training = Reward according to effort and skill ; A blind student gets extra time in the examination = Recognition of special needs | Rule of the strongest
+% Which work or idea belongs to this thinker: {}? | John Rawls = A Theory of Justice ; Plato = The Republic ; Amartya Sen = The Idea of Justice ; B.R. Ambedkar = A society without rising reverence and falling contempt
+? Which question does distributive justice ask? | How goods and burdens are shared fairly | How criminals are punished | How laws are printed | How elections are won | Land reforms are an example of such sharing.
+? What does the veil of ignorance hide from people? | Their own future place in society | The laws of their country | The names of their leaders | The history of the world | Nobody can then choose rules for their own advantage.
+?2 What speaks against leaving schools and hospitals only to the market? | Poor and remote people may be left out | Teachers would work too much | Markets always offer bad quality | Nobody would pay taxes | Private services go where people can pay.
+?2 What do supporters of the market say in its favour? | It looks at skill and not at caste or religion | It gives everybody the same income | It needs no buyers | It is controlled by one planner | People can choose freely among sellers.
+?2 When is an unequal distribution acceptable for Rawls? | When it also benefits the worst-off | When the strongest want it | When it is an old custom | When nobody speaks about it | Fair rules must be acceptable from every position.
 === 11-pol-b5
 @ right | A justified claim that society recognises
 @ natural rights | Rights that human beings have by birth and not from the state
@@ -180,6 +235,12 @@
 ? Whose idea was that persons should be treated as ends and never as means? | Immanuel Kant | Karl Marx | Aristotle | Machiavelli | Everything has either a price or a dignity, he said.
 ?2 Why are rights not only limits on the state? | They also oblige the state to act in certain ways | They abolish taxes | They give the state the right to end all freedoms | They belong only to rulers | The right to life, for example, calls for a clean environment and medical care.
 ?2 May the right to free speech be used to insult or to incite hatred? | No, my rights are limited by the equal rights of others | Yes, without any limit | Only in newspapers | Only at night | Rights must be balanced when they conflict.
+% Which claim to a right has grown out of this problem: {}? | Dirty air and water = Right to a healthy environment ; People driven from their land by a dam = Right to livelihood ; Files kept secret by offices = Right to information ; Children at work instead of school = Right to education
+% Which duty belongs to this right: {}? | Freedom of speech = Not to spread hatred ; A clean environment = To save water and forests ; Privacy = Not to read the letters of others ; The right to vote = To accept the result of a fair election
+? Which power was opposed with the idea of natural rights in the seventeenth century? | The absolute power of rulers | The power of the courts | The power of the voters | The power of nature | People have rights that no ruler has given and none can take away.
+? What is the basis of human rights today? | The equal dignity of every human being | The wealth of a country | The religion of the majority | The wish of the government | They belong to everyone, wherever they live.
+?2 What changes when a claim becomes a legal right? | It can be demanded before a court | It becomes a favour of officials | It loses its value | It is valid only for a year | The law binds the state and other persons.
+?2 Why should even a state at war respect basic rights? | Without them people are helpless against abuse of power | Rights are useful only in peace | Soldiers do not need orders | Rights end all wars at once | Security must not become an excuse for every measure.
 === 11-pol-b6
 @ citizenship | Full and equal membership of a political community
 @ refugee | A person who has to leave the home country because of war, persecution or famine
@@ -191,6 +252,12 @@
 ? In how many ways can one become an Indian citizen under the Constitution? | Birth, descent, registration, naturalisation or inclusion of territory | Birth only | Purchase of land only | Marriage only | The provisions stand in Part Two and in later laws.
 ? Which slogan expressed the wish for equality in the French Revolution? | Liberty, Equality and Fraternity | Bread and Peace | One Nation, One Culture | Rich Country, Strong Army | France still asks its citizens to assimilate into a national culture.
 ?2 Why does equal citizenship need more than equal laws? | Groups have different needs and start from unequal positions | Laws are always unjust | Citizens dislike laws | Courts are closed | Policies must take the needs of the weaker into account.
+% Which group of people is described here: {}? | They fled from war or persecution = Refugees ; No country accepts them as its members = Stateless people ; They moved in search of work = Migrants ; They are full members of a state with rights and duties = Citizens
+% Which country is meant: {}? | Citizens are asked to keep religion out of the public sphere of the republic = France ; Religion has priority when citizenship is granted = Israel | India ; Canada
+? Which law regulates Indian citizenship in detail? | Citizenship Act of 1955 | Representation of the People Act | Right to Information Act | Passports Act of 1920 | The Constitution itself deals with it in Part II.
+? What do conflicts between insiders and outsiders mostly concern? | Jobs and resources | The colour of the flag | The calendar | The weather | Freedom of movement is a right of every citizen inside India.
+?2 What is the aim of global citizenship? | To solve problems together that cross borders | To abolish all states at once | To give one country power over the others | To end travel between countries | Climate, disease and migration concern all peoples.
+?2 What did T.H. Marshall see as the aim of equal citizenship? | To soften the inequalities of social class | To strengthen the rights of kings | To keep workers from voting | To close the borders | Full members of a community should share its standard of life.
 === 11-pol-b7
 @ nation | A community held together by common beliefs, history, territory and political ideals
 @ nationalism | A strong feeling of belonging to a nation, which can unite or divide
@@ -201,6 +268,13 @@
 ? What do members of a nation share, according to the text? | A vision of the state they want to build | One and the same religion | The same colour of skin | The same profession | Democracy, secularism and liberalism can be such shared ideals.
 ?2 What is the danger of the idea one culture, one state? | Migration, border changes and suffering of minorities | Too many holidays | Lower prices | Weak armies | It could not be realised after the First World War without great violence.
 ?2 How should a democracy treat its cultural minorities? | It should recognise their identity and rights within the state | It should expel them | It should ignore them | It should give each a new state | The right to self-determination does not always mean a separate state.
+% Which basis of a nation is described here: {}? | People believe that they belong together = Shared beliefs ; They remember common suffering and glory = History ; They have lived in the same land for generations = Territory ; They agree on democracy and equal rights = Shared political ideals
+% Who is linked with this thought: {}? | Humanity stands above patriotism = Rabindranath Tagore ; A nation is imagined, because its members never all meet = Benedict Anderson ; India as unity in diversity = Jawaharlal Nehru ; A nation is a daily vote of its people = Ernest Renan
+? What did nationalism bring about in Asia and Africa in the twentieth century? | Freedom from colonial rule | Return of the old empires | The end of all states | Rule by one language | Peoples demanded states of their own.
+? What is a nation-state? | A state whose borders are meant to match one nation | A state without a government | A group of several empires | A city with its own army | In practice almost every state has several cultures.
+?2 How can a state answer the wish of a region for more self-rule without breaking up? | By giving it autonomy in a federation | By forbidding its language | By sending away its people | By ending elections there | Recognition often works better than force.
+? Which island saw a long struggle for a separate Tamil homeland? | Sri Lanka | Cuba | Cyprus | Madagascar | The struggle ended in 2009 after many years of civil war.
+?2 Why is a common religion or language not enough to define a nation? | Many nations contain several religions and languages | Religions exist only in India | Languages never change | Nations do not need members | India and Canada are examples.
 === 11-pol-b8
 @ secularism | A doctrine that opposes domination between and within religions
 @ theocratic state | A state that is run directly by priests
@@ -212,3 +286,9 @@
 ? What does the word minoritism mean as a criticism? | The state is said to favour minorities | The state forbids religions | There are too few voters | Small parties rule | The text answers that special rights protect the basic interests of minorities.
 ?2 Why is separation of state and religion necessary but not enough? | A state can be separate and yet be close to one religion | Religions are always poor | Priests want to vote | States have no money | It must also be committed to peace, freedom and equality.
 ?2 Which criticism says that secularism has Christian roots and is unsuitable for India? | It is a Western import | It is vote bank politics | It is anti-religious | It is an impossible project | India developed its own form through its diversity.
+% What is this called: {}? | Members of one religion attack those of another = Inter-religious domination ; Dalits are kept out of a temple of their own religion = Domination within a religion ; Priests rule the country = Theocracy ; The state gives one religion a higher rank = Establishment of religion
+% Which side of Indian secularism is this: {}? | The state ends untouchability = Reform of religious customs ; The state gives aid to schools of minorities = Protection of minorities ; The state has no official religion = Separation of state and religion ; Everyone may follow and spread a faith = Freedom of religion
+? In which year was the word secular added to the Preamble? | 1976 | 1950 | 1991 | 1935 | It came with the 42nd Amendment.
+? Which community was attacked in Delhi in 1984? | Sikhs | Parsis | Jains | Buddhists | The violence followed the murder of Indira Gandhi.
+?2 Is secularism directed against religion? | No, it opposes domination in the name of religion | Yes, it wants to end all religions | Yes, it allows only one faith | No, it makes one religion official | Believers and non-believers should live as equals.
+?2 In which country is the idea of a wall between state and church especially strong? | United States | Pakistan | Nepal before 2006 | United Kingdom | State and religion should not interfere in each other's affairs there.
