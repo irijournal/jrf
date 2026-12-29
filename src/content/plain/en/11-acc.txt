@@ -12,6 +12,8 @@
 ? What is a revenue of a business? | Amount earned by selling goods or services | Money brought in by the owner | A loan taken from a bank | Payment of a creditor | Rent, interest and commission received are also revenue.
 ?2 Which branch of accounting provides information to management for decisions? | Management accounting | Financial accounting | Cost accounting | Tax accounting | Financial accounting records transactions and prepares the final accounts.
 ?2 What does reliability of accounting information mean? | Users can depend on it because it is verifiable and free from bias | It is available in time | It can be compared with other firms | It is short and cheap | The other qualities are relevance, understandability and comparability.
+% What is this in the accounts: {}? | Machines, furniture and buildings = Non-current assets ; Stock, cash and debtors = Current assets ; A loan to be repaid after five years = Non-current liability ; Suppliers to be paid within some weeks = Current liability
+% Which step of accounting is this: {}? | Finding the events that can be stated in money = Identifying ; Writing them in the journal by date = Recording ; Sorting them into accounts of the ledger = Classifying ; Preparing the final statements = Summarising ; Explaining what the figures mean = Interpreting
 === 11-acc-2
 @ GAAP | The generally accepted accounting principles that give uniformity to accounts
 @ business entity concept | The business has an existence distinct from its owner
@@ -26,6 +28,8 @@
 ? In which basis of accounting are revenues recorded when they are earned? | Accrual basis | Cash basis | Mixed basis | Single entry basis | In the cash basis they are recorded only when money is received.
 ?2 When is revenue from sale normally recognised? | When the title of the goods passes to the buyer | When the order is received | When the goods are made | When the price list is printed | A legal right to receive the money arises at that moment.
 ?2 Which tax came into force in India on 1 July 2017? | Goods and Services Tax | Income tax | Wealth tax | Corporation tax | CGST, SGST, UTGST and IGST are its parts.
+% Which concept is broken here: {}? | A sale is recorded before the customer has agreed = Revenue recognition ; The method of depreciation is changed every year = Consistency ; A large lawsuit is kept secret in the statements = Full disclosure ; The skill of the manager is written as an asset = Money measurement ; An entry is made without any bill or voucher = Objectivity
+% Which tax is charged here: {}? | Sale within a state, part of the centre = CGST ; Sale within a state, part of the state = SGST ; Sale from one state to another = IGST | Income tax
 === 11-acc-3
 @ source document | The document that is the origin of an entry, such as a cash memo or an invoice
 @ journal | The book of original entry in which transactions are recorded first
@@ -62,6 +66,10 @@
 ? What does a debit balance in the passbook mean? | An overdraft | Money at the bank | A deposit by a customer | Interest received | The customer owes the money to the bank.
 ?2 Cheques were issued, but not presented. Which balance is higher? | The balance of the passbook | The balance of the cash book | Both are equal | It cannot be said | The bank has not yet deducted the amount.
 ?2 Cheques were deposited, but not collected. Which balance is higher? | The balance of the cash book | The balance of the passbook | Both are equal | It cannot be said | The bank has not yet credited the amount.
+? The cash book shows ₹8,000. A cheque of ₹1,500 was issued, but not presented. What does the passbook show? | ₹9,500 | ₹6,500 | ₹8,000 | ₹11,000 | The bank has not yet paid the cheque: 8,000 + 1,500 = 9,500.
+? The cash book shows ₹12,000. Bank charges of ₹200 are only in the passbook. What does the passbook show? | ₹11,800 | ₹12,200 | ₹12,000 | ₹11,600 | The bank has already deducted the charges: 12,000 − 200 = 11,800.
+? The cash book shows ₹5,000. A cheque of ₹700 was deposited, but not collected. What does the passbook show? | ₹4,300 | ₹5,700 | ₹5,000 | ₹3,600 | The bank has not yet added the amount: 5,000 − 700 = 4,300.
+? The passbook shows ₹9,000. Interest of ₹300 is missing in the cash book. What does the cash book show? | ₹8,700 | ₹9,300 | ₹9,000 | ₹8,400 | The bank has added the interest, the firm has not: 9,000 − 300 = 8,700.
 === 11-acc-6
 @ trial balance | A statement that lists the balances of all ledger accounts on one day
 @ error of omission | A transaction is left out completely or partly
@@ -73,6 +81,8 @@
 ? Which error does the trial balance not disclose? | Complete omission of a transaction | Wrong total of the purchases book | Posting of an amount on the wrong side | Omission of a balance from the list | Both sides are affected equally, so the totals still agree.
 ? On which side of a trial balance do sales appear? | Credit | Debit | Both | Neither | Revenues, liabilities and capital have credit balances.
 ?2 Which entry corrects wages of ₹500 for installing a machine that were debited to Wages? | Machinery debit, Wages credit | Wages debit, Machinery credit | Cash debit, Wages credit | Machinery debit, Cash credit | Installation belongs to the cost of the asset.
+? Furniture bought for ₹4,000 was entered in the purchases book. Which entry corrects this? | Furniture debit, Purchases credit | Purchases debit, Furniture credit | Furniture debit, Cash credit | Cash debit, Purchases credit | Furniture is an asset and not a part of the goods for sale.
+? What does a trial balance with equal totals prove? | Debits and credits are equal in amount | There is no mistake in the books | The business has earned a profit | The cash in hand is complete | Errors such as omissions and wrong accounts can still be there.
 === 11-acc-7
 @ depreciation | The fall in the book value of a fixed asset because of use, time or obsolescence
 @ depletion | The using up of natural resources such as mines and quarries
@@ -98,6 +108,7 @@
 ? Where are wages shown? | Trading account | Balance sheet | Profit and loss account | Cash book only | Wages, carriage inwards and fuel are direct expenses.
 ? Where is carriage outwards shown? | Profit and loss account | Trading account | Asset side of the balance sheet | Liability side of the balance sheet | It is an expense of selling, not of buying.
 ?2 What is operating profit? | Profit before items such as interest, loss of assets and other income | Gross profit plus sales | Profit after the owner's drawings | Sales minus purchases | Only the normal activities of the business are considered.
+? Net sales are ₹50,000 and the cost of goods sold is ₹38,000. How high is the gross profit? | ₹12,000 | ₹88,000 | ₹38,000 | ₹10,000 | Gross profit = net sales − cost of goods sold.
 === 11-acc-9
 @ outstanding expenses | Expenses of the year that have not been paid
 @ prepaid expenses | Expenses paid in advance for the next year

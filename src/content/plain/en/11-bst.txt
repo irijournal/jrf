@@ -12,6 +12,8 @@
 ? Which of these is not a feature of business? | Work without pay for a friend | Production or purchase of goods for sale | Regular dealings | Uncertainty of return | Business is an economic activity aimed at profit.
 ?2 Which term was used for the early bills by which Indian traders sent money safely? | Hundi | Cheque | Debenture | Invoice | Indigenous bankers accepted them across the subcontinent.
 ?2 What is the reward for bearing risk? | Profit | Salary | Interest | Rent | The greater the risk, the higher the possible gain.
+% Which economic activity is this: {}? | A doctor treats patients for a fee = Profession ; A clerk works for a monthly salary = Employment ; A trader buys and sells cloth for profit = Business | Hobby
+? Which trade brings goods into the country? | Import trade | Export trade | Retail trade | Wholesale trade | It is a part of external trade.
 === 11-bst-2
 @ sole proprietorship | A business that is owned, managed and controlled by one person
 @ karta | The eldest member who manages a joint Hindu family business
@@ -25,6 +27,8 @@
 ? What is the largest number of members of a private company? | 200 | 50 | 7 | No limit | Present and past employees who are members are not counted.
 ?2 What is the liability of a sole trader? | Unlimited | Limited to the capital | Limited by a guarantee | None | Personal property can be used to pay the debts.
 ?2 Which principle is followed in the voting of a cooperative society? | One man, one vote | One share, one vote | The chairman alone decides | The largest investor decides | It makes the society democratic.
+% Which form of business is meant: {}? | One person owns it and bears all the risk = Sole proprietorship ; Birth in the family makes a person a member = Joint Hindu family business ; Two or more persons agree to share the profits = Partnership ; People join freely to help each other = Cooperative society ; It exists in law apart from its members = Joint stock company
+% Which kind of cooperative society is this: {}? | It sells household goods without middlemen = Consumers' cooperative ; It supplies raw materials to small makers = Producers' cooperative ; It sells the output of its members together = Marketing cooperative ; It gives loans to members at low interest = Credit cooperative ; It builds flats for its members = Housing cooperative
 === 11-bst-3
 @ departmental undertaking | A public enterprise run as a part of a ministry
 @ statutory corporation | A public enterprise created by a special Act of Parliament
@@ -36,6 +40,13 @@
 ? What is the main advantage of a departmental undertaking for Parliament? | Effective control over its working | Quick decisions | Freedom from political influence | Large profits | It is financed through the budget and is subject to audit.
 ?2 What was the aim of the New Industrial Policy of 1991 for the public sector? | Fewer reserved industries and disinvestment in selected enterprises | More industries only for the state | Closing of all banks | Taking over all private firms | Loss-making units were referred for revival or closure.
 ?2 Which model lets a private partner build, run and then hand over a road? | Build, operate and transfer | Franchise | Licence raj | Cooperative | It is a common form of public private partnership.
+% Which feature belongs to this form: {}? | Departmental undertaking = Its money comes from the budget of a ministry ; Statutory corporation = It is created by a special act of Parliament ; Government company = The government holds at least 51 per cent of the shares | All its shares belong to foreigners
+% Which kind of enterprise is this: {}? | Food Corporation of India = Statutory corporation ; Bharat Heavy Electricals Limited = Government company ; Department of Posts = Departmental undertaking ; Infosys Limited = Private sector enterprise
+? What does a memorandum of understanding give a public enterprise? | Clear targets and more freedom | A new minister every year | Shares of a foreign firm | Freedom from all taxes | It is signed with the ministry and performance is measured against it.
+? Where does a multinational company usually have its head office? | In one home country | In every country at once | On a ship at sea | At the United Nations | From there it controls branches in many countries.
+? Why do firms of two countries form a joint venture? | They share technology, cost and risk | They want to stop all production | They wish to avoid every contract | They must do so by law | Often one partner knows the market, the other the technology.
+? What is a weakness of departmental undertakings? | Slow decisions and red tape | Too much freedom for managers | No control by Parliament | Lack of any link with a ministry | Every important step needs the approval of the ministry.
+? Which aim have public enterprises besides profit? | Development of backward regions | High dividends for foreigners | Closing of small firms | Rise of prices for basic goods | They also prevent the concentration of wealth.
 === 11-bst-4
 @ savings account | An account that encourages people to put aside money and gives interest
 @ current account | An account for businesses with any number of withdrawals and usually no interest
@@ -49,6 +60,8 @@
 ? What does e-banking make possible? | Banking at any time and place | Loans without interest | Life insurance for all | Free transport of goods | ATM, credit cards and transfers by internet are examples.
 ?2 Which nature do services have? | They cannot be touched, stored or separated from the provider | They can be kept in stock | They are always the same | They can be returned like goods | They are intangible, inconsistent, inseparable and perishable.
 ?2 When must insurable interest exist in marine insurance? | At the time of the loss | Only when the policy is bought | Ten years later | Never | In life insurance it must exist when the policy is taken.
+% Which bank service is this: {}? | A fixed sum is paid in every month = Recurring deposit ; A sum is left for a set period at higher interest = Fixed deposit ; The customer may draw more than the balance = Overdraft ; The bank pays a bill before it is due = Discounting of bills ; A bank orders another bank to pay a named person = Bank draft
+% Which insurance covers this: {}? | Loss of cargo in a storm at sea = Marine insurance ; Burning of a factory = Fire insurance ; Early death of the person who earns = Life insurance ; Cost of treatment in a hospital = Health insurance
 === 11-bst-5
 @ e-business | The conduct of industry, trade and commerce by computer networks
 @ e-commerce | The dealings of a firm with customers and suppliers over the internet
@@ -61,6 +74,11 @@
 ? Which of these is a benefit of e-business? | Worldwide reach at any hour | Personal touch with every buyer | No need for technology | No risk of fraud | Lack of personal touch and misuse of data are among its limits.
 ? What is a call centre? | A place that handles customer contacts by telephone and internet | A shop for telephones | A warehouse for computers | A government office for complaints | It can work around the clock.
 ?2 What is the main difference between BPO and KPO? | KPO needs expert knowledge and judgement | KPO is always cheaper | BPO deals only with goods | KPO is done by machines only | Research, analysis and legal work are examples of KPO.
+% Which step of buying online is this: {}? | The buyer opens an account with a password = Registration ; The chosen goods are collected on one page = Shopping cart ; The buyer confirms what is wanted = Placing the order ; The buyer uses a card or net banking = Payment
+% Which risk of online trade is this: {}? | The seller denies that the order ever came in = Default on order taking ; The goods go to a wrong address = Default on delivery ; The seller denies having got the money = Default on payment ; A stranger breaks into the computer system = Hacking
+? Which Indian law recognises electronic records and signatures? | Information Technology Act of 2000 | Companies Act of 1956 | Factories Act of 1948 | Indian Contract Act of 1872 | It made paperless dealings possible in law.
+? Which work do firms often give to outside providers? | Accounting and customer service | Choice of the aims of the firm | Decisions of the owners | Election of directors | They can then concentrate on their core business.
+? What does m-commerce mean? | Buying and selling through mobile devices | Trade in metals and minerals | Trade between ministries | Selling by letters and post | The letter m stands for mobile.
 === 11-bst-6
 @ social responsibility | The duty of business to act in ways that are good for society
 @ business ethics | Moral principles that should guide the conduct of business
@@ -72,6 +90,9 @@
 ? Which argument is used in favour of social responsibility? | It creates a good image and helps long-term survival | It burdens the consumers | Business lacks social skills | It breaks the rule of maximum profit | The other three are arguments against it.
 ?2 Which element of business ethics comes from the highest level of the firm? | Commitment of the top management | Measurement of results | Work of the suppliers | Advertising | The chief executive must openly support ethical conduct.
 ?2 Which of these is a step of business against pollution? | Treatment and recycling of waste | Dumping of waste in a river | Hiding of data | Shift of the factory to a village | Clear rules and audits also help.
+% Which kind of pollution has this cause: {}? | Carbon monoxide from vehicles = Air pollution ; Chemical waste led into a river = Water pollution ; Toxic waste dumped on fields = Land pollution ; Machines and horns near a hospital = Noise pollution
+% Which element of business ethics is this: {}? | The firm writes down its principles of conduct = Publication of a code ; An audit checks if the rules were followed = Measuring results ; Workers discuss the rules and help to carry them out = Involving employees ; Applicants are checked and wrongs can be reported = Compliance mechanism
+? Which of these is a reason for the control of pollution? | Fewer health hazards | More waste of material | More claims for damages | Less safe machines | It also saves cost and improves the public image.
 === 11-bst-7
 @ promoter | A person who takes the first steps to form a company
 @ memorandum of association | The document that defines the objects and powers of a company
@@ -85,6 +106,10 @@
 ? Which number is given to a person who is to become a director? | Director identification number | Goods and services tax number | Voter number | Import export code | An application is made for it before the incorporation.
 ?2 What is the minimum subscription as a part of the issue? | 90 per cent | 25 per cent | 50 per cent | 100 per cent | If it is not reached, the money must be returned.
 ?2 Which company need not issue a prospectus? | A private company | A public company inviting the public | Every bank | Every listed company | It cannot invite the public to buy its shares.
+% Which task of the promoter is this: {}? | Studying if the idea works in technique, money and market = Feasibility study ; Asking if the chosen name is still free = Approval of the name ; Deciding who will sign the memorandum = Fixing the signatories ; Choosing bankers, auditors and lawyers = Appointing professionals
+% Which paper for the registration is this: {}? | Persons agree in writing to serve on the board = Consent of the directors ; An expert confirms that all legal demands are met = Statutory declaration ; It proves that the fees were paid = Receipt of the fees ; It fixes the terms for the managing director = Agreement with the manager
+? What are preliminary contracts? | Contracts made before the company exists | Contracts between two companies | Contracts with buyers of the goods | Contracts for the end of a company | The promoters sign them with other parties.
+? What happens if the minimum subscription is not reached? | The application money is returned | The directors pay the rest | The state buys the shares | The company turns into a partnership | Shares cannot be allotted in this case.
 === 11-bst-8
 @ business finance | The money needed for starting and running a business
 @ owner's funds | Money provided by the owners, such as equity shares and retained earnings
@@ -98,6 +123,11 @@
 ? Who are called the residual owners of a company? | Equity shareholders | Debenture holders | Creditors | Banks | They receive what is left after all other claims.
 ? For how long is short-term finance needed? | Up to one year | One to five years | More than five years | More than ten years | Trade credit and commercial paper are examples.
 ?2 What is a global depository receipt? | A certificate for shares of a company that is traded abroad in a foreign currency | A receipt for exported goods | A loan of the World Bank | An insurance of foreign trade | The shares themselves are kept by a depository bank.
+% Which finance suits this need: {}? | Buying land and building a factory = Long-term finance ; Renewing equipment for three years = Medium-term finance ; Paying wages and buying raw material = Short-term finance | No finance at all
+% Which kind of debenture or share is this: {}? | It is backed by a charge on the property of the company = Secured debenture ; It can later be changed into shares = Convertible debenture ; Unpaid dividend is carried forward to later years = Cumulative preference share ; It also gets a part of the surplus profit = Participating preference share
+? What is a merit of retained earnings? | No interest or dividend is due on them | They come from the public by advertisement | They must be returned every year | They bring new owners into the firm | They are the firm's own saved profits.
+? What is a drawback of borrowed funds? | Interest is due even in a year of loss | The lenders take part in all decisions | They never have to be returned | They cannot be used for machines | The fixed payment is a burden when earnings are low.
+? Which firms can raise money with commercial paper? | Large firms with a good credit rating | Small shops without accounts | Farmers after the harvest | Schools and hospitals only | It is an unsecured promise to pay within a year.
 === 11-bst-9
 @ entrepreneur | A person who sets up a business and bears its risk
 @ entrepreneurship | The process of setting up one's own business
@@ -110,6 +140,10 @@
 ? Why are small enterprises important for India? | They give much employment with little capital | They need no workers | They produce only for export | They work without risk | They also help the balanced growth of regions.
 ? Which of these is a typical problem of small enterprises? | Lack of finance at reasonable cost | Too much capital | Too many skilled managers | A worldwide sales network | Raw material, marketing and quality are further problems.
 ?2 Which step comes first in setting up a business? | Scanning for an opportunity | Launch of the product | Recruiting of workers | Payment of dividends | After it come the idea, the feasibility study and the business plan.
+% Which right protects this: {}? | A new technical invention = Patent ; A brand name with its logo = Trademark ; A novel, a song or a film = Copyright ; The shape and look of a chair = Industrial design ; Tea that is named after its region Darjeeling = Geographical indication
+% Which feature of entrepreneurship is this: {}? | It has steps that can be planned and learnt = Systematic activity ; It respects the law and serves people = Lawful and purposeful activity ; It brings new products and methods = Innovation ; It combines land, labour and capital = Organisation of production ; Its result is uncertain = Risk-taking
+? What is the aim of the scheme Startup India? | Support for young innovative firms | Loans for private houses | Import of old machines | Closing of small shops | It offers easier rules, tax benefits and funds.
+? Which industries use local skill and material in villages? | Cottage industries | Steel plants | Oil refineries | Car factories | They need little capital and are often run by a family.
 === 11-bst-10
 @ internal trade | Buying and selling of goods within the boundaries of a country
 @ wholesaler | A trader who buys in bulk from makers and sells to retailers
@@ -122,6 +156,10 @@
 ? Which shop offers many kinds of goods in separate sections under one roof? | Departmental store | Chain store | Mail order house | Street stall | It is usually found in the centre of a city.
 ? What is a service of wholesalers to manufacturers? | They make large-scale production possible | They sell single pieces to users | They design the products | They pay the wages | They also bear risk and give market information.
 ?2 Which federations help trade and industry in India? | ASSOCHAM, CII and FICCI | NABARD and SEBI | WHO and ILO | ISRO and DRDO | Chambers of commerce represent business before the government.
+% Which kind of shop is this: {}? | Customers serve themselves and pay at the exit = Supermarket ; Goods are ordered from a catalogue and sent by post = Mail order house ; The buyers themselves own the shop = Consumer cooperative store ; It sells only one line of goods, such as shoes = Single line store
+% Which term or paper of trade is this: {}? | The bill for the goods that were sent = Invoice ; The buyer pays when the goods arrive = Cash on delivery ; The price includes cost, insurance and freight = CIF ; A lower price for quick payment = Cash discount ; The seller sends it when goods are returned = Credit note
+? Which taxes did the goods and services tax replace? | Many indirect taxes | Income tax | Tax on property | School fees | Taxes such as excise duty and value added tax were joined in it.
+? To whom does a retailer sell? | To the final consumers | To other wholesalers | To factories only | To the government alone | The retailer is the last link in the chain of distribution.
 === 11-bst-11
 @ international business | Business activities that take place across national frontiers
 @ exporting | Selling of goods or services to a foreign country
@@ -135,3 +173,6 @@
 ? Why does international business exist? | Countries differ in resources, technology and costs | All countries make the same goods | Transport costs nothing | Every state uses one currency | Each country gains from producing what it can make best.
 ?2 On which date did the World Trade Organization begin its work? | 1 January 1995 | 1 July 1944 | 26 January 1950 | 1 July 2017 | It took the place of the General Agreement on Tariffs and Trade.
 ?2 What is an advantage of exporting as an entry mode? | Low investment and low risk | Full control of foreign sales | No transport costs | No customs duty | It is the easiest way to enter foreign markets.
+% Which document of foreign trade is this: {}? | The exporter states price and terms before the order = Proforma invoice ; The importer orders the goods = Indent ; The ship's officer confirms that the cargo is on board = Mate's receipt ; Customs allow the export on the basis of it = Shipping bill ; The receipt for goods that are sent by air = Airway bill
+% Which institution is meant: {}? | It gives loans for the development of countries = World Bank ; It helps countries with a deficit in payments = IMF ; It settles disputes about trade between members = WTO ; It trains people for foreign trade in New Delhi = Indian Institute of Foreign Trade
+? Which risk exists in foreign trade, but not in home trade? | Change of exchange rates | Loss by fire | Theft of goods | Change of fashion | Payments are made in different currencies.
