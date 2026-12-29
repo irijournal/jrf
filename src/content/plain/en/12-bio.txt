@@ -1,0 +1,143 @@
+=== 12-bio-1
+@ megasporogenesis | The formation of megaspores from the megaspore mother cell
+@ double fertilisation | Syngamy and triple fusion in the same embryo sac
+@ endosperm | The nutritive tissue that develops from the primary endosperm cell
+@ geitonogamy | Transfer of pollen to the stigma of another flower of the same plant
+@ xenogamy | Transfer of pollen to the stigma of a different plant
+@ apomixis | The production of seeds without fertilisation
+@ polyembryony | The occurrence of more than one embryo in a seed
+@ cleistogamous flowers | Flowers that do not open at all
+% Which agent pollinates this plant: {}? | maize with its tassel of long styles = Wind ; Vallisneria = Water ; yucca = Moth ; Amorphophallus, the tallest flower = Beetles and flies
+? How many cells and nuclei has a typical mature embryo sac? | 7 cells and 8 nuclei | 8 cells and 7 nuclei | 4 cells and 4 nuclei | 8 cells and 8 nuclei | The large central cell has two polar nuclei.
+?2 What is the ploidy of the endosperm in flowering plants? | Triploid | Haploid | Diploid | Tetraploid | One male gamete fuses with two polar nuclei.
+? Which layer of the microsporangium nourishes the developing pollen grains? | Tapetum | Epidermis | Endothecium | Exine | Its cells have dense cytoplasm and usually more than one nucleus.
+=== 12-bio-2
+@ spermatogenesis | The formation of sperms from spermatogonia
+@ oogenesis | The formation of a mature female gamete
+@ implantation | The embedding of the blastocyst in the endometrium
+@ placenta | The structure that connects the embryo with the uterine wall for exchange of food, oxygen and wastes
+@ parturition | The process of childbirth
+@ colostrum | The milk of the first days after birth, rich in antibodies
+@ menarche | The beginning of menstruation at puberty
+% Which hormone or cells do this: {}? | cause ovulation by a surge in the middle of the cycle = LH ; maintain the endometrium after ovulation = Progesterone ; nourish the developing sperms = Sertoli cells ; make androgens in the testis = Leydig cells ; cause strong contractions of the uterus at birth = Oxytocin
+?2 Where does fertilisation usually take place in humans? | In the ampulla of the fallopian tube | In the ovary | In the cervix | In the vagina | The sperm and the ovum must arrive there at the same time.
+? Which cap-like part of the sperm holds enzymes that help in fertilisation? | Acrosome | Middle piece | Tail | Neck | The middle piece holds many mitochondria.
+=== 12-bio-3
+@ amniocentesis | A test of the fluid around the foetus to find genetic disorders
+@ infertility | The inability to have children in spite of unprotected sexual life
+@ medical termination of pregnancy | The intentional ending of a pregnancy before full term
+@ vasectomy | The sterilisation of the male by cutting and tying the vas deferens
+@ tubectomy | The sterilisation of the female by cutting and tying the fallopian tubes
+@ lactational amenorrhea | The absence of menstruation during intense breast feeding after birth
+% Which technique is this: {}? | ova from the wife and sperms from the husband are joined in the laboratory and the embryo is put into the uterus = IVF and embryo transfer ; zygote or early embryo is put into the fallopian tube = ZIFT ; ovum of a donor is put into the fallopian tube of another woman = GIFT ; a sperm is injected directly into the ovum = ICSI ; semen is introduced into the vagina or uterus = Artificial insemination
+? Which of these is a copper-releasing IUD? | CuT | Saheli | Condom | LNG-20 | Copper ions reduce the motility of sperms. LNG-20 releases a hormone.
+?2 Which sexually transmitted infection is not completely curable? | Genital herpes | Syphilis | Gonorrhoea | Chlamydiasis | Hepatitis B and HIV infections are also not completely curable.
+?2 What is special about Saheli? | It is a non-steroidal pill taken once a week | It is an injection | It is a copper device | It is a surgical method | It was developed at the Central Drug Research Institute in Lucknow.
+=== 12-bio-4
+@ alleles | Slightly different forms of the same gene
+@ homozygous | Having two identical alleles for a character
+@ heterozygous | Having two different alleles for a character
+@ incomplete dominance | The F1 hybrid shows a phenotype between those of both parents
+@ codominance | Both alleles express themselves fully in the hybrid
+@ test cross | A cross of a plant of unknown genotype with the recessive parent
+@ pleiotropy | One gene has several effects on the phenotype
+@ aneuploidy | The gain or loss of one or more chromosomes
+% Which disorder has this cause: {}? | an extra copy of chromosome 21 = Down's syndrome ; an extra X chromosome in a male, XXY = Klinefelter's syndrome ; absence of one X chromosome, XO = Turner's syndrome ; glutamic acid replaced by valine in haemoglobin = Sickle-cell anaemia ; missing enzyme that changes phenylalanine into tyrosine = Phenylketonuria ; a sex-linked recessive defect in the clotting of blood = Haemophilia
+? Who worked on the linkage of genes in Drosophila? | T.H. Morgan | Gregor Mendel | Hugo de Vries | Carl Correns | He used the word linkage for the physical association of genes on a chromosome.
+=== 12-bio-5
+@ nucleosome | A unit of DNA wound round a core of eight histone proteins
+@ transcription | The copying of genetic information from one strand of DNA into RNA
+@ translation | The joining of amino acids to a polypeptide according to the code of the mRNA
+@ codon | A group of three bases that codes for one amino acid
+@ splicing | The removal of introns and joining of exons in RNA
+@ operon | A group of structural genes with a common promoter and regulatory genes
+@ DNA fingerprinting | A technique that finds differences in repetitive DNA to identify persons
+% Who did this: {}? | proof of semiconservative replication with heavy nitrogen in 1958 = Meselson and Stahl ; proof that DNA is the genetic material with bacteriophages in 1952 = Hershey and Chase ; transforming principle in Streptococcus in 1928 = Frederick Griffith ; double helix model of DNA in 1953 = Watson and Crick ; X-ray diffraction pictures of DNA = Wilkins and Franklin ; model of the lac operon = Jacob and Monod
+? Which codon starts the synthesis of most proteins? | AUG | UAA | UAG | UGA | It codes for methionine. The other three are stop codons.
+?2 What is the function of DNA ligase in replication? | It joins the pieces of the lagging strand | It opens the helix | It makes RNA | It cuts proteins | DNA polymerase works only in the direction from 5' to 3'.
+=== 12-bio-6
+@ homologous organs | Organs with the same basic structure but different functions
+@ analogous organs | Organs with different structure but the same function
+@ adaptive radiation | The evolution of different species in an area from one point to other habitats
+@ natural selection | The survival and reproduction of the better adapted individuals
+@ founder effect | A new population starts with a few individuals and different allele frequencies
+@ saltation | Hugo de Vries's name for a large mutation in a single step
+% Which human ancestor fits this: {}? | brain of 650 to 800 cc, the first human-like being who probably did not eat meat = Homo habilis ; brain of about 900 cc, probably ate meat = Homo erectus ; brain of 1400 cc, buried the dead and used hides = Neanderthal man ; lived in East African grasslands, hunted with stone weapons and ate fruit = Australopithecus
+? Who showed in 1953 that organic molecules can form from inorganic ones? | S.L. Miller | Louis Pasteur | Charles Darwin | A.R. Wallace | He sent electric discharges through methane, hydrogen, ammonia and water vapour.
+?2 What does the Hardy-Weinberg principle say? | Allele frequencies stay constant from generation to generation | Species never change | Large animals survive | Mutations are always useful | $p² + 2pq + q² = 1$. Mutation, gene flow, drift and selection disturb the balance.
+? Which are an example of adaptive radiation? | Darwin's finches | Wings of butterfly and bird | Eyes of octopus and mammal | Sweet potato and potato | They evolved on the Galapagos Islands from seed-eating birds.
+=== 12-bio-7
+@ innate immunity | The non-specific defence that is present at birth
+@ acquired immunity | The pathogen-specific defence with memory
+@ antibodies | Proteins made by B-lymphocytes in response to pathogens
+@ metastasis | The spread of cancer cells through the blood to distant places
+@ allergy | The exaggerated response of the immune system to certain antigens
+@ autoimmune disease | The body attacks its own cells, as in rheumatoid arthritis
+% Which pathogen causes this disease: {}? | typhoid = Salmonella typhi ; malignant malaria = Plasmodium falciparum ; pneumonia = Streptococcus pneumoniae ; elephantiasis = Wuchereria bancrofti ; common cold = Rhinoviruses ; amoebic dysentery = Entamoeba histolytica ; ringworm = Microsporum and Trichophyton
+? Which cells does HIV attack in the body? | Helper T-lymphocytes | Red blood cells | Nerve cells | Liver cells | The number of these cells falls and the person suffers from many infections.
+? Which test is widely used for the diagnosis of AIDS? | ELISA | Widal test | Biopsy | Blood sugar test | The Widal test is used for typhoid.
+?2 From which plant are opioids such as morphine obtained? | Papaver somniferum | Cannabis sativa | Erythroxylum coca | Datura | They are extracted from the latex of the poppy plant.
+=== 12-bio-8
+@ flocs | Masses of bacteria held together with fungal filaments in sewage treatment
+@ biochemical oxygen demand | The oxygen that bacteria need to oxidise all organic matter in one litre of water
+@ activated sludge | The sediment of bacterial flocs in the settling tank
+@ biogas | A mixture of gases, mostly methane, produced by microbial activity
+@ mycorrhiza | The symbiotic association of fungi with the roots of plants
+@ antibiotics | Chemicals made by some microbes that kill or stop other microbes
+% Which microbe is used for {}? | making bread and alcohol = Saccharomyces cerevisiae ; the large holes of Swiss cheese = Propionibacterium sharmanii ; citric acid = Aspergillus niger ; the blood-cholesterol lowering statins = Monascus purpureus ; killing the caterpillars of butterflies = Bacillus thuringiensis ; the clot buster streptokinase = Streptococcus
+? Who discovered penicillin? | Alexander Fleming | Ernst Chain | Howard Florey | Louis Pasteur | Chain and Florey showed its full use as an antibiotic.
+? Which bacterium turns milk into curd? | Lactobacillus | Rhizobium | Azotobacter | Methanobacterium | It also increases the amount of vitamin B₁₂.
+=== 12-bio-9
+@ restriction endonuclease | An enzyme that cuts DNA at a specific recognition sequence
+@ plasmid | A small circular DNA outside the chromosome of bacteria
+@ cloning vector | A DNA molecule that carries a foreign gene into a host and multiplies there
+@ selectable marker | A gene that helps to find the cells that took up the vector
+@ gel electrophoresis | The separation of DNA fragments by their size in an electric field
+@ polymerase chain reaction | The making of many copies of a gene in the laboratory
+@ bioreactor | A vessel in which raw materials are converted into products by cells on a large scale
+% What is the task of this in genetic engineering: {}? | DNA ligase = Joins DNA fragments ; Taq polymerase = Copies DNA at high temperature ; gene gun = Shoots gold particles coated with DNA into plant cells ; ethidium bromide = Makes DNA visible under UV light ; ori = Is the point where replication starts
+? What are the three steps of PCR in the right order? | Denaturation, annealing, extension | Annealing, extension, denaturation | Extension, denaturation, annealing | Denaturation, extension, annealing | About one billion copies are made in 30 cycles.
+? Which enzyme cuts DNA between G and A in the sequence GAATTC? | EcoRI | Hind II | DNA ligase | Lysozyme | It leaves sticky ends. Hind II was the first restriction endonuclease that was characterised.
+=== 12-bio-10
+@ GMO | An organism whose genes have been altered by manipulation
+@ RNA interference | The silencing of a gene by double-stranded RNA
+@ gene therapy | The correction of a genetic defect by putting a normal gene into cells
+@ transgenic animals | Animals that carry and express a foreign gene
+@ biopiracy | The use of biological resources without permission and payment
+@ Cry proteins | Insecticidal proteins of Bacillus thuringiensis
+% Of which example is this true: {}? | first treated by gene therapy in 1990 = ADA deficiency ; first transgenic cow with human protein in the milk = Rosie ; made by Eli Lilly in 1983 with genes in E. coli = Human insulin ; transgenic tobacco protected by RNA interference = Nematode resistance ; rice with much vitamin A = Golden rice
+? Which gene controls the cotton bollworm? | cryIAc | cryIAb | ori | ampR | The gene cryIAb controls the corn borer.
+?2 Why does the Bt toxin not kill the Bacillus itself? | It is present as an inactive protoxin | The Bacillus has no DNA | The toxin leaves at once | The Bacillus eats insects | The alkaline pH in the gut of the insect makes the toxin active.
+? Which Indian body decides on the safety of GM organisms? | GEAC | ISRO | ICMR | NITI Aayog | Its name is Genetic Engineering Appraisal Committee.
+=== 12-bio-11
+@ population density | The number of individuals of a species in a unit area
+@ natality | The number of births in a population in a given period
+@ mortality | The number of deaths in a population in a given period
+@ carrying capacity | The largest population that the resources of a habitat can support
+@ resource partitioning | Competing species avoid competition by using different times or places for feeding
+% Which interaction is this: {}? | both species gain, as fungi and algae in lichens = Mutualism ; one gains and the other is unharmed, as an orchid on a mango branch = Commensalism ; both species lose = Competition ; one gains and the other is harmed, as the cuscuta on a hedge plant = Parasitism ; one is harmed and the other unaffected = Amensalism
+? What is the shape of the curve of exponential growth? | J-shaped | S-shaped | Bell-shaped | A straight line | It occurs when resources are unlimited. Logistic growth gives an S-shaped curve.
+?2 What does the equation $dN/dt = rN((K − N)/K)$ describe? | Logistic growth | Exponential growth | Migration | Predation | $K$ is the carrying capacity.
+?2 Which starfish removed from a rocky shore led to the loss of more than ten species? | Pisaster | Asterias of the lakes | Sea lily | Brittle star | It is an important predator that keeps competition between species low.
+=== 12-bio-12
+@ gross primary productivity | The rate of production of organic matter during photosynthesis
+@ net primary productivity | Gross primary productivity minus the losses by respiration
+@ secondary productivity | The rate of formation of new organic matter by consumers
+@ decomposition | The breaking down of complex organic matter into inorganic substances
+@ detritus | Dead remains of plants and animals and faecal matter
+@ standing crop | The mass of living material at a trophic level at a particular time
+@ humification | The building up of a dark amorphous substance in the soil that resists microbes
+% At which trophic level is this: {}? | phytoplankton and grass = Producers ; zooplankton, grasshopper and cow = Primary consumers ; fishes that eat zooplankton, birds and wolf = Secondary consumers ; man and lion = Tertiary consumers
+? How much energy passes from one trophic level to the next? | 10 per cent | 1 per cent | 50 per cent | 90 per cent | Raymond Lindeman stated the 10 per cent law in 1942.
+?2 Which ecological pyramid can never be inverted? | Pyramid of energy | Pyramid of numbers | Pyramid of biomass | All of them | Some energy is always lost as heat at each step. In the sea the pyramid of biomass is often inverted.
+=== 12-bio-13
+@ endemism | The occurrence of species only in one region and nowhere else
+@ hotspots | Regions with very high species richness and a high degree of endemism that are threatened
+@ in situ conservation | The protection of species in their natural habitat
+@ ex situ conservation | The protection of threatened species outside their habitat, as in zoos and gene banks
+@ alien species invasion | The spread of species from elsewhere that causes the decline of native species
+@ co-extinction | When a species dies out, the species that depend on it die out too
+% What is this an example of: {}? | national parks and sacred groves = In situ conservation ; botanical gardens and cryopreservation = Ex situ conservation ; Nile perch in Lake Victoria = Alien species invasion ; hunting of the passenger pigeon = Over-exploitation ; loss of rain forests = Habitat loss and fragmentation
+? Who made the word biodiversity popular? | Edward Wilson | Robert May | Paul Ehrlich | David Tilman | It describes the diversity at all levels of biological organisation.
+?2 What does Paul Ehrlich's rivet popper hypothesis compare with species? | The rivets of an aeroplane | The pages of a book | The bricks of a house | The stars in the sky | Losing key species is like losing rivets on the wing.
+? Where was the Earth Summit on biological diversity held in 1992? | Rio de Janeiro | Johannesburg | Kyoto | Paris | In 2002 a world summit followed in Johannesburg.

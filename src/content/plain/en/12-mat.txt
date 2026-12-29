@@ -1,0 +1,101 @@
+=== 12-mat-1
+@ reflexive relation | A relation in which every element of the set is related to itself
+@ symmetric relation | If $a$ is related to $b$, then $b$ is related to $a$
+@ transitive relation | If $a$ is related to $b$ and $b$ to $c$, then $a$ is related to $c$
+@ equivalence relation | A relation that is reflexive, symmetric and transitive at the same time
+@ one-one function | Different elements of the domain have different images
+@ onto function | Every element of the co-domain is the image of some element
+% Which kind of function from $R$ to $R$ sends $x$ to {}? | $x³$ = One-one and onto ; $x²$ = Neither one-one nor onto ; $e^{x}$ = One-one but not onto ; $x³ − x$ = Onto but not one-one
+? When is a function invertible? | When it is one-one and onto | When it is only one-one | When it is constant | When its domain is finite | Such a function is called bijective.
+=== 12-mat-2
+% What is the principal value branch of {}? | $sin⁻¹ x$ = $[−π/2, π/2]$ ; $cos⁻¹ x$ = $[0, π]$ ; $tan⁻¹ x$ = $(−π/2, π/2)$ ; $cot⁻¹ x$ = $(0, π)$
+? What is $sin⁻¹ x + cos⁻¹ x$ for $x$ in $[−1, 1]$? | $π/2$ | $π$ | $0$ | $2π$ | In the same way $tan⁻¹ x + cot⁻¹ x = π/2$ for every real $x$.
+? What is the domain of $sin⁻¹ x$? | $[−1, 1]$ | $[0, π]$ | All real numbers | $[0, 1]$ | The sine takes only values from −1 to 1.
+?2 What is $sin⁻¹(−x)$ equal to? | $−sin⁻¹ x$ | $sin⁻¹ x$ | $π − sin⁻¹ x$ | $cos⁻¹ x$ | The inverse sine is an odd function. For the cosine, $cos⁻¹(−x) = π − cos⁻¹ x$.
+?2 What is $2 tan⁻¹ x$ equal to for $−1 < x < 1$? | $tan⁻¹ {{2x//1 − x²}}$ | $tan⁻¹ 2x$ | $tan⁻¹ {{x//1 + x²}}$ | $tan⁻¹ x²$ | It follows from the formula of $tan 2θ$ with $x = tan θ$.
+=== 12-mat-3
+@ square matrix | A matrix with as many rows as columns
+@ diagonal matrix | A square matrix whose elements off the main diagonal are all zero
+@ scalar matrix | A diagonal matrix whose diagonal elements are equal
+@ identity matrix | A diagonal matrix whose diagonal elements are all 1
+@ transpose | The matrix obtained by changing rows into columns
+@ symmetric matrix | A square matrix that equals its transpose
+@ skew symmetric matrix | A square matrix whose transpose equals its negative
+? What are the diagonal elements of a skew symmetric matrix? | All zero | All 1 | All equal to 2 | All positive | From $a = −a$ it follows that $a = 0$.
+?2 What is $(AB)′$ equal to? | $B′A′$ | $A′B′$ | $AB$ | $A′ + B′$ | The order of the factors is reversed for the transpose and also for the inverse.
+?2 When is the product $AB$ defined? | Columns of $A$ equal rows of $B$ | Rows of $A$ equal rows of $B$ | Both have the same order | Both are square | An $m × n$ matrix times an $n × p$ matrix gives an $m × p$ matrix.
+=== 12-mat-4
+@ minor | The determinant left after deleting the row and column of an element
+@ cofactor | The minor of an element with the sign $(−1)^{i + j}$
+@ adjoint | The transpose of the matrix of cofactors
+@ singular matrix | A square matrix whose determinant is zero
+@ consistent system | A system of equations that has one or more solutions
+? What is $A(adj A)$ equal to? | $|A|I$ | $I$ | $A²$ | $0$ | From this follows $A⁻¹ = {{1//|A|}} adj A$ for $|A| ≠ 0$.
+? When does the inverse of a square matrix exist? | When its determinant is not zero | When its determinant is zero | When it is symmetric | Always | Such a matrix is called non-singular.
+?2 What is the condition for three points to lie on one line? | The area of the triangle is zero | The area of the triangle is 1 | The points have equal $x$ | The determinant is negative | The determinant of the three points then vanishes.
+=== 12-mat-5
+% What is the derivative of {}? | $sin⁻¹ x$ = $1/√{1 − x²}$ ; $tan⁻¹ x$ = $1/(1 + x²)$ ; $log x$ = $1/x$ ; $a^{x}$ = $a^{x} log a$ ; $x^{x}$ = $x^{x}(1 + log x)$
+? What is true for every differentiable function? | It is continuous | It is a polynomial | It is always positive | It is constant | The converse is false: $|x|$ is continuous at 0 but not differentiable there.
+? At which points is the greatest integer function $[x]$ not continuous? | At all integers | At 0 only | At no point | At all real numbers | The left limit and the right limit differ at every integer.
+?2 Which rule gives $dy/dx$ of $sin(x²)$ as $2x cos(x²)$? | Chain rule | Quotient rule | Product rule | Logarithmic rule | The outer derivative is multiplied by the derivative of the inner function.
+=== 12-mat-6
+@ increasing function | A function with a positive derivative on an open interval
+@ critical point | A point at which the derivative is zero or does not exist
+@ point of inflection | A critical point that is neither a maximum nor a minimum
+@ absolute maximum | The greatest value of a function on its whole domain or on a closed interval
+? What does the second derivative test say if $f′(c) = 0$ and $f″(c) < 0$? | $c$ is a point of local maximum | $c$ is a point of local minimum | The function is constant | The test fails | If $f″(c) = 0$ the test fails and the first derivative test is used.
+? On which interval is $f(x) = sin x$ increasing? | $(0, π/2)$ | $(π/2, π)$ | $(π/2, 3π/2)$ | $(0, π)$ | There $cos x$ is positive.
+?2 What is $f(x) = e^{2x}$ on $R$? | Strictly increasing | Strictly decreasing | Constant | Decreasing for $x < 0$ | The derivative $2e^{2x}$ is always positive.
+=== 12-mat-7
+% What is the integral of {} without the constant? | $sec² x$ = $tan x$ ; $cosec² x$ = $−cot x$ ; $sec x tan x$ = $sec x$ ; $tan x$ = $log |sec x|$ ; $cot x$ = $log |sin x|$ ; $1/x$ = $log |x|$
+? What is $∫ e^{x}(f(x) + f′(x)) dx$? | $e^{x}f(x) + C$ | $e^{x}f′(x) + C$ | $f(x) + C$ | $e^{x} + f(x) + C$ | It follows from integration by parts.
+? What is the integral of an odd function from $−a$ to $a$? | 0 | $2a$ | Twice the integral from 0 to $a$ | 1 | For an even function it is twice the integral from 0 to $a$.
+?2 Which formula is integration by parts? | $∫ uv′ dx = uv − ∫ u′v dx$ | $∫ uv dx = ∫ u dx × ∫ v dx$ | $∫ uv dx = u′v + uv′$ | $∫ u/v dx = u′/v′$ | One factor is integrated, the other one is differentiated.
+=== 12-mat-8
+? Which integral gives the area between the curve $y = f(x) ≥ 0$, the x-axis and the lines $x = a$ and $x = b$? | $∫~{a}^{b} f(x) dx$ | $∫~{a}^{b} f′(x) dx$ | $f(b) − f(a)$ | $∫~{0}^{1} f(x) dx$ | The region is divided into thin vertical strips of area $y dx$.
+? What does one do if the curve lies below the x-axis? | Take the absolute value of the integral | Take the integral as zero | Take twice the integral | Change the limits to 0 and 1 | The integral itself is negative there.
+?2 What is the area enclosed by the circle $x² + y² = a²$? | $πa²$ | $2πa$ | $πa²/4$ | $4a²$ | It is four times the area in the first quadrant.
+?2 What is the area under one arch of $y = sin x$ from 0 to $π$? | 2 | 1 | $π$ | 0 | $−cos π + cos 0 = 1 + 1 = 2$.
+=== 12-mat-9
+@ order | The order of the highest derivative in a differential equation
+@ degree | The power of the highest derivative when the equation is a polynomial in the derivatives
+@ general solution | The solution with as many arbitrary constants as the order of the equation
+@ particular solution | A solution free from arbitrary constants
+@ integrating factor | The function $e^{∫ P dx}$ that makes the left side of a linear equation a derivative
+? Which substitution solves a homogeneous equation $dy/dx = F(y/x)$? | $y = vx$ | $y = v + x$ | $y = x²$ | $y = 1/x$ | Then the variables $v$ and $x$ can be separated.
+?2 What is the solution of $dy/dx = y$? | $y = Ce^{x}$ | $y = x + C$ | $y = Cx$ | $y = log x + C$ | Separate: $dy/y = dx$, so $log |y| = x + $ constant.
+=== 12-mat-10
+@ position vector | The vector from the origin to a point
+@ unit vector | A vector whose magnitude is 1
+@ collinear vectors | Vectors parallel to the same line
+@ coinitial vectors | Vectors with the same starting point
+@ scalar product | The product $|a||b| cos θ$ of two vectors
+? What is the scalar product of two perpendicular vectors? | 0 | 1 | −1 | Product of their lengths | The angle is 90° and $cos 90° = 0$.
+? What is the cross product of a vector with itself? | The zero vector | The square of its length | The vector itself | 1 | The angle is 0 and $sin 0 = 0$.
+?2 What does $|a × b|$ give? | The area of the parallelogram with sides $a$ and $b$ | The volume of a cube | The length of $a + b$ | The angle between them | Half of it is the area of the triangle.
+=== 12-mat-11
+@ direction cosines | The cosines of the angles that a line makes with the three axes
+@ direction ratios | Three numbers proportional to the direction cosines of a line
+@ skew lines | Lines in space that are neither parallel nor intersecting
+@ shortest distance | The length of the segment perpendicular to both of two skew lines
+? What is $l² + m² + n²$ for the direction cosines of a line? | 1 | 0 | 3 | $π$ | It follows from the length of a unit vector on the line.
+? What are the direction cosines of the x-axis? | 1, 0, 0 | 0, 1, 0 | 0, 0, 1 | 1, 1, 1 | The axis makes angles of 0°, 90° and 90° with the three axes.
+?2 When are two lines with direction ratios $a, b, c$ and $a′, b′, c′$ perpendicular? | $aa′ + bb′ + cc′ = 0$ | $a/a′ = b/b′ = c/c′$ | $a + b + c = 0$ | $abc = a′b′c′$ | Equal ratios mean that the lines are parallel.
+=== 12-mat-12
+@ objective function | The linear function $Z = ax + by$ that is to be made greatest or least
+@ constraints | The linear inequalities that the variables have to satisfy
+@ feasible region | The common region determined by all the constraints
+@ optimal solution | A feasible point that gives the greatest or least value of the objective function
+@ corner point | A point of the feasible region where two boundary lines meet
+? Where does the optimal value of the objective function occur? | At a corner point of the feasible region | Always at the origin | In the middle of the region | Outside the region | This is the basis of the corner point method.
+?2 What is true if two corner points give the same greatest value? | Every point on the segment between them gives it | There is no solution | The region is empty | One of them must be left out | The problem then has infinitely many optimal solutions.
+?2 What kind of set is the feasible region of a linear programming problem? | Convex | Circular | Always unbounded | Always a triangle | The segment between any two of its points lies in the region.
+=== 12-mat-13
+@ conditional probability | The probability of $E$ when it is known that $F$ has occurred
+@ independent events | The occurrence of one event does not change the probability of the other
+@ partition of a sample space | Pairwise disjoint events with non-zero probability whose union is the whole sample space
+@ theorem of total probability | $P(A) = ΣP(E~{i})P(A|E~{i})$ for a partition
+@ Bayes' theorem | The formula for the probability of a cause when the result is known
+? What is $P(E|F)$ equal to if $P(F) ≠ 0$? | $P(E ∩ F)/P(F)$ | $P(E)P(F)$ | $P(E ∩ F)/P(E)$ | $P(E) + P(F)$ | The sample space is reduced to $F$.
+? What is $P(E|F)$ for independent events? | $P(E)$ | $P(F)$ | 0 | 1 | So $P(E ∩ F) = P(E)P(F)$.
+?2 Two events with non-zero probabilities are mutually exclusive. Are they independent? | Never | Always | Only if they are equal | Only with dice | $P(E ∩ F) = 0$, but $P(E)P(F)$ is not 0.

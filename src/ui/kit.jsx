@@ -4,7 +4,7 @@ import { createPortal } from 'preact/compat';
 import { Icon } from './icons.jsx';
 import { t, lang, pick } from '../lib/i18n.js';
 import { cls, pct } from '../lib/util.js';
-import { UP, shut, halves, chem } from '../lib/marks.js';
+import { UP, shut, halves, chem, grid } from '../lib/marks.js';
 import { onChange } from '../lib/store.js';
 
 export const useStore = () => { const [, set] = useState(0); useEffect(() => onChange(() => set((n) => n + 1)), []); };
@@ -40,6 +40,7 @@ function draw(s, m, o) {
     if (c === '$' && !m && (e = s.indexOf('$', i + 1)) > 0) { add(<span key={k++} class="mx">{draw(s.slice(i + 1, e), 1, o)}</span>); i = e + 1; continue; }
     if (c === '[' && n === '[' && (e = s.indexOf(']]', i)) > 0) { const [id, sh] = s.slice(i + 2, e).split('|'), d = o.terms && o.terms[id]; add(d ? <button key={k++} type="button" class="term" onClick={(v) => o.onTerm && o.onTerm(id, v.currentTarget)}>{draw(sh || id, m, {})}</button> : <b key={k++}>{draw(sh || id, m, {})}</b>); i = e + 2; continue; }
     if (c === '{' && n === '{' && (e = shut(s, i)) > 0) { const [x, y] = halves(s.slice(i + 2, e - 1)); add(<span key={k++} class="fr"><i>{draw(x, m, o)}</i><i>{draw(y, m, o)}</i></span>); i = e + 1; continue; }
+    if (m === 1 && (c === 'm' || c === 'd') && (e = grid(s, i))) { const w = e[1][0].length; add(<span key={k++} class={e[0] ? 'mat det' : 'mat'} style={{ gridTemplateColumns: `repeat(${w}, auto)` }}>{e[1].flat().map((x, j) => <i key={j}>{draw(x, m, o)}{(j + 1) % w ? ' ' : ''}</i>)}</span>); i = e[2]; continue; }
     if ((c === '^' || c === '~' || c === '√') && n === '{' && (e = shut(s, i + 1)) > 0) { const x = draw(s.slice(i + 2, e), m, o); add(c === '^' ? <sup key={k++}>{x}</sup> : c === '~' ? <sub key={k++}>{x}</sub> : <span key={k++} class="rt2"><Bar /><span>{x}</span></span>); i = e + 1; continue; }
     if (c === '_' && !m && !/[\p{L}\p{N}]/u.test(s[i - 1] || '')) { const z = /^_(.+?)_(?![\p{L}\p{N}])/u.exec(s.slice(i)); if (z) { add(<em key={k++}>{draw(z[1], m, o)}</em>); i += z[0].length; continue; } }
     b += c; i++;
