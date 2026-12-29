@@ -1,0 +1,233 @@
+=== 11-bio-1
+@ taxonomy | The process of identification, naming and classification of organisms
+@ systematics | The study of organisms together with the evolutionary relations between them
+@ binomial nomenclature | The system in which each name has two parts, the genus and the species
+@ species | A group of individuals with fundamental similarities
+@ genus | A group of related species with many characters in common
+@ family | A group of related genera with fewer similarities
+% To which category does this name belong in the classification of humans: {}? | Hominidae = Family ; Primata = Order ; Mammalia = Class ; Chordata = Phylum ; Homo = Genus
+? Who introduced the system of two-part names? | Carolus Linnaeus | Aristotle | R.H. Whittaker | Ernst Mayr | It is used by biologists all over the world.
+? How is a scientific name printed? | In italics, with a capital letter for the genus | In bold capitals | In red ink only | In small letters only | When written by hand, both words are underlined separately.
+?2 Which category has the largest number of organisms? | Kingdom | Phylum | Genus | Species | Common characters become fewer as we go up from species to kingdom.
+?2 What is the correct order from low to high? | Species, genus, family, order, class | Genus, species, order, family, class | Family, genus, species, class, order | Class, order, family, genus, species | Each step is called a taxonomic category.
+=== 11-bio-2
+@ heterocyst | A special cell of some cyanobacteria that fixes atmospheric nitrogen
+@ mycelium | The network of fine threads of a fungus
+@ lichen | A symbiotic association of an alga and a fungus
+@ capsid | The protein coat of a virus
+@ viroid | An infectious agent that has free RNA without a protein coat
+@ mycoplasma | The smallest living cells known, without any cell wall
+@ red tide | A sea coloured by the rapid multiplication of dinoflagellates
+% To which kingdom of Whittaker does this belong: {}? | bacteria without a nuclear membrane = Monera ; Amoeba, Euglena and diatoms = Protista ; mushroom, yeast and Penicillium = Fungi ; multicellular autotrophs with cellulose walls = Plantae ; multicellular heterotrophs without cell walls = Animalia
+% What causes {}? | malaria = A sporozoan called Plasmodium ; sleeping sickness = A flagellated protozoan called Trypanosoma ; wheat rust = A fungus called Puccinia ; smut = A fungus called Ustilago
+? In which year was the five kingdom classification proposed? | 1969 | 1758 | 1859 | 1990 | It is based on cell structure, body organisation, nutrition, reproduction and relationships.
+? Which bacteria live in the gut of cows and produce biogas? | Methanogens | Halophiles | Cyanobacteria | Mycoplasma | They are archaebacteria.
+?2 Who showed in 1935 that viruses could be crystallised? | W.M. Stanley | D.J. Ivanowsky | M.W. Beijerinck | T.O. Diener | The crystals consist largely of proteins.
+=== 11-bio-3
+@ algae | Simple, chlorophyll-bearing and mostly aquatic organisms with a thallus
+@ bryophytes | The amphibians of the plant kingdom
+@ pteridophytes | The first land plants with xylem and phloem
+@ gymnosperms | Plants whose ovules are not enclosed by an ovary wall
+@ gemmae | Green asexual buds of liverworts that develop in small cups
+@ prothallus | The small, free-living gametophyte of a fern
+% To which group does {} belong? | Volvox = Green algae ; Laminaria = Brown algae ; Gelidium = Red algae ; Funaria = Mosses ; Marchantia = Liverworts ; Cycas = Gymnosperms ; Selaginella = Pteridophytes
+? From which algae is agar obtained? | Gelidium and Gracilaria | Spirogyra and Chara | Fucus and Sargassum | Volvox and Chlorella | It is used to grow microbes and in ice-creams and jellies.
+? Which pigment gives brown algae their colour? | Fucoxanthin | Phycoerythrin | Chlorophyll b | Anthocyanin | Red algae are red because of r-phycoerythrin.
+?2 Which plant has coralloid roots with nitrogen-fixing cyanobacteria? | Cycas | Pinus | Sequoia | Ginkgo | The roots of Pinus have an association with fungi called mycorrhiza.
+?2 What are plants called that produce two kinds of spores? | Heterosporous | Homosporous | Monocarpic | Dioecious | Selaginella and Salvinia are examples, a step towards the seed habit.
+=== 11-bio-4
+@ notochord | A rod-like structure on the dorsal side of the embryo of some animals
+@ cnidoblasts | Cells with stinging capsules on the tentacles of Hydra
+@ radula | The file-like rasping organ in the mouth of molluscs
+@ coelom | The body cavity that is lined by mesoderm
+@ metamerism | The division of the body into segments with repetition of organs
+@ flame cells | Special cells of flatworms for excretion and osmoregulation
+% To which phylum does this feature belong: {}? | a water canal system with ostia and osculum = Porifera ; eight rows of ciliated comb plates = Ctenophora ; a water vascular system with tube feet = Echinodermata ; jointed appendages and a chitinous exoskeleton = Arthropoda ; a soft body covered with a shell and a mantle = Mollusca ; a body divided into ring-like segments with nephridia = Annelida
+? Which is the largest phylum of the animal kingdom? | Arthropoda | Mollusca | Chordata | Annelida | Over two thirds of all named species belong to it.
+? Which feature is found only in mammals? | Mammary glands | A four-chambered heart | Lungs | A backbone | Hair and external ears are further features.
+?2 How do bony fishes stay afloat without swimming all the time? | They have an air bladder | They have heavy bones | They have placoid scales | They have no gills | Cartilaginous fishes lack it and have to swim constantly.
+?2 Which mammal lays eggs? | Platypus | Kangaroo | Bat | Whale | Its scientific name is Ornithorhynchus.
+=== 11-bio-5
+@ venation | The arrangement of veins and veinlets in the leaf blade
+@ phyllotaxy | The pattern of arrangement of leaves on the stem
+@ inflorescence | The arrangement of flowers on the floral axis
+@ aestivation | The arrangement of sepals or petals in the bud
+@ placentation | The arrangement of ovules within the ovary
+@ parthenocarpic fruit | A fruit formed without fertilisation of the ovary
+% Which type of placentation do we find in {}? | pea = Marginal ; china rose, tomato and lemon = Axile ; mustard = Parietal ; Dianthus and Primrose = Free central ; sunflower = Basal
+? What is the shield-shaped cotyledon of maize called? | Scutellum | Coleoptile | Aleurone | Plumule | The plumule is enclosed in the coleoptile and the radicle in the coleorhiza.
+? Which root system does wheat have? | Fibrous root system | Tap root system | Adventitious roots of the leaves | No roots | The primary root is short-lived and is replaced by many roots from the base of the stem.
+? What is a flower called that can be divided into two equal halves only in one vertical plane? | Zygomorphic | Actinomorphic | Asymmetric | Perigynous | Pea, gulmohur and bean are examples.
+?2 Which aestivation has the largest petal called the standard? | Vexillary | Valvate | Twisted | Imbricate | It is found in pea and bean flowers.
+?2 In a drupe such as the mango, which part is eaten? | Mesocarp | Epicarp | Endocarp | Seed coat | In the coconut the mesocarp is fibrous.
+=== 11-bio-6
+@ stomata | Structures in the epidermis that regulate transpiration and the exchange of gases
+@ guard cells | Two bean-shaped cells that enclose the stomatal pore
+@ casparian strips | Water-resistant suberin bands in the walls of the endodermis
+@ trichomes | Multicellular hairs of the shoot that help to prevent water loss
+@ bulliform cells | Large empty cells of grass leaves that make the leaf curl under water stress
+@ pericycle | The layer inside the endodermis from which lateral roots arise
+% Where do we find this: {}? | radial bundles with two to four xylem patches = Dicot root ; radial bundles with more than six xylem patches and a large pith = Monocot root ; open conjoint bundles arranged in a ring = Dicot stem ; many scattered closed bundles = Monocot stem ; mesophyll with palisade and spongy parenchyma = Dorsiventral leaf
+? What is an open vascular bundle? | One with cambium between xylem and phloem | One without xylem | One at the edge of the stem | One with a bundle sheath | Because of the cambium it can form secondary tissue.
+? Which shape do the guard cells of grasses have? | Dumb-bell | Bean | Round | Star | They possess chloroplasts and control opening and closing.
+?2 Which tissue makes up the hypodermis of a dicot stem? | Collenchyma | Sclerenchyma | Xylem | Aerenchyma | It gives mechanical strength to the young stem.
+=== 11-bio-7
+@ poikilotherms | Animals whose body temperature varies with that of the environment
+@ camouflage | The ability to change colour in order to hide from enemies
+@ aestivation of frogs | Summer sleep in deep burrows
+@ hibernation | Winter sleep of an animal
+@ cloaca | The chamber through which faeces, urine and sperms or eggs pass out
+@ nuptial pad | A structure on the first digit of the forelimbs of the male
+@ tympanum | The membranous ear that receives sound signals
+% What is true of {} of the frog? | the heart = It has three chambers ; the skin = It is moist and helps in respiration ; the kidneys = They are dark red and bean-shaped ; the hind limbs = They end in five webbed digits ; the red blood cells = They are nucleated and contain haemoglobin
+? What is the scientific name of the common Indian frog? | Rana tigrina | Pheretima posthuma | Periplaneta americana | Bufo bufo | It is found near ponds and in moist places.
+? How do frogs breathe in water? | Through the skin | Through gills | Through the lungs | Through the ears | On land the buccal cavity, the skin and the lungs are the respiratory organs.
+? Where does fertilisation take place in frogs? | Outside the body in water | Inside the body | On trees | In the cloaca of the male | A female can lay 2,500 to 3,000 ova at a time.
+?2 What nitrogenous waste does a frog excrete? | Urea | Uric acid | Ammonia only | Guanine | It is therefore a ureotelic animal.
+=== 11-bio-8
+@ fluid mosaic model | The model of the cell membrane proposed by Singer and Nicolson in 1972
+@ plasmid | Small circular DNA outside the genomic DNA of a bacterium
+@ thylakoids | Flattened sacs in the stroma that carry chlorophyll
+@ nucleolus | The spherical site of active synthesis of ribosomal RNA
+@ centromere | The primary constriction that holds the two chromatids together
+@ polysome | Several ribosomes attached to one messenger RNA
+% Which organelle does this: {}? | produces energy in the form of ATP = Mitochondrion ; digests carbohydrates, proteins, lipids and nucleic acids with hydrolytic enzymes = Lysosome ; packages materials and forms glycoproteins = Golgi apparatus ; makes proteins with ribosomes on its surface = Rough endoplasmic reticulum ; forms the spindle in dividing animal cells = Centrosome
+? Who first explained that new cells arise from existing cells? | Rudolf Virchow | Robert Brown | Anton von Leeuwenhoek | Matthias Schleiden | He expressed it as omnis cellula-e cellula in 1855.
+? Which ribosomes do prokaryotes have? | 70S | 80S | 60S | 40S | They consist of the subunits 50S and 30S.
+?2 What arrangement of microtubules has the axoneme of a cilium? | 9 + 2 | 9 + 0 | 7 + 2 | 12 + 1 | Nine pairs of doublets surround a pair in the centre.
+?2 What is a chromosome with a terminal centromere called? | Telocentric | Metacentric | Acrocentric | Submetacentric | In a metacentric chromosome the two arms are equal.
+=== 11-bio-9
+@ amino acids | Organic compounds with an amino group and an acidic group on the same carbon
+@ secondary metabolites | Alkaloids, rubber, essential oils, antibiotics and gums
+@ active site | The pocket of an enzyme into which the substrate fits
+@ peptide bond | The bond that links amino acids in a protein
+@ apoenzyme | The protein part of an enzyme that also needs a cofactor
+@ ribozymes | Nucleic acids that behave like enzymes
+% What is the building block or type of {}? | cellulose = Polymer of glucose ; inulin = Polymer of fructose ; collagen = Protein, the most abundant in animals ; RuBisCO = Protein, the most abundant in the whole biosphere ; lecithin = Phospholipid
+? Which is the simplest amino acid? | Glycine | Alanine | Serine | Lysine | Its R group is a hydrogen atom.
+? What do enzymes lower? | The activation energy | The temperature of the body | The amount of product | The pH of the blood | Reactions therefore proceed much faster.
+?2 Which substance inhibits succinic dehydrogenase because it resembles succinate? | Malonate | Glucose | Zinc | Haem | This is called competitive inhibition.
+?2 Which bases are purines? | Adenine and guanine | Cytosine and thymine | Uracil and thymine | Adenine and uracil | The others are pyrimidines.
+=== 11-bio-10
+@ interphase | The phase in which the cell prepares for division by growth and DNA replication
+@ quiescent stage | The stage G0 in which a cell stays metabolically active without dividing
+@ karyokinesis | The division of the nucleus
+@ cytokinesis | The division of the cytoplasm
+@ synapsis | The pairing of homologous chromosomes
+@ chiasmata | The X-shaped structures at the sites of crossing over
+% In which phase or stage does this happen: {}? | DNA is synthesised and doubled = S phase ; chromosomes lie at the equator = Metaphase ; centromeres split and chromatids move to the poles = Anaphase ; crossing over takes place = Pachytene ; synaptonemal complex is formed = Zygotene ; the nuclear envelope forms again = Telophase
+? How long does the cell cycle of a human cell take in culture? | About 24 hours | About 90 minutes | About a week | About a minute | Yeast can finish the cycle in about 90 minutes.
+? How do plant cells divide their cytoplasm? | A cell plate grows from the centre outwards | A furrow grows inwards | The nucleus cuts it | The wall dissolves | In animal cells a furrow appears in the plasma membrane.
+?2 What is the significance of meiosis? | It keeps the chromosome number constant and increases variability | It repairs wounds | It doubles the chromosomes in every generation | It replaces blood cells | Mitosis is responsible for growth and repair.
+=== 11-bio-11
+@ reaction centre | The single chlorophyll a molecule that forms the centre of a photosystem
+@ photophosphorylation | The synthesis of ATP from ADP and phosphate in the presence of light
+@ carboxylation | The step in which carbon dioxide is joined to RuBP
+@ Kranz anatomy | The special leaf anatomy of C4 plants with large bundle sheath cells
+@ photorespiration | A wasteful pathway in C3 plants in which RuBisCO binds oxygen
+@ photolysis | The splitting of water into protons, electrons and oxygen
+% What did {} show? | Joseph Priestley = Plants restore to the air what candles and breathing animals remove ; Jan Ingenhousz = Sunlight is essential for the process ; Julius von Sachs = Glucose is made and usually stored as starch ; T.W. Engelmann = The action spectrum of photosynthesis with bacteria ; Cornelius van Niel = The oxygen comes from water
+? Which pigment is the chief pigment of photosynthesis? | Chlorophyll a | Chlorophyll b | Xanthophyll | Carotene | The others are accessory pigments that also protect it.
+? At which wavelength does the reaction centre of photosystem I absorb? | 700 nm | 680 nm | 450 nm | 550 nm | It is called P700, in photosystem II it is P680.
+? What is the first stable product of the Calvin cycle? | 3-phosphoglyceric acid | Oxaloacetic acid | Glucose | Starch | In C4 plants it is oxaloacetic acid.
+?2 How many ATP and NADPH are needed for each molecule of carbon dioxide in the Calvin cycle? | 3 ATP and 2 NADPH | 2 ATP and 3 NADPH | 1 ATP and 1 NADPH | 18 ATP and 12 NADPH | For one glucose 18 ATP and 12 NADPH are required.
+?2 Which enzyme fixes carbon dioxide in the mesophyll cells of maize? | PEP carboxylase | RuBisCO | Nitrogenase | Amylase | Maize is a C4 plant.
+=== 11-bio-12
+@ glycolysis | The partial oxidation of glucose to two molecules of pyruvic acid
+@ fermentation | The incomplete oxidation of glucose without oxygen
+@ respiratory quotient | The ratio of carbon dioxide evolved to oxygen consumed
+@ respiratory substrates | The compounds that are oxidised to release energy
+@ amphibolic pathway | A pathway in which both breakdown and synthesis take place
+@ electron transport system | The chain of carriers in the inner mitochondrial membrane
+% Where does this take place: {}? | glycolysis = Cytoplasm ; the Krebs cycle = Matrix of the mitochondrion ; electron transport = Inner membrane of the mitochondrion ; the light reactions of photosynthesis = Grana of the chloroplast
+? How many molecules of ATP does glycolysis yield directly as a net gain? | 2 | 4 | 36 | 8 | Four are formed and two are used up.
+? What is the final acceptor of hydrogen in aerobic respiration? | Oxygen | Carbon dioxide | Pyruvic acid | NAD | It is reduced to water.
+? What is the respiratory quotient of carbohydrates? | 1 | 0.7 | 0.9 | 1.5 | Equal amounts of carbon dioxide and oxygen are exchanged. For fats it is about 0.7.
+?2 At which alcohol concentration do yeasts poison themselves to death? | About 13 per cent | About 1 per cent | About 40 per cent | About 75 per cent | Stronger drinks are obtained by distillation.
+?2 Which is the first member of the Krebs cycle? | Citric acid | Succinic acid | Malic acid | Lactic acid | It forms from oxaloacetic acid, acetyl CoA and water.
+=== 11-bio-13
+@ growth | An irreversible permanent increase in size of an organ or a cell
+@ differentiation | Cells mature to perform specific functions
+@ dedifferentiation | Living cells that had lost the capacity to divide regain it
+@ plasticity | Plants form different structures in response to the environment
+@ apical dominance | The growing tip inhibits the growth of the lateral buds
+@ bolting | Elongation of the internodes just before flowering
+% Which plant growth regulator is this: {}? | first isolated from the tips of oat coleoptiles, helps rooting of cuttings = Auxin ; found through the foolish seedling disease of rice = Gibberellin ; discovered in autoclaved herring sperm DNA, promotes cell division = Cytokinin ; a gas that ripens fruits = Ethylene ; the stress hormone that closes stomata = Abscisic acid
+? What shape has the growth curve of an organ in its natural environment? | Sigmoid | Straight line | Circle | Falling line | It shows a lag phase, a log phase and a stationary phase.
+? Which synthetic auxin kills dicot weeds? | 2,4-D | GA3 | Kinetin | Ethephon | It does not affect mature monocot plants.
+?2 Which of these shows plasticity? | Different leaves of the same cotton plant when young and mature | A fruit that falls | A dead seed | Wood that burns | This phenomenon is called heterophylly.
+=== 11-bio-14
+@ tidal volume | The volume of air breathed in or out in normal respiration, about 500 mL
+@ residual volume | The air that stays in the lungs even after a forcible expiration
+@ carbonic anhydrase | The enzyme of red blood cells that speeds up the formation of bicarbonate
+@ alveoli | Thin-walled, vascularised bags at the end of the bronchioles
+@ oxyhaemoglobin | The compound of oxygen with the red pigment of the blood
+@ asthma | Difficulty in breathing due to inflammation of bronchi and bronchioles
+% With which organ does {} breathe? | an earthworm = Moist cuticle ; an insect = Network of tracheal tubes ; a fish = Gills ; a mammal = Lungs
+? How many times does a healthy person breathe per minute? | 12 to 16 | 40 to 50 | 70 to 75 | 2 to 4 | A spirometer measures the volumes of air.
+? How is most of the carbon dioxide transported in the blood? | As bicarbonate | Dissolved in plasma | As carbamino-haemoglobin | As carbon monoxide | About 70 per cent is carried in this way.
+? What happens to the diaphragm in inspiration? | It contracts and flattens | It relaxes and becomes dome-shaped | It moves sideways | It does not move | The volume of the thorax increases and the pressure in the lungs falls.
+?2 Which condition favours the binding of oxygen to haemoglobin in the alveoli? | High oxygen pressure and low carbon dioxide pressure | High temperature | High acidity | Low oxygen pressure | In the tissues opposite conditions release the oxygen.
+?2 In which disease are the alveolar walls damaged, mostly by smoking? | Emphysema | Asthma | Malaria | Goitre | The surface for the exchange of gases becomes smaller.
+=== 11-bio-15
+@ plasma | The straw-coloured fluid that makes up nearly 55 per cent of the blood
+@ erythrocytes | Red cells without a nucleus in humans, with a life span of 120 days
+@ thrombocytes | Cell fragments that help in the clotting of blood
+@ lymph | The colourless tissue fluid with lymphocytes that is drained back into the veins
+@ stroke volume | The blood pumped by each ventricle in one beat, about 70 mL
+@ angina | Acute chest pain when not enough oxygen reaches the heart muscle
+% What is the job of {}? | the sino-atrial node = It starts the heartbeat as the pacemaker ; the tricuspid valve = It guards the opening between right atrium and right ventricle ; the pulmonary artery = It carries deoxygenated blood to the lungs ; neutrophils and monocytes = They destroy foreign organisms ; fibrinogens = They are needed for coagulation
+? Which blood group is the universal donor? | O | A | B | AB | It has no antigens A or B on its red cells.
+? How long is one cardiac cycle? | 0.8 seconds | 0.1 seconds | 8 seconds | 1.8 seconds | The heart beats about 72 times per minute.
+? What does the QRS complex in an ECG represent? | Depolarisation of the ventricles | Depolarisation of the atria | Repolarisation of the ventricles | The end of digestion | The P wave stands for the atria.
+?2 When does erythroblastosis foetalis threaten a baby? | Mother Rh negative, foetus Rh positive in a later pregnancy | Both Rh positive | Mother Rh positive, foetus Rh negative | Both have blood group O | Anti-Rh antibodies given after the first delivery prevent it.
+=== 11-bio-16
+@ nephron | The functional unit of the kidney
+@ glomerulus | A tuft of capillaries formed by the afferent arteriole
+@ ultrafiltration | The filtration of blood through three layers in the Malpighian body
+@ micturition | The release of urine
+@ uremia | The accumulation of urea in the blood
+@ haemodialysis | The removal of urea with an artificial kidney
+% What is the main nitrogenous waste or excretory organ here: {}? | bony fishes and aquatic insects = Ammonia ; mammals and marine fishes = Urea ; birds and land snails = Uric acid ; cockroach = Malpighian tubules ; earthworm = Nephridia
+? How much filtrate do the kidneys form per minute? | About 125 mL | About 5 mL | About 1 litre | About 700 mL | This is 180 litres per day, of which nearly 99 per cent is reabsorbed.
+? Which hormone prevents too much loss of water? | ADH | Insulin | Thyroxine | ANF | It is released from the hypothalamus via the posterior pituitary.
+? In which part does most reabsorption take place? | Proximal convoluted tubule | Bowman's capsule | Glomerulus | Urethra | Its brush border epithelium increases the surface.
+?2 What does the presence of glucose and ketone bodies in urine indicate? | Diabetes mellitus | Kidney stones | Gout | Anaemia | The conditions are called glycosuria and ketonuria.
+?2 Which mechanism helps to concentrate the urine? | Counter current mechanism | Sliding filament mechanism | Double circulation | Diffusion of gases | Henle's loop and the vasa recta keep up a gradient of NaCl and urea.
+=== 11-bio-17
+@ sarcomere | The functional unit of contraction between two Z lines
+@ myoglobin | The red pigment of muscles that stores oxygen
+@ sarcoplasmic reticulum | The store house of calcium ions in a muscle fibre
+@ gout | Inflammation of joints due to uric acid crystals
+@ osteoporosis | An age-related disorder with decreased bone mass
+@ tetany | Rapid spasms in muscle due to low calcium in the body fluid
+% Which type of joint is this: {}? | shoulder = Ball and socket joint ; knee = Hinge joint ; between atlas and axis = Pivot joint ; between the carpals = Gliding joint ; between carpal and metacarpal of the thumb = Saddle joint
+? How many bones has an adult human? | 206 | 300 | 126 | 80 | The axial skeleton has 80 of them.
+? How many cervical vertebrae do almost all mammals have? | 7 | 12 | 5 | 26 | There are 12 thoracic and 5 lumbar vertebrae in humans.
+? Which protein forms the thick filaments? | Myosin | Actin | Troponin | Keratin | Its head has a binding site for ATP.
+?2 What happens during contraction according to the sliding filament theory? | Thin filaments slide over thick ones and the I bands shorten | The thick filaments dissolve | The A band disappears | The Z lines move apart | The A bands keep their length.
+?2 Which autoimmune disorder affects the neuromuscular junction? | Myasthenia gravis | Muscular dystrophy | Arthritis | Tetany | It leads to fatigue and weakening of muscles.
+=== 11-bio-18
+@ neuron | The structural and functional unit of the neural system
+@ synapse | The junction between two neurons
+@ neurotransmitters | Chemicals that carry impulses across the synaptic cleft
+@ action potential | The reversed polarity of the membrane that is termed a nerve impulse
+@ meninges | The three membranes that cover the brain
+@ corpus callosum | The tract of nerve fibres that connects the two cerebral hemispheres
+% Which part of the brain is responsible for {}? | respiration and cardiovascular reflexes = Medulla oblongata ; body temperature, hunger and thirst = Hypothalamus ; coordination of sensory and motor signals = Thalamus ; memory, communication and intersensory associations = Association areas of the cerebral cortex
+? Which ions does the sodium-potassium pump move? | 3 sodium ions out for 2 potassium ions in | 2 sodium ions in for 3 potassium ions out | 1 sodium ion out for 1 potassium ion in | Only calcium ions | The outside of the resting membrane stays positively charged.
+? What are the gaps between two myelin sheaths called? | Nodes of Ranvier | Nissl's granules | Synaptic knobs | Dendrites | They make the conduction of the impulse faster.
+? Which is the outermost layer of the meninges? | Dura mater | Pia mater | Arachnoid | Cortex | Pia mater is in contact with the brain tissue.
+?2 Why is transmission across an electrical synapse faster? | The membranes are very close and current flows directly | It uses more chemicals | It needs no neuron | It has a wide cleft | Such synapses are rare in our system.
+=== 11-bio-19
+@ hormones | Non-nutrient chemicals that act as intercellular messengers in trace amounts
+@ thyroxine | A hormone that needs iodine and regulates the basal metabolic rate
+@ insulin | The hormone of the beta cells that lowers blood glucose
+@ glucagon | The hormone of the alpha cells that raises blood glucose
+@ melatonin | The hormone of the pineal gland that helps to regulate the sleep-wake cycle
+@ goitre | Enlargement of the thyroid gland due to a lack of iodine
+% Which gland or organ secretes {}? | growth hormone = Anterior pituitary ; adrenaline = Adrenal medulla ; cortisol = Adrenal cortex ; thymosins = Thymus ; erythropoietin = Kidney ; atrial natriuretic factor = Heart
+? Which hormones are called emergency hormones? | Adrenaline and noradrenaline | Insulin and glucagon | Oxytocin and prolactin | FSH and LH | They increase alertness, heartbeat and the breakdown of glycogen.
+? Which hormone causes contraction of the uterus at childbirth? | Oxytocin | Vasopressin | Prolactin | Thyrocalcitonin | It is released by the posterior pituitary.
+?2 How do protein hormones act on a cell? | They bind to receptors on the membrane and use a second messenger | They enter the nucleus directly | They dissolve the membrane | They become enzymes in the blood | Cyclic AMP is an example of a second messenger.
+?2 Which condition results from too little hormone of the adrenal cortex? | Addison's disease | Cretinism | Gigantism | Graves' disease | It causes acute weakness and fatigue.

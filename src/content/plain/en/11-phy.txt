@@ -1,0 +1,154 @@
+=== 11-phy-1
+@ base units | The units of the fundamental quantities such as length, mass and time
+@ derived units | Units that are combinations of the units of fundamental quantities
+@ significant figures | The reliable digits of a measurement and the first uncertain digit
+@ dimensions of a quantity | The powers to which the base quantities are raised to represent it
+@ homogeneity | The rule that only quantities with the same dimensions can be added
+% What is the SI unit of {}? | electric current = ampere ; thermodynamic temperature = kelvin ; amount of substance = mole ; luminous intensity = candela
+? How many base units does the SI have? | 7 | 5 | 9 | 3 | They are metre, kilogram, second, ampere, kelvin, mole and candela.
+?2 What can dimensional analysis not find? | Dimensionless constants in a formula | Wrong equations | The relation between units | The form of a formula with three quantities | The factor $2π$ in the formula of a pendulum, for example, stays unknown.
+=== 11-phy-2
+@ instantaneous velocity | The limit of the average velocity as the time interval becomes very small
+@ acceleration | The rate of change of velocity with time
+@ free fall | Motion under the influence of gravity alone, when air resistance is neglected
+@ stopping distance | The distance a vehicle covers after the brakes are applied
+@ reaction time | The time a person takes to observe, think and act
+% What does this graph or area give: {}? | the slope of a position-time graph = Velocity ; the slope of a velocity-time graph = Acceleration ; the area under a velocity-time graph = Displacement ; a straight line parallel to the time axis in a position-time graph = An object at rest
+? When is the magnitude of the average velocity equal to the average speed? | When the motion is along a straight line in one direction | Always | Never | Only when the body turns round | Otherwise the average speed is larger.
+?2 A ball is thrown up. What is its acceleration at the highest point? | $g$ downwards | Zero | $g$ upwards | It changes its sign | Only the velocity is zero there.
+?2 If the speed of a car is doubled, how does the stopping distance change for the same braking? | It becomes four times as long | It becomes twice as long | It stays the same | It becomes half | $d = {{v²//2a}}$, so it is proportional to the square of the speed.
+=== 11-phy-3
+@ scalar | A quantity with magnitude only
+@ vector | A quantity with magnitude and direction that obeys the triangle law of addition
+@ unit vector | A vector of magnitude one that points in a particular direction
+@ projectile | An object that is in flight after being thrown
+@ centripetal acceleration | The acceleration directed towards the centre in uniform circular motion
+% What is true of {} of a projectile, if air resistance is neglected? | the horizontal component of velocity = It stays constant ; the path = It is a parabola ; the range at 45° = It is the maximum for a given speed ; the vertical component of velocity at the top = It is zero
+? Which of these is a vector? | Displacement | Distance | Mass | Temperature | Velocity, acceleration and force are vectors too.
+?2 Two balls are projected at the same speed at 30° and 60°. What is the same for both? | The horizontal range | The maximum height | The time of flight | The path | Angles that add up to 90° give equal ranges.
+?2 Is the velocity constant in uniform circular motion? | No, its direction changes at every point | Yes, because the speed is constant | Yes, because there is no force | No, its magnitude increases | A change of direction is also an acceleration.
+=== 11-phy-4
+@ inertia | The resistance of a body to a change of its state of rest or motion
+@ momentum | The product of the mass and the velocity of a body
+@ impulse | The product of force and time, equal to the change in momentum
+@ static friction | The friction that opposes impending motion
+@ equilibrium of a particle | The situation in which the net external force is zero
+% Which law or idea explains this: {}? | a passenger is thrown forward when the bus stops = First law of motion ; a cricketer draws the hands backwards while catching = Second law of motion ; a gun recoils when it is fired = Third law of motion ; the total momentum of two colliding balls stays the same = Conservation of momentum
+? On what does the limiting static friction depend? | The nature of the surfaces and the normal force | The area of contact | The colour of the surfaces | The speed | $f~{s} = μ~{s} N$ at most.
+? Why do action and reaction not cancel each other? | They act on different bodies | They act at different times | They have different magnitudes | They are not forces | Only forces on the same body can be added for that body.
+?2 Why are curved roads banked? | A part of the normal force supplies the centripetal force | Rain water collects there | The cars become lighter | The friction disappears | This reduces the wear of the tyres.
+=== 11-phy-5
+@ work | The product of the displacement and the component of force along it
+@ kinetic energy | The energy a body has because of its motion
+@ potential energy | The stored energy due to position or configuration
+@ conservative force | A force for which the work done depends only on the end points
+@ power | The rate at which work is done
+@ elastic collision | A collision in which the total kinetic energy is conserved as well
+% How large is the work done, positive, negative or zero, {}? | by friction on a sliding block = Negative ; by gravity on a falling stone = Positive ; by the normal force on a block that moves along a table = Zero, because it is perpendicular to the displacement ; by the force of gravity on a satellite over one full circular orbit = Zero, since the speed stays constant
+? What does the work-energy theorem say? | The change in kinetic energy equals the work done by the net force | Energy is always lost | Work is equal to power | Force equals energy | It is the integral form of the second law.
+? How many joules are one kilowatt hour? | $3.6 × 10^{6}$ J | $1000$ J | $3600$ J | $4.18$ J | One kWh is 1000 W used for 3600 s.
+?2 Which spring has the larger potential energy, one stretched by $x$ or the same one stretched by $2x$? | The second, by a factor of four | The second, by a factor of two | Both the same | The first | The energy grows with the square: $V = {{1//2}} kx²$.
+?2 Two bodies stick together after a collision. What is conserved? | Only the total momentum | Only the kinetic energy | Momentum and kinetic energy | Nothing | Such a collision is completely inelastic.
+=== 11-phy-6
+@ rigid body | A body with a perfectly definite and unchanging shape
+@ centre of mass | The point that moves as if all the mass and all external forces were concentrated there
+@ torque | The turning effect of a force, $r × F$
+@ angular momentum | The moment of the linear momentum about a point
+@ moment of inertia | The quantity in rotation that corresponds to mass in linear motion
+@ couple | A pair of equal and opposite forces with different lines of action
+% What corresponds in rotation to {}? | force = Torque ; mass = Moment of inertia ; linear momentum = Angular momentum ; linear velocity = Angular velocity
+% What is the moment of inertia of {} about the given axis? | a thin ring about its central axis = $MR²$ ; a solid disc about its central axis = ${{1//2}} MR²$ ; a solid sphere about a diameter = ${{2//5}} MR²$ ; a thin rod about a perpendicular axis through its midpoint = ${{1//12}} ML²$
+? Why does a skater spin faster with folded arms? | The moment of inertia becomes smaller while the angular momentum is conserved | The mass becomes smaller | The torque increases | The friction disappears | $Iω$ stays constant without external torque.
+?2 When is a rigid body in mechanical equilibrium? | When total force and total torque are both zero | When only the force is zero | When it does not touch the ground | When it rotates faster and faster | Then neither linear nor angular momentum changes.
+=== 11-phy-7
+@ law of areas | The line from the sun to a planet sweeps out equal areas in equal times
+@ law of periods | The square of the period is proportional to the cube of the semi-major axis
+@ gravitational constant | The quantity $G$ first measured by Henry Cavendish in 1798
+@ escape speed | The least speed with which a body must be thrown up to leave the earth for ever
+@ earth satellites | Objects that revolve around the earth
+% How does the acceleration due to gravity change {}? | with height above the surface = It becomes smaller ; with depth below the surface = It becomes smaller and is zero at the centre ; on the surface of the moon = It is about one sixth of the value on the earth ; from the equator to the poles = It becomes slightly larger
+? What is the escape speed from the earth? | About 11.2 km/s | About 7.9 km/s | About 2.3 km/s | About 300 km/s | From the moon it is about 2.3 km/s, so the moon has no atmosphere.
+? In which orbit do planets move according to the first law of Kepler? | In an ellipse with the sun at one focus | In a circle with the earth in the centre | In a parabola | In a spiral | The orbits were found from the data of Tycho Brahe.
+?2 What is the total energy of a satellite in a circular orbit? | Negative | Positive | Zero | Equal to its mass | A positive energy would mean that it escapes.
+?2 If the distance between two masses is doubled, what happens to the force? | It becomes one fourth | It becomes half | It doubles | It stays the same | The force follows an inverse square law.
+=== 11-phy-8
+@ elasticity | The property by which a body regains its original size and shape
+@ stress | The restoring force per unit area
+@ strain | The change in dimension divided by the original dimension
+@ yield strength | The stress at which the material starts to deform permanently
+@ ductile material | A material with a large plastic region that can be drawn into wires
+@ elastomers | Substances such as rubber that can be stretched to large strains
+% Which modulus is this: {}? | tensile stress divided by longitudinal strain = Young's modulus ; shearing stress divided by shearing strain = Shear modulus ; hydraulic stress divided by volume strain = Bulk modulus ; the reciprocal of the bulk modulus = Compressibility
+? What does Hooke's law say? | For small deformations stress is proportional to strain | Stress is always constant | Strain has the unit newton | Every body is rigid | It holds for most materials within the elastic limit.
+? What is the SI unit of stress? | Pascal | Newton | Joule | It has no unit | Strain is a pure number.
+?2 Which is more elastic in the sense of physics, steel or rubber? | Steel, because it needs a greater stress for the same strain | Rubber, because it stretches more | Both the same | Neither | The Young's modulus of steel is much larger.
+=== 11-phy-9
+@ Pascal's law | Pressure applied to an enclosed fluid is transmitted equally in all directions
+@ streamline flow | A flow in which each particle passing a point follows the same path
+@ viscosity | The internal friction between layers of a fluid
+@ surface tension | The force per unit length in the surface of a liquid
+@ terminal velocity | The constant speed that a body reaches when it falls through a fluid
+@ gauge pressure | The pressure above the atmospheric pressure
+% Which principle is used here: {}? | hydraulic lift and brakes = Pascal's law ; the lift on the wing of an aeroplane = Bernoulli's principle ; the rise of water in a narrow tube = Capillarity ; the speed of flow in a narrow part of a pipe = Equation of continuity
+? Which statement about the pressure in a liquid at rest is right? | It increases with depth | It depends on the shape of the vessel | It is the same at all depths | It acts only downwards | At the depth $h$ it is $P = P~{a} + ρgh$.
+? How does the viscosity of liquids change when they are heated? | It decreases | It increases | It stays the same | It becomes zero at once | In gases it increases with the temperature.
+?2 Why are small raindrops spherical? | Surface tension makes the surface as small as possible | Air presses them | Gravity acts only on one side | They rotate | For a given volume the sphere has the least surface.
+?2 What does Bernoulli's equation express? | The conservation of energy for the flow of an ideal fluid | The conservation of mass | The law of gravity | The third law of motion | Pressure is lower where the speed is higher.
+=== 11-phy-10
+@ temperature | A relative measure of the hotness or coldness of a body
+@ specific heat capacity | The heat needed per unit mass for a rise of temperature by one unit
+@ latent heat | The heat per unit mass that is transferred during a change of state
+@ sublimation | The change from the solid to the vapour state without becoming liquid
+@ black body | A body that absorbs all the radiation that falls on it
+@ regelation | Refreezing of water after ice has melted under pressure
+% Which way of heat transfer is this: {}? | a metal spoon becomes hot in a cup of tea = Conduction ; sea breeze and hot water rising in a pot = Convection ; heat from the sun reaches the earth = Radiation ; heat used at the boiling point without a rise of temperature = Latent heat of vaporisation
+? How is the temperature in kelvin found from degrees Celsius? | Add 273.15 | Subtract 273.15 | Multiply by 1.8 | Add 32 | Absolute zero is −273.15 °C.
+? At which temperature does water have its greatest density? | 4 °C | 0 °C | 100 °C | 25 °C | Lakes therefore freeze from the top.
+?2 A rod has the coefficient of linear expansion $α$. What is the coefficient of volume expansion of the material? | $3α$ | $2α$ | $α$ | ${{α//3}}$ | For the area it is $2α$.
+?2 What does Wien's displacement law state? | $λ~{m} T$ is constant | $λ~{m}$ grows with $T$ | Heat is proportional to $T$ | Colour does not depend on temperature | Hotter bodies radiate most strongly at shorter wavelengths.
+=== 11-phy-11
+@ zeroth law of thermodynamics | Two systems in thermal equilibrium with a third one are in equilibrium with each other
+@ internal energy | The sum of the kinetic and potential energies of the molecules in a system
+@ isothermal process | A process at constant temperature
+@ adiabatic process | A process without flow of heat between the system and the surroundings
+@ quasi-static process | An infinitely slow process in which the system stays in equilibrium
+@ reversible process | A process that can be turned back so that system and surroundings return to their initial states
+% What is zero in {}? | an isochoric process = The work done ; an adiabatic process = The heat exchanged ; an isothermal process of an ideal gas = The change in internal energy ; an isobaric process = The change in pressure
+? What does the first law of thermodynamics express? | The conservation of energy | The conservation of momentum | The increase of entropy | The law of gravity | Heat supplied raises the internal energy or does work: $ΔQ = ΔU + ΔW$.
+? Can a heat engine convert all heat into work? | No, this is forbidden by the second law | Yes, with good oil | Yes, at high pressure | Only in winter | Some heat must be given to a colder reservoir.
+?2 On what does the efficiency of a Carnot engine depend? | Only on the temperatures of the two reservoirs | On the working substance | On the size of the engine | On the speed | With the temperatures in kelvin: $η = 1 − {{T~{2}//T~{1}}}$.
+?2 For one mole of an ideal gas, what is $C~{P} − C~{V}$? | $R$ | $2R$ | ${{R//2}}$ | Zero | At constant pressure the gas also does work.
+=== 11-phy-12
+@ ideal gas | A gas that satisfies $PV = nRT$ exactly at all pressures and temperatures
+@ mean free path | The average distance a molecule travels between two collisions
+@ degrees of freedom | The number of independent ways in which a molecule can have energy
+@ Avogadro's law | Equal volumes of gases at the same temperature and pressure have equal numbers of molecules
+@ rms speed | The square root of the mean of the squared speeds
+% What does this relation describe: {}? | $PV$ is constant at constant temperature = Boyle's law ; $V$ is proportional to $T$ at constant pressure = Charles' law ; the total pressure is the sum of the partial pressures = Dalton's law ; every degree of freedom has the energy ${{1//2}} k~{B}T$ = Law of equipartition of energy
+? On what does the average kinetic energy of a gas molecule depend? | Only on the absolute temperature | On the pressure | On the volume | On the mass of the molecule | It is ${{3//2}} k~{B}T$ for each molecule.
+? How many degrees of freedom has a molecule of a monatomic gas? | 3 | 5 | 6 | 1 | A rigid diatomic molecule has 5.
+?2 At the same temperature, which molecules move fastest? | Hydrogen | Oxygen | Nitrogen | Carbon dioxide | The rms speed is proportional to ${{1//√{m}}}$.
+?2 When do real gases behave most like an ideal gas? | At low pressure and high temperature | At high pressure and low temperature | Near liquefaction | At absolute zero | The molecules are then far apart and hardly interact.
+=== 11-phy-13
+@ periodic motion | A motion that repeats itself at regular intervals of time
+@ amplitude | The greatest displacement from the mean position
+@ simple harmonic motion | A motion in which the force is proportional to the displacement and directed towards the centre
+@ phase constant | The value of the phase at the time zero
+@ simple pendulum | A small bob on a light thread that oscillates about the vertical
+% What is the value at this place in simple harmonic motion: {}? | speed at the mean position = Maximum ; speed at the extreme position = Zero ; acceleration at the mean position = Zero, because the displacement is zero ; potential energy at the extreme position = Maximum, equal to the total energy
+? On what does the period of a simple pendulum depend? | Length and acceleration due to gravity | Mass of the bob | Material of the thread | Amplitude, even for small angles | For small angles $T = 2π√{{{L//g}}}$.
+? What is the relation of frequency and period? | $ν = {{1//T}}$ | $ν = T$ | $ν = 2T$ | $ν = {{2π//T}}$ | The angular frequency is $ω = 2πν$.
+?2 How does the period of a mass on a spring change if the mass becomes four times as large? | It doubles | It becomes four times as large | It becomes half | It stays the same | The period is $T = 2π√{{{m//k}}}$.
+?2 What happens to the period of a pendulum on the moon? | It becomes longer | It becomes shorter | It stays the same | The pendulum does not swing | The acceleration due to gravity is smaller there.
+=== 11-phy-14
+@ transverse wave | A wave in which the particles oscillate at right angles to the direction of travel
+@ longitudinal wave | A wave in which the particles oscillate along the direction of travel
+@ principle of superposition | The displacement of the medium is the sum of the displacements due to each wave
+@ standing wave | A wave pattern with fixed nodes and antinodes
+@ beats | The regular rise and fall of loudness from two sounds of close frequencies
+@ fundamental mode | The oscillation with the lowest natural frequency
+% Which kind of wave is this: {}? | sound in air = Longitudinal mechanical wave ; a wave on a stretched string = Transverse mechanical wave ; light in vacuum = Electromagnetic wave ; the wave that belongs to a moving electron = Matter wave
+? What does a mechanical wave carry from place to place? | Energy | Matter | Electric charge | Mass | The particles of the medium only oscillate.
+? What is the relation between speed, frequency and wavelength? | $v = νλ$ | $v = {{ν//λ}}$ | $v = {{λ//ν}}$ | $v = ν + λ$ | It holds for all progressive waves.
+?2 Why did Laplace correct Newton's formula for the speed of sound? | The changes of pressure are adiabatic, not isothermal | Air has no mass | Sound is transverse | The temperature was wrong | The corrected value of 331 m/s agrees with experiments.
+?2 Which harmonics are possible in a pipe closed at one end? | Only odd harmonics | Only even harmonics | All harmonics | None | A pipe open at both ends gives all of them.
