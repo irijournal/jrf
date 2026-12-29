@@ -1,0 +1,106 @@
+=== 10-sci-7
+@ binary fission | The division of a cell into two equal halves
+@ regeneration | The ability of an organism to grow a whole body from its cut pieces
+@ vegetative propagation | The growth of new plants from roots, stems or leaves
+@ pollination | The transfer of pollen from the stamen to the stigma
+@ fertilisation | The fusion of the male and female germ cells
+@ puberty | The period of adolescence in which the reproductive tissues begin to mature
+@ placenta | A disc in the uterine wall that gives the embryo glucose and oxygen from the mother's blood
+@ menstruation | The monthly breaking down of the uterine lining, which leaves the body as blood and mucus
+% How does this organism reproduce asexually: {}? | Hydra = Budding ; Spirogyra = Fragmentation ; Rhizopus = Spore formation ; Plasmodium = Multiple fission ; Bryophyllum = Buds on the leaves
+% What is the task of this part: {}? | testis = Forms sperms and testosterone ; ovary of a woman = Forms eggs and hormones ; oviduct = Place where the egg is fertilised ; uterus = Place where the embryo grows ; vas deferens = Carries the sperms
+? What does the ovary of a flower become after fertilisation? | Fruit | Seed | Petal | Pollen | The ovule becomes the seed, and the ovary ripens to form the fruit.
+?2 Which method of contraception also protects against infections such as HIV? | Condom | Oral pills | Copper-T | Surgery | Only a mechanical barrier prevents the transfer of germs during the sexual act.
+?2 Why is variation useful for a species? | Some individuals survive when the environment changes | It makes all individuals equal | It stops reproduction | It makes copying of DNA unnecessary | If all were alike, a drastic change could wipe out the whole population.
+=== 10-sci-8
+@ heredity | The passing of traits from parents to their children
+@ gene | A section of DNA that gives the information for one protein
+@ dominant trait | A trait that shows itself even if only one copy of the gene is present
+@ recessive trait | A trait that shows itself only if both copies of the gene are alike
+@ monohybrid cross | A cross between parents that differ in one pair of characters
+@ sex chromosomes | The pair of chromosomes that decides whether a child is a boy or a girl
+? Which plant did Mendel use for his experiments? | Garden pea | Maize | Wheat | Rose | It has many clearly different characters, such as round and wrinkled seeds.
+? Tall pea plants (TT) are crossed with short ones (tt). What do the plants of the F1 generation look like? | All tall | All short | Half tall, half short | Three quarters tall | All have the genes Tt, and tallness is dominant.
+?2 In which ratio do tall and short plants appear in the F2 generation? | 3 : 1 | 1 : 1 | 1 : 2 : 1 | 9 : 3 : 3 : 1 | The genotypes TT, Tt and tt appear in the ratio 1 : 2 : 1.
+?2 Which ratio of the F2 generation shows that two traits are inherited independently? | 9 : 3 : 3 : 1 | 3 : 1 | 1 : 1 | 1 : 2 : 1 | It is the result of a cross with two pairs of characters.
+? How many pairs of chromosomes does a human cell have? | 23 | 46 | 22 | 21 | 22 pairs are alike in men and women, one pair are the sex chromosomes.
+?2 Who decides by the chromosome whether a child is a boy? | The father | The mother | Both equally | The doctor | A child who gets the Y chromosome from the father will be a boy.
+?2 Which are the sex chromosomes of a man? | X and Y | X and X | Y and Y | Only X | Women have two X chromosomes.
+?a2 A blue-eyed child can have brown-eyed parents. | The gene for a recessive trait may be hidden in both parents. | 0 | Each parent may pass on the recessive copy.
+? What do we call the genetic make-up of an organism? | Genotype | Phenotype | Chromosome | Protein | The visible appearance is the phenotype.
+=== 10-sci-9
+@ principal focus | The point on the principal axis where rays parallel to the axis meet or from which they seem to come
+@ radius of curvature | The radius of the sphere of which the mirror forms a part
+@ magnification | The ratio of the height of the image to the height of the object
+@ refractive index | The ratio of the speed of light in the first medium to its speed in the second
+@ power of a lens | The reciprocal of the focal length in metres
+@ dioptre | The unit of the power of a lens
+@ real image | An image formed where the rays actually meet; it can be caught on a screen
+% Which mirror or lens is used here: {}? | rear-view mirror of a car = Convex mirror ; headlight of a car = Concave mirror ; magnifying glass = Convex lens ; dressing table = Plane mirror
+?2 A concave mirror has a radius of curvature of 30 cm. What is its focal length? | −15 cm | −30 cm | −60 cm | +30 cm | The focal length is half the radius and is negative for a concave mirror.
+?2 What is the power of a convex lens with a focal length of 50 cm? | +2 D | −2 D | +0.5 D | +50 D | $P = {{1//f}}$ with $f = 0.5$ m.
+?2 Light travels at $2 × 10^{8}$ m/s in glass and at $3 × 10^{8}$ m/s in air. What is the refractive index of glass? | 1.5 | 0.67 | 2.5 | 6 | $n = {{3 × 10^{8}//2 × 10^{8}}} = 1.5$.
+?2 Where must an object stand in front of a concave mirror for the image to be real and of the same size? | At the centre of curvature | At the focus | Between pole and focus | At infinity | The image then lies at $C$ too and is inverted.
+? How does a ray of light bend when it goes from air into glass? | Towards the normal | Away from the normal | Along the surface | It turns back | Glass is optically denser than air, light travels more slowly in it.
+?2 The magnification of a plane mirror is +1. What does this mean? | The image is upright and of the same size | The image is inverted | The image is twice as large | There is no image | The positive sign stands for a virtual, erect image.
+?2 An object 4 cm high gives an image 8 cm high and inverted. What is the magnification? | −2 | +2 | −0.5 | +4 | The height of the inverted image counts as negative: $m = {{−8//4}} = −2$.
+=== 10-sci-10
+@ accommodation | The ability of the eye lens to change its focal length
+@ near point | The least distance at which objects can be seen clearly without strain, about 25 cm
+@ cataract | A condition in which the lens of old people becomes milky and cloudy
+@ myopia | A defect in which near objects are seen clearly but distant objects are blurred
+@ hypermetropia | A defect in which distant objects are seen clearly but near objects are blurred
+@ dispersion | The splitting of light into its component colours
+@ Tyndall effect | The scattering of light by small particles that makes its path visible
+% What does this part of the eye do: {}? | cornea = Refracts most of the light that enters ; iris = Controls the size of the pupil ; retina = Screen on which the image is formed ; ciliary muscles = Change the curvature of the lens ; optic nerve = Carries the signals to the brain
+? Which lens corrects myopia? | Concave lens | Convex lens | Bifocal lens | Cylindrical lens | It moves the image of distant objects back onto the retina.
+? Which colour bends least in a prism? | Red | Violet | Green | Blue | Violet bends most; therefore the colours are separated.
+?2 Why is the clear sky blue? | Fine particles scatter blue light more than red | The sea colours it | The Sun sends only blue light | Red light is absorbed by the eye | Light with shorter wavelength is scattered more strongly by the molecules of air.
+?2 Why do stars twinkle? | Their light is refracted by air of changing density | They switch on and off | They move very fast | They are nearer than planets | Planets are near and look like extended sources, so they do not twinkle.
+?2 A person cannot see beyond 1.2 m clearly. Which defect is it? | Myopia | Hypermetropia | Presbyopia | Colour blindness | The far point is nearer than infinity.
+?2 How does the sky look to an astronaut far above the atmosphere? | Dark | Blue | Red | White | There are no particles that scatter the light.
+=== 10-sci-11
+@ electric current | The amount of charge that flows through a particular area in unit time
+@ potential difference | The work done to move a unit charge from one point to the other
+@ resistance | The property of a conductor to resist the flow of charges through it
+@ electric power | The rate at which electrical energy is used or dissipated in a circuit
+@ fuse | A safety device with a wire that melts when the current is too large
+@ resistivity | A characteristic property of a material, measured in ohm metre
+% In which unit is this measured: {}? | electric charge = Coulomb ; current = Ampere ; potential difference = Volt ; resistance = Ohm ; power = Watt ; commercial electrical energy = Kilowatt hour
+% How is this instrument connected or used: {}? | ammeter = In series with the circuit ; voltmeter = In parallel to the points | Without any circuit ; Only with a switch open
+?2 A bulb with a resistance of 1100 Ω is connected to 220 V. How large is the current? | 0.2 A | 5 A | 2 A | 0.5 A | $I = {{V//R}} = {{220//1100}} = 0.2$ A.
+?2 Resistors of 4 Ω and 12 Ω are connected in parallel. What is the equivalent resistance? | 3 Ω | 16 Ω | 8 Ω | 48 Ω | {{1//4}} + {{1//12}} = {{4//12}}, so $R = 3$ Ω.
+?2 Resistors of 5 Ω, 10 Ω and 15 Ω are connected in series to 30 V. How large is the current? | 1 A | 2 A | 3 A | 6 A | The total resistance is 30 Ω.
+?2 A heater of 1500 W runs 2 hours a day. How much energy does it use in 10 days? | 30 kWh | 3 kWh | 15 kWh | 300 kWh | 1.5 kW × 20 h = 30 kWh.
+?2 A wire is stretched to double its length with the same volume. How does the resistance change? | It becomes four times as large | It is doubled | It is halved | It stays the same | The length doubles and the area becomes half.
+? Why are the filaments of bulbs made of tungsten? | It has a very high melting point | It is cheap | It is an insulator | It is magnetic | Its melting point is 3380 °C, so it can glow without melting.
+=== 10-sci-12
+@ magnetic field | The region around a magnet in which its force can be detected
+@ solenoid | A coil of many circular turns of insulated copper wire wrapped closely in the shape of a cylinder
+@ electromagnet | A piece of soft iron magnetised by the current in a coil around it
+@ short circuit | The live wire and the neutral wire touch each other directly
+@ earth wire | A wire with green insulation that leads leakage current from the metal body of an appliance to the ground
+@ overloading | Too many appliances draw current from a single socket or circuit
+? Which scientist discovered in 1820 that a compass needle moves near a current? | Hans Christian Oersted | Michael Faraday | James Watt | Isaac Newton | He showed that electricity and magnetism are related.
+? In which direction do field lines run outside a magnet? | From the north pole to the south pole | From the south pole to the north pole | In circles around the north pole | They have no direction | Inside the magnet they run from south to north, so they are closed curves.
+?2 Which rule gives the direction of the field around a straight wire? | Right-hand thumb rule | Fleming's left-hand rule | Ohm's law | Law of reflection | The thumb points along the current, the fingers show the field.
+?2 What does the middle finger show in Fleming's left-hand rule? | The current | The force | The magnetic field | The speed | The forefinger shows the field and the thumb the force on the conductor.
+?2 How is the field inside a long solenoid? | The same at all points | Zero | Strongest at one end | Circular | The field lines are parallel straight lines there.
+? What is the colour of the live wire in the usual household wiring? | Red | Green | Black | Yellow | The neutral wire is black, the earth wire green.
+? What are the voltage and the frequency of household supply in India? | 220 V and 50 Hz | 110 V and 60 Hz | 220 V and 100 Hz | 440 V and 50 Hz | The potential difference between live and neutral wire is 220 V.
+?2 Two field lines never cross because | the needle would point in two directions at one place | they are too weak | they are made of iron | they repel all metals | At every point the field has only one direction.
+?2 When is the force on a wire in a magnetic field largest? | When the current is at right angles to the field | When it is parallel to the field | When no current flows | When the wire is short | If current and field are parallel, there is no force at all.
+=== 10-sci-13
+@ biodegradable | A substance that can be broken down by biological processes
+@ food chain | A series of organisms in which each one feeds on the one before
+@ trophic level | Each step of a food chain
+@ biological magnification | The growing concentration of harmful chemicals from one level of the food chain to the next
+@ ecosystem | All the interacting organisms of an area together with the non-living parts of the environment
+@ decomposers | Microorganisms that break down dead remains and waste into simple substances
+% Which role does this organism have in the food chain: {}? | grass = Producer ; grasshopper = Primary consumer ; frog that eats insects = Secondary consumer ; snake that eats frogs = Tertiary consumer ; bacteria and fungi = Decomposers
+? What share of the energy usually passes on to the next trophic level? | About 10 per cent | About 50 per cent | About 90 per cent | 1 per cent | The rest is lost as heat or used for work, digestion and growth.
+?2 Plants of a field receive energy, and 10,000 J are stored in them. How much reaches the secondary consumers? | 100 J | 1,000 J | 10 J | 5,000 J | Primary consumers get 1,000 J and secondary consumers 100 J.
+? Which gas protects the Earth from ultraviolet radiation? | Ozone | Oxygen | Carbon dioxide | Nitrogen | It is formed high in the atmosphere from oxygen by the action of UV radiation.
+? Which chemicals damage the ozone layer? | Chlorofluorocarbons | Carbohydrates | Nitrates | Vitamins | They were used in refrigerators and fire extinguishers. UNEP reached an agreement in 1987 to freeze their production.
+?2 Why do food chains rarely have more than four steps? | Very little usable energy is left | Animals are too large | Plants do not grow | Decomposers eat all | After four trophic levels hardly any energy remains.
+? Which of these is not biodegradable? | Plastic bag | Paper | Cotton cloth | Vegetable peels | Bacteria have no enzymes for plastics, so these stay in the environment for a long time.

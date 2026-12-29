@@ -1,0 +1,42 @@
+=== 10-mat-6
+? Two polygons with the same number of sides are similar when | their angles are equal and their sides are in the same ratio | their angles are equal | their sides are in the same ratio | their areas are equal | Both conditions are needed. A square and a rectangle have equal angles, but they are not similar.
+? Which figures are always similar? | Two equilateral triangles | Two isosceles triangles | Two rectangles | Two right triangles | All their angles are 60° and all sides of one stand in the same ratio to the sides of the other.
+? Which criterion is enough to show that two triangles are similar? | AA | A | SS | S | If two angles are equal, the third angles are equal too.
+?2 $D$ and $E$ are the midpoints of $AB$ and $AC$ in triangle $ABC$. What follows? | $DE$ is parallel to $BC$ and half as long | $DE$ is as long as $BC$ | $DE$ is perpendicular to $BC$ | $DE$ is twice as long as $BC$ | {{AD//DB}} = {{AE//EC}} = 1, so the converse of the basic proportionality theorem applies.
+?a2 Congruent triangles are always similar. | In congruent triangles the ratio of the corresponding sides is 1. | 0 | Equal sides mean the constant ratio 1, and the angles are equal.
+=== 10-mat-7
+? What is the distance of a point from the y-axis called? | Its abscissa or x-coordinate | Its ordinate | Its origin | Its quadrant | The y-coordinate, or ordinate, gives the distance from the x-axis.
+? How far is the point $P(x, y)$ from the origin? | $√{x² + y²}$ | $x + y$ | $√{x + y}$ | $x² + y²$ | Take the origin $(0, 0)$ as the second point of the distance formula.
+?2 Three points lie on one line when | the sum of two distances equals the third distance | all distances are equal | one distance is zero | the sum of two distances is larger than the third | If the sum is larger, the points form a triangle.
+?2 Which triangle has the corners $(0, 0)$, $(4, 0)$ and $(0, 4)$? | Right-angled and isosceles | Equilateral | Scalene | Isosceles without a right angle | Two sides are 4 long and stand on the axes; the third is $4√{2}$.
+=== 10-mat-8
+? In a right triangle, what is $sin A$? | {{opposite side//hypotenuse}} | {{adjacent side//hypotenuse}} | {{opposite side//adjacent side}} | {{hypotenuse//opposite side}} | The second ratio is the cosine, the third the tangent.
+? For which acute angle is $sin A = cos A$? | 45° | 30° | 60° | 90° | Both are {{1//√{2}}} there.
+? Which value is not defined? | $tan 90°$ | $sin 90°$ | $cos 90°$ | $tan 0°$ | $cos 90° = 0$, and division by zero is not possible.
+?2 $(1 − cos² A) × cosec² A$ is equal to | 1 | 0 | $cos² A$ | $tan² A$ | $1 − cos² A = sin² A$, and $sin² A × cosec² A = 1$.
+?a2 The value of $sin A$ is never greater than 1. | The hypotenuse is the longest side of a right triangle. | 0 | The opposite side is divided by a longer side.
+=== 10-mat-9
+? What is the angle of elevation? | The angle between the line of sight and the horizontal when we look up | The angle between two towers | The angle when we look down | The angle between a wall and the ground | When we look down at an object, the angle is called the angle of depression.
+? The angle of elevation of the Sun grows from 30° to 60°. What happens to the shadow of a pole? | It becomes shorter | It becomes longer | It stays the same | It disappears | At 60° the shadow is only one third as long as at 30°.
+?2 A tower and its shadow are equally long. How high does the Sun stand? | 45° | 30° | 60° | 90° | $tan θ = 1$ gives 45°.
+=== 10-mat-10
+? A line that meets a circle in two points is a | secant | tangent | radius | chord | A tangent has just one point in common with the circle.
+? How many tangents can be drawn to a circle from a point outside it? | 2 | 1 | 0 | Infinitely many | From a point on the circle there is one, from a point inside none.
+? What is the angle between a tangent and the radius at the point of contact? | 90° | 45° | 60° | 180° | The radius is the shortest way from the centre to the tangent.
+?2 The two tangents from an outer point to a circle are | equal in length | perpendicular to each other | parallel | of length equal to the radius | The two right triangles with the radii are congruent.
+=== 10-mat-11
+? What is the region between a chord and its arc called? | Segment | Sector | Semicircle | Diameter | A sector lies between two radii and an arc.
+? Which formula gives the area of a sector with the angle θ in degrees? | {{θ//360}} × $πr²$ | {{θ//360}} × $2πr$ | {{θ//180}} × $πr²$ | $πr²$ | The second formula gives the length of the arc.
+?2 How do we find the area of a minor segment? | Area of the sector minus area of the triangle | Area of the circle minus the sector | Area of the triangle minus the sector | Area of the sector plus the triangle | The triangle is formed by the chord and the two radii.
+=== 10-mat-12
+? Which formula gives the volume of a cylinder? | $πr²h$ | $2πrh$ | {{1//3}}$πr²h$ | {{4//3}}$πr³$ | A cone with the same base and height has one third of this volume.
+? What is the total surface of a solid hemisphere? | $3πr²$ | $2πr²$ | $4πr²$ | $πr²$ | The curved part has $2πr²$ and the flat circle $πr²$.
+?2 Two cubes with edges of 4 cm are joined end to end. What is the surface of the new solid? | 160 cm² | 192 cm² | 128 cm² | 96 cm² | Twelve faces have 192 cm²; two faces of 16 cm² each disappear at the joint.
+=== 10-mat-13
+? What does the mode of data tell? | The value that occurs most often | The middle value | The average | The largest value | For grouped data we find the class with the highest frequency.
+? What is the class mark of the class 20 to 30? | 25 | 20 | 30 | 10 | It is half the sum of the two class limits.
+? Which measure is found with the cumulative frequency? | Median | Mean | Mode | Range | We look for the class that contains the place {{n//2}}.
+=== 10-mat-14
+? What is the probability of an impossible event? | 0 | 1 | {{1//2}} | −1 | A sure event has the probability 1.
+? Which number cannot be a probability? | {{5//4}} | {{2//3}} | 0.7 | 15% | A probability lies between 0 and 1.
+?2 One card is drawn from 52 well-shuffled cards. What is the probability of an ace? | {{1//13}} | {{1//52}} | {{1//4}} | {{4//13}} | There are 4 aces: {{4//52}} = {{1//13}}.
