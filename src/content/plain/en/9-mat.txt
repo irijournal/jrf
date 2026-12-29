@@ -1,0 +1,129 @@
+=== 9-mat-1
+@ origin | The point where the x-axis and the y-axis meet
+@ x-coordinate | The directed distance of a point from the y-axis
+@ y-coordinate | The directed distance of a point from the x-axis
+@ quadrants | The four parts into which the axes divide the plane
+? What are the coordinates of a point on the y-axis? | (0, y) | (x, 0) | (x, y) with x = y | (1, y) | The distance from the y-axis is zero.
+? Is the point (3, 5) the same as the point (5, 3)? | No, the order of the coordinates matters | Yes, both have the same numbers | Yes, both lie in the first quadrant | It depends on the scale | The first number is always the x-coordinate.
+?2 Which theorem gives the distance between two points in the plane? | The Baudhayana-Pythagoras theorem | The midpoint theorem | The angle sum of a triangle | Euclid's algorithm | The differences of the coordinates are the sides of a right-angled triangle.
+=== 9-mat-2
+@ linear polynomial | A polynomial of degree one
+@ coefficient | The number by which a variable is multiplied
+@ constant term | The term of a polynomial without a variable
+@ zero of a polynomial | The value of the variable for which the polynomial becomes zero
+@ degree | The highest power of the variable in a polynomial
+? Which of these is a linear polynomial? | $5x − 2$ | $x² + 1$ | $7$ | $x³$ | The highest power of x is one.
+? What kind of graph has a linear polynomial $y = ax + b$? | A straight line | A circle | A parabola | A zigzag line | Equal steps of x give equal steps of y.
+?2 What does $b$ show in the graph of $y = ax + b$? | The value of y at which the line cuts the y-axis | The steepness of the line | The number of points | The zero of the polynomial | The number a shows the steepness.
+=== 9-mat-3
+@ rational number | A number that can be written as p/q with integers p and q, where q is not zero
+@ irrational number | A number that cannot be written as a fraction of integers
+@ real numbers | All rational and irrational numbers together
+@ integers | The natural numbers, zero and the negatives of the natural numbers
+? Which of these numbers is irrational? | $√{2}$ | $√{9}$ | 0.75 | ${{22//7}}$ | Its decimal expansion neither ends nor repeats.
+? What kind of decimal expansion has a rational number? | Terminating or recurring | Always terminating | Never recurring | Neither terminating nor recurring | The remainders in the division must repeat at some time.
+?2 How many rational numbers lie between 1 and 2? | Infinitely many | None | One | Nine | Between any two rational numbers there is always another one.
+?2 Who gave clear rules for calculating with zero in the seventh century? | Brahmagupta | Euclid | Pythagoras | Ramanujan | They stand in his work Brahmasphutasiddhanta.
+=== 9-mat-4
+@ identity | An equation that is true for all values of its variables
+@ factorisation | Writing an expression as a product
+@ like terms | Terms with the same variables and the same powers
+@ expansion | Writing a product of expressions as a sum
+? Which of these is an identity? | $(a + b)² = a² + 2ab + b²$ | $a + 3 = 7$ | $2x = x + 5$ | $(a + b)² = a² + b²$ | It holds for all numbers a and b.
+? What is $a² − b²$? | $(a + b)(a − b)$ | $(a − b)²$ | $(a + b)²$ | $a(a − b)$ | The middle terms cancel in the product.
+?2 Which figure shows $(a + b)²$ as an area? | A square of side a + b, cut into two squares and two rectangles | A circle with radius a + b | A triangle with base a and height b | Two equal squares | The pieces have the areas a², b² and twice ab.
+?2 What is $a³ + b³$? | $(a + b)(a² − ab + b²)$ | $(a + b)³$ | $(a − b)(a² + ab + b²)$ | $(a + b)(a² + ab + b²)$ | The cube $(a + b)³$ has the terms 3a²b and 3ab² too.
+=== 9-mat-5
+@ radius | The distance from the centre to any point of a circle
+@ chord | A line segment that joins two points of a circle
+@ arc | A part of a circle between two of its points
+@ diameter | A chord that passes through the centre
+@ cyclic quadrilateral | A quadrilateral whose corners all lie on one circle
+? How many circles pass through three points that do not lie on a line? | Exactly one | None | Two | Infinitely many | Its centre is where the perpendicular bisectors meet.
+? What can be said about equal chords of a circle? | They have the same distance from the centre | They are always parallel | They pass through the centre | They meet at one point | They also subtend equal angles at the centre.
+?2 How large is the angle in a semicircle? | 90° | 180° | 60° | 45° | The arc subtends 180° at the centre, and half of it is 90°.
+=== 9-mat-6
+@ perimeter | The length of the boundary of a closed figure
+@ area | The measure of the surface that a figure covers
+@ sector | The part of a circle between two radii and an arc
+@ semi-perimeter | Half of the perimeter, used in Heron's formula
+@ circumference | The length of the boundary of a circle
+? What is the ratio of the circumference to the diameter of a circle? | π | 2 | 3 exactly | π² | It is the same for all circles, about 3.14.
+? What happens to the area of a square when its side is doubled? | It becomes four times as large | It is doubled | It stays the same | It becomes eight times as large | The area grows with the square of the side.
+?2 Which formula gives the area of a cyclic quadrilateral from its sides? | Brahmagupta's formula | Euler's formula | Fermat's formula | Archimedes' law | Heron's formula is its special case with one side zero.
+=== 9-mat-7
+@ random experiment | An experiment whose result cannot be said in advance
+@ outcome | A possible result of an experiment
+@ event | A collection of some outcomes
+@ sample space | The collection of all possible outcomes
+@ experimental probability | The number of times an event occurs divided by the number of trials
+? Between which numbers does every probability lie? | 0 and 1 | −1 and 1 | 0 and 10 | 1 and 100 | Zero means impossible, one means certain.
+? What happens to the experimental probability when the number of trials becomes very large? | It comes close to the theoretical probability | It becomes zero | It becomes one | It jumps more and more | With few trials chance has a large effect.
+?2 A fair coin has shown heads five times. What is the probability of heads in the next toss? | 1/2 | 1/64 | 1 | 0 | The coin has no memory, each toss is independent.
+=== 9-mat-8
+@ sequence | A list of numbers in a definite order
+@ arithmetic progression | A sequence in which the difference of neighbouring terms is constant
+@ geometric progression | A sequence in which the ratio of neighbouring terms is constant
+@ common difference | The constant number added to get the next term
+@ recursive rule | A rule that gives a term with the help of earlier terms
+? Which numbers are 1, 3, 6, 10, 15? | Triangular numbers | Square numbers | Prime numbers | Cube numbers | Each step adds one more than the step before.
+? Which sequence is a geometric progression? | 2, 6, 18, 54 | 2, 4, 6, 8 | 1, 4, 9, 16 | 1, 1, 2, 3 | Each term is three times the one before.
+?2 In the Virahanka-Fibonacci sequence, how is a new term found? | By adding the two terms before it | By doubling the last term | By adding 2 to the last term | By squaring the last term | It starts 1, 2, 3, 5, 8, 13.
+=== 9-mat-9
+@ proposition | A statement that is either true or false
+@ converse | The statement in which the condition and the conclusion change places
+@ counterexample | A single example that shows that a statement is false
+@ axiom | A statement that is accepted without proof
+@ proof | A chain of logical steps that shows that a statement is true
+? What is the converse of "If a number ends in 0, it is divisible by 5"? | If a number is divisible by 5, it ends in 0 | If a number does not end in 0, it is not divisible by 5 | A number ends in 0 and is divisible by 5 | No number ends in 0 | The converse is false, because 15 is divisible by 5.
+? Which number shows that "All prime numbers are odd" is false? | 2 | 3 | 9 | 15 | One counterexample is enough.
+? Is the converse of a true statement always true? | No, it must be proved separately | Yes, always | It is never true | Only in geometry | All squares are rectangles, but not all rectangles are squares.
+?2 Which statement and its converse are both true? | If two sides of a triangle are equal, the angles opposite to them are equal | If a figure is a square, it is a rectangle | If it rains, the ground is wet | If a number is divisible by 4, it is even | Equal angles also have equal opposite sides.
+?2 How many examples prove a statement about all triangles? | No number of examples is enough | One | Ten | One hundred | A proof must cover every case.
+=== 9-mat-10
+@ mean | The sum of all values divided by their number
+@ median | The middle value of the data in order
+@ mode | The value that occurs most often
+@ range | The difference between the largest and the smallest value
+@ outlier | A value that lies far away from all the others
+@ weighted mean | A mean in which some values count more than others
+? Which measure changes most when one very large value is added? | Mean | Median | Mode | All equally | The median depends only on the order of the values.
+? Which measure would a shoe shop use to decide which size to order most? | Mode | Mean | Range | Median | The most frequent size is wanted.
+?2 Half of a way is covered at 40 km/h and the other half at 60 km/h. What is the average speed? | 48 km/h | 50 km/h | 52 km/h | 100 km/h | For 120 km the time is 1.5 h + 1 h = 2.5 h, so 120 ÷ 2.5 = 48.
+=== 9-mat-11
+@ algorithm | A clear sequence of steps to solve a problem
+@ loop | A group of steps that is repeated
+@ flow chart | A drawing that shows the steps of a procedure
+@ input | The data with which a procedure starts
+@ output | The result that a procedure gives
+@ sieve of Eratosthenes | A method of finding prime numbers by striking out multiples
+? What must every algorithm do? | Come to an end after a limited number of steps | Use a computer | Contain a loop | Give several results | Its steps must also be clear and possible to carry out.
+? From which scholar does the word algorithm come? | Al-Khwarizmi | Aryabhata | Euclid | Archimedes | His book spread the Indian way of calculating with ten digits.
+?2 Which old Indian method solves equations in whole numbers by repeated division? | Kuttaka | Sieve | Abacus | Heron's method | Aryabhata described it as the pulveriser.
+=== 9-mat-12
+@ parallelogram | A quadrilateral with both pairs of opposite sides parallel
+@ rhombus | A parallelogram with four equal sides
+@ rectangle | A parallelogram with a right angle
+@ trapezium | A quadrilateral with one pair of parallel sides
+@ kite | A quadrilateral with two pairs of equal neighbouring sides
+% Which special quadrilateral is this: {}? | The diagonals are equal and bisect each other = Rectangle ; The diagonals bisect each other at right angles, but are not equal = Rhombus ; The diagonals are equal and bisect each other at right angles = Square ; Only one pair of sides is parallel = Trapezium
+? What do the diagonals of every parallelogram do? | They bisect each other | They are always equal | They always meet at right angles | They never meet | This property also helps to recognise a parallelogram.
+?2 Which figure is formed by joining the midpoints of the sides of any quadrilateral? | A parallelogram | Always a square | A trapezium only | A triangle | Its sides are parallel to the diagonals of the quadrilateral.
+=== 9-mat-13
+@ linear equation in two variables | An equation of the form $ax + by + c = 0$ with a and b not both zero
+@ solution | A pair of values that makes the equation true
+@ graph of a linear equation | The straight line of all points whose coordinates are solutions
+@ y-intercept | The value of y at which a line cuts the y-axis
+? How many solutions has a linear equation in two variables? | Infinitely many | Exactly one | Two | None | Every point of its line is a solution.
+? Which line is given by $y = 3$? | A line parallel to the x-axis | A line parallel to the y-axis | A line through the origin | The y-axis | Every point of it has the y-coordinate 3.
+?2 Which line passes through the origin? | $y = 2x$ | $y = 2x + 1$ | $x = 4$ | $x + y = 1$ | The pair (0, 0) satisfies the equation.
+=== 9-mat-14
+@ surface area | The total area of all faces of a solid
+@ volume | The space that a solid occupies
+@ slant height | The shortest distance from the tip of a cone to the edge of its base
+@ hemisphere | Half of a sphere
+@ net | A flat figure that can be folded into a solid
+% Which formula gives this: {}? | Volume of a cone = ${{1//3}}πr²h$ ; Volume of a cylinder = $πr²h$ ; Volume of a sphere = ${{4//3}}πr³$ ; Volume of a hemisphere = ${{2//3}}πr³$
+? How many cones of water fill a cylinder of the same base and height? | 3 | 2 | 4 | 1 | The volume of the cone is one third of that of the cylinder.
+? How does the volume of a cube change when its side is doubled? | It becomes eight times as large | It is doubled | It becomes four times as large | It becomes six times as large | The volume grows with the cube of the side.
+?2 Which solid has a surface area equal to the curved surface of a cylinder that just encloses it? | A sphere | A cone | A cube | A cuboid | Archimedes discovered this fact.

@@ -38,7 +38,7 @@ test('a Class 9 student does not reach Class 10 material without deciding to cha
   const s = await open({ cls: 9 }), { page, T } = s;
   for (const r of ['c10', 'c10-his', 'c10-his-1', 'c10-his-1-read', 'c10-his-1-practise-mcq', 'c10-his-1-explore-map', 'start-ch-10-his-1', 'c10-his-1-test']) { await s.go(r); ok((await s.text()).includes(T('gateTitle', { a: 9, b: 10 })), 'no gate at ' + r); eq(await page.locator('.opt').count(), 0, 'options visible at ' + r); }
   await s.go('search'); await page.locator('input[type=search]').fill('राष्ट्रवाद'); await page.waitForTimeout(500); eq(await page.locator('#main a[href^="#c10-"]').count(), 0, 'search shows Class 10');
-  for (const r of ['explore', 'practice', 'tests', 'daily', 'mistakes']) { await s.go(r); eq(await page.locator('#main a[href*="10-"]').count(), 0, 'Class 10 linked on ' + r); }
+  for (const r of ['explore', 'practice', 'tests', 'daily', 'mistakes']) { await s.go(r); const l = await page.locator('#main a').evaluateAll((x) => x.map((e) => e.getAttribute('href') || '').filter((h) => /^#(c10|start-[a-z]+-10)(-|$)/.test(h))); eq(l.join(' '), '', 'Class 10 linked on ' + r); }   // chapter 10 of Class 9 (#c9-sci-10) is no link to Class 10
   await s.go('c10-his-1'); await page.getByRole('button', { name: T('gateGo', { c: 10 }) }).click(); await page.waitForTimeout(300); ok(await page.locator('.six').count(), 'the chapter opens after the decision'); return s;
 });
 test('the bank never hands out a question of another class or language', async () => {

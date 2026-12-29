@@ -3,6 +3,7 @@
    A pattern may have up to 20 questions; new patterns belong at the end of a chapter, so that the numbers of the questions keep their meaning. */
 import { gcd, N, F, root } from '../src/lib/drill.js';
 import { W, near, TR, u, cm, m } from './num.mjs';
+import NUM9 from './numbers-9.mjs';
 import NUM11 from './numbers-11.mjs';
 import NUM12 from './numbers-12.mjs';
 export const NUM = {
@@ -47,4 +48,4 @@ export const NUM = {
     { n: 3, f: (r) => { const s = r.int(4, 10), k = 6 - Math.abs(s - 7); return { en: `Two dice are thrown together. What is the probability that the sum is ${s}?`, hi: `दो पासे एक साथ फेंके जाते हैं। योग ${s} आने की प्रायिकता क्या है?`, o: W(F(k, 36), F(k + 1, 36), F(1, 6) === F(k, 36) ? F(1, 4) : F(1, 6), F(s, 36), F(k + 3, 36), F(1, 12)), ex: { en: `There are 36 equally likely results and ${k} of them have the sum ${s}.`, hi: `36 समप्रायिक परिणामों में से ${k} का योग ${s} है।` } }; } },
     { n: 3, d: 1, f: (r) => { const p = r.int(5, 95) / 100; return { en: `The probability of an event is ${N(p)}. What is the probability that it does not happen?`, hi: `किसी घटना की प्रायिकता ${N(p)} है। उसके न होने की प्रायिकता क्या है?`, o: W(N(1 - p), N(p), N(1 + p), N(p / 2, 3), N(1 - p / 2, 3)), ex: { en: `The two probabilities add up to 1: $1 − ${N(p)} = ${N(1 - p)}$.`, hi: `दोनों प्रायिकताओं का योग 1 होता है: $1 − ${N(p)} = ${N(1 - p)}$।` } }; } }],
 };
-Object.assign(NUM, NUM11, NUM12);
+Object.assign(NUM, NUM9, NUM11, NUM12);

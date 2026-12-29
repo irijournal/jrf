@@ -1,0 +1,219 @@
+=== 9-sst-1
+@ social science | The systematic study of human beings, their societies and their relations with the world around them
+@ history | The study of the human past with the help of evidence
+@ geography | The study of the Earth's surface, its places and the relation of people with them
+@ political science | The study of government, power and the rights of citizens
+@ economics | The study of how people use limited resources to satisfy their needs
+@ archaeology | The study of the past through material remains found in the ground
+@ primary source | A source that was made at the time that is studied
+@ field survey | The collection of information directly from people and places
+% Who would be the first to study this: {}? | The remains of a buried town = Archaeologist ; The rise in the price of onions = Economist ; The behaviour of voters = Political scientist ; The changing course of a river = Geographer
+? Which of these is a primary source for the reign of Ashoka? | A rock edict of his time | A school textbook of today | A modern film about him | A recent novel | It was made in the third century BCE by order of the king himself.
+? Why do social scientists use several sources? | One source alone can be one-sided or incomplete | More sources always give the same answer | It is required by law | A single source is always false | Comparing sources helps to find what is reliable.
+?2 Why is a flood studied by several social sciences together? | It has causes and effects in nature, economy, government and society | Floods happen only once in the history of a country | Only geography can explain the damage | It has no effect on people | Real problems cross the borders of subjects.
+?2 How does social science differ from a natural science like physics? | It studies human behaviour, which cannot be repeated exactly in a laboratory | It works without any evidence and without any fixed method of its own | It has no methods | It studies only the past | It still works with evidence, comparison and careful reasoning.
+=== 9-sst-2
+@ plate tectonics | The theory that the crust consists of large moving plates
+@ weathering | The breaking up of rocks at the place where they lie
+@ erosion | The wearing away and carrying of rock material by water, wind, ice or waves
+@ deposition | The laying down of the material carried by rivers, wind or ice
+@ epicentre | The point on the surface directly above the focus of an earthquake
+@ delta | A piece of land built of sediment at the mouth of a river
+@ magma | Molten rock below the surface of the Earth
+@ fault | A crack in the crust along which rocks have moved
+% Which agent forms this landform: {}? | V-shaped valley = Running water ; U-shaped valley = Glacier ; Sand dune = Wind ; Sea cliff = Waves
+% What is the result of this movement of plates: {}? | Two continental plates move towards each other = Fold mountains ; Plates move apart under the sea = A mid-ocean ridge ; Plates slide past each other = Earthquakes along a fault line | A delta ; Sand dunes
+? Which mountains were formed by the collision of the Indian and the Eurasian plate? | The Himalayas | The Aravallis | The Western Ghats | The Vindhyas | The folding still continues, and the range is still rising.
+? Which instrument records earthquakes? | Seismograph | Barometer | Thermometer | Anemometer | It draws the waves that pass through the Earth.
+?2 How does an ox-bow lake form? | A river cuts through the neck of a meander | A glacier melts in the mountains | Wind hollows out the ground | The sea floods a valley | The old loop is cut off from the river.
+?2 Which of these is an internal process of the Earth? | A volcanic eruption | Weathering by frost | Erosion by a river | Deposition by wind | Its energy comes from the heat inside the Earth.
+=== 9-sst-3
+@ troposphere | The lowest layer of the atmosphere, in which all weather takes place
+@ weather | The state of the atmosphere at a place for a short time
+@ climate | The average weather of a region over about thirty years or more
+@ humidity | The amount of water vapour in the air
+@ monsoon | A wind system that reverses its direction with the season
+@ Coriolis effect | The deflection of winds caused by the rotation of the Earth
+@ isobar | A line on a map that joins places of equal air pressure
+@ insolation | The solar energy received by the Earth
+% Which instrument measures this: {}? | Temperature = Thermometer ; Air pressure = Barometer ; Wind speed = Anemometer ; Rainfall = Rain gauge
+% Which layer of the atmosphere is this: {}? | Clouds and rain form here = Troposphere ; The ozone layer lies here = Stratosphere ; Meteors burn up here = Mesosphere ; Satellites and the aurora are found here = Thermosphere
+? Why does the temperature fall as we climb a mountain? | The thin air holds less heat | We come closer to the sun | There is more water vapour | The air pressure rises | It falls by about 6.5 °C for every 1,000 metres.
+? Which winds bring most of India's rain? | South-west monsoon | North-east trade winds | Western disturbances | The loo | They come from the sea between June and September.
+?2 What is a rain shadow area? | The dry side of a mountain that lies away from the wind | A region with heavy rain in every month of the year | A valley without sunlight | A place under thick clouds | Winds lose their moisture on the windward side, as at the Western Ghats.
+?2 Which gas added by burning coal and oil makes the Earth warmer? | Carbon dioxide | Nitrogen | Argon | Oxygen | It is a greenhouse gas that holds back heat.
+=== 9-sst-4
+@ Palaeolithic age | The Old Stone Age, in which people hunted, gathered and used chipped stone tools
+@ Mesolithic age | The Middle Stone Age between hunting life and farming
+@ Neolithic age | The New Stone Age with polished tools, farming and settled life
+@ microliths | Very small stone tools of the Middle Stone Age
+@ domestication | The process of growing plants and rearing animals for human use
+@ hunter-gatherers | People who live by hunting animals and collecting plants
+@ civilisation | A complex society with cities, administration, crafts and often writing
+@ cuneiform | The wedge-shaped writing of Mesopotamia
+% On which river did this early civilisation grow: {}? | Egypt = Nile ; Mesopotamia = Euphrates and Tigris ; Harappan civilisation = Indus and Sarasvati ; China = Huang He
+% For what is this place known: {}? | Bhimbetka = Rock paintings ; Mehrgarh = Early farming village ; Mohenjo-daro = Great Bath ; Lothal = Dockyard
+? What did the control of fire change in the life of early humans? | They could cook, keep warm and keep animals away | They stopped using tools of stone and wood | They began to write | They built cities at once | Fire also gave light in caves.
+? Where have the oldest fossils of human ancestors been found? | Africa | Europe | Australia | South America | From there human beings spread over the world.
+?2 Why did farming lead to permanent villages? | Crops had to be watched and stored for months | Animals disappeared everywhere | People no longer needed water | Kings ordered it | Stored grain also allowed some people to do other work.
+?2 What is special about the planning of Harappan cities? | Streets in a grid and covered drains | Huge pyramids for the kings | Round streets without drains | Walls of iron | Bricks of a standard size were used in many cities.
+=== 9-sst-5
+@ janapada | An early territorial state, named after the people who settled there
+@ mahajanapadas | The sixteen large states of about the sixth century BCE
+@ gana-sangha | An early state ruled by an assembly instead of a single king
+@ shreni | A guild of craftspeople or merchants
+@ jati | A social group into which a person is born, often linked with an occupation
+@ Uttarapatha | The great northern trade route of ancient India
+@ Dakshinapatha | The great southern trade route of ancient India
+@ agrahara | A village or land given to Brahmanas, usually free of tax
+% Which dynasty is linked with this: {}? | Ashoka and the edicts on dhamma = Mauryas ; Samudragupta and the Prayagraj pillar inscription = Guptas ; Narasimhavarman and the monuments of Mamallapuram = Pallavas ; Kanishka and a large empire in the north-west = Kushanas
+? Which place was a famous centre of learning in the north-west? | Takshashila | Nalanda | Kanchipuram | Valabhi | Students came there from many regions, and Nalanda lies in Bihar.
+? Which metal helped to clear forests and plough heavy soils in the first millennium BCE? | Iron | Gold | Tin | Lead | Iron axes and ploughshares helped farming to spread in the Ganga plain.
+?2 Why could Magadha become the strongest mahajanapada? | It had fertile land, iron ore, elephants and rivers for trade | It had no neighbours and therefore never had to fight a war | It lay on the sea coast | It was ruled by an assembly | Able kings such as Bimbisara and Ajatashatru also helped.
+?2 What does a land grant on a copper plate usually tell us? | Who gave which land to whom, and which taxes were given up | How the weather was in every month of the year | The price of horses | The rules of a game | Such grants became common from the Gupta period.
+=== 9-sst-6
+@ democracy | A form of government in which the rulers are elected by the people
+@ dictatorship | Rule by one person or a small group without real consent of the people
+@ direct democracy | A form in which the citizens themselves take decisions
+@ representative democracy | A form in which elected members decide for the citizens
+@ rule of law | The principle that everyone, even the government, must obey the law
+@ universal adult franchise | The right of all adult citizens to vote
+@ constitution | The basic law that lays down how a country is governed
+@ monarchy | Rule by a king or queen, usually by birth
+% Which feature of democracy does this example show: {}? | Every vote counts the same = Political equality ; Courts can stop an unlawful act of the government = Independent judiciary ; Newspapers can criticise ministers = Freedom of the press ; Rulers can be changed without violence = Regular elections
+? Which of these is necessary for a democracy? | Free and fair elections | Rule by the army | Only one party | A royal family | People must have a real choice.
+? Which village body in India comes close to direct democracy? | Gram Sabha | Rajya Sabha | High Court | NITI Aayog | All adult voters of the village are its members.
+?2 Why is a democracy able to correct its mistakes? | Open debate and elections allow decisions to be changed | It never makes mistakes, because all people agree | Its leaders cannot be criticised | It has no laws | Mistakes cannot be hidden for long.
+?2 A party wins every election because others are not allowed to contest. Why is this not democratic? | The voters have no real choice | The party has too many members | Elections are too expensive | The turnout is too high | Fair competition is a basic condition of democracy.
+=== 9-sst-7
+@ constituency | An area whose voters elect one representative
+@ electoral roll | The official list of all who may vote
+@ Model Code of Conduct | The rules that parties and candidates must follow during elections
+@ EVM | The machine on which votes are recorded
+@ VVPAT | The printed slip by which voters can check their vote
+@ by-election | An election for a single seat that has become vacant
+@ NOTA | The option to vote for none of the candidates
+@ election manifesto | The document in which a party tells its plans and promises
+% What is right here: {}? | Minimum age to vote = 18 years ; Minimum age for a member of the Lok Sabha = 25 years ; Minimum age for a member of the Rajya Sabha = 30 years ; Normal term of the Lok Sabha = 5 years
+? Who conducts elections to the Lok Sabha? | Election Commission of India | Supreme Court | Parliament | Home Ministry | It is an independent body under the Constitution.
+? What is used so that nobody votes twice? | Indelible ink on a finger | A photograph on the wall | A red card | A signature on the machine | The mark cannot be washed off for days.
+?2 Why are some constituencies reserved? | So that Scheduled Castes and Scheduled Tribes are fairly represented | So that the ruling party can be sure of winning these seats | To save money | To avoid counting | Only candidates of these groups can contest there, but all voters vote.
+?2 A candidate with the most votes wins, even without half of all votes. What is this system called? | First past the post | Proportional representation | Single transferable vote | Nomination | It is used for the Lok Sabha and the state assemblies.
+=== 9-sst-8
+@ scarcity | The fact that resources are limited while wants are many
+@ opportunity cost | The value of the best alternative that is given up
+@ resources | Everything that can be used to produce goods and services
+@ factors of production | Land, labour, capital and enterprise
+@ wants | Things that people would like to have but can live without
+@ needs | Things that people must have to live
+@ production possibility curve | A curve that shows the greatest possible combinations of two goods
+@ trade-off | Giving up some of one thing to get more of another
+% Which factor of production is this: {}? | A field with fertile soil = Land ; The work of a teacher = Labour ; A sewing machine = Capital ; Taking the risk of a new business = Enterprise
+? Riya can buy a book or a cinema ticket with her money and buys the book. What is the opportunity cost? | The film that she does not see | The price of the book | The money left over | The time to read the book | It is the best alternative given up.
+? Which are the three basic questions of every economy? | What, how and for whom to produce | Who, when and where to sell | Why, how much and how fast to buy | Which, whose and how old | They arise because resources are scarce.
+?2 What does a point inside the production possibility curve show? | Resources are not fully used | The best use of resources | An impossible combination | Growth of the economy | More of both goods could be produced.
+?2 In which economy do the government and private persons both own businesses? | Mixed economy | Barter economy | Subsistence economy | Market economy without a state | India is an example.
+=== 9-sst-9
+@ market | Any arrangement in which buyers and sellers exchange goods and services
+@ demand | The quantity that buyers are willing and able to buy at a price
+@ supply | The quantity that sellers are willing to sell at a price
+@ equilibrium price | The price at which demand and supply are equal
+@ shortage | A situation in which demand is greater than supply
+@ surplus | A situation in which supply is greater than demand
+@ substitutes | Goods that can be used in place of each other
+@ complementary goods | Goods that are used together
+% What usually follows in the market: {}? | The price of tea rises = Demand for coffee grows ; A good monsoon gives a large harvest of tomatoes = The price of tomatoes falls ; Heavy rain destroys the onion crop = The price of onions rises ; The price of petrol rises strongly = Demand for petrol cars falls
+? What does the law of demand say? | When the price rises, the quantity demanded falls | When the price rises, the quantity demanded rises | Demand never changes | Price depends only on the seller | Other things must stay the same.
+? What does the law of supply say? | A higher price makes sellers offer more | A higher price makes sellers offer less | Supply is always equal to demand | Buyers decide the supply | Selling becomes more profitable at a higher price.
+?2 What happens when a price is fixed above the equilibrium price? | There is a surplus | There is a shortage | Demand and supply are equal | The market disappears | Sellers offer more than buyers want.
+?2 Why do umbrellas often cost more at the beginning of the rainy season? | Demand rises quickly | Supply rises quickly | Nobody needs them | Their quality becomes better | Many people want to buy at the same time.
+=== 9-sst-b1
+@ continental shelf | The shallow edge of a continent under the sea
+@ ocean trench | A deep and narrow part of the ocean floor
+@ salinity | The amount of salt dissolved in sea water
+@ tides | The regular rise and fall of the sea caused by the moon and the sun
+@ ocean currents | Streams of water that flow in a definite direction in the ocean
+@ coral reef | A structure built by tiny sea animals in warm, shallow water
+@ phytoplankton | Tiny floating organisms that make food with sunlight in the sea
+@ blue economy | The sustainable use of the resources of the ocean for growth and work
+% Which ocean is this: {}? | The largest and deepest = Pacific Ocean ; Shaped like the letter S = Atlantic Ocean ; Named after a country = Indian Ocean ; Round the North Pole = Arctic Ocean
+% What is its name: {}? | The deepest trench of the world = Mariana Trench ; A warm current of the North Atlantic = Gulf Stream ; A cold current along the coast of Peru = Humboldt Current ; A mountain range under the sea between America and Africa = Mid-Atlantic Ridge
+? How much of the Earth's surface is covered by water? | About 71 per cent | About 29 per cent | About 50 per cent | About 95 per cent | Most of it is salt water in the oceans.
+? When do spring tides occur? | At full moon and new moon | Only in spring | At half moon | Every day at noon | Sun, moon and Earth are then in one line.
+?2 What happens to corals when sea water becomes too warm? | They bleach and may die | They grow faster | They move to the land | They become fish | The tiny algae that feed them leave the coral.
+?2 Why are rich fishing grounds found where cold and warm currents meet? | Plankton is plentiful there | The water is very deep | There are no waves | The water is fresh | An example is the Grand Banks near Newfoundland.
+=== 9-sst-b2
+@ ecosystem | A community of living things together with its surroundings
+@ biome | A large region with similar climate, plants and animals
+@ food chain | The sequence of who eats whom
+@ habitat | The natural home of a plant or an animal
+@ endemic species | A species that is found only in one region
+@ biodiversity hotspot | A region with very many species that are under threat
+@ food web | Several connected food chains
+@ decomposers | Organisms that break down dead matter
+% Which vegetation is this: {}? | Evergreen trees in regions with very heavy rain = Tropical rainforest ; Trees that shed their leaves in the dry season = Tropical deciduous forest ; Thorny bushes and cacti in dry regions = Desert vegetation ; Mosses and lichens in very cold regions = Tundra
+% Which animal is this protected area famous for: {}? | Kaziranga = One-horned rhinoceros ; Gir = Asiatic lion ; Sundarbans = Bengal tiger ; Hemis = Snow leopard
+? In which year was Project Tiger started in India? | 1973 | 1947 | 1986 | 2006 | It protects the tiger in special reserves.
+?2 How much energy passes from one level of a food chain to the next? | About ten per cent | About ninety per cent | All of it | Nothing at all | Most energy is used for life processes or lost as heat.
+?2 What can happen when a top predator disappears? | Plant eaters increase and damage the vegetation | Nothing changes in the whole ecosystem | All plants grow better | More rain falls | The parts of an ecosystem depend on each other.
+=== 9-sst-b3
+@ swarajya | The idea of self-rule for which Shivaji fought
+@ Khalsa | The community founded by Guru Gobind Singh in 1699
+@ misls | The Sikh groups that ruled parts of Punjab in the eighteenth century
+@ confederacy | An alliance of states or chiefs who act together but keep their own rule
+@ guerrilla warfare | Sudden attacks by small, fast troops in difficult country
+@ bhakti | Loving devotion to a personal god
+@ paik system | The service of adult men for the state in the Ahom kingdom
+@ nayakas | The military chiefs of Vijayanagara who held land in return for service
+~ 1336 | Foundation of Vijayanagara
+~ 1582 | Battle of Dewair
+~ 1671 | Battle of Saraighat
+~ 1674 | Coronation of Shivaji
+~ 1699 | Foundation of the Khalsa
+% Who is linked with this: {}? | Defence of Mewar and the Battle of Dewair = Maharana Pratap ; Victory over the Mughal fleet at Saraighat = Lachit Borphukan ; Coronation at Raigad = Shivaji ; Golden age of Vijayanagara = Krishnadevaraya
+% Which saint is this: {}? | Weaver of Varanasi, known for his dohas = Kabir ; Princess of Merta, devoted to Krishna = Mirabai ; Founder of Sikhism = Guru Nanak ; Leather worker of Varanasi who sang of equality = Ravidas
+? Which Guru of the Sikhs was put to death in Delhi in 1675? | Guru Tegh Bahadur | Guru Arjan Dev | Guru Nanak | Guru Angad | Guru Arjan Dev had died a martyr in 1606.
+? In which region did the Ahoms rule? | Brahmaputra valley | Malabar coast | Punjab | Gujarat | Their kingdom lasted for about six hundred years.
+?2 Which battle of 1565 broke the power of Vijayanagara? | Talikota | Panipat | Haldighati | Plassey | The Deccan sultanates had joined forces against it.
+=== 9-sst-b4
+@ governance | The way in which public affairs are managed and decisions are carried out
+@ public policy | A course of action chosen by the government to solve a public problem
+@ accountability | The duty to explain and answer for one's decisions
+@ transparency | Openness of the government about its actions and information
+@ e-governance | The use of digital technology to provide public services
+@ civil servants | Permanent officials who carry out the work of the government
+@ welfare scheme | A programme of the government to support people in need
+% Which organ or body has this task: {}? | Making laws = Legislature ; Carrying out laws = Executive ; Interpreting laws = Judiciary ; Checking the accounts of the government = Comptroller and Auditor General
+% Which stage of policy making is this: {}? | A problem is recognised as important = Agenda setting ; Different solutions are worked out = Policy formulation ; Offices put the decision into practice = Implementation ; The results are examined = Evaluation
+? Which law gives citizens the right to ask public offices for information? | Right to Information Act, 2005 | Right to Education Act, 2009 | Consumer Protection Act, 2019 | Forest Rights Act, 2006 | Offices must normally answer within thirty days.
+? Which scheme gives children in government schools a cooked meal? | PM POSHAN | Ayushman Bharat | Jan Dhan Yojana | Ujjwala Yojana | It was known before as the Mid-Day Meal Scheme.
+?2 Why should people take part in making a policy? | They know their problems and will support the result | Then the country does not need laws or officials | It always costs less | It makes elections unnecessary | Consultation also shows side effects early.
+?2 A scheme exists on paper, but the money does not reach the poor. Which stage has failed? | The carrying out of the scheme | The recognition of the problem | The election | The passing of the law | Direct transfer to bank accounts tries to solve this problem.
+=== 9-sst-b5
+@ budget | A plan of expected income and expenses
+@ savings | The part of the income that is not spent
+@ investment | Putting money into something in the hope that its value grows
+@ inflation | The general rise of prices, by which money loses buying power
+@ insurance | A contract that protects against a large loss in return for a small regular payment
+@ principal | The sum of money that is lent, borrowed or deposited
+@ credit score | A number that shows how reliably a person repays loans
+@ emergency fund | Money kept aside for unexpected events
+% Which instrument fits this need: {}? | Money that may be needed any day = Savings account ; A sum deposited once for a fixed time = Fixed deposit ; A fixed sum paid into the bank every month = Recurring deposit ; Long-term savings of fifteen years with tax benefit = Public Provident Fund
+? What is compound interest? | Interest on the principal and on the interest added before | Interest that is paid on the principal only | A fine for late payment | A tax on savings | Savings therefore grow faster over a long time.
+? Someone asks on the phone for your UPI PIN or OTP. What is right? | Tell it to nobody and end the call | Tell it only to the staff of the bank | Send it by message | Tell half of it | A bank never asks for a PIN or an OTP.
+?2 A savings account gives 3% and prices rise by 5% a year. What happens to the buying power of the money? | It falls by about 2 per cent a year | It rises by about 8 per cent a year | It stays the same | It rises by 2 per cent a year | The real gain is interest minus inflation.
+?2 Why should one not put all money into one investment? | Spreading reduces the risk | It is forbidden by law | Only banks may do it | It gives a sure profit | A loss in one place can be balanced by another.
+=== 9-sst-b6
+@ entrepreneur | A person who starts a business and takes its risk
+@ startup | A young company that tries to grow fast with a new idea
+@ innovation | A new or clearly better product, service or method
+@ prototype | A first working model for testing an idea
+@ business plan | A written description of the idea, customers, costs and goals of a business
+@ seed funding | The first money for building up a new business
+@ patent | The exclusive right to use an invention for a limited time
+@ unicorn | A private startup valued at one billion dollars or more
+% Which protection fits this: {}? | A new machine = Patent ; The name and sign of a brand = Trademark ; A song or a book = Copyright ; Darjeeling tea = Geographical indication
+? In which year did the government start the Startup India programme? | 2016 | 1991 | 2005 | 2022 | It supports young companies with simpler rules and funds.
+? What should a founder find out first? | Whether people have the problem and would pay for the solution | Which office building looks best for a new company | How the logo should look | How many cars the company needs | Many startups fail because nobody needs the product.
+?2 What is the break-even point of a business? | Income equals costs | Profit is highest | The business closes | All loans are repaid | From there on every further sale brings a profit.
+?2 What does an investor usually get for putting money into a startup? | A share of the company | A fixed monthly salary | The right to every idea | A seat in Parliament | The share gains value if the company grows.

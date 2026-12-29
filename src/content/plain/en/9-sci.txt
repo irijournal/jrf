@@ -1,0 +1,181 @@
+=== 9-sci-1
+@ observation | Careful noting of what happens, with the senses or with instruments
+@ hypothesis | A possible explanation that can be tested by an experiment
+@ variable | A quantity that can change in an experiment
+@ control | The part of an experiment that is left unchanged for comparison
+@ model | A simplified picture that helps us to understand something real
+@ scientific law | A statement of a regular pattern in nature found by many observations
+@ theory | A well tested explanation of many facts
+% What is the SI unit of this quantity: {}? | Length = metre ; Mass = kilogram ; Time = second ; Temperature = kelvin ; Electric current = ampere
+? Which statement can be tested scientifically? | Plants grow taller in brighter light | Blue is the best colour | Music is more beautiful than painting | Everyone should be kind | It can be checked by measurements with a fair comparison.
+? Why do scientists repeat measurements? | To reduce the effect of chance errors | To use up the material | To get a different answer each time | To avoid writing a report | The mean of several readings is more reliable.
+?2 In a test of how water affects the growth of seedlings, what must be kept equal? | Light, soil and kind of plant | The amount of water | The growth of the plants | Nothing | Only one variable is changed at a time.
+?2 What should happen when a new observation does not agree with a theory? | The theory is tested again and changed if necessary | The observation is always thrown away | The theory is never changed | The experiment is forbidden | Science corrects itself in the light of evidence.
+=== 9-sci-2
+@ cell | The structural and functional unit of life
+@ plasma membrane | The thin selectively permeable covering of every cell
+@ nucleus | The part of the cell that contains the chromosomes and directs its activities
+@ mitochondria | The organelles that release energy from food as ATP
+@ chloroplast | The green plastid in which photosynthesis takes place
+@ ribosome | The place where proteins are made
+@ vacuole | A storage sac that is very large in plant cells
+@ osmosis | The movement of water through a selectively permeable membrane towards the more concentrated solution
+% Which scientist is known for this: {}? | Saw cells in a slice of cork in 1665 = Robert Hooke ; Discovered the nucleus in 1831 = Robert Brown ; Said that all cells come from existing cells = Rudolf Virchow ; Saw free living cells in pond water = Antonie van Leeuwenhoek
+? Which part is found in plant cells, but not in animal cells? | Cell wall | Cell membrane | Mitochondria | Ribosomes | It is made mainly of cellulose and gives strength.
+? Which cell has no well defined nucleus? | A bacterial cell | A cheek cell | An onion peel cell | A nerve cell | Such cells are called prokaryotic.
+? What happens to a raisin placed in pure water? | It swells, because water enters by osmosis | It shrinks, because water leaves it | Nothing happens | It dissolves completely | The solution inside is more concentrated than the water outside.
+?2 Which organelles have their own DNA and ribosomes? | Mitochondria and plastids | Golgi apparatus and vacuoles | Lysosomes and vacuoles | Nucleus and cell wall | They can make some of their own proteins.
+?2 How many daughter cells are formed by meiosis of one cell? | Four, with half the number of chromosomes | Two, with the same number | Two, with half the number | Four, with the same number | Mitosis forms two cells with the full number.
+=== 9-sci-3
+@ tissue | A group of cells that are similar in structure or work together
+@ meristematic tissue | Plant tissue whose cells keep dividing
+@ xylem | The plant tissue that carries water and minerals
+@ phloem | The plant tissue that carries food
+@ epithelial tissue | Animal tissue that covers surfaces and lines organs
+@ connective tissue | Animal tissue that joins and supports, such as blood and bone
+@ neuron | A cell of nervous tissue that carries messages
+@ stomata | Small pores in the epidermis of leaves for the exchange of gases
+% Which tissue does this work: {}? | Makes stems flexible = Collenchyma ; Makes the husk of coconut hard and stiff = Sclerenchyma ; Stores food in loosely packed cells = Parenchyma ; Makes stem and root tips longer = Apical meristem
+% Which kind of muscle is this: {}? | Striped, works by our will = Skeletal muscle ; Spindle-shaped, found in the walls of the stomach = Smooth muscle ; Branched, works without rest for a lifetime = Cardiac muscle | Tendon
+? Which tissue connects two bones? | Ligament | Tendon | Cartilage | Blood | A tendon connects a muscle to a bone.
+? Which connective tissue has a fluid matrix? | Blood | Bone | Cartilage | Fat tissue | Its matrix is called plasma.
+?2 Why does the stem of a tree become thicker? | Because of the lateral meristem or cambium | Because of the apical meristem | Because of the epidermis | Because of the stomata | Cells of the cambium divide sideways.
+?2 Which cells of the xylem are alive? | Xylem parenchyma | Vessels | Tracheids | Xylem fibres | The other elements are dead when they are mature.
+=== 9-sci-4
+@ distance | The length of the whole path covered by an object
+@ displacement | The shortest distance from the initial to the final position with its direction
+@ uniform motion | Motion with equal distances in equal intervals of time
+@ velocity | Speed in a definite direction
+@ acceleration | The rate of change of velocity
+@ uniform circular motion | Motion on a circle with constant speed
+% What does this graph tell: {}? | Straight sloping line in a distance and time graph = Uniform speed ; Line parallel to the time axis in a distance and time graph = Object at rest ; Curve that becomes steeper in a distance and time graph = Increasing speed ; Area under a velocity and time graph = Displacement
+? When can the displacement be zero although the distance is not? | When the object returns to its starting point | When the object moves on a straight road | When the speed is constant | Never | One full round on a track is an example.
+? Which quantity does a speedometer of a car show? | Speed at that moment | Distance covered | Acceleration | Displacement | The odometer shows the distance.
+?2 Why is uniform circular motion called accelerated? | The direction of the velocity changes all the time | The speed grows steadily | The radius becomes smaller | The mass changes | Velocity has size and direction.
+?2 What is the slope of a velocity and time graph? | Acceleration | Distance | Speed | Time | It is the change of velocity divided by the time.
+=== 9-sci-5
+@ mixture | A material with two or more substances that are not chemically combined
+@ solution | A homogeneous mixture of two or more substances
+@ suspension | A heterogeneous mixture whose particles settle and can be seen
+@ colloid | A mixture with particles too small to be seen, but large enough to scatter light
+@ solute | The substance that is dissolved
+@ solvent | The substance in which the other one is dissolved
+@ saturated solution | A solution in which no more solute dissolves at that temperature
+@ Tyndall effect | The scattering of a beam of light by the particles of a colloid
+% Which method separates this mixture: {}? | Salt and water, to get the salt = Evaporation ; Cream from milk = Centrifugation ; Oil and water = Separating funnel ; Colours in black ink = Chromatography ; Acetone and water = Distillation
+? Which of these is a colloid? | Milk | Salt water | Muddy water after an hour | Vinegar | Milk scatters light and its particles do not settle.
+? Which of these is a homogeneous mixture? | Air without dust | Sand and salt | Oil and water | Sand and iron filings | Its composition is the same throughout.
+?2 How are the gases of air separated? | By fractional distillation of liquid air | By filtration | With a magnet | By chromatography | Nitrogen, argon and oxygen have different boiling points.
+?2 Which method gives purer solids than simple evaporation? | Crystallisation | Decantation | Sieving | Winnowing | Impurities remain in the solution, and heating to dryness can spoil some solids.
+=== 9-sci-6
+@ balanced forces | Forces whose resultant is zero
+@ inertia | The tendency of an object to resist a change of its state of rest or motion
+@ friction | The force that opposes the relative motion of surfaces in contact
+@ momentum | The product of the mass and the velocity of an object
+@ first law of motion | An object stays at rest or in uniform motion unless an unbalanced force acts on it
+@ third law of motion | To every action there is an equal and opposite reaction on another object
+% Which law of motion or principle explains this: {}? | Passengers fall forward when a bus stops suddenly = First law ; A cricketer pulls the hands back while catching a ball = Second law ; A rocket rises when gases rush down = Third law | Law of reflection
+? On what does the inertia of an object depend? | Its mass | Its colour | Its shape | Its temperature | A heavier object is harder to start and to stop.
+? What is the SI unit of force? | Newton | Joule | Pascal | Watt | 1 N gives an acceleration of 1 m/s² to a mass of 1 kg.
+?2 Why do action and reaction not cancel each other? | They act on two different objects | They have different sizes | They act at different times | One of them is always weaker | Forces cancel only if they act on the same object.
+?2 A gun recoils when a bullet is fired. Which principle describes this? | Conservation of momentum | Conservation of mass | Law of floating | Reflection | The forward momentum of the bullet equals the backward momentum of the gun.
+=== 9-sci-7
+@ work | Force multiplied by the displacement in the direction of the force
+@ energy | The capacity to do work
+@ kinetic energy | The energy of an object because of its motion
+@ potential energy | The energy stored because of position or shape
+@ power | The rate of doing work
+@ simple machine | A device that makes work easier by changing the size or direction of a force
+@ mechanical advantage | The ratio of the load to the effort
+@ fulcrum | The fixed point about which a lever turns
+% Which simple machine is this: {}? | Seesaw = Lever ; Ramp for a wheelchair = Inclined plane ; Wheel with a rope at a well = Pulley ; Steering wheel of a car = Wheel and axle ; Head of an axe = Wedge
+? When is no work done by a force? | When it acts at right angles to the displacement | When the object moves in its direction | When it is very large | When the object is light | The weight of a bag does no work when it is carried on a level road.
+? What happens to the energy of a freely falling ball? | Potential energy changes into kinetic energy | Kinetic energy changes into potential energy | Both increase | Energy is lost | The total mechanical energy stays the same without air resistance.
+?2 How does the kinetic energy change when the speed is doubled? | It becomes four times as large | It is doubled | It is halved | It stays the same | Kinetic energy depends on the square of the speed.
+?2 What does a simple machine never do? | Give more work than is put into it | Change the direction of a force | Reduce the effort | Increase the distance moved | A smaller effort has to act over a longer distance.
+=== 9-sci-8
+@ electron | The negatively charged particle of the atom
+@ proton | The positively charged particle in the nucleus
+@ neutron | The particle without charge in the nucleus
+@ nucleus | The tiny, dense and positive centre of the atom
+@ atomic number | The number of protons in an atom
+@ mass number | The sum of protons and neutrons in an atom
+@ isotopes | Atoms of the same element with different mass numbers
+@ isobars | Atoms of different elements with the same mass number
+@ valence electrons | The electrons in the outermost shell of an atom
+% Who is known for this: {}? | Discovery of the electron = J. J. Thomson ; Discovery of the nucleus = Ernest Rutherford ; Electrons in fixed orbits = Niels Bohr ; Discovery of the neutron = James Chadwick
+? What did Rutherford learn from alpha particles that passed straight through the gold foil? | Most of the atom is empty space | The atom is solid everywhere | Electrons are in the nucleus | Gold has no protons | Only a few particles were turned back by the nucleus.
+? What is the largest number of electrons in the L shell? | 8 | 2 | 18 | 32 | The formula is 2n² with n = 2.
+?2 Which isotope is used in the treatment of cancer? | Cobalt-60 | Carbon-12 | Oxygen-16 | Chlorine-35 | An isotope of iodine is used for goitre and one of uranium as fuel.
+?2 What could Rutherford's model not explain? | Why the atom is stable | Why gold is yellow | Why the nucleus is positive | Why the atom has mass | A circling electron should lose energy and fall into the nucleus.
+=== 9-sci-9
+@ atom | The smallest particle of an element that takes part in chemical reactions
+@ molecule | A group of two or more atoms bonded together that can exist by itself
+@ ion | A particle with an electric charge
+@ cation | An ion with a positive charge
+@ anion | An ion with a negative charge
+@ valency | The combining capacity of an element
+@ polyatomic ion | A group of atoms that carries a charge
+@ law of conservation of mass | Mass is neither created nor destroyed in a chemical reaction
+% What is the symbol of this element: {}? | Sodium = #Na# ; Potassium = #K# ; Iron = #Fe# ; Silver = #Ag# ; Gold = #Au#
+% What is the formula of this compound: {}? | Calcium chloride = #CaCl2# ; Aluminium oxide = #Al2O3# ; Sodium carbonate = #Na2CO3# ; Magnesium hydroxide = #Mg(OH)2#
+? Which law says that water always contains hydrogen and oxygen in the mass ratio 1 to 8? | Law of constant proportions | Law of conservation of mass | Law of floating | Law of gravitation | It was stated by Proust.
+? Who proposed the first modern atomic theory? | John Dalton | Isaac Newton | Niels Bohr | Marie Curie | He thought of atoms as particles that cannot be divided.
+?2 What is the atomicity of ozone? | 3 | 2 | 1 | 4 | Its formula is #O3#.
+=== 9-sci-10
+@ sound | A form of energy that causes the sensation of hearing
+@ compression | A region of high pressure in a sound wave
+@ rarefaction | A region of low pressure in a sound wave
+@ frequency | The number of oscillations in one second
+@ amplitude | The largest displacement of the particles from the mean position
+@ echo | The sound heard again after reflection
+@ reverberation | The persistence of sound because of repeated reflection
+@ ultrasound | Sound with a frequency above 20,000 Hz
+% What determines this quality of sound: {}? | Pitch = Frequency ; Loudness = Amplitude ; Quality or timbre = Shape of the wave | Speed of light
+? Through which medium can sound not travel? | Vacuum | Water | Steel | Air | A sound wave needs particles that vibrate.
+? What kind of wave is sound in air? | Longitudinal | Transverse | Electromagnetic | Light wave | The particles vibrate along the direction of the wave.
+? In which medium does sound travel fastest? | Steel | Air | Water | Vacuum | It is fastest in solids, slower in liquids and slowest in gases.
+?2 Which range of frequencies can human beings hear? | 20 Hz to 20,000 Hz | 1 Hz to 20 Hz | 20,000 Hz to 200,000 Hz | 2 Hz to 200 Hz | Bats and dolphins use sound above this range.
+?2 What is SONAR used for? | Finding the depth of the sea | Measuring the temperature | Weighing ships | Making music louder | Ultrasound is sent down and its echo is timed.
+=== 9-sci-11
+@ asexual reproduction | Formation of new individuals from a single parent without gametes
+@ sexual reproduction | Formation of a new individual by the fusion of two gametes
+@ gamete | A reproductive cell such as a sperm or an egg
+@ fertilisation | The fusion of a male and a female gamete
+@ zygote | The first cell of a new individual after fertilisation
+@ pollination | The transfer of pollen from the anther to the stigma
+@ vegetative propagation | Growth of new plants from roots, stems or leaves
+@ puberty | The time when the body becomes able to reproduce
+% How does this organism reproduce asexually: {}? | Amoeba = Binary fission ; Hydra = Budding ; Bread mould = Spore formation ; Spirogyra = Fragmentation ; Bryophyllum = Buds on the leaves
+? Which part of the flower becomes the fruit? | Ovary | Petal | Anther | Stigma | The ovules inside become the seeds.
+? Which agents carry pollen from flower to flower? | Wind, water, insects and birds | Only the wind | Roots and stems | Earthworms | Bright petals and nectar attract insects.
+?2 What is the advantage of sexual reproduction? | It creates variation among the offspring | It needs only one parent | It is always faster | The offspring are exact copies | Variation helps a species to survive when conditions change.
+?2 Where does fertilisation normally take place in human beings? | In the fallopian tube | In the ovary | In the uterus | In the vagina | The embryo then settles in the wall of the uterus.
+=== 9-sci-12
+@ classification | The grouping of organisms by their similarities and differences
+@ species | A group of organisms that can breed among themselves and produce fertile offspring
+@ binomial nomenclature | The system of naming an organism with genus and species
+@ biodiversity | The variety of life forms in a region
+@ vertebrates | Animals with a backbone
+@ gymnosperms | Plants with naked seeds
+@ angiosperms | Plants whose seeds are enclosed in a fruit
+@ autotrophs | Organisms that make their own food
+% To which kingdom does this organism belong: {}? | Bacteria = Monera ; Amoeba = Protista ; Mushroom = Fungi ; Fern = Plantae ; Sponge = Animalia
+% To which group of vertebrates does this animal belong: {}? | Frog = Amphibians ; Lizard = Reptiles ; Bat = Mammals ; Pigeon = Birds ; Rohu = Fishes
+? Who introduced the system of two names? | Carl Linnaeus | Charles Darwin | Robert Whittaker | Gregor Mendel | The name of the genus begins with a capital letter.
+? Which group is called the amphibians of the plant kingdom? | Bryophytes | Algae | Ferns | Angiosperms | They live on land, but need water for fertilisation.
+?2 Which phylum has jointed legs and is the largest of the animal kingdom? | Arthropoda | Mollusca | Annelida | Echinodermata | Insects, spiders and crabs belong to it.
+=== 9-sci-13
+@ biosphere | The part of the Earth in which life exists
+@ lithosphere | The solid outer part of the Earth
+@ hydrosphere | All the water of the Earth
+@ atmosphere | The layer of gases round the Earth
+@ biogeochemical cycle | The movement of a substance between living things and their surroundings
+@ nitrogen fixation | The change of nitrogen gas into compounds that plants can use
+@ greenhouse effect | The warming of the Earth because gases hold back heat
+@ ozone layer | The layer that absorbs harmful ultraviolet rays of the sun
+% Which process belongs to this step: {}? | Water becomes vapour = Evaporation ; Vapour becomes droplets = Condensation ; Plants give off water vapour = Transpiration ; Plants take in carbon dioxide = Photosynthesis
+? What is the main source of energy for the Earth system? | The sun | The moon | The wind | The rivers | It drives winds, the water cycle and photosynthesis.
+? How much of the air is nitrogen? | About 78 per cent | About 21 per cent | About 1 per cent | About 50 per cent | Oxygen makes up about 21 per cent.
+?2 Which bacteria fix nitrogen in the root nodules of pulses? | Rhizobium | Lactobacillus | Vibrio | Salmonella | This is why pulses improve the soil.
+?2 Why is there a wind from sea to land by day? | Land heats faster than water, and warm air over it rises | Water heats faster than land | The moon pulls the air | The sea is higher than the land | At night the direction is reversed.
