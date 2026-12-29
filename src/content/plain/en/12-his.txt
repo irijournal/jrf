@@ -1,0 +1,136 @@
+=== 12-his-1
+@ faience | A material made of ground sand or silica mixed with colour and a gum and then fired
+@ citadel | The smaller but higher part of a Harappan city, built on platforms of mud brick
+@ Lower Town | The larger part of Mohenjodaro with the houses of the people
+@ stone weights | Objects of chert, usually cubical and without markings, used in exchange
+@ sealing | An impression of a seal on wet clay that showed whether a bag had been opened
+% For what is this Harappan site known: {}? | Mohenjodaro = Great Bath ; Kalibangan = Ploughed field ; Dholavira = Water reservoirs ; Shortughai = Traces of canals ; Chanhudaro = Centre of craft production ; Nageshwar = Objects of shell
+% From where did the Harappans get this material: {}? | lapis lazuli = Shortughai in Afghanistan ; copper = Khetri region of Rajasthan ; gold = South India ; carnelian = Bharuch in Gujarat
+? Who announced the discovery of a new civilisation in the Indus valley in 1924? | John Marshall | Alexander Cunningham | R.E.M. Wheeler | Daya Ram Sahni | He was Director-General of the Archaeological Survey of India at that time.
+?2 What is known about the Harappan script? | It was written from right to left and is not deciphered | It is an alphabet of 26 letters | It was read by James Prinsep | It was written only on palm leaves | It has between 375 and 400 signs; most inscriptions are short.
+?2 Which place name in Mesopotamian texts probably means the Harappan region? | Meluhha | Dilmun | Magan | Sumer | The texts mention carnelian, lapis lazuli, copper, gold and wood from Meluhha.
+=== 12-his-2
+@ epigraphy | The study of inscriptions
+@ numismatics | The study of coins, their scripts, images and metal
+@ oligarchy | A form of government in which power is exercised by a group of men
+@ janapada | The land where a clan or tribe sets its foot or settles
+@ agrahara | Land granted to a Brahmana, usually freed from land revenue and other dues
+@ votive inscription | A text that records a gift made to a religious institution
+% Who is meant: {}? | the officer who deciphered Brahmi and Kharosthi in the 1830s = James Prinsep ; the court poet who wrote the Prayaga Prashasti = Harishena ; the Greek ambassador at the court of Chandragupta Maurya = Megasthenes ; the Shaka ruler who repaired the Sudarshana lake = Rudradaman ; the ruler called Devanampiya Piyadassi = Ashoka ; the traditional author of the Arthashastra = Kautilya
+? How many mahajanapadas do early Buddhist and Jaina texts name? | Sixteen | Twelve | Eight | Twenty-four | Vajji, Magadha, Koshala, Kuru, Panchala, Gandhara and Avanti are named most often.
+? Which was the first capital of Magadha? | Rajagaha | Pataliputra | Taxila | Ujjayini | The capital was shifted to Pataliputra in the fourth century BCE.
+?2 Who issued the first gold coins in large numbers, in the first century CE? | Kushanas | Mauryas | Guptas | Satavahanas | They had the same weight as coins of the Romans and Parthians.
+=== 12-his-3
+@ patriliny | Tracing descent from father to son, grandson and so on
+@ endogamy | Marriage within a unit such as a kin group or caste
+@ exogamy | Marriage outside the unit
+@ polygyny | The practice of a man having several wives
+@ polyandry | The practice of a woman having several husbands
+@ metronymic | A name derived from that of the mother
+% With whom or what is this linked: {}? | critical edition of the Mahabharata = V.S. Sukthankar ; the thumb given as a fee to Drona = Ekalavya ; marriage of Bhima with a rakshasa woman = Hidimba ; rulers known by names from their mothers = Satavahanas ; guild of silk weavers at Mandasor = Stone inscription of the fifth century
+? How many forms of marriage do the Dharmasutras and Dharmashastras recognise? | Eight | Four | Sixteen | Three | The first four were considered good, the others were condemned.
+?2 What was a woman expected to do with her gotra after marriage? | Give up her father's and take her husband's | Keep her father's gotra | Choose any gotra | Take her mother's gotra | Names of Satavahana queens show that this rule was not always followed.
+?2 Where, according to the Manusmriti, were chandalas to live? | Outside the village | In the palace | Near the temple | In the market | They had to use discarded utensils and wear the clothes of the dead.
+? When did the work on the critical edition of the Mahabharata begin? | 1919 | 1857 | 1947 | 1784 | It took 47 years and runs to more than 13,000 pages.
+=== 12-his-4
+@ stupa | A mound that contains relics of the Buddha and is worshipped as a symbol of him
+@ tirthankara | One who guides men and women across the river of existence in Jaina belief
+@ sangha | An organisation of monks who became teachers of dhamma
+@ bodhisattva | A compassionate being who collects merit through his efforts and uses it to help others
+@ garbhagriha | The small square room of a temple in which the image stands
+@ harmika | The balcony-like structure on a stupa that stands for the home of the gods
+% What happened here in the life of the Buddha: {}? | Lumbini = He was born ; Bodh Gaya = He attained enlightenment ; Sarnath = He gave his first sermon ; Kusinagara = He attained nibbana
+? What does the word Tipitaka mean? | Three baskets | Three jewels | Three temples | Three paths | Vinaya Pitaka, Sutta Pitaka and Abhidhamma Pitaka hold the Buddhist teaching.
+? Who gave money for the preservation of the stupa at Sanchi? | The Begums of Bhopal | The Nizam of Hyderabad | The Peshwas | The Nawab of Awadh | Shahjehan Begum and Sultan Jehan Begum paid for the site and the museum.
+?2 Which idea is central to Jainism? | Ahimsa towards all living beings | Sacrifice of animals | Worship of the king | Conquest of land | Even stones, rocks and water are thought to have life.
+?2 Which rock-cut temple of the eighth century was carved out of a single piece of rock? | Kailashnatha at Ellora | Shore temple at Puri | Sun temple at Konark | Temple at Deogarh | An inscription records the amazement of the architect after the work was done.
+=== 12-his-5
+@ Kitab-ul-Hind | The work of Al-Biruni in Arabic on religion, philosophy, customs and science of India
+@ Rihla | The travel book of Ibn Battuta
+@ uluq | The horse-post, run by royal horses stationed every four miles
+@ dawa | The foot-post with three stations per mile
+@ camp town | Bernier's word for a town that depended on the imperial camp
+% From where did this traveller come: {}? | Al-Biruni = Khwarizm ; Ibn Battuta = Morocco ; François Bernier = France ; Duarte Barbosa = Portugal ; Abdur Razzaq = Samarqand
+? Which office did Muhammad bin Tughlaq give to Ibn Battuta? | Qazi of Delhi | Commander of the army | Governor of Bengal | Court poet | He held the post of judge for several years.
+?2 What did Bernier see as the main difference between India and Europe? | The lack of private property in land | The colour of the houses | The size of the rivers | The number of languages | He believed that the emperor owned all the land. The official Mughal documents do not say so.
+?2 With what did Ibn Battuta compare the coconut? | A man's head | A cannon ball | A lamp | The Moon | It has what look like two eyes and a mouth, and its fibre looks like hair.
+? Which languages did Al-Biruni translate from or into? | Sanskrit and Arabic | Latin and Tamil | French and Persian | Chinese and Greek | He translated Patanjali's work on grammar and rendered Euclid for his Brahmana friends.
+=== 12-his-6
+@ alvars | Poet-saints of the Tamil region who were devoted to Vishnu
+@ nayanars | Poet-saints of the Tamil region who were devoted to Shiva
+@ saguna | Bhakti that worships deities with attributes, such as Shiva, Vishnu and the goddess
+@ nirguna | Bhakti that worships an abstract form of god
+@ khanqah | The hospice of a sufi shaikh, the centre of social life
+@ silsila | A chain that links master and disciple back to the Prophet
+@ ziyarat | Pilgrimage to the tomb of a sufi saint
+% With whom or what is this linked: {}? | Virashaiva tradition in Karnataka = Basavanna ; Kabir Bijak = Kabir ; congregational singing called shabad = Guru Nanak ; bhajans to Krishna by a Rajput princess = Mirabai ; Vaishnavism in Assam = Shankaradeva ; dargah at Ajmer = Shaikh Muinuddin Sijzi
+? Who compiled the Adi Granth Sahib? | Guru Arjan | Guru Nanak | Guru Gobind Singh | Guru Angad | The tenth Guru added the hymns of Guru Tegh Bahadur, and it became the Guru Granth Sahib.
+?2 What is the Nalayira Divyaprabandham? | A collection of compositions of the alvars | A sufi text | A treaty of the Cholas | A biography of Kabir | It holds four thousand compositions and was called the Tamil Veda.
+? Who founded the Khalsa Panth? | Guru Gobind Singh | Guru Nanak | Guru Arjan | Baba Farid | He laid down its five symbols.
+=== 12-his-7
+@ gopuram | The high royal gateway of a temple
+@ amara-nayakas | Military commanders who were given territories to govern by the raya
+@ mahanavami dibba | A massive platform in the royal centre, probably used for the autumn festival
+@ kudirai chettis | Local communities of horse merchants in Vijayanagara
+@ gajapati | The lord of elephants, a name for the ruler of Orissa
+% Who or what is meant: {}? | the brothers who founded Vijayanagara in 1336 = Harihara and Bukka ; the most famous ruler of the Tuluva dynasty = Krishnadeva Raya ; the engineer who prepared the first survey map of Hampi in 1800 = Colin Mackenzie ; a Portuguese visitor of the city = Domingo Paes ; the goddess from whom the name Hampi comes = Pampadevi
+? When was the battle of Rakshasi-Tangadi, also called Talikota, fought? | 1565 | 1336 | 1526 | 1761 | Rama Raya led the army and was defeated by the combined forces of the Deccan sultans.
+?2 What surprised Abdur Razzaq about the fortification of the city? | It enclosed fields and gardens too | It was made of wood | It had no gates | It was built by the Portuguese | He mentioned seven lines of forts.
+? Which building has an unusual stone chariot? | Vitthala temple | Lotus Mahal | Elephant stables | Queen's bath | The chariot is one of the halls and shrines in the temple complex.
+?2 Which style is seen in the arches of the Lotus Mahal? | Indo-Islamic | Gothic | Roman | Chinese | Rulers of Vijayanagara took up ideas from the buildings of the sultanates.
+=== 12-his-8
+@ khud-kashta | Peasants who lived in the village in which they held their land
+@ pahi-kashta | Peasants from another village who cultivated land on contract
+@ milkiyat | The personal land of the zamindars
+@ jins-i kamil | Perfect crops such as cotton and sugar cane that brought more revenue
+@ jama | The amount of revenue that was assessed
+@ hasil | The amount of revenue that was collected
+@ muqaddam | The headman of the village, also called mandal
+% How did Akbar's administration define this land: {}? | polaj = Cultivated every year, never left fallow ; parauti = Left out of cultivation for a time to recover ; chachar = Fallow for three or four years ; banjar = Uncultivated for five years and more
+? Who wrote the Ain-i Akbari? | Abu'l Fazl | Badauni | Babur | Jahangir | It is part of the Akbar Nama and was completed in 1598.
+? Which crop reached India through Africa and Spain in the seventeenth century? | Maize | Rice | Wheat | Barley | Tomatoes, potatoes and chillies also came from the New World.
+?2 What was the source of the power of the zamindars? | Their land, armed men and right to collect revenue | Their trade with China | Their knowledge of Sanskrit | Their ships | They had fortresses and forces with cavalry, artillery and infantry.
+=== 12-his-9
+@ jotedars | Rich peasants of North Bengal who controlled trade, moneylending and sharecroppers
+@ Permanent Settlement | The arrangement of 1793 that fixed the revenue of the zamindars for ever
+@ Sunset Law | If payment did not come in by sunset of the given date, the zamindari could be auctioned
+@ ryotwari | The revenue system of the Bombay Deccan, settled directly with the peasants
+@ Damin-i-koh | The land marked out in 1832 for the Santhals to settle
+@ sahukar | A person who acted as both moneylender and trader
+% What is linked with this name or date: {}? | Charles Cornwallis = Permanent Settlement ; Sidhu Manjhi = Santhal revolt of 1855 and 1856 ; Francis Buchanan = Survey journeys in Bengal and Bihar ; Supa in Poona district = Start of the Deccan riots in 1875 ; David Ricardo = Idea of rent behind the Bombay revenue policy
+? When was the Fifth Report submitted to the British Parliament? | 1813 | 1793 | 1857 | 1875 | It dealt with the administration and activities of the East India Company.
+?2 Which tool stands for the life of the Paharias? | The hoe | The plough | The spinning wheel | The potter's wheel | They practised shifting cultivation; the Santhals cleared forests and used the plough.
+?2 Why did credit for the peasants of the Deccan dry up after 1865? | The American Civil War ended and demand for Indian cotton fell | Railways were closed | Cotton was forbidden | The sahukars left India | During the war cotton had boomed and loans had been easy.
+=== 12-his-10
+@ firangi | A term of Persian origin for foreigners, often used with contempt
+@ subsidiary alliance | A system devised by Lord Wellesley in 1798 that placed a British force in an Indian state
+@ Resident | The representative of the Governor-General in a state outside direct British rule
+@ Summary Settlement | The British revenue settlement of 1856 in Awadh that removed the taluqdars
+@ ishtahar | A proclamation or notification issued by rebel leaders
+% Who led the revolt of 1857 in this place: {}? | Kanpur = Nana Sahib ; Jhansi = Rani Lakshmibai ; Arrah in Bihar = Kunwar Singh ; Lucknow = Birjis Qadr ; Delhi = Bahadur Shah ; Barout in Uttar Pradesh = Shah Mal
+? Where and when did the mutiny begin? | Meerut on 10 May 1857 | Delhi on 15 August 1857 | Jhansi on 1 January 1857 | Lucknow on 30 May 1858 | The sepoys rode to Delhi, which they reached early on 11 May.
+? When was Awadh annexed? | 1856 | 1801 | 1849 | 1858 | The Nawab Wajid Ali Shah was sent to Calcutta.
+?2 Which rumour angered the sepoys? | Cartridges were greased with the fat of cows and pigs | Their pay would be doubled | The army would be dissolved | The king would become Christian | The cartridges of the Enfield rifles had to be bitten.
+?2 What did the painting In Memoriam by Joseph Noel Paton show? | English women and children waiting for violence | The victory of the rebels | The palace of Awadh | Indian peasants at work | It was meant to arouse anger and represent the rebels as brutal.
+=== 12-his-11
+~ 1915 | Gandhi returns from South Africa
+~ 1922 | Chauri Chaura and the end of the Non-Cooperation Movement
+~ 1930 | Dandi March
+~ 1931 | Gandhi-Irwin Pact and second Round Table Conference
+~ 1942 | Quit India Movement
+~ 1946 | Cabinet Mission and Direct Action Day
+~ 1948 | Assassination of Gandhi
+% Who is meant: {}? | Gandhi's political mentor = Gopal Krishna Gokhale ; the American biographer of Gandhi = Louis Fischer ; the Viceroy at the time of the Dandi March = Lord Irwin ; the last Viceroy of India = Lord Mountbatten ; the leader who demanded separate electorates for the depressed classes = B.R. Ambedkar
+? At which event did Gandhi make his first major public appearance in India? | The opening of Banaras Hindu University in 1916 | The Lahore Congress | The Delhi Durbar | The Round Table Conference | He charged the Indian elite with a lack of concern for the labouring poor.
+?2 Why was the Dandi March widely noticed? | It was the first activity with women in large numbers and was reported abroad | It ended British rule at once | It took place at night | Only princes took part | The American magazine Time first mocked and then admired Gandhi.
+?2 What was the Prati Sarkar at Satara? | A parallel government during the Quit India Movement | A British court | A political party of princes | A newspaper | It set up volunteer corps and village development units between 1943 and 1946.
+=== 12-his-12
+@ Objectives Resolution | The resolution that outlined the ideals of the Constitution, moved on 13 December 1946
+@ Concurrent List | Subjects on which both the centre and the states can make laws
+@ universal adult franchise | The right of every adult citizen to vote
+@ Hindustani | A blend of Hindi and Urdu that Gandhi wished to be the national language
+@ drafting committee | The committee that gave the Constitution its final text
+% Which role did this person have in the making of the Constitution: {}? | Rajendra Prasad = President of the Constituent Assembly ; B.R. Ambedkar = Chairman of the Drafting Committee ; B.N. Rau = Constitutional Adviser ; S.N. Mukherjee = Chief Draughtsman ; Jawaharlal Nehru = Mover of the Objectives Resolution ; Jaipal Singh = Spokesman of the tribes
+? When did the Constitution of India come into effect? | 26 January 1950 | 15 August 1947 | 26 November 1949 | 9 December 1946 | It had been adopted on 26 November 1949.
+? How many sessions did the Constituent Assembly hold? | Eleven | Three | Twenty-four | Fifty | The sittings were spread over 165 days between December 1946 and November 1949.
+?2 Why was the idea of separate electorates for Muslims rejected? | It was seen as a measure that divides the nation | Nobody had proposed it | It was too costly | The British forbade it | B. Pocker Bahadur had made a plea for it. Patel called it a poison that had entered the body politic.

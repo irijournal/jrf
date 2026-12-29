@@ -11,7 +11,7 @@ Read this file first when work continues.
 - Pilot chapter in both languages: Class 10, History, Chapter 1 (55 Hindi and 57 English questions), pictures still missing.
 - Palettes, themes and typefaces of ctrl + JRF; Hindi in Mangal.
 - Tools for Mathematics and Science: marks for formulas (`src/lib/marks.js`), worked examples, questions with changing numbers (`src/lib/drill.js`), laboratories (`src/explore/labs/`), drawings (`src/explore/draw/`).
-- Class 10 chapters ready in both languages: Class 10 History 1; Class 10 Mathematics 5; Class 10 Science 6 (complete with activities). With text and questions: Class 10 History 4. With questions only: Class 10 Economics 5; Class 10 Geography 7; Class 10 Mathematics 9; Class 10 Political Science 5; Class 10 Science 7. Chapters with a test in both languages: 49 of 456.
+- Class 10 chapters ready in both languages: Class 10 History 1; Class 10 Mathematics 5; Class 10 Science 6 (complete with activities). With text and questions: Class 10 History 4. With questions only: Class 10 Economics 5; Class 10 Geography 7; Class 10 Mathematics 9; Class 10 Political Science 5; Class 10 Science 7; Class 12 History 12; Class 12 Political Science 15. Chapters with a test in both languages: 76 of 456.
 - Website: https://irijournal.github.io/smtramdulari/ from the repository `irijournal/smtramdulari`, workflow `.github/workflows/pages.yml`, on every push to `main`.
 - Unit tests (engine, CSV import, maths, contrast of every palette), browser tests (acceptance criteria) and `node tests/chapters.mjs [ids]`, which opens every page of a chapter.
 
