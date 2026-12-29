@@ -10,6 +10,10 @@
 ? When was the first official census taken? | 1881 | 1921 | 1947 | 1757 | It revealed the unevenness of population growth.
 ?2 What was the twofold motive behind the decline of Indian handicrafts? | India should supply raw materials and become a market for British goods | The artisans were to become soldiers and farmers | The villages were to grow and the ports to be closed | Wages were to rise and prices to fall | No modern industrial base came up in their place.
 ?2 For whose benefit were the railways mainly built? | For British trade and the movement of troops | For pilgrims | For Indian craftsmen | For schools | They also led to the commercialisation of agriculture.
+% Which figure is right for India on the eve of independence: {}? | People who could read and write = Less than 16 per cent ; Women who could read and write = About 7 per cent ; People working in agriculture = 70 to 75 per cent ; Average length of life = About 44 years ; Deaths of infants = 218 per thousand births
+% What was the effect of this under colonial rule: {}? | The building of railways = Trade over long distances grew ; The zamindari settlement = Rents flowed to zamindars and the tillers stayed poor ; The large export surplus = Food and clothes became scarce at home ; The electric telegraph = It mainly helped to keep law and order
+? Where did most of the early cotton mills stand? | Maharashtra and Gujarat | Bengal and Assam | Punjab and Sindh | Kerala and Mysore | They were mainly owned by Indians.
+? In which region were the jute mills concentrated? | Bengal | Gujarat | Punjab | Madras | They were mainly in the hands of foreigners.
 === 11-eco-2
 @ planning | The use of resources according to priorities fixed for a certain period
 @ marketed surplus | The part of the produce that farmers sell in the market
@@ -23,6 +27,10 @@
 ? Which resolution divided industries into three categories? | Industrial Policy Resolution of 1956 | Objectives Resolution of 1946 | Karachi Resolution of 1931 | New Economic Policy of 1991 | The first category was reserved for the state.
 ?2 What did the Karve Committee of 1955 recommend? | Small-scale industries for rural development | The closing of handicrafts | Free imports | Private banks | Small units use more labour and create more jobs.
 ?2 What is a criticism of the licence policy? | Big houses used licences to keep out competitors | It was too cheap | It was used only in villages | It helped foreign firms | Time was spent on getting licences and not on better products.
+% Which term of the planning period fits: {}? | Fertiliser is sold below its cost with public money = Subsidy ; A factory may start only with permission of the government = Industrial licence ; Industries that only the state could own = First category ; Home industries are shielded from foreign goods = Protection
+% In which year did this happen: {}? | The Planning Commission is set up = 1950 ; The First Five Year Plan begins = 1951 ; Industries are divided into three categories = 1956 ; NITI Aayog replaces the Planning Commission = 2015
+? In which states were land reforms most successful? | Kerala and West Bengal | Bihar and Rajasthan | Gujarat and Haryana | Assam and Odisha | Their governments were committed to giving land to the tillers.
+? What share of the people still depended on agriculture around 1990? | About 65 per cent | About 25 per cent | About 45 per cent | About 95 per cent | Its share of GDP had fallen much faster.
 === 11-eco-3
 @ liberalisation | The removal of restrictions so that the economy opens up
 @ privatisation | The shedding of the ownership or management of a government enterprise
@@ -36,6 +44,8 @@
 ? Which organisation followed GATT in 1995? | World Trade Organisation | World Health Organisation | International Court | European Union | It sets rules for trade and removes barriers.
 ?2 Which criticism of the reforms is made with regard to agriculture? | Public investment fell and subsidies were cut | Farmers got too many loans | Too many canals were built | Land ceilings were raised to double | The growth of farming slowed down in the reform period.
 ?2 What does GST stand for since July 2017? | A single tax on goods and services | A tax on land | A foreign loan | A bank for farmers | It replaced many indirect taxes of the centre and the states.
+% Which tax or policy is this: {}? | A tax on incomes and profits = Direct tax ; A tax on goods and services = Indirect tax ; A tax on imports = Customs duty ; Decisions of the government on taxes and spending = Fiscal policy ; Decisions of the central bank on money and interest = Monetary policy
+% Which body is meant: {}? | It makes the rules of trade between countries = WTO ; It supervises the banks of India = RBI ; It supervises the stock market of India = SEBI ; It lends to countries with problems of payment = IMF
 === 11-eco-4
 @ human capital | The stock of skill and expertise embodied in people
 @ human development | The view that education and health are valuable in themselves
@@ -47,6 +57,12 @@
 ? How does human capital differ from physical capital? | It cannot be separated from its owner | It can be sold in the market | It does not need investment | It can be built in a day | A machine can be sold, a skill can only be hired out with the person.
 ?2 Why does human capital formation benefit more than the person concerned? | Educated and healthy people help the whole society | It lowers every price | It ends all taxes | It keeps people in villages | Economists call this an external benefit.
 ?2 What does brain drain mean? | Educated people leave the country for better jobs | Schools lose pupils | Books become dear | Students fail in exams | The country loses the investment made in them.
+% What is the effect of this: {}? | Better health of workers = Fewer days of absence ; Education of farmers = Faster use of new methods ; Training in the firm = Higher output that repays the cost ; Schooling of girls = Smaller and healthier families
+% Which body has this task: {}? | It coordinates the universities = UGC ; It looks after technical education = AICTE ; It supports medical research = ICMR ; It prepares model textbooks for schools = NCERT
+? Which level of education takes the largest part of public spending on education? | Elementary education | Higher education | Technical education | Adult education | Spending per student is highest in higher education.
+? How does the idea of human development look at education and health? | As valuable in themselves | Only as a means to produce more | As a cost without use | As a matter for families alone | Every person has a right to read and to be healthy.
+? When can a large population become an asset? | When it is educated and trained | When it has few schools | When prices rise | When it leaves the villages | Trained people produce more and find new ways.
+? What do surveys show about young people with degrees in India? | Many of them find no work | None of them is without work | All of them work on farms | They never look for work | Unemployment is highest among educated youth.
 === 11-eco-5
 @ rural development | Action for the parts of the village economy that lag behind
 @ self-help group | A small group whose members save together and give loans to each other
@@ -59,6 +75,10 @@
 ? What is the aim of buffer stocks and the public distribution system? | Food for the poor at subsidised prices | Higher exports | More cash crops | Lower wages | The Food Corporation of India purchases and stores the grain.
 ?2 Why is it risky to depend only on farming? | Employment is concentrated in one season | Farms never need workers | Crops cannot be sold | The soil is always poor | Allied activities give income in the rest of the year.
 ?2 What is a drawback of organic farming in the first years? | Lower yields than in modern farming | Higher cost of chemicals | Loss of all soil | A ban on exports | Its products also have a shorter shelf life.
+% Which change in farming is this: {}? | A large rise in the output of milk = White Revolution ; A large rise in the output of fish = Blue Revolution ; A large rise in the output of wheat and rice = Green Revolution | Golden Revolution
+% Which step of agricultural marketing is this: {}? | Keeping the harvest until prices rise = Storage ; Bringing the harvest to the market = Transport ; Sorting the harvest by quality = Grading ; Making sauce out of tomatoes = Processing ; Filling fruit into boxes = Packaging
+? In which year was NABARD founded? | 1982 | 1955 | 1969 | 1991 | It coordinates all institutions of rural credit.
+? Who gave most loans to farmers at the time of independence? | Moneylenders and traders | Commercial banks | Self-help groups | Regional rural banks | They charged high interest and kept the poor in debt.
 === 11-eco-6
 @ worker-population ratio | The share of people who actively contribute to the production of a country
 @ self-employed | A person who owns and runs an enterprise to earn a living
@@ -71,6 +91,13 @@
 ? Which sector still gives work to most people in rural India? | Primary sector | Secondary sector | Tertiary sector | Information technology | In towns the service sector is the main source.
 ?2 Why are many women not counted as workers? | Household work without pay is not counted as productive work | They do not live in India | They are too young | They work abroad | Cooking, fetching water and care are left out of the figures.
 ?2 What does MGNREGA guarantee? | 100 days of wage work a year to rural households | A government job for life | Free land | A pension for everyone | The act was passed in 2005.
+% Which kind of unemployment is this: {}? | Five people do the farm work that three could do = Disguised unemployment ; Farm hands are idle after the harvest = Seasonal unemployment ; A person looks for a job and finds none = Open unemployment | Full employment
+% To which sector does this work belong: {}? | Fishing and forestry = Primary sector ; Manufacturing and construction = Secondary sector ; Trade and transport = Service sector | None of the sectors
+? Which of these gives data on unemployment in India? | Periodic Labour Force Survey | Railway timetable | Finance Commission | Survey of India | The National Statistical Office carries it out.
+? Which private firms belong to the formal sector? | Those with ten or more hired workers | Those with one or two family members | Those that sell on the street | Those that pay no wages | All public firms belong to it as well.
+? How many workers of India are in the informal sector? | More than 90 per cent | About 10 per cent | About 30 per cent | About 50 per cent | They mostly have no regular income and no protection.
+? What do workers of the formal sector have that others mostly lack? | Social security | Farm land | A shop of their own | Seasonal work | Pension, provident fund and maternity benefits are examples.
+? Who counts as a worker in economics? | Everyone who takes part in economic activity | Only people with a monthly salary | Only people in factories | Only men in towns | Self-employed persons are workers too.
 === 11-eco-7
 @ environment | The total of all resources and living and non-living factors that surround us
 @ carrying capacity | The limit up to which resources are used no faster than they are regenerated
@@ -84,6 +111,9 @@
 ? Which protocol bans the use of CFCs? | Montreal Protocol | Kyoto Protocol | Lahore Declaration | Rome Statute | CFCs were used in cooling and as aerosol propellants.
 ?2 Which rule of Herman Daly is right for renewable resources? | They should not be used faster than they regenerate | They should be used up first | They should be exported | They should be left untouched | For exhaustible resources, renewable substitutes must be created.
 ?2 What is the opportunity cost of environmental damage? | Higher spending on health and on the search for new resources | Lower prices of medicines | More forests | Cheaper water | Bad air and water also cause disease.
+% Which environmental problem is this: {}? | Far more trees are cut than planted = Deforestation ; Rain and wind carry the bare topsoil away = Soil erosion ; Exhaust of vehicles fills the city = Air pollution ; Pumps take out more than the rain brings back = Overuse of groundwater
+% Which clean source or device is this: {}? | Cattle dung gives gas for cooking and manure = Gobar gas plant ; Turbines turn on a windy coast = Wind power ; Panels turn sunlight into electricity = Solar power ; Buses of Delhi run on it instead of diesel = CNG
+? Which body was set up in 1974 to control pollution in India? | Central Pollution Control Board | NITI Aayog | Reserve Bank of India | Planning Commission | It gives advice, sets standards and collects data on water and air.
 === 11-eco-8
 @ Great Leap Forward | The Chinese campaign of 1958 for industrialisation on a massive scale
 @ commune system | People in China cultivated land collectively
@@ -100,6 +130,11 @@
 ? What did all three countries do in planning at first? | They created a large public sector | They closed all schools | They gave up planning | They joined one state | Spending on social development also rose.
 ?2 Why did reforms in China succeed better than elsewhere, according to the text? | The base of education, health and land reform was laid before | They were copied from Pakistan | They were forced by the World Bank | They started with free prices everywhere | Every reform was first tried on a small scale.
 ?2 What does a liberty indicator add to the comparison of countries? | The extent of democratic participation in decisions | The size of the army | The length of roads | The number of farms | Without it the human development index is said to be incomplete.
+% Which country is meant: {}? | It brought farming into large communes = China ; It had the highest fertility rate of the three = Pakistan ; It has held parliamentary elections since the 1950s without a long break = India | Nepal
+? What were the township and village enterprises of China? | Firms owned by local collectives | Banks owned by foreigners | Schools for farmers | Farms of the emperor | They became important after the reforms.
+? What did students have to do during the Cultural Revolution? | Work and learn in the countryside | Study at foreign universities | Build railways in India | Open private firms | Professionals were sent there as well.
+? What did the Green Revolution do in Pakistan? | It raised the output of foodgrains | It ended farming in the plains | It closed the irrigation canals | It stopped all imports | New seeds came together with better infrastructure.
+? What is a late effect of the one-child norm in China? | The share of old people grows | The population doubles every ten years | The cities become empty | The number of children rises | Fewer workers have to care for more elderly people.
 === 11-eco-b1
 @ scarcity | The root of all economic problems, since resources are limited
 @ statistics | The collection, analysis, interpretation and presentation of numerical data
@@ -112,6 +147,11 @@
 ? Which of these is qualitative information? | Beauty of a person | Price of rice | Rainfall in centimetres | Number of pupils | Attributes can only be ranked or graded.
 ?2 How does statistics help an economist? | It turns a mass of facts into exact and brief statements | It replaces all theory | It fixes prices | It removes scarcity | An average is a short form of a large set of numbers.
 ?2 What can statistics help to find out about two economic factors? | How they are related | Which is more beautiful | Who invented them | Whether they are moral | Policies can then be planned with their likely effects in mind.
+% Who is this in economic life: {}? | A person who sells goods for a profit = Seller ; A person who works for another and is paid = Employee ; A person who pays others for their work = Employer ; A doctor or driver who works for a fee = Service provider
+% Which use of statistics is shown here: {}? | One average stands for a thousand figures = Condensing data ; The link between price and demand is measured = Finding relations ; Next year's sales are estimated from past years = Forecasting ; Data on hunger decide how much grain is stored = Making policies
+? Which of these is quantitative information? | Monthly income in rupees | Honesty of a clerk | Taste of a mango | Courage of a soldier | It can be expressed in numbers.
+? Why do people have to choose? | Means are limited and wants are many | Means are endless and wants are few | Shops offer only one good | Prices never change | Scarce means also have alternative uses.
+? Which three activities does economics study above all? | Consumption, production and distribution | Reading, writing and counting | Voting, ruling and judging | Sowing, reaping and praying | They are the parts of ordinary economic life.
 === 11-eco-b2
 @ primary data | Data collected by the investigator first hand
 @ secondary data | Data already collected and processed by another agency
@@ -125,6 +165,10 @@
 ? How should questions in a questionnaire be arranged? | From general to specific | From hard to easy | At random | From specific to general | The person should feel comfortable at the start.
 ?2 Which kind of question should be avoided? | A leading question that suggests the answer | A short question | A question with fixed alternatives | A question that is easy to understand | Double negatives should be avoided too.
 ?2 Can a census have non-sampling errors? | Yes, for example wrong answers and mistakes in recording | No, never | Only in villages | Only when it is taken by computer | They are more serious and hard to reduce even with a larger sample.
+% Which way of collecting data is this: {}? | The investigator asks people face to face = Personal interview ; The form goes by post and is filled in at home = Mailed questionnaire ; The investigator calls people and asks = Telephone interview ; Every household of the country is visited = Census
+% Which kind of sampling or question is this: {}? | Names are drawn by lottery = Random sampling ; The investigator picks people by own judgment = Non-random sampling ; The answer is ticked in a list = Closed-ended question ; People answer in their own words = Open-ended question
+? Which office carries out the Census of India? | Registrar General of India | Reserve Bank of India | Election Commission | NITI Aayog | A census is normally held every ten years.
+? Which body carries out sample surveys on social and economic questions? | National Statistical Office | Indian Space Research Organisation | Supreme Court | Press Trust of India | Its surveys cover employment, consumption and health.
 === 11-eco-b3
 @ classification | The arrangement of data in groups according to common features
 @ variable | A quantity whose value can change
@@ -137,6 +181,12 @@
 ? What is the range of data? | The largest value minus the smallest value | The sum of all values | The middle value | The most frequent value | It is used to decide on the class intervals.
 ?2 What is lost when raw data are grouped in classes? | The details of single observations | The number of observations | The unit | The title | Calculations are then based on the class marks.
 ?2 What is a frequency distribution of two variables called? | Bivariate | Univariate | Cumulative | Inclusive | It shows, for example, sales and spending on advertisement together.
+% What is the name of this in a frequency table: {}? | The smallest value that a class may contain = Lower class limit ; The largest value that a class may contain = Upper class limit ; The distance between the two limits = Class width | Cumulative frequency
+% Which number belongs to the class 20 to 30: {}? | Class mark = 25 ; Class width = 10 ; Lower limit = 20 ; Upper limit = 30
+? Which of these is a continuous variable? | Height of a person | Number of cars | Number of children | Rooms in a house | It can take every value between two limits.
+? What does the inclusive method do with an item equal to the upper limit? | It counts it in the same class | It moves it to the next class | It leaves it out | It counts it twice | The exclusive method puts it in the next class.
+? For how many observations do four strokes with a fifth across them stand? | 5 | 4 | 9 | 10 | Tally marks are grouped in this way for easy counting.
+? What is a frequency array? | A table of the frequencies of single values | A row of equal bars | A list without any numbers | A curve through the class marks | It is used for a discrete variable.
 === 11-eco-b4
 @ stub | The heading of a row in a table
 @ caption | The heading of a column in a table
@@ -149,6 +199,9 @@
 ? What can be read from the point where two ogives meet? | The median | The mean | The mode | The range | They are the less than and the more than curves.
 ? How does a bar diagram differ from a histogram? | Its bars have spaces between them | It has no axes | It shows only percentages | Its bars are always horizontal | The histogram is drawn for a continuous variable.
 ?2 When is textual presentation suitable? | When there are only few data | When there are many tables | When the data are secret | When the reader is a computer | The reader has to go through the whole text to understand it.
+% Which part of a table is this: {}? | It tells where the data come from = Source ; It explains a special point below the table = Note ; It holds the figures themselves = Body ; It says what the table is about = Title ; It says rupees, tonnes or per cent = Unit
+% How many degrees of a pie diagram stand for this share: {}? | 25 per cent = 90 ; 50 per cent = 180 ; 10 per cent = 36 ; 5 per cent = 18 ; 75 per cent = 270
+? Which ogive falls from left to right? | The "more than" ogive | The "less than" ogive | Both of them | Neither of them | Fewer and fewer values lie above a rising limit.
 === 11-eco-b5
 @ arithmetic mean | The sum of all observations divided by their number
 @ median | The value that divides the ordered data into two equal parts
@@ -170,6 +223,8 @@
 ? What is an example of negative correlation? | Price and demand | Height and weight | Income and consumption | Rain and use of umbrellas | When the price falls, the demand rises.
 ?2 Does correlation prove that one variable is the cause of the other? | No, it only measures how they vary together | Yes, always | Only when it is negative | Only when it is 1 | Sales of ice-cream and deaths by drowning both depend on the temperature.
 ?2 When is the rank method preferred? | When attributes such as beauty or honesty can only be ranked | When there are no pairs | When all values are equal | When data are in kilograms | It also helps when there are extreme values.
+% What kind of correlation do we expect here: {}? | Height and weight of growing children = Positive ; Outdoor temperature and sales of blankets = Negative ; Shoe size and knowledge of history in adults = Close to zero | Perfect in every case
+? Whose formula is mostly used for the coefficient of correlation? | Karl Pearson | Adam Smith | Alfred Marshall | Dadabhai Naoroji | It uses the products of the deviations from the means.
 === 11-eco-b7
 @ index number | A statistical device that measures changes in a group of related variables
 @ base period | The period with which the comparison is made
@@ -191,3 +246,6 @@
 ? For a study on toothpaste, who could be the target group? | Consumers of different ages and incomes | Only shopkeepers in one lane | Only dentists | Foreign tourists | The questions must be framed for this group.
 ? What belongs in the conclusion of a project? | Suggestions drawn from the results | New unrelated data | The questionnaire only | The names of all respondents | They should follow from the analysis.
 ?2 Why must a project mention its secondary sources? | So that readers can check them and see whose work was used | To make it longer | Because it looks nicer | To avoid tables | Honest work names its sources.
+% Which tool answers this question in a project: {}? | What is the income per head of a village = Mean ; Which income divides the households into two halves = Median ; Which shoe size is sold most often = Mode ; How widely are the marks spread round the average = Standard deviation ; Do rainfall and harvest move together = Correlation
+% Which source fits this need of a project: {}? | Population of every district = Census reports ; Share prices of last week = Website of a stock exchange ; Opinions of the pupils of your school = Own questionnaire ; Yearly figures of the national economy = Economic Survey
+% Which diagram fits this part of a report: {}? | The parts of a family budget = Pie diagram ; Output over twenty years = Line graph ; The same value for four villages = Bar diagram ; Classes of income with their frequencies = Histogram
