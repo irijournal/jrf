@@ -10,6 +10,11 @@
 ? Where was sociology first taught formally at a university in India? | Bombay | Delhi | Madras | Allahabad | The University of Bombay began in 1919.
 ?2 Which example turns a private trouble into a public issue? | Homelessness that affects thousands because of the lack of cheap housing | One person who loses a key | A quarrel between two friends | A bad mark in one test | Mills used such links between biography and history.
 ?2 Which ideas of the nineteenth century influenced the early sociologists? | Darwin's ideas about evolution | The idea that the earth is flat | The rules of chess | Astrology | Society was compared with living organisms that develop in stages.
+% Which subject asks this question first: {}? | How are the prices of goods fixed = Economics ; How are governments elected and run = Political science ; How do memory and learning work in one person = Psychology ; What happened in which year and why = History | Sociology
+% What went together with this change in nineteenth-century Europe: {}? | Work in factories = Time is measured by the clock ; Growth of industrial cities = Crowded and dirty quarters of workers ; Decline of home crafts = Artisans lose their standing ; Enclosure of common land = Peasants move to the towns for work
+? How does sociology differ from common sense? | It tests its statements with evidence | It repeats what everybody already believes | It explains everything by human nature | It avoids all questions about society | Sociology looks for systematic and checked knowledge.
+? Which explanation of poverty is sociological? | It comes from unequal structures and irregular work | Poor people are lazy by their very nature | It is written in the stars at birth | Poor families do not wish to live better | It looks at society and not at the supposed nature of persons.
+? Which thinker connected private troubles with public issues? | C. Wright Mills | Isaac Newton | Adam Smith | John Locke | This is the core of the sociological imagination.
 === 11-soc-2
 @ social group | A collection of continuously interacting people who share a sense of belonging
 @ quasi group | An aggregate that lacks structure and awareness of itself
@@ -24,6 +29,8 @@
 ? Who distinguished community and society as Gemeinschaft and Gesellschaft? | Ferdinand Tönnies | C.H. Cooley | George Simmel | Robert Merton | Community stands for close and lasting ties, society for impersonal ones.
 ? Which of these is informal social control? | A smile, criticism or ridicule in the family | A court judgement | A police fine | An Act of Parliament | Formal control is codified and exercised by law and the state.
 ?2 What is a sanction? | A reward or punishment that reinforces expected behaviour | A kind of kinship group | A piece of land | A form of marriage | It can be positive or negative.
+% Which term of sociology describes this: {}? | We who belong together in contrast to strangers = In-group ; The others to whom we feel we do not belong = Out-group ; Women are always shown as housewives and men as earners = Role stereotyping ; A person breaks the accepted rules of a group = Deviance ; A badge or a costly car that shows rank = Status symbol
+? Which of these is a formal means of social control? | The judgment of a court | The gossip of neighbours | The laughter of friends | The anger of an aunt | Formal control works with written rules and official bodies.
 === 11-soc-3
 @ institution | Something that works according to rules established by law or custom
 @ monogamy | Marriage of one person to one spouse at a time
@@ -38,6 +45,9 @@
 ? How do functionalists look at religion and family? | They fulfil important needs of society | They are useless remains | They exist only for the rich | They are invented by the state | Conflict theorists stress inequality and exploitation instead.
 ?2 What did Durkheim place at the centre of religion? | The distinction between sacred and profane | The number of temples | The income of priests | The language of prayers | Rituals express the unity of the group.
 ?2 What is authority in the sense of sociology? | Power that is accepted as right and just | Any use of force | The size of an army | Wealth in land | It rests on legitimacy.
+% Which social institution is meant here: {}? | It hands on knowledge and skills in schools = Education ; It produces and distributes goods and services = Economy ; It organises power and authority = Politics ; It binds people by birth and marriage = Kinship ; It deals with the sacred and with rituals = Religion
+% What is this called in the study of the family: {}? | The family into which one is born = Family of orientation ; The family that one founds by marriage = Family of procreation ; Relatives by marriage = Affines ; Several marriages one after another, each with one partner = Serial monogamy
+? How do households headed by women often come about in villages? | Men leave to work in towns | Women buy all the land | A law orders it | Men are not allowed to marry | Migration of men makes women the main providers.
 === 11-soc-4
 @ cognitive dimension of culture | How we learn to process what we hear or see and give it meaning
 @ normative dimension of culture | Rules of conduct such as folkways, mores, customs and laws
@@ -51,6 +61,10 @@
 ? Which is the first agency of socialisation for most children? | The family | The school | The mass media | The workplace | Peer groups, schools and media follow.
 ? What is a law compared with a norm? | An explicit rule that the state enforces | A rule of the family only | A rule without punishment | An opinion | Norms can be implicit, laws are formal sanctions.
 ?2 Why is the culture of a small group not lower than a so-called high culture? | Every culture serves its people and there is no scale for all of them | Because it is older | Because it has more members | Because it is written down | Sociology studies cultures without ranking them.
+% Whose view of culture is this: {}? | People live in webs of significance that they have spun = Clifford Geertz ; Culture gives meaning, as when water from a spring is holy = Leslie White ; Culture comprises inherited goods, ideas, habits and values = Bronislaw Malinowski | Karl Marx ; Adam Smith
+% Which agency of socialisation is at work here: {}? | Grandparents show a small child how to greet = Family ; Children of one age agree on the rules of a game = Peer group ; Pupils learn to keep to a timetable = School ; A serial on television shows how people dress = Mass media ; New employees copy the manners of the office = Workplace
+? What is meant by cultural lag? | Values change more slowly than tools | Tools change more slowly than values | A culture has no tools at all | Two cultures speak one language | New machines come quickly, rules and habits follow later.
+? What is secondary socialisation? | Learning that goes on after early childhood | Teaching the second child of a family | Learning a second time what was forgotten | The first years in the lap of the family | School, friends and work go on shaping a person.
 === 11-soc-5
 @ objectivity | Research without bias, based only on facts
 @ reflexivity | The researcher's ability to observe and analyse the own position
@@ -64,6 +78,9 @@
 ? What is the main advantage of a survey? | It allows statements about a large population from a small part | It gives deep personal insight | It needs no questions | It is free of all errors | Its results are, however, less deep than those of field work.
 ?2 Why is objectivity difficult in sociology? | Sociologists belong to the social world they study | Because nobody studies society | Because numbers are forbidden | Because there are no methods | Different views and many versions of the truth are a further reason.
 ?2 What is a weakness of participant observation? | It covers only a small part and depends on the researcher | It uses too many forms | It takes only one hour | It cannot be done in a village | One cannot be sure that the findings hold elsewhere.
+% Which method suits this question best: {}? | What do two million voters think about a law = Survey ; How does daily life go on in one small village = Participant observation ; What did newspapers write about women in 1920 = Study of documents ; How does one old person see their own life = Long interview
+% What is this called in social research: {}? | Counting and questioning every single member of a country = Census ; All the people about whom a study wants to speak = Population ; The error that arises because only a part was asked = Sampling error ; People who were chosen but do not answer = Non-response ; Different methods used for the same question = Triangulation
+? What does a genealogy show in field work? | Family relations over several generations | The prices in a village market | The plan of the houses | The results of an election | It is an extended family tree drawn up with the help of informants.
 === 11-soc-b1
 @ social structure | The regularities in social behaviour and relationships
 @ social stratification | Structured inequalities between groups in their access to rewards
@@ -76,6 +93,9 @@
 ? Which processes do sociologists study as basic social processes? | Cooperation, competition and conflict | Birth, growth and decay | Buying, selling and saving | Reading, writing and counting | They depend on the place of people in the structure of society.
 ? Why do conflicts over land or property often stay hidden inside families? | People show harmony outside while tension exists below | Because they do not exist | Because families have no property | Because the law forbids speaking | Overt cooperation can cover covert conflict.
 ?2 Which thinker compared society to a building and to an organism? | Emile Durkheim | Karl Marx | M.N. Srinivas | L.K. Iyer | Structure makes demands on the individual like walls that limit movement.
+% Which form of advantage of a privileged group is this: {}? | Better income, health and security = Life chances ; High standing in the eyes of others = Social status ; Power over public decisions = Political influence | Natural talent
+% Which social process is shown here: {}? | Villagers build a road together = Cooperation ; Two shops try to win the same customers = Competition ; Landless workers fight with landlords over wages = Conflict ; Both sides give up a part of their demands for the sake of peace = Accommodation
+? How does Marx see the relation of people and history? | They make history, but not in conditions of their choice | They make history just as they please and when they like | They have no part in history at all | Only kings make history | Structure limits people, yet they can change it.
 === 11-soc-b2
 @ social change | Changes that are significant and alter the structure of a society
 @ evolution as change | Change that takes place slowly over a long time
@@ -90,6 +110,9 @@
 ? What characterises villages in contrast to cities? | Low density of population and many people in agriculture | Many offices and factories | A high density of population | Anonymity of the people | The share of people in agriculture is the main economic difference.
 ? Which authority is meant by the term legitimate power? | Power accepted by those over whom it is used | Power of the strongest | Secret power | Power of money | Those who obey believe that it is right.
 ?2 Why did mass transport matter for cities? | It allowed people to live far from their places of work | It made cities smaller | It stopped trade | It replaced schools | Where people live and work can be separated.
+% What is this called in the study of towns: {}? | The growing share of people who live in towns = Urbanisation ; A quarter with poor houses and few services = Slum ; People who travel to the city for work every day = Commuters ; A settlement at the edge of a big city = Suburb
+% What is shown here about power and order: {}? | People obey only because they fear the stronger = Domination ; Workers march against an unjust rule = Contestation ; People pay a tax because they find it just = Legitimate authority ; A gang collects money with threats = Power without legitimacy
+? When does a change count as social change in the strict sense? | When it is deep and affects a large part of society | When it happens to a single family | When it lasts for one day only | When nobody takes notice of it | It has to alter the basic structure of a society.
 === 11-soc-b3
 @ social ecology | The study of the two-way relation between nature and society
 @ aquifers | Underground layers of stone and gravel that hold water
@@ -102,6 +125,11 @@
 ? What is meant by the two-way process of nature and society? | Nature shapes society and society shapes nature | Nature rules alone | Society has no influence | Both are separate | The soil of the Gangetic plain allowed cities, and cities changed the land.
 ?2 How are environmental problems also social problems? | Social inequality decides who can protect themselves from them | They concern only plants | They exist only in rich countries | They have no causes | Poor people breathe more smoke and queue for water.
 ?2 What does the gas disaster of Bhopal show about industrial risks? | Neglected safety measures cost lives, mostly those of poor people living nearby | Chemistry is always harmless | Only the owners suffered | Nature alone was to blame | The factory made pesticides and stood close to crowded settlements.
+% Which cause lies behind this damage: {}? | Fields turn salty = Too much irrigation ; Topsoil disappears around cities = Brick making ; People cough in smoky kitchens = Burning wood and dung indoors ; Rivers foam and smell = Untreated waste of towns and factories
+% Which link between nature and society is shown here: {}? | Some groups own the land and others only work on it = Property relations ; Nature becomes a thing that is bought and sold = Capitalist values ; Women have to walk far to fetch water = Division of work by gender ; Measurements show how the climate changes = Systems of knowledge
+? When did the gas disaster in Bhopal happen? | December 1984 | December 2004 | April 1986 | August 1945 | The gas escaped in the night of 2 to 3 December.
+? Why do poor people suffer most when water becomes scarce? | They can neither buy it nor dig deeper wells | They need far more water than rich people | They live only in deserts | They waste more water than others | The rich can pay for tankers and pumps.
+? Which gas is the main cause of the present global warming? | Carbon dioxide | Oxygen | Nitrogen | Argon | It comes mainly from burning coal, oil and gas.
 === 11-soc-b4
 @ class struggle | For Marx the major driving force of change in society
 @ social fact | A way of acting or thinking that exists outside the individual and constrains it
@@ -114,6 +142,9 @@
 ? What do Marx's modes of production describe? | Broad systems of production such as slavery, feudalism and capitalism | Kinds of factories | Methods of advertising | Forms of prayer | Each rests on forces and relations of production.
 ?2 Which study did Durkheim use to show that society can be studied scientifically? | Suicide | The Protestant Ethic | Das Kapital | Street Corner Society | Rates of suicide show social facts.
 ?2 For Marx, what is false consciousness? | Accepting the ideas of the ruling class as one's own | Forgetting a dream | A kind of religion | A lie in court | Class consciousness must be built up in struggle.
+% Who wrote this: {}? | The Protestant Ethic and the Spirit of Capitalism = Max Weber ; The Division of Labour in Society = Emile Durkheim ; Capital = Karl Marx ; The Course of Positive Philosophy = Auguste Comte
+% Which change is linked with this movement or revolution: {}? | The Enlightenment = Reason became the measure of knowledge ; The French Revolution = Privileges of birth were abolished ; The Industrial Revolution = Machines and factories changed work | Kings received more power than before
+% Which term of Marx fits: {}? | The forces and relations of production = Economic base ; Law, politics, religion and ideas = Superstructure ; The owners of factories and capital = Bourgeoisie ; Those who live by selling their labour = Proletariat
 === 11-soc-b5
 @ jati | The caste group into which a person is born, marries and works
 @ village studies | The field through which M.N. Srinivas was widely known
@@ -126,3 +157,6 @@
 ? How many features of caste did G.S. Ghurye list? | Six | Two | Ten | Four | Segmental division, hierarchy, restrictions on interaction, rights and duties, occupation and marriage.
 ?2 Why did Louis Dumont argue against village studies? | Caste matters more than the village, which is only a place | Villages do not exist | Villages are too large | He could not travel | Srinivas replied that villages had a unifying identity.
 ?2 Which is a feature of the welfare state in the test of A.R. Desai? | It is a positive and democratic state with a mixed economy | It has no elections | It bans all private firms | It is a monarchy | He found that most states fall short of the claims.
+% Which book is by this scholar: {}? | G.S. Ghurye = Caste and Race in India ; A.R. Desai = Social Background of Indian Nationalism ; M.N. Srinivas = Religion and Society among the Coorgs of South India ; Louis Dumont = Homo Hierarchicus
+% Which place of work is linked with this pioneer: {}? | Sarat Chandra Roy = The law courts of Ranchi ; L.K. Ananthakrishna Iyer = Schools and colleges of Cochin ; D.P. Mukerji = Lucknow University ; G.S. Ghurye = Bombay University ; M.N. Srinivas = Delhi University
+? In which year did the teaching of sociology begin at the University of Bombay? | 1919 | 1857 | 1947 | 1969 | It was the first university in India to do so.
