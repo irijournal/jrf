@@ -10,6 +10,10 @@
 ? Which branch studies the spatial patterns of population? | Human geography | Geomorphology | Climatology | Soil geography | Population geography belongs to human geography.
 ?2 Which three questions does geography ask about phenomena? | What, where and why | Who, when and how much | How old, how large and how dear | Which, whose and whom | The third question makes geography an explanatory science.
 ?2 Why is geography called an integrating discipline? | It brings together the results of many sciences in space | It uses only maps | It is older than all other sciences | It studies only people | Physics, botany, economics and history all touch geography.
+% Which branch of human geography asks this: {}? | Why do so many people live in river plains = Population geography ; Where do farms, factories and shops lie = Economic geography ; How did a region look in earlier times = Historical geography ; How do votes differ from region to region = Political geography ; How do language and customs change in space = Cultural geography
+% Which tool of geography is meant: {}? | Drawing maps to scale = Cartography ; Storing and comparing spatial data in a computer = GIS ; Finding a position with the help of satellites = GPS ; Taking pictures of the earth from above = Remote sensing
+? Which branch joins physical and human geography? | Environmental geography | Geomorphology | Climatology | Urban geography | It studies how people and nature act on each other.
+? In which sphere does life exist? | Biosphere | Lithosphere | Asthenosphere | Exosphere | It is the zone where land, water and air meet.
 === 11-geo-2
 @ nebular hypothesis | The planets were formed from a cloud of material associated with a youthful sun
 @ singularity | The tiny ball of unimaginably small volume and infinite density before the big bang
@@ -23,6 +27,10 @@
 ? Which planets are called terrestrial? | Mercury, Venus, Earth and Mars | Jupiter, Saturn, Uranus and Neptune | Earth and the Moon | Mars and Jupiter | They are made up of rock and metals and are relatively dense.
 ?2 Why could the inner planets not hold much gas? | The solar wind blew it away and their gravity was small | They were too cold | They were too far away from the sun | The moon attracted it | The solar wind was strongest near the sun.
 ?2 Which process brought oxygen into the atmosphere? | Photosynthesis | Degassing | Fusion | Weathering | It began to flood the atmosphere about 2,000 million years ago, when the oceans were saturated.
+% Who put forward this idea: {}? | The planets formed from a cloud around the young sun = Laplace ; A passing star pulled material out of the sun = Chamberlain and Moulton ; The young sun had a nebula of gas and dust around it = Otto Schmidt and Weizascar ; The universe looks the same at all times = Fred Hoyle
+% Which planet is meant: {}? | The largest planet = Jupiter ; The planet nearest to the sun = Mercury ; The planet with the most striking rings = Saturn ; The planet most like the earth in size = Venus
+? Which gases made up the first atmosphere of the earth? | Hydrogen and helium | Nitrogen and oxygen | Argon and neon | Oxygen and ozone | The solar wind later stripped this thin layer away.
+? Where did the oxygen of early life go at first? | Into the oceans | Into the core | Into the moon | Into the mantle | Only when the oceans were saturated did it flood the atmosphere.
 === 11-geo-3
 @ focus | The point inside the earth where the energy of an earthquake is released
 @ epicentre | The point on the surface nearest to the focus
@@ -36,6 +44,8 @@
 ? Which volcanoes are not steep and consist of very fluid lava? | Shield volcanoes | Composite volcanoes | Calderas | Ash cones | The volcanoes of Hawaii are the best known examples.
 ?2 What proves that the outer core is liquid? | S-waves do not pass through it | P-waves are the fastest waves | Gold is found in mines | Volcanoes are hot | The shadow zone of S-waves covers a large part of the earth.
 ?2 Which intrusive form lies between layers of rock as a nearly horizontal sheet? | Sill | Dyke | Laccolith | Lopolith | A dyke stands almost vertical to the ground.
+% Which intrusive form is this: {}? | A large dome with a level base = Laccolith ; A saucer that is open towards the sky = Lopolith ; A wavy body at the bottom of a fold = Phacolith ; A wall that cuts across the layers = Dyke
+% Which kind of volcano is this: {}? | Gentle slopes and very fluid lava, as in Hawaii = Shield volcano ; A steep cone of thick lava and ash = Composite volcano ; A huge hollow left when the top collapses = Caldera ; Fluid lava that covers wide areas, as in the Deccan = Flood basalt province ; A chain of volcanoes along the middle of the ocean = Mid-ocean ridge volcano
 === 11-geo-4
 @ Pangaea | The supercontinent that included all continents of today
 @ Panthalassa | The great ocean that surrounded the single landmass
@@ -49,6 +59,10 @@
 ? Between which plates did the Himalayas rise? | Indian and Eurasian | Pacific and Nazca | African and American | Arabian and Philippine | The collision began about 40 to 50 million years ago.
 ?2 Which fossil of a small reptile is found only in South Africa and Brazil? | Mesosaurus | Lemur | Mammoth | Dinosaur | The two places are now 4,800 km apart.
 ?2 Where are the rocks of the ocean floor youngest? | Close to the ridge crest | Near the coast | In the trenches | Under the delta | Their age increases with the distance from the ridge.
+% Which evidence for the drift of continents is this: {}? | The coasts of Africa and South America fit together = Match of the coastlines ; The same old rock belts occur in Brazil and West Africa = Rocks of the same age ; The same deposits of an ice age lie in India and Africa = Tillite ; Gold lies in Ghana and its source rock in Brazil = Placer deposits ; Remains of one small reptile occur on both sides of the Atlantic = Distribution of fossils
+% Which plate boundary is this: {}? | New crust forms as two plates move apart = Divergent ; One plate dives below another = Convergent ; Two plates slide past each other = Transform | Dormant
+? Which of these is a minor plate? | Nazca plate | Pacific plate | Eurasian plate | Antarctic plate | It lies between South America and the Pacific plate.
+? How old are the oldest rocks of the ocean floor? | About 200 million years | About 3,200 million years | About 13 billion years | About 5,000 years | Rocks of the continents are far older.
 === 11-geo-5
 @ weathering | The breaking up of rocks in their place by weather and climate
 @ mass movement | The transfer of rock debris down a slope under the influence of gravity
@@ -61,6 +75,9 @@
 ? Which factors control the formation of soil? | Parent material, topography, climate, organisms and time | Only rainfall | Only the colour of the rock | Wind and waves | Climate and biological activity are the active factors.
 ?2 Which of these movements is slow and hardly noticed? | Creep | Rockfall | Debris avalanche | Mudflow | Leaning poles and fences show it.
 ?2 What do endogenic and exogenic forces do together? | The first build relief, the second level it down | Both build mountains only | Both act only at sea | The first level the land, the second raise it | The difference in elevation is reduced by gradation.
+% Which mass movement is this: {}? | Soaked soil flows slowly over frozen ground = Solifluction ; Soaked clay moves down a low slope = Earthflow ; A thick stream of mud rushes down a channel after rain = Mudflow ; A mass slips and turns backwards on a curved surface = Slump ; Blocks drop freely from a steep face = Rock fall
+% Which kind of diastrophism is this: {}? | Slow uplift or bending of large parts of the crust = Epeirogenic process ; Folding of long narrow belts into mountains = Orogenic process ; Horizontal movement of large blocks of the crust = Plate tectonics ; Sudden local shaking of the ground = Earthquake
+? In which climate does weathering reach the greatest depth? | Hot and humid | Cold and dry | Hot and dry | Polar | Heat and water speed up the chemical reactions.
 === 11-geo-6
 @ oxbow lake | A cut-off loop of a meandering river
 @ alluvial fan | Coarse load dropped by a stream at the foot of a mountain in the shape of a cone
@@ -73,6 +90,8 @@
 ? In which stage do rivers have broad floodplains and many meanders? | In the mature and old stage | In the youthful stage | Before the first stage | Only in deserts | In the youthful stage valleys are V-shaped.
 ?2 How is a delta different from an alluvial fan? | Its deposits are well sorted and layered | It lies in the mountains | It has no water | It consists only of ice | The coarsest material settles first and finer material is carried farther.
 ?2 Which coast usually shows cliffs and bays? | A high rocky coast | A low sedimentary coast | A coast with mangroves | A delta | Low coasts have bars, spits and lagoons.
+% Which landform of rivers or groundwater is this: {}? | A deep valley with very steep sides = Gorge ; A round hole drilled by stones in the river bed = Pothole ; A column joined from the floor and the roof of a cave = Pillar ; A wide loop of a river in its plain = Meander ; An old valley floor high above the present river = River terrace
+% Which landform of ice, sea or wind is this: {}? | A sharp peak where several cirques meet = Horn ; A ridge of debris left by a glacier = Moraine ; A bar of sand with one end joined to the land = Spit ; A tower of rock left standing in the sea = Stack ; A rock with a broad cap on a thin neck = Mushroom rock
 === 11-geo-7
 @ troposphere | The lowest layer, in which all changes of weather take place
 @ ozone | A gas that absorbs the ultraviolet rays of the sun
@@ -85,6 +104,9 @@
 ? At what rate does the temperature fall with height in the troposphere? | 1°C for every 165 m | 1°C for every 10 m | 10°C for every 165 m | It does not fall | This is the normal lapse rate.
 ? Which layer contains the ozone layer? | Stratosphere | Mesosphere | Troposphere | Exosphere | It extends up to a height of 50 km.
 ?2 In which layer does the temperature fall to about minus 100°C? | Mesosphere | Troposphere | Stratosphere | Ionosphere | This happens at a height of about 80 km.
+% In which layer does this happen: {}? | Clouds, rain and storms arise = Troposphere ; Jet aircraft fly in calm air = Stratosphere ; Most meteors burn up = Mesosphere ; Radio waves are sent back to the earth = Ionosphere ; The air thins out into space = Exosphere
+% Which part of the air has this effect: {}? | It holds back harmful ultraviolet rays = Ozone ; It lets sunlight in but traps heat = Carbon dioxide ; It decreases from the equator to the poles and gives rain = Water vapour ; It offers surfaces on which drops can form = Dust particles
+? Which of these is an element of weather? | Air pressure | Latitude | Altitude | Distance from the sea | The other three are controls of climate.
 === 11-geo-8
 @ insolation | The solar radiation that the earth receives
 @ aphelion | The position on 4 July in which the earth is farthest from the sun
@@ -97,6 +119,11 @@
 ? Which factor makes places near the sea milder? | Slow heating and cooling of water | Less wind | Higher salt content of the air | Lower altitude | The land heats up and cools down faster.
 ?2 Why is there a balance of heat on the earth although the tropics receive a surplus? | Winds and ocean currents carry heat towards the poles | The tropics cool down at night | The poles receive no light | The sun changes its place | About 40 degrees north and south the surplus turns into a deficit.
 ?2 What are ideal conditions for a temperature inversion? | A long winter night with clear sky and still air | A stormy summer day | A cloudy afternoon | Heavy rain | Heat of the day is radiated off during the night.
+% How many of 100 units of incoming solar radiation are this: {}? | Reflected by the clouds = 27 ; Reflected by snow and ice = 2 ; Absorbed by the atmosphere = 14 ; Absorbed by the surface of the earth = 51
+% How many units does the earth give off in this way: {}? | Straight into space = 17 ; Into the atmosphere in all forms = 34 ; Into the atmosphere through condensation = 19 ; Into the atmosphere through convection = 9
+% Which factor explains this temperature: {}? | Shimla is cooler than Ludhiana = Altitude ; The poles are colder than the tropics = Latitude ; The coast of Norway stays free of ice = Warm ocean current ; Nagpur has a wider range than Mumbai = Distance from the sea
+? In which month is the earth nearest to the sun? | January | July | March | October | The distance is then about 147 million km.
+? Over which region does the ground receive the most insolation? | Subtropical deserts | The equator | The poles | The North Atlantic | The sky there has the fewest clouds.
 === 11-geo-9
 @ isobar | A line that connects places with equal pressure
 @ Coriolis force | The effect of the rotation of the earth that deflects winds
@@ -110,6 +137,10 @@
 ? Which breeze blows from the sea to the land during the day? | Sea breeze | Land breeze | Mountain wind | Valley breeze | The land heats up faster and creates low pressure.
 ?2 Which condition favours a tropical storm? | A sea surface warmer than 27°C | Cold land | Strong vertical wind differences | A place exactly on the equator | Moisture from the warm sea supplies the energy.
 ?2 What happens when a cold front moves in? | The cold air pushes the warm air up steeply | The warm air glides slowly over the cold air | Nothing moves | Both air masses sink | Cumulus clouds and heavy showers are typical.
+% Which wind or cell is this: {}? | Winds from the subtropical highs towards the equator = Trade winds ; Winds from the subtropical highs towards the poles = Westerlies ; Cold winds from the polar highs = Polar easterlies ; Air rises at the equator and sinks near 30 degrees = Hadley cell
+% Which front is this: {}? | Cold air pushes towards warm air = Cold front ; Warm air pushes towards cold air = Warm front ; Neither air mass moves = Stationary front ; Warm air is lifted completely off the ground = Occluded front
+? When does a mountain breeze blow? | At night | At noon | Only in the monsoon | Only over the sea | Cool and dense air then sinks into the valley.
+? What does an extratropical cyclone have that a tropical one lacks? | A clear system of fronts | A low pressure centre | Strong winds | Heavy rain | It forms where two different air masses meet.
 === 11-geo-10
 @ humidity | Water vapour present in the air
 @ relative humidity | The moisture present as a percentage of the full capacity at that temperature
@@ -123,6 +154,8 @@
 ? What is precipitation called when it falls as frozen raindrops? | Sleet | Snow | Hail | Dew | Hailstones are larger and have several layers of ice.
 ?2 How does relative humidity change when air is heated without new moisture? | It falls | It rises | It stays the same | It becomes 100 per cent | Warm air can hold more vapour.
 ?2 Where does convectional rain fall most? | In the interiors of continents and at the equator in hot hours | At the poles | Only at sea in winter | On the lee side of mountains | It is a short, heavy shower with thunder and lightning.
+% What is this called: {}? | The weight of water vapour in a given volume of air = Absolute humidity ; Air that holds as much vapour as it can = Saturated air ; The change of water into vapour = Evaporation ; The change of vapour into water = Condensation ; The heat used up when water turns into vapour = Latent heat
+% Which form of condensation or precipitation is this: {}? | Drops of water on cool grass in the morning = Dew ; Ice crystals on grass on a very cold night = Frost ; Rounded pieces of ice from a strong storm = Hail ; Fog mixed with smoke = Smog ; Flakes that form below 0°C = Snow
 === 11-geo-11
 @ greenhouse effect | Gases let in short waves and hold back the long waves that the earth gives off
 @ greenhouse gases | Carbon dioxide, chlorofluorocarbons, methane, nitrous oxide and ozone
@@ -134,6 +167,10 @@
 ? Which climate has dry summers and rainy winters? | Mediterranean climate | Monsoon climate | Desert climate | Tundra climate | It lies on the west coasts between 30 and 40 degrees latitude.
 ?2 Which activity adds most of the extra carbon dioxide? | Burning of fossil fuels | Planting of trees | Use of solar energy | Fishing | Forests and oceans are its sinks.
 ?2 What does Milankovitch explain by changes in the orbit of the earth? | Changes in the solar energy received | Earthquakes | The tides | The formation of oceans | Changes in the tilt of the axis and in its wobble also matter.
+% Which climate type of Koeppen is this: {}? | Heavy rain in every month near the equator = Af ; Monsoon rain with a short dry season = Am ; Wet summer and long dry winter in the tropics = Aw ; Hot desert = BWh ; Ice cap where no month is above 0°C = EF
+% Which greenhouse gas comes above all from this source: {}? | Burning coal, oil and gas = Carbon dioxide ; Rice fields and cattle = Methane ; Fertilisers with nitrogen = Nitrous oxide ; Old refrigerators and sprays = Chlorofluorocarbons
+? Which decade of the twentieth century was the warmest? | The 1990s | The 1900s | The 1930s | The 1960s | It also brought some of the most severe floods.
+? What was the dust bowl of the 1930s? | A drought in the Great Plains of America | A volcano in Indonesia | A flood in the plain of China | A meteor shower over Siberia | Fields dried out and the soil was blown away.
 === 11-geo-12
 @ hydrological cycle | The circulation of water through ocean, air, land and living things
 @ continental shelf | The gently sloping edge of a continent under shallow seas
@@ -146,6 +183,11 @@
 ? What is the average salinity of seawater? | 35 parts per thousand | 5 parts per thousand | 120 parts per thousand | 250 parts per thousand | Water above 24.7 is taken as salty.
 ? Which of these lakes has the highest salinity? | Lake Van in Turkey | Dead Sea | Great Salt Lake | Lake Baikal | It has 330 parts per thousand.
 ?2 Why is the salinity of the Red Sea high? | Evaporation is high and little fresh water flows in | Large rivers flow in | Ice melts there | It rains every day | The Baltic Sea has low salinity because of its rivers.
+% Which feature of the ocean is this: {}? | A mountain chain with a rift in the middle = Mid-oceanic ridge ; A pointed volcanic mountain that stays below the surface = Seamount ; A deep valley that cuts through shelf and slope = Submarine canyon ; A ring of coral round a lagoon = Atoll
+% How salty is this water in parts per thousand: {}? | Normal open ocean = 33 to 37 ; Red Sea = Up to 41 ; Dead Sea = 238 ; Lake Van in Turkey = 330
+? How does the surface temperature of the oceans change from the equator to the poles? | It falls from about 27°C to 0°C | It rises from about 0°C to 27°C | It stays at about 15°C everywhere | It falls from about 60°C to 30°C | Less solar energy arrives at higher latitudes.
+? Which ocean has the largest number of known deeps? | Pacific Ocean | Atlantic Ocean | Indian Ocean | Arctic Ocean | Many plates dive down along its edges.
+? In which ocean do we find the widest continental shelf? | Arctic Ocean | Indian Ocean | Pacific Ocean | Southern Ocean | The Siberian shelf is about 1,500 km wide.
 === 11-geo-13
 @ tide | The regular rise and fall of the sea once or twice a day
 @ spring tide | The tide when sun, moon and earth are in a straight line
@@ -159,6 +201,8 @@
 ? What is the main cause of tides? | The gravitational pull of the moon | The wind | Earthquakes | The salt content | The sun helps to a lesser extent, and centrifugal force acts against gravity.
 ?2 Why are places where warm and cold currents meet important? | Plankton grows well and makes them rich fishing grounds | Ships cannot pass | The sea freezes there | Salt is mined there | The mixing also renews the oxygen.
 ?2 What drives ocean currents in the first place? | Heating by the sun, wind, gravity and the Coriolis force | Fish and whales | Ships | Rivers | Differences in density then act as secondary forces.
+% What is this in the study of waves: {}? | The highest point of a wave = Crest ; The lowest point of a wave = Trough ; The time between two crests at a fixed point = Period ; Half of the height of a wave = Amplitude ; The number of waves in one second = Frequency
+% What is the result here: {}? | Strong ebb and flow in a narrow bay = Electric power can be made ; High tide at a shallow port = Big ships can enter ; A warm current at a cold coast = Winters are mild ; A cold current at a tropical west coast = Fog and deserts appear
 === 11-geo-14
 @ biodiversity | The number and variety of organisms in a region
 @ genetic diversity | The variation of genes within one species
@@ -172,6 +216,11 @@
 ? In which regions is biodiversity greatest? | Tropical regions | Polar regions | Deserts | High mountains | It decreases from the tropics towards the poles.
 ?2 Which organisation publishes the lists of threatened species? | IUCN | IMF | WHO | UNESCO | The lists are known as the Red List.
 ?2 Which island country is a priority area with about 85 per cent of its plants found nowhere else? | Madagascar | Japan | Iceland | Cuba | Hotspots are defined by their vegetation.
+% Which level of biodiversity is this: {}? | Differences among the mango trees of one species = Genetic diversity ; Many kinds of birds in one forest = Species diversity ; Forests, wetlands and deserts within one country = Ecosystem diversity | Cultural diversity
+% Which cause of the loss of species is this: {}? | Forest is cleared for fields and roads = Loss of habitat ; Rhinos are killed for their horns = Poaching ; Foreign plants push out the local ones = Exotic species ; Oil and pesticides poison water and soil = Pollution
+? What are mega diversity centres? | Countries with a large share of all species | Big cities with many peoples | Zoos with a thousand animals | Banks that store seeds in the cold | India is one of these countries.
+? What do we call species with a very small population in the world? | Rare species | Exotic species | Extinct species | Domestic species | They live in limited areas or are thinly spread.
+? Which service of insects do most crops with flowers need? | Pollination | Irrigation | Weathering | Condensation | Without it many fruits and seeds would not form.
 === 11-geo-b1
 @ Indian Standard Meridian | The meridian of 82°30' East that passes through Mirzapur
 @ subcontinent | A term for India, Pakistan, Nepal, Bhutan and Bangladesh together
@@ -183,6 +232,11 @@
 ? Which parallel divides India into two nearly equal parts? | Tropic of Cancer | Equator | Tropic of Capricorn | Arctic Circle | The southern part lies in the tropical zone, the northern part in the sub-tropical zone.
 ? How large is the difference of local time between the east and the west of India? | Two hours | Half an hour | Four hours | None | The longitudes differ by about 30 degrees.
 ?2 Why is the distance from east to west smaller although both cover about 30 degrees? | The meridians come closer together towards the poles | The map is wrong | The earth is flat there | The parallels end in the sea | The distance between parallels stays the same.
+% Which neighbour of India is meant: {}? | It lies on the other side of the Palk Strait = Sri Lanka ; Its islands lie south of Lakshadweep = Maldives ; A kingdom in the Himalayas east of Sikkim = Bhutan ; It shares the longest land border with India = Bangladesh ; It borders Nagaland, Manipur and Mizoram = Myanmar
+% Which extreme point or part of India is this: {}? | The southernmost point of the Union = Indira Point ; The southernmost tip of the mainland = Kanyakumari ; The westernmost district = Kachchh ; The easternmost state = Arunachal Pradesh
+? What share of the land surface of the world does India have? | About 2.4 per cent | About 7 per cent | About 12 per cent | About 17 per cent | About 17 per cent is its share of the population.
+? How far is Indian Standard Time ahead of Greenwich time? | 5 hours and 30 minutes | 4 hours and 30 minutes | 6 hours and 30 minutes | 8 hours | The standard meridian is 82°30′ E.
+? Why is the peninsula important for the location of India? | It reaches far into the Indian Ocean | It blocks the way to the sea | It joins India with Africa | It lies north of the Himalayas | Sea routes connect India with West Asia, Africa and East Asia.
 === 11-geo-b2
 @ karewas | Thick lake deposits in Kashmir that are used for growing saffron
 @ duns | Flat-bottomed valleys between the Siwaliks and the Lesser Himalaya
@@ -196,6 +250,8 @@
 ? Which is the only active volcano of India? | Barren Island | Minicoy | Diu | Saddle Peak | It is in the Andaman and Nicobar group.
 ?2 Why does the eastern coast have large deltas and few ports? | It is a coast of emergence with a wide shelf | It has no rivers | It is a coast of coral | It is a submerged coast with a narrow shelf | The western coast is submerged and offers natural harbours.
 ?2 Which is the oldest and most stable landmass of India? | Peninsular block | Himalayas | Northern plains | Coastal plains | It is formed mainly of very ancient gneisses and granites.
+% Which part of India is this: {}? | Flat land built by the Indus, Ganga and Brahmaputra = Northern plains ; Old tableland with black soil from lava = Deccan plateau ; Land of sand dunes west of the Aravallis = Indian desert ; Broad coast with deltas on the Bay of Bengal = Eastern coastal plain ; Narrow coast with backwaters in Kerala = Western coastal plain
+% In which state are these hills: {}? | Garo, Khasi and Jaintia hills = Meghalaya ; Patkai hills = Arunachal Pradesh ; Lushai hills = Mizoram ; Cardamom hills = Kerala
 === 11-geo-b3
 @ drainage basin | The area drained by one river system
 @ water divide | An upland that separates two neighbouring drainage basins
@@ -208,6 +264,8 @@
 ? Which river is called the sorrow of Bihar? | Kosi | Son | Gandak | Damodar | It changes its course often and brings much sediment.
 ? Into which sea does the Narmada flow? | Arabian Sea | Bay of Bengal | Gulf of Mannar | Andaman Sea | Like the Tapi, it flows through a rift valley.
 ?2 How do Peninsular rivers differ from Himalayan rivers? | Their flow depends on rain and becomes small in the dry season | They are fed by glaciers | They form deep gorges in young mountains | They change their course every year | Himalayan rivers are perennial.
+% Which river does this tributary join: {}? | Chambal = Yamuna ; Son = Ganga ; Zanskar = Indus ; Subansiri = Brahmaputra ; Indravati = Godavari
+% Which river is linked with this: {}? | Shivasamudram falls = Kaveri ; Dhuandhar falls near Jabalpur = Narmada ; Jog falls = Sharavati ; Hirakud dam = Mahanadi
 === 11-geo-b4
 @ monsoon | The seasonal reversal in the direction of winds
 @ break in the monsoon | Dry days without rain during the rainy season
@@ -221,6 +279,10 @@
 ? What is El Nino? | A warm current off the coast of Peru | A cold wind in Ladakh | A lake in Brazil | A type of cloud | It appears every three to seven years and can weaken the monsoon.
 ?2 Why does the south-west monsoon divide into two branches? | The shape of the peninsula splits it | The earth stops turning | The Himalayas split it in Kashmir | The islands divide it | They are the Arabian Sea branch and the Bay of Bengal branch.
 ?2 Why does Rajasthan get little rain from the Arabian Sea branch? | The Aravallis run parallel to the winds | It is too high | It is too cold | The sea is dry | The winds find no barrier that would force them to rise.
+% Which season of India is this: {}? | Clear sky, cool nights and little rain = Cold weather season ; Very hot afternoons and dust storms = Hot weather season ; Moist winds from the sea bring heavy rain = South-west monsoon season ; Winds turn back and the northern sky clears = Season of the retreating monsoon
+% Which factor of the Indian climate is this: {}? | The Himalayas keep out the cold winds of Central Asia = Relief ; Ooty is cooler than Chennai = Altitude ; Mumbai has a small range of temperature = Distance from the sea ; Kerala is warm in every month = Latitude
+? Which of these places has the coldest winters? | Drass | Jaisalmer | Nagpur | Kochi | It lies high in the mountains of Ladakh.
+? What share of the yearly rain comes with the south-west monsoon in India? | About three quarters | About one tenth | About one quarter | All of it | The other seasons bring only a small part.
 === 11-geo-b5
 @ natural vegetation | Plants that have been left undisturbed for a long time
 @ shola | A temperate forest in the Nilgiris, Anaimalai and Palani hills
@@ -233,6 +295,10 @@
 ? In which year did Project Tiger begin? | 1973 | 1950 | 1992 | 2005 | Project Elephant followed in 1992.
 ? Which is the first biosphere reserve of India? | Nilgiri | Nanda Devi | Sundarbans | Gulf of Mannar | It was set up in 1986.
 ?2 Why is wildlife in India decreasing? | Forests are cleared and animals are hunted for trade | It rains too much | There are too many parks | Animals move to other countries by sea | Shrinking habitat is the most important reason.
+% In which forest do these trees grow: {}? | Rosewood, mahogany and ebony = Tropical evergreen forest ; Teak, sal and shisham = Tropical deciduous forest ; Sundari with roots above the ground = Littoral and swamp forest | Tropical thorn forest ; Montane forest
+% In which state is this biosphere reserve: {}? | Nanda Devi = Uttarakhand ; Sunderban = West Bengal ; Gulf of Mannar = Tamil Nadu ; Simlipal = Odisha ; Pachmarhi = Madhya Pradesh
+? What is forest cover, in contrast to forest area? | Land that is really covered by trees | Land that is listed as forest in records | Land that belongs to a village | Land with parks in towns | Satellite pictures show it, records show the forest area.
+? In which year did Project Elephant begin? | 1992 | 1952 | 1973 | 2010 | It protects the animals and their corridors.
 === 11-geo-b6
 @ hazard | A condition or event that has the potential to cause harm
 @ disaster | An event of large scale destruction that people cannot cope with alone
@@ -246,3 +312,6 @@
 ? On which date did a tsunami strike the coasts of India? | 26 December 2004 | 26 January 2001 | 15 August 1999 | 5 June 2010 | An earthquake near Sumatra was the cause.
 ?2 Why do tropical cyclones lose strength over land? | The supply of moisture and heat is cut off | The land is too flat | The rotation of the earth stops | The rain ends at the coast | They get their energy from the warm sea.
 ?2 Which measure reduces losses from a cyclone before it strikes? | Early warning and shelters | Cutting mangroves | Building in low places | Stopping the forecast | Preparation before the event is the first stage of disaster management.
+% Which hazard is typical of this region: {}? | Plains of Assam in the rainy season = Floods ; Western Rajasthan = Droughts ; Coast of Odisha = Cyclones ; Steep slopes of Uttarakhand = Landslides ; Kachchh in Gujarat = Earthquakes
+% What helps most in this case: {}? | The ground begins to shake = Taking cover under a strong table ; A cyclone is announced = Moving to a shelter in time ; The river rises quickly = Going to higher ground ; The rains fail for a long time = Using stored rainwater sparingly
+? Which state was struck by the Bhuj earthquake of 26 January 2001? | Gujarat | Kerala | Assam | Bihar | Many thousands of people died.
