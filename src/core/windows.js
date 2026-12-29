@@ -17,7 +17,7 @@
   function back() { if (!seen()) return; if (gone) { location.reload(); return; } if (J.refresh()) typed = 0; look(); }
   function link(a) { return a ? (a.cloud || '') + '|' + (a.out || '') : 'none'; }
   window.addEventListener('storage', function (e) {
-    if (e.key === J.recordKey && seen()) setTimeout(J.refresh, 60);
+    J.heard(e.key, e.newValue); if (e.key === J.recordKey && seen()) setTimeout(J.refresh, 60);
     if (e.key !== REG || !A.ok) return; var was = link(A.active()); A.relist();
     if (was !== link(A.active()) && was !== 'none') { gone = true; if (!seen() || !document.hasFocus()) location.reload(); }       // connected, signed out or removed in another window
   });

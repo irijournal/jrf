@@ -129,7 +129,8 @@ means that a second version is stored beside the first one, and the reader decid
 ## 3. What stays in one browser
 
 `savedAt`, `activeAt`, `copyAt`, `lastBackup`, `hasBooks`, `navOpen` describe this browser and are not sent. `ws` ties
-the record to its account and is left out of downloaded backups. `sync` is a field of the row in the account, described in
+the record to its account, and `by` marks the versions that the windows of one browser write; both are left out of
+downloaded backups. `sync` is a field of the row in the account, described in
 section 5; it never stays in the record of a browser. `quests`, `act` and `books2` belong to earlier versions;
 they are kept but no longer read. The PIN of a record, books and the automatic copies are not sent either.
 

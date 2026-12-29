@@ -247,7 +247,7 @@
   single('set', 'test_attempts', function (S) { return S.sess; }, function (S, d) { S.sess = d; }, newer, { lazy: true });
 
   /* What belongs to one browser and is never sent, and fields of earlier versions that are no longer read */
-  C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws', 'sync'];
+  C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws', 'by', 'sync'];
   var KNOWN = C.KNOWN = ['prefs', 'profile', 'vis', 'topics', 'q', 'cards', 'mem', 'log', 'read', 'vid', 'lab', 'retest', 'planTicks', 'plan', 'badges', 'xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created', 'seen', 'did', 'diag', 'notes', 'marks', 'dump', 'mnem', 'teach',
     'teachDraft', 'debates', 'own', 'mmaps', 'cmaps', 'boards', 'hl', 'desk', 'reports', 'bm', 'lib', 'vault', 'err', 'pyq', 'mocks', 'att', 'exam', 'sess'].concat(VIEW);
   /* A field that a later version adds before this file knows it still travels, whole */

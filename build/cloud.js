@@ -194,7 +194,7 @@ get: function (S, put) { var o = {}; (S.att || []).forEach(function (a) { (o[a[1
 set: function (S, i, d) { var day = +i, l = S.att || [], a = l.filter(function (r) { return r[1] < day; }), z = l.filter(function (r) { return r[1] > day; }); S.att = a.concat(copy(d || []), z).slice(-6000); } });
 single('paper', 'test_attempts', function (S) { return S.exam; }, function (S, d) { S.exam = d; }, newer, { lazy: true });
 single('set', 'test_attempts', function (S) { return S.sess; }, function (S, d) { S.sess = d; }, newer, { lazy: true });
-C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws', 'sync'];
+C.LOCAL = ['v', 'savedAt', 'activeAt', 'copyAt', 'lastBackup', 'hasBooks', 'navOpen', 'quests', 'act', 'books2', 'ws', 'by', 'sync'];
 var KNOWN = C.KNOWN = ['prefs', 'profile', 'vis', 'topics', 'q', 'cards', 'mem', 'log', 'read', 'vid', 'lab', 'retest', 'planTicks', 'plan', 'badges', 'xp', 'bestCombo', 'combo', 'chrono', 'mapHits', 'freeze', 'streak', 'created', 'seen', 'did', 'diag', 'notes', 'marks', 'dump', 'mnem', 'teach',
 'teachDraft', 'debates', 'own', 'mmaps', 'cmaps', 'boards', 'hl', 'desk', 'reports', 'bm', 'lib', 'vault', 'err', 'pyq', 'mocks', 'att', 'exam', 'sess'].concat(VIEW);
 kind('other', 'user_preferences', { merge: settings, get: function (S, put) { for (var k in S) if (KNOWN.indexOf(k) < 0 && C.LOCAL.indexOf(k) < 0 && !empty(S[k])) put(k, S[k]); }, set: function (S, i, d) { if (d === null) delete S[i]; else S[i] = d; } });

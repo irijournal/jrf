@@ -24,21 +24,24 @@ Section 0 is about the simple form, and the sections after it about the complete
 
 ## 0. The simple form
 
-According to the change of 25 December 2026, the project whose address stands in `src/brand.js` already contains the table.
-This has not been checked from here. It is also said to contain older tables whose names
-clash with those of the complete form, so **do not run the files `…000100` to `…000400` there**.
+The project whose address stands in `src/brand.js` holds the table. According to the change of 25 December 2026 it also
+holds older tables whose names clash with those of the complete form, so **do not run the files `…000100` to `…000400`
+there**.
 
-**Please check three settings in the dashboard of that project.** They cannot be changed from the website or this
-repository:
+Seen from outside on 29 December 2026, with the publishable key and without an account:
 
-1. **Authentication, URL Configuration.** *Site URL* and one of the *Redirect URLs* must be
-   `https://irijournal.github.io/jrf/`. Otherwise the link in a message opens a wrong page. The address is confirmed even
-   then, and the reader can sign in on the website afterwards.
-2. **Authentication, Sign In / Providers, Email.** The provider must be on. With *Confirm email* a new reader confirms the
-   address first, which is recommended, because it proves that a forgotten password can be replaced.
-3. **Authentication, Emails, SMTP Settings.** The built-in sender of Supabase is only for trying things out. It writes to
-   members of the project's own organisation and to few of them an hour. Students need a mail sender of your own; section 5
-   says more.
+| Setting | State |
+|---|---|
+| The project and its sign-in service | Answer |
+| Registration with an address and a password | On. A new reader confirms the address through a link in a message |
+| Return address of those links (*Site URL*) | `https://irijournal.github.io/jrf/`, as it must be |
+| The table | Has every column the platform uses, and refuses visitors |
+| The mail sender | **Cannot be seen from outside. Please check it, see below** |
+
+**Authentication, Emails, SMTP Settings.** The built-in sender of Supabase is only for trying things out. It writes to
+members of the project's own organisation and sends few messages an hour. Students cannot confirm their address until a
+mail sender of your own is entered there; section 5 says more. Do not switch *Confirm email* off instead: anybody could
+then open an account with an address that is not theirs, and a forgotten password could not be replaced.
 
 For a new project, run only `supabase/migrations/20261225000600_main_app_cloud_sync.sql` in the SQL Editor, write the
 project URL, the publishable key and the name of the table into `src/brand.js`, and run `node tools/build.mjs`.

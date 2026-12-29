@@ -33,8 +33,11 @@
   U.loginScreen = function (mode, done) {
     var splash = document.getElementById('splash'); if (splash) splash.remove();
     var wrap = h('main', { class: 'login' }); document.body.appendChild(wrap);
-    function finish(res) { if (res && res.reload) { location.reload(); return; } wrap.remove(); done(); }
     var on = J.cloudOn();
+    function asked() { var m = on && /^#(sign-in|register|reset)$/.exec(location.hash); return m ? m[1] : ''; }
+    function moved() { if (asked()) sign(asked()); }          // a link or a hand has changed the address while this screen is open
+    window.addEventListener('hashchange', moved);
+    function finish(res) { if (res && res.reload) { location.reload(); return; } window.removeEventListener('hashchange', moved); wrap.remove(); done(); }
     function top(more) { return h('div', { class: 'land-in land-top' }, U.brand(), more || h('p', { class: 'small muted' }, B.descriptor)); }
     /* The account: sign-in, registration or a new password, drawn before the application starts */
     function sign(card, o) {
@@ -88,7 +91,7 @@
       }), h('button', { class: 'acc-tile', type: 'button', onclick: function () { card.replaceWith(createForm(false)); wrap.querySelector('input').focus(); } }, h('span', { class: 'avatar add', 'aria-hidden': 'true' }, '+'), h('b', null, 'New record'))));
       if (on) card.appendChild(h('button', { class: 'btn', type: 'button', onclick: function () { sign('sign-in'); } }, 'Sign in to an account'));
     }
-    var asked = on && /^#(sign-in|register|reset)$/.exec(location.hash); if (asked) sign(asked[1]); else entrance();
+    if (asked()) sign(asked()); else entrance();
   };
 
   /* ---------- account page ---------- */

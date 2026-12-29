@@ -50,7 +50,7 @@ async function go(p, h) { await p.evaluate((h) => JRF.UI.go(h), h); await p.wait
 const record = (p) => p.evaluate(() => { const o = JSON.parse(JRF.exportData()); return o; });
 /* Two records are the same when they consist of the same entries */
 const entries = (p) => p.evaluate(() => { const r = JRF.cloud.records(JRF.S()), o = {}; Object.keys(r).sort().forEach((k) => { if (!/^(view|other)\|/.test(k)) o[k] = r[k].s; }); return o; });
-async function same(a, b, what) { const x = await entries(a), y = await entries(b), bad = [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((k) => x[k] !== y[k]); if (bad.length) throw new Error(`${what}: ${bad.length} entries differ, for example ${bad.slice(0, 3).map((k) => `${k} ${String(x[k]).slice(0, 90)} / ${String(y[k]).slice(0, 90)}`).join('; ')}`); return Object.keys(x).length; }
+async function same(a, b, what) { const x = await entries(a), y = await entries(b), bad = [...new Set([...Object.keys(x), ...Object.keys(y)])].filter((k) => x[k] !== y[k]); if (bad.length) throw new Error(`${what}: ${bad.length} entries differ, for example ${bad.slice(0, 3).map((k) => { let i = 0; const l = String(x[k]), m = String(y[k]); while (i < l.length && l[i] === m[i]) i++; i = Math.max(0, i - 40); return `${k} at ${i}: ${l.slice(i, i + 130)} / ${m.slice(i, i + 130)}`; }).join('; ')}`); return Object.keys(x).length; }
 async function settle(...ps) { for (let i = 0; i < 2; i++) for (const p of ps) { await p.evaluate(() => JRF.cloudAuth.engine.now()); await until(p); } }
 const clean = (...ps) => ps.forEach((p) => eq(p.faults, [], 'errors in the page'));
 /* What no screen may show: raw values, prohibited punctuation, a page wider than the device */

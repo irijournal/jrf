@@ -100,7 +100,7 @@
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) { S = normalize(JSON.parse(raw)); known = raw; return; }
+      if (raw) { S = normalize(JSON.parse(raw)); keep(raw, line(S, raw)); return; }
     } catch (e) { /* storage blocked: run in memory */ }
     S = fresh(); if (reg && SPACE === 'student') S.profile.name = (reg.list.filter(function (a) { return a.id === reg.active; })[0] || {}).name || '';
   }
@@ -108,7 +108,18 @@
      The record can be open in several windows. When another one has written since this one last read, the changes of both
      are joined before this one writes, so that a window left open for days cannot put an old record over a new one.
      What only one window changed is taken from it. Counts are added up, lists keep the entries of both, two versions of a
-     note stand one after the other, and otherwise the window that is writing now decides. */
+     note stand one after the other, and otherwise the window that is writing now decides.
+
+     Browsers pass on what one window stores with a delay of some milliseconds. When two windows store at the same moment,
+     neither knows of the other, and the version that arrives last replaces the first. So every version carries a mark, `by`:
+     when it was saved, its own number, and the numbers of the versions before it. A window whose version is missing there
+     joins both sides from the last version they had in common, and stores its part again. */
+  var past = [], own = false;                                 // versions this window has read or written, the newest first; own: the newest is ours, and nobody has built on it yet
+  /* The numbers of a version and of those before it. One without a valid mark, from an earlier version of the platform, is known by its time and length */
+  function line(o, raw) { return o.by && o.by.at === o.savedAt && Array.isArray(o.by.log) && o.by.log.length ? o.by.log : ['u' + (+o.savedAt || 0).toString(36) + '-' + raw.length.toString(36)]; }
+  function keep(raw, log) { known = raw; past.unshift({ raw: raw, log: log }); var i, n = 0; for (i = 0; i < past.length && i < 16 && (i < 3 || n < 6e6); i++) n += past[i].raw.length; past.length = i; }
+  /* The version that both sides had in common, when `log` shows that the last version of this window was replaced unseen */
+  function common(log) { var i; if (own && log.indexOf(past[0].log[0]) < 0) for (i = 1; i < past.length; i++) if (log.indexOf(past[i].log[0]) >= 0) return past[i]; return null; }
   var WHOLE = { plan: 1, exam: 1, sess: 1, now: 1, streak: 1, diag: 1, dayMin: 1, teachDraft: 1, pf: 1 };
   function plain(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
   function same(a, b) { return a === b || JSON.stringify(a) === JSON.stringify(b); }
@@ -140,6 +151,7 @@
     var keys = {}, n = 0; [b, a, c].forEach(function (o) { Object.keys(o).forEach(function (k) { keys[k] = 1; }); });
     Object.keys(keys).forEach(function (k) {
       var x = b[k], y = a[k], z = c[k], p = path.concat(k), t;
+      if (!path.length && k === 'by') return;
       if (!path.length && (k === 'savedAt' || k === 'activeAt')) { a[k] = Math.max(+y || 0, +z || 0); return; }
       if (same(x, z)) return;                                                                    // the other window has not touched it
       if (same(x, y)) { n++; if (z === undefined) delete a[k]; else if (plain(y) && plain(z)) both(plain(x) ? x : {}, y, z, p); else a[k] = z; return; }
@@ -158,17 +170,27 @@
     return n;
   }
   /* Takes over what another window has written. Answer: whether the record in this window has changed by it */
-  function refresh() {
-    var raw, b, c, n; if (closed || !storageOK) return false; try { raw = localStorage.getItem(KEY); } catch (e) { return false; }
-    if (raw === known) return false;
-    if (!raw) { if (reg && !(readReg() || { list: [] }).list.some(function (a) { return a.id === reg.active; })) closed = true; return false; }     // removed in another window: it is not brought back
-    try { c = normalize(JSON.parse(raw)); b = known ? normalize(JSON.parse(known)) : fresh(); } catch (e) { return false; }
-    known = raw; n = both(b, S, c, []); if (n) J.emit('joined', n); return n > 0;
+  function refresh() { var r = take(); if (r.lost) put(); return r.n > 0; }
+  function take() {
+    var raw, b, c, n, old, none = { n: 0 }; if (closed || !storageOK) return none; try { raw = localStorage.getItem(KEY); } catch (e) { return none; }
+    if (raw === known) return none;
+    if (!raw) { if (!listed()) closed = true; return none; }                                       // removed in another window: it is not brought back
+    try { c = normalize(JSON.parse(raw)); old = common(line(c, raw)); b = known ? normalize(JSON.parse(old ? old.raw : known)) : fresh(); } catch (e) { return none; }
+    own = false; keep(raw, line(c, raw)); n = both(b, S, c, []); if (n) J.emit('joined', n); return { n: n, lost: !!old };
   }
-  var saveTimer = null, kept = true, closed = false;
+  function listed() { return !reg || (readReg() || { list: [] }).list.some(function (a) { return a.id === reg.active; }); }
+  /* Another window has changed the entry `key`; value: what it holds now. Called also while this window is not seen */
+  J.heard = function (key, value) {
+    var log; if (closed) return; if (key === KEY && value === null) dropped = Date.now();
+    if (dropped && Date.now() - dropped < 5000 && !listed()) { closed = true; wipe(reg.active); return; }        // removed there, while this window was storing it
+    if (key !== KEY || !own || !value) return; try { value = localStorage.getItem(KEY); if (!value || value === known) return; log = line(JSON.parse(value), value); } catch (e) { return; }
+    if (common(log)) refresh(); else if (log.indexOf(past[0].log[0]) >= 0) own = false;
+  };
+  var saveTimer = null, kept = true, closed = false, dropped = 0;
   function put() {
-    if (closed) return; refresh(); if (closed) return;
-    try { var t = JSON.stringify(S); localStorage.setItem(KEY, t); known = t; kept = true; } catch (e) { kept = false; }
+    if (closed) return; take(); if (closed) return;
+    S.by = { at: S.savedAt, log: [Math.random().toString(36).slice(2, 8)].concat(past.length ? past[0].log : []).slice(0, 60) };
+    try { var t = JSON.stringify(S); localStorage.setItem(KEY, t); keep(t, S.by.log); own = kept = true; } catch (e) { kept = false; }
     J.emit('saved');
   }
   function save(now) {
@@ -273,10 +295,10 @@
     save(true); try { localStorage.setItem(CHOICE + (reg ? reg.active : 'main'), name); } catch (e) { return false; } return true;
   };
   J.normalize = normalize;
-  /* `ws` ties the record to the account it is synchronised with; it belongs to this browser and is not exported */
+  /* `ws` ties the record to the account it is synchronised with, and `by` to the other windows; both belong to this browser and are not exported */
   function replace(o, why) { refresh(); var ws = S.ws; S = o; if (ws) { S.ws = ws; S.ws.all = why; } else delete S.ws; save(true); J.emit('replaced', why); }
   J.resetAll = function () { replace(fresh(), 'reset'); };
-  J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws') o[k] = S[k]; return JSON.stringify(o); };
+  J.exportData = function () { var o = {}; for (var k in S) if (k !== 'ws' && k !== 'by') o[k] = S[k]; return JSON.stringify(o); };
   /* Three automatic copies: one a week, and one before anything that replaces or joins the record. The oldest makes room
      for a new one, but the fullest always stays, so that a series of poor copies cannot push out the last good one. */
   var COPIES = KEY + '~copies';
